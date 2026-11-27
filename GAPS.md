@@ -21,6 +21,8 @@ line to `CHANGELOG.md`.
 - Pagination links: page numbers as real links (an `href` per page) for server-rendered lists; code has buttons with `onPageChange` only — needed by `src/components/Pagination/Pagination.tsx`
 - Side Panel keyboard footer: the Details/Task footer of keyboard hints ("Navigate", "Return to parent", "Close") — needed by `src/components/SidePanel/SidePanel.tsx`; the panel has no keyboard navigation between items to hint at yet
 - Side Panel task header: the Task type's 64px action bar above the title and its progress tracker (Form type) — needed by `src/components/SidePanel/SidePanel.tsx`; compose with Button/IconButton in the header children until then
+- Entity: a person or object with an avatar (or thumbnail), a title and a one-line secondary text, for table cells (Figma Table Cell Type=Person), lists and menus; `TableCell` has no leading-avatar slot — needed by `src/app/prototypes/team-members/page.tsx`
+- Multi Select free entry: type several email addresses that each become a removable chip and are validated one by one (Figma Multi Select, Filled=Yes (Tags), allowing free text) — needed by `src/app/prototypes/team-members/page.tsx`; a TextArea with comma-separated addresses is used until then
 
 ## Tokens
 
