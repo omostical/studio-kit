@@ -47,6 +47,7 @@ export function Panel({
   part,
   onPartChange,
   values,
+  defaults,
   onValueChange,
   editMode,
   onEditModeChange,
@@ -61,6 +62,8 @@ export function Panel({
   changes,
   onResetAll,
   copyText,
+  onSave,
+  unsyncedCount,
 }: {
   meta: ComponentMeta;
   size: string;
@@ -68,6 +71,8 @@ export function Panel({
   part: string;
   onPartChange: (part: string) => void;
   values: SizeValues;
+  /** The current size's values as they are in the source file. */
+  defaults: SizeValues;
   onValueChange: (controlId: string, step: string) => void;
   editMode: EditMode;
   onEditModeChange: (mode: EditMode) => void;
@@ -83,6 +88,10 @@ export function Panel({
   changes: number;
   onResetAll: () => void;
   copyText: string;
+  /** Opens the review dialog. */
+  onSave: () => void;
+  /** Token changes in tokens/figma that Figma doesn't have yet. */
+  unsyncedCount: number;
 }) {
   const [copied, setCopied] = React.useState(false);
   const [colorState, setColorState] = React.useState<ColorState>("default");
@@ -106,7 +115,7 @@ export function Panel({
   // ── One control, in either mode ────────────────────────────────────────────
   const renderControl = (c: ComponentMeta["controls"][number]) => {
     const scale = scales[c.scale];
-    const componentDefault = meta.defaults[size][c.id];
+    const componentDefault = defaults[c.id];
 
     if (!tokenMode) {
       if (c.scale === "textStyle") {
@@ -329,13 +338,22 @@ export function Panel({
           <Tooltip content={copied ? "Copied" : "Copy the changes"} size="small">
             <IconButton size="medium" aria-label="Copy the changes" icon={copied ? <Check /> : <Copy />} onClick={copy} disabled={changes === 0} />
           </Tooltip>
-          <Button className="flex-1" disabled aria-describedby="wb-save-note" suffixIcon={<CountBadge count={changes} />}>
+          <Button className="flex-1" disabled={changes === 0} onClick={onSave} aria-describedby="wb-save-note" suffixIcon={<CountBadge count={changes} />}>
             Save
           </Button>
         </div>
         <p id="wb-save-note" className="type-caption-small text-static-text-subtle">
-          Saving to code is the next step. For now, copy the changes.
+          You review a diff before anything is written to your local files.
         </p>
+        {unsyncedCount > 0 && (
+          <Tooltip content="npm run tokens:unsynced lists them. Push them to Figma before the next export." size="small">
+            <span tabIndex={0} className="justify-self-start rounded-control-md outline-none focus-visible:shadow-focus-base">
+              <Badge status="notice" size="small">
+                {unsyncedCount} token {unsyncedCount === 1 ? "change" : "changes"} not in Figma
+              </Badge>
+            </span>
+          </Tooltip>
+        )}
       </div>
     </PanelCard>
   );

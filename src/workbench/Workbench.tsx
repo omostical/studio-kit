@@ -1,11 +1,15 @@
 "use client";
 
 import * as React from "react";
+import { Alert } from "@/components/Alert";
+import { ToastProvider, useToast } from "@/components/Toast";
 import { Canvas } from "./Canvas";
 import { Panel, type ColorTarget, type EditMode } from "./Panel";
 import { editable } from "./registry";
+import { ReviewModal } from "./ReviewModal";
 import { stepClass } from "./scales";
 import { Sidebar, type Theme } from "./Sidebar";
+import { buildSaveRequest, deriveAll, postSave, useComponentSource, type SaveResult } from "./source";
 import { countEdits, previewStyle, primitiveName, useTokenIndex, type TokenEdits, type TokenIndex } from "./tokens";
 import type { ComponentMeta, SizeValues } from "./types";
 
@@ -18,8 +22,6 @@ function readTheme(): Theme {
     return "light";
   }
 }
-
-const clone = (d: Record<string, SizeValues>) => JSON.parse(JSON.stringify(d)) as Record<string, SizeValues>;
 
 function classesFor(meta: ComponentMeta, v: SizeValues) {
   return meta.controls.map((c) => stepClass(c.scale, v[c.id])).join(" ");
@@ -35,6 +37,15 @@ function copyTextFor(meta: ComponentMeta, values: Record<string, SizeValues>, ed
 }
 
 export function Workbench() {
+  return (
+    <ToastProvider>
+      <WorkbenchInner />
+    </ToastProvider>
+  );
+}
+
+function WorkbenchInner() {
+  const toast = useToast();
   const [componentId, setComponentId] = React.useState(editable[0].id);
   const meta = editable.find((m) => m.id === componentId) ?? editable[0];
 
@@ -43,15 +54,30 @@ export function Workbench() {
   const [size, setSize] = React.useState<string>(meta.defaultSize);
   const [part, setPart] = React.useState("all");
   const [panelOpen, setPanelOpen] = React.useState(true);
-  const [values, setValues] = React.useState(() => clone(meta.defaults));
   const [editMode, setEditMode] = React.useState<EditMode>("component");
   const [tokenEdits, setTokenEdits] = React.useState<TokenEdits>({});
   const [colorTarget, setColorTarget] = React.useState<ColorTarget>({
     variant: meta.matrix.variants[0],
     appearance: meta.matrix.appearances[0],
   });
-  const { index, error: indexError, retry } = useTokenIndex();
+  const { index, error: indexError, retry: reloadIndex } = useTokenIndex();
   const colourMode = canvasTheme === "dark" ? "Dark" : "Light";
+
+  // Defaults come from the component's source file, so they stay true after a save.
+  const source = useComponentSource(meta.id);
+  const defaults = React.useMemo(() => (source.sizes ? deriveAll(meta, source.sizes) : null), [meta, source.sizes]);
+  const [values, setValues] = React.useState<Record<string, SizeValues> | null>(null);
+  React.useEffect(() => {
+    if (defaults) setValues(defaults);
+  }, [defaults]);
+
+  // Save: dry run → review → write.
+  const [review, setReview] = React.useState<{ open: boolean; preview: SaveResult | null; error: string | null; saving: boolean }>({
+    open: false,
+    preview: null,
+    error: null,
+    saving: false,
+  });
 
   // Workbench theme lives on <html> so menus and tooltips (portalled to <body>) follow it.
   React.useEffect(() => {
@@ -83,7 +109,7 @@ export function Workbench() {
     setComponentId(id);
     setSize(next.defaultSize);
     setPart("all");
-    setValues(clone(next.defaults));
+    setValues(null);
     setColorTarget({ variant: next.matrix.variants[0], appearance: next.matrix.appearances[0] });
   };
 
@@ -97,11 +123,90 @@ export function Workbench() {
       return next;
     });
 
-  const componentChanges = meta.sizes.reduce(
-    (n, s) => n + meta.controls.filter((c) => values[s][c.id] !== meta.defaults[s][c.id]).length,
-    0
-  );
+  const ready = values && defaults && source.sizes;
+  const componentChanges = ready
+    ? meta.sizes.reduce((n, s) => n + meta.controls.filter((c) => values[s][c.id] !== defaults[s][c.id]).length, 0)
+    : 0;
   const changes = componentChanges + countEdits(tokenEdits);
+
+  const openReview = async () => {
+    if (!ready) return;
+    setReview({ open: true, preview: null, error: null, saving: false });
+    try {
+      const preview = await postSave(buildSaveRequest(meta, source.sizes!, values!, tokenEdits, true));
+      setReview((r) => ({ ...r, preview }));
+    } catch (e) {
+      setReview((r) => ({ ...r, error: (e as Error).message }));
+    }
+  };
+
+  const confirmSave = async () => {
+    if (!ready) return;
+    setReview((r) => ({ ...r, saving: true, error: null }));
+    try {
+      const result = await postSave(buildSaveRequest(meta, source.sizes!, values!, tokenEdits, false));
+      setReview({ open: false, preview: null, error: null, saving: false });
+      setTokenEdits({});
+      source.reload();
+      reloadIndex();
+      toast.show({
+        status: "positive",
+        title: `Saved ${result.files.length} ${result.files.length === 1 ? "file" : "files"}`,
+        description: result.files.map((f) => f.path).join(", "),
+      });
+    } catch (e) {
+      setReview((r) => ({ ...r, saving: false, error: (e as Error).message }));
+    }
+  };
+
+  const panel = !ready ? (
+    <div data-theme={theme} className="contents">
+      <div className="w-full shrink-0 rounded-container-lg border border-static-stroke-subtle bg-static-fill-foreground p-gap-9 shadow-elevation-medium lg:w-96 lg:self-start">
+        {source.error ? (
+          <Alert
+            status="error"
+            title={`Couldn't read ${meta.name} from its source`}
+            description={`${source.error}. Check ${meta.file} still has its size map, then retry.`}
+            actionLabel="Retry"
+            onAction={source.reload}
+          />
+        ) : (
+          <p className="type-body-small text-static-text-subtle">Reading {meta.file}…</p>
+        )}
+      </div>
+    </div>
+  ) : (
+    <div data-theme={theme} className="contents">
+      <Panel
+        meta={meta}
+        size={size}
+        onSizeChange={setSize}
+        part={part}
+        onPartChange={setPart}
+        values={values[size]}
+        defaults={defaults[size]}
+        onValueChange={(id, step) => setValues((v) => (v ? { ...v, [size]: { ...v[size], [id]: step } } : v))}
+        editMode={editMode}
+        onEditModeChange={setEditMode}
+        index={index}
+        indexError={indexError}
+        onRetryIndex={reloadIndex}
+        tokenEdits={tokenEdits}
+        onTokenEdit={editToken}
+        colourMode={colourMode}
+        colorTarget={colorTarget}
+        onColorTargetChange={setColorTarget}
+        changes={changes}
+        onResetAll={() => {
+          setValues(defaults);
+          setTokenEdits({});
+        }}
+        copyText={copyTextFor(meta, values, tokenEdits, index)}
+        onSave={openReview}
+        unsyncedCount={index?.unsynced.length ?? 0}
+      />
+    </div>
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-static-fill-foreground text-static-text-strong lg:h-screen lg:flex-row">
@@ -111,7 +216,7 @@ export function Workbench() {
         <Canvas
           meta={meta}
           size={size}
-          className={classesFor(meta, values[size])}
+          className={values ? classesFor(meta, values[size]) : ""}
           previewStyle={previewStyle(index, tokenEdits, colourMode)}
           part={part}
           onPick={setPart}
@@ -124,37 +229,17 @@ export function Workbench() {
           onThemeChange={setCanvasTheme}
           panelOpen={panelOpen}
           onTogglePanel={() => setPanelOpen((o) => !o)}
-          panel={
-            <div data-theme={theme} className="contents">
-              <Panel
-                meta={meta}
-                size={size}
-                onSizeChange={setSize}
-                part={part}
-                onPartChange={setPart}
-                values={values[size]}
-                onValueChange={(id, step) => setValues((v) => ({ ...v, [size]: { ...v[size], [id]: step } }))}
-                editMode={editMode}
-                onEditModeChange={setEditMode}
-                index={index}
-                indexError={indexError}
-                onRetryIndex={retry}
-                tokenEdits={tokenEdits}
-                onTokenEdit={editToken}
-                colourMode={colourMode}
-                colorTarget={colorTarget}
-                onColorTargetChange={setColorTarget}
-                changes={changes}
-                onResetAll={() => {
-                  setValues(clone(meta.defaults));
-                  setTokenEdits({});
-                }}
-                copyText={copyTextFor(meta, values, tokenEdits, index)}
-              />
-            </div>
-          }
+          panel={panel}
         />
       </main>
+      <ReviewModal
+        open={review.open}
+        onOpenChange={(open) => !review.saving && setReview((r) => ({ ...r, open }))}
+        preview={review.preview}
+        error={review.error}
+        saving={review.saving}
+        onConfirm={confirmSave}
+      />
     </div>
   );
 }

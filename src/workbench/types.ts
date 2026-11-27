@@ -38,8 +38,6 @@ export interface ComponentMeta<Size extends string = string> {
   controls: ComponentControl[];
   sizes: readonly Size[];
   defaultSize: Size;
-  /** The values in the component's source today, per size. */
-  defaults: Record<Size, SizeValues>;
   /** Render one preview instance. `className` carries the edited classes for the current size. */
   render: (props: { size: Size; variant: string; appearance: string; className: string; state?: "disabled" | "loading" }) => React.ReactNode;
   /** Variant × appearance grid for the preview matrix. */

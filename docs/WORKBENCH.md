@@ -4,7 +4,7 @@ A local `/workbench` route where you open a coded component, tune it with visual
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–4 built** (shell, panel kit, Button live controls, component vs token edits). Next: step 5, save to code. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–5 built** (shell, panel kit, Button live controls, component vs token edits, save to code). Next: step 6, breakdown view. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -59,8 +59,14 @@ CJ's screenshot and this repo.
    style and state (or click a cell in the grid), then re-point Fill / Border / Text to a palette colour, with a
    WCAG contrast badge on Text. Colours edit the canvas theme's mode; sizes edit Desktop. Text styles aren't
    variables, so they stay component-only. Token data and usage come from `GET /workbench/api/tokens`.
-5. **Save with diff**: component `cva` edits, token JSON edits + `tokens:build`, unsynced badge,
-   `tokens:unsynced` script, README guard.
+5. **Save with diff.** Save opens a review dialog with a diff of every file (dry run first, nothing written).
+   Writing goes through `POST /workbench/api/save`, which only runs under `npm run dev` and picks file paths
+   itself. Component edits rewrite the exact string in the component's `cva` size map (found with the TypeScript
+   syntax tree, `src/workbench/server/components.ts`); the workbench reads its defaults back from that source, so
+   there is no second copy to keep in sync. Token edits set `$value` in `tokens/figma/*.tokens.json`, then run
+   `tokens:build`. "Not in Figma" = `$value` ≠ `lastSyncedValue`; the panel shows a count and
+   `npm run tokens:unsynced` lists them (exit 1 if any). `tokens.css` is imported from `layout.tsx` (not
+   `@import`ed in globals.css) so the dev server picks up rebuilt token values without a restart.
 6. **Breakdown view**: top-down tree, live preview per node, file path, Radix/Custom badge, click to select
    the part. Built from metadata, no graph library.
 7. **Versions** (named, in `.workbench/<component>.json`), then IconButton, Input, Tabs (Tabs gets indicator

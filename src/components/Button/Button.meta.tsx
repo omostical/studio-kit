@@ -7,7 +7,7 @@ type Size = "xsmall" | "small" | "medium" | "large";
 
 /**
  * Workbench metadata for Button. The workbench sidebar, controls panel and (later) the breakdown view read this.
- * `defaults` mirrors the `size` map in Button.tsx; keep them in step until Save-to-code writes both.
+ * The current values come from Button.tsx itself (the workbench reads the `size` map from the source).
  */
 export const buttonMeta: ComponentMeta<Size> = {
   id: "button",
@@ -48,12 +48,6 @@ export const buttonMeta: ComponentMeta<Size> = {
   ],
   sizes: ["xsmall", "small", "medium", "large"],
   defaultSize: "medium",
-  defaults: {
-    xsmall: { height: "xsmall", paddingX: "5", gap: "3", radius: "md", textStyle: "caption-strong-medium", iconSize: "9" },
-    small: { height: "small", paddingX: "6", gap: "3", radius: "lg", textStyle: "label-strong-small", iconSize: "9" },
-    medium: { height: "medium", paddingX: "7", gap: "4", radius: "lg", textStyle: "label-strong-small", iconSize: "11" },
-    large: { height: "large", paddingX: "9", gap: "4", radius: "xl", textStyle: "label-strong-medium", iconSize: "11" },
-  },
   matrix: {
     variants: ["primary", "secondary", "danger", "success", "inverse"],
     appearances: ["filled", "border", "ghost"],

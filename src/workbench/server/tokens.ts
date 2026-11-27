@@ -40,12 +40,28 @@ export interface SemanticToken {
   usedBy: string[];
 }
 
+/** A token whose value in tokens/figma differs from what Figma last exported: edited here, not yet in Figma. */
+export interface Unsynced {
+  path: string;
+  cssVar: string;
+  mode: string;
+  /** Value in the file now and the one Figma has, as written ("{wds-primitives.Radius.300}", 40). */
+  current: string;
+  figma: string;
+}
+
 export interface TokenIndex {
   primitives: Primitive[];
   tokens: Record<string, SemanticToken>;
+  unsynced: Unsynced[];
 }
 
-type Leaf = { $value: unknown; $type?: string };
+type Synced = { reference?: string; literal?: unknown };
+type Leaf = {
+  $value: unknown;
+  $type?: string;
+  $extensions?: { "figma-console-mcp"?: { lastSyncedValue?: Record<string, Synced> } };
+};
 
 function* leaves(node: unknown, path: string[] = []): Generator<[string[], Leaf]> {
   if (node && typeof node === "object" && "$value" in node) {
@@ -115,6 +131,7 @@ export function loadTokenIndex(): TokenIndex {
   }
 
   const tokens: Record<string, SemanticToken> = {};
+  const unsynced: Unsynced[] = [];
   const add = (collection: SemanticToken["collection"], kind: SemanticToken["kind"], file: string, mode: string) => {
     for (const [path, leaf] of leaves(readJson(file))) {
       const p = path.slice(1);
@@ -122,6 +139,11 @@ export function loadTokenIndex(): TokenIndex {
       const cssVar = "--" + slug(p);
       tokens[cssVar] ??= { path: p.join("/"), cssVar, collection, kind, modes: {}, usedBy: [] };
       tokens[cssVar].modes[mode] = modeValue(leaf.$value);
+      const synced = leaf.$extensions?.["figma-console-mcp"]?.lastSyncedValue?.[mode];
+      const figma = synced ? String(synced.reference ?? synced.literal) : undefined;
+      if (figma !== undefined && figma !== String(leaf.$value)) {
+        unsynced.push({ path: p.join("/"), cssVar, mode, current: String(leaf.$value), figma });
+      }
     }
   };
   add("wds-color-tokens", "color", "wds-color-tokens.light.tokens.json", "Light");
@@ -138,5 +160,5 @@ export function loadTokenIndex(): TokenIndex {
       .map(([name]) => name);
   }
 
-  return { primitives, tokens };
+  return { primitives, tokens, unsynced };
 }
