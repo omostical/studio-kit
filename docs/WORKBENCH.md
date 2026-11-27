@@ -1,0 +1,71 @@
+# Workbench: visual editor for Studio Kit components
+
+A local `/workbench` route where you open a coded component, tune it with visual controls, see it update live,
+and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
+idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
+
+Status: **steps 1–3 built** (shell, panel kit, Button live controls). Next: step 4, component vs token edits. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+CJ's screenshot and this repo.
+
+## Decisions
+
+| Question | Decision |
+|---|---|
+| Theme | White (light) by default, like CJ's. A theme switch changes the whole workbench to dark; the canvas has its own light/dark switch for previewing components. |
+| Panel look | CJ's: white card, part picker at top, grouped sections, primary-blue slider fills and toggles, reset + **Save (n)** at the bottom. From DialKit only the compact pill rows and click-to-type numbers. Styled with Studio Kit tokens. |
+| Canvas | Two views: **Preview** (variant × appearance × size × state matrix) and **Breakdown** (part tree, CJ's signature). |
+| Component edits | Snap to the token scale. Saving swaps a token class in the component's `cva` strings (e.g. `rounded-control-lg` → `rounded-control-xl`). No raw px, so `lint:tokens` keeps passing. |
+| Token edits | **Write to `tokens/figma/*.tokens.json`, run `tokens:build`, and flag the change as not yet in Figma.** |
+| Figma | Phase 2 pushes flagged token changes to Figma Variables via the Figma Console MCP. |
+| Source badges | **Radix** / **Custom** (the system uses Radix + cva, not shadcn or Base UI). |
+| Scope | Local development only. No hosting, multi-user, drag-and-drop layout, or "Articles". |
+
+## How it works in this repo
+
+- **Live preview is nearly free.** `src/styles/generated/theme.css` maps every Tailwind token class to a CSS
+  variable (`rounded-control-lg` → `var(--corner-radius-control-lg)`). The canvas sets variables on its own
+  wrapper, so the component updates instantly and the rest of the app (including the panel) does not.
+- **Parts are addressable.** Each component gets `data-part="…"` on its parts (Button: `container`, `label`,
+  `prefix-icon`, `suffix-icon`, `spinner`). That is the only change to the components themselves.
+- **One metadata file per component**, `src/components/<Name>/<Name>.meta.ts`: parts (name, file path, built on
+  Radix/Custom, children), controls per part (which property, which token scale, which `cva` key it maps to).
+  Sidebar, panel and breakdown all read it, so adding a component means adding one file.
+- **Token edits respect aliases.** Most semantic tokens point at primitives (`Corner Radius/Control/lg` →
+  `{wds-primitives.Radius.300}`). Editing a semantic token re-points it to another step on its scale; editing a
+  primitive changes its raw value. The panel edits the mode the canvas shows (Light/Dark, Desktop/Mobile).
+- **"Not in Figma" flag comes from the export itself.** Every token carries
+  `$extensions.figma-console-mcp.lastSyncedValue` and its `variableId`. A token whose value differs from
+  `lastSyncedValue` is unsynced. The workbench shows a "N changes not in Figma" badge from that, and Phase 2
+  uses `variableId` to push them. No separate pending file.
+- **Guard against losing edits.** `tokens/README.md` gains a step: push or discard unsynced changes before a
+  Figma export (the export uses `strategy replace` and would overwrite them). A `tokens:unsynced` script lists them.
+- **"Used by N components"** is counted from the token's classes across `src/components`.
+- **Save** goes through a development-only API route. Component edits use the TypeScript syntax tree to change the
+  exact `cva` key. A diff of every file is shown before writing. Nothing is committed automatically.
+
+## Build order
+
+1. **Shell.** Sidebar (search with `/`, Foundations + Components with counts), canvas (grey rounded area,
+   bottom zoom bar −/100%/+/fit/view switch, top-right light/dark, desktop/mobile, background), panel card.
+   Button only.
+2. **Panel kit** in `src/workbench/ui`: `PanelCard`, `PartPicker`, `SliderRow` (snaps to scale, arrow keys,
+   Enter to type), `TokenSelectRow`, `ColorRow` (swatch, token name, contrast badge), `SegmentedRow`,
+   `ToggleRow`, `Folder`, `SaveBar`.
+3. **Button live.** `Button.meta.ts`, `data-part` attributes, controls: height, padding-x, gap, radius,
+   fill/text/border per state, shadow, text style, icon size. Preview matrix with all states.
+4. **Component vs token toggle** on each control, with "used by N components".
+5. **Save with diff**: component `cva` edits, token JSON edits + `tokens:build`, unsynced badge,
+   `tokens:unsynced` script, README guard.
+6. **Breakdown view**: top-down tree, live preview per node, file path, Radix/Custom badge, click to select
+   the part. Built from metadata, no graph library.
+7. **Versions** (named, in `.workbench/<component>.json`), then IconButton, Input, Tabs (Tabs gets indicator
+   motion controls, like CJ's Thumb).
+8. **Phase 2:** push unsynced tokens to Figma Variables via the Figma Console MCP.
+
+## Done when
+
+- Open Button, change radius, padding, type and colour in the panel, see it live, save it into the code after
+  a diff, and `tsc`, `eslint`, `lint:tokens` and `build` still pass.
+- A token change saves to `tokens/figma/`, rebuilds, and shows as "not in Figma".
+- The breakdown shows Button's parts with live previews and file paths.
+- Adding a second component only needs a metadata file (plus `data-part` attributes).

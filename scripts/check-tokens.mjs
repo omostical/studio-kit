@@ -17,7 +17,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 
 // Folders held to the rule. The docs-site chrome (src/site) has its own look
 // and is deliberately excluded.
-const SCOPES = ["src/components", "src/app/playground"];
+const SCOPES = ["src/components", "src/app/playground", "src/app/workbench", "src/workbench"];
 
 const PALETTE =
   "neutral|gray|slate|zinc|stone|indigo|blue|sky|cyan|teal|emerald|green|lime|yellow|amber|orange|red|rose|pink|fuchsia|purple|violet|white|black";
