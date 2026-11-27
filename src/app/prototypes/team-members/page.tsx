@@ -1,0 +1,800 @@
+"use client";
+
+import * as React from "react";
+import { Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "lucide-react";
+import {
+  Avatar,
+  AvatarGroup,
+  Badge,
+  type BadgeStatus,
+  BreadcrumbItem,
+  Breadcrumbs,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Chip,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  IconButton,
+  LinkButton,
+  Modal,
+  ModalBody,
+  ModalClose,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalTrigger,
+  Pagination,
+  Popup,
+  PopupAnchor,
+  PopupBody,
+  PopupContent,
+  PopupHeader,
+  Search,
+  Select,
+  SelectItem,
+  SidePanel,
+  SidePanelBody,
+  SidePanelClose,
+  SidePanelContent,
+  SidePanelFooter,
+  SidePanelHeader,
+  StatusModal,
+  StatusModalClose,
+  StatusModalContent,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tag,
+  type TagColor,
+  TextArea,
+  ToastProvider,
+  Typography,
+  useToast,
+} from "@/components";
+
+/* ---------- Data ---------- */
+
+type Role = "admin" | "editor" | "viewer";
+type MemberStatus = "active" | "invited" | "suspended";
+type Member = {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  status: MemberStatus;
+  lastActive: string;
+  joined: string;
+  online: boolean;
+  groups: string[];
+};
+
+const ROLES: Record<Role, { label: string; description: string }> = {
+  admin: { label: "Admin", description: "Manages members, billing and every project." },
+  editor: { label: "Editor", description: "Creates and edits projects they can see." },
+  viewer: { label: "Viewer", description: "Views and comments, can't edit." },
+};
+
+const STATUS: Record<MemberStatus, { label: string; badge: BadgeStatus }> = {
+  active: { label: "Active", badge: "positive" },
+  invited: { label: "Invited", badge: "info" },
+  suspended: { label: "Suspended", badge: "negative" },
+};
+
+const GROUP_COLORS: Record<string, TagColor> = {
+  Design: "violet",
+  Engineering: "blue",
+  Marketing: "orange",
+  Research: "teal",
+  Leadership: "brand",
+  Support: "green",
+};
+
+const NAMES = [
+  "Amara Okafor", "Lucas Moreau", "Priya Raman", "Jonas Becker", "Sofia Alvarez", "Kenji Watanabe", "Hannah Schultz",
+  "Mateo Rossi", "Chloé Dubois", "Tunde Adeyemi", "Ingrid Larsen", "Omar Haddad", "Mei Lin", "Daniel Novak",
+  "Fatima Zahra", "Liam O'Connor", "Yara Nasser", "Felix Wagner", "Aisha Bello", "Noah Fischer", "Elena Petrova",
+  "Ravi Kapoor", "Grace Mensah", "Tomás Silva", "Nora Lindqvist", "Samuel Owusu", "Isabel Navarro", "Hugo Laurent",
+  "Zara Ahmed", "Arjun Mehta", "Lena Hoffmann", "Kwame Asante", "Julia Kowalski", "Emil Svensson", "Leila Karimi",
+  "Marco Bianchi", "Ada Eze", "Oscar Nilsson", "Camille Martin", "Yusuf Demir",
+];
+
+const LAST_ACTIVE = ["Online now", "12 min ago", "1 hour ago", "3 hours ago", "Yesterday", "2 days ago", "Nov 18, 2026", "Nov 9, 2026"];
+const GROUP_SETS = [["Design"], ["Engineering"], ["Design", "Research"], ["Marketing"], ["Engineering", "Support"], ["Leadership", "Design"], ["Research"], ["Support"]];
+
+function seedMembers(): Member[] {
+  return NAMES.map((name, i) => {
+    const role: Role = i < 4 ? "admin" : i % 3 === 0 ? "viewer" : "editor";
+    const status: MemberStatus = i % 11 === 7 ? "suspended" : i % 9 === 5 ? "invited" : "active";
+    const online = status === "active" && i % 6 === 0;
+    const [first, last] = name.toLowerCase().normalize("NFD").replace(/[^a-z ]/g, "").split(" ");
+    return {
+      id: `m${i + 1}`,
+      name,
+      email: `${first}.${last}@northwind.studio`,
+      role,
+      status,
+      online,
+      lastActive: status === "invited" ? "Not joined yet" : online ? "Online now" : LAST_ACTIVE[1 + (i % (LAST_ACTIVE.length - 1))],
+      joined: status === "invited" ? `Invited Nov ${10 + (i % 15)}, 2026` : `Joined ${["Jan", "Mar", "Apr", "Jun", "Aug", "Sep"][i % 6]} ${3 + (i % 25)}, 2025`,
+      groups: GROUP_SETS[i % GROUP_SETS.length],
+    };
+  });
+}
+
+const ACTIVITY = [
+  { what: "Edited “Spring campaign” brief", when: "Today, 10:42" },
+  { what: "Commented on “Homepage hero v3”", when: "Yesterday, 16:05" },
+  { what: "Uploaded 12 files to Brand assets", when: "Nov 24, 09:18" },
+  { what: "Joined the Research group", when: "Nov 20, 14:30" },
+];
+
+/* ---------- Page ---------- */
+
+export default function TeamMembersPage() {
+  return (
+    <ToastProvider>
+      <TeamMembers />
+    </ToastProvider>
+  );
+}
+
+function TeamMembers() {
+  const { show } = useToast();
+  const [members, setMembers] = React.useState<Member[]>(seedMembers);
+  const [query, setQuery] = React.useState("");
+  const [roles, setRoles] = React.useState<Role[]>([]);
+  const [page, setPage] = React.useState(1);
+  const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const [panelId, setPanelId] = React.useState<string | null>(null);
+  const [removeId, setRemoveId] = React.useState<string | null>(null);
+  const [inviteOpen, setInviteOpen] = React.useState(false);
+
+  const titleRef = React.useRef<HTMLHeadingElement>(null);
+  const nameButtons = React.useRef(new Map<string, HTMLButtonElement>());
+  const moreButtons = React.useRef(new Map<string, HTMLButtonElement>());
+
+  const q = query.trim().toLowerCase();
+  const filtered = members.filter(
+    (m) => (roles.length === 0 || roles.includes(m.role)) && (!q || m.name.toLowerCase().includes(q) || m.email.includes(q))
+  );
+  const pageCount = Math.max(1, Math.ceil(filtered.length / rowsPerPage));
+  const current = Math.min(page, pageCount);
+  const rows = filtered.slice((current - 1) * rowsPerPage, current * rowsPerPage);
+  const online = members.filter((m) => m.online);
+  const panelMember = members.find((m) => m.id === panelId) ?? null;
+  const removeMember = members.find((m) => m.id === removeId) ?? null;
+
+  const update = (id: string, patch: Partial<Member>) => setMembers((all) => all.map((m) => (m.id === id ? { ...m, ...patch } : m)));
+
+  const toggleRole = (role: Role, on: boolean) => {
+    setRoles((all) => (on ? [...all, role] : all.filter((r) => r !== role)));
+    setPage(1);
+  };
+
+  const changeRole = (m: Member, role: Role) => {
+    if (role === m.role) return;
+    update(m.id, { role });
+    show({ status: "positive", title: `${m.name} is now ${ROLES[role].label === "Admin" ? "an" : "a"} ${ROLES[role].label}` });
+  };
+
+  const setSuspended = (m: Member, suspended: boolean) => {
+    update(m.id, { status: suspended ? "suspended" : "active", online: false });
+    show({
+      status: "neutral",
+      title: suspended ? `${m.name} is suspended` : `${m.name} can sign in again`,
+      description: suspended ? "They can't sign in until you reactivate them." : undefined,
+      actionLabel: "Undo",
+      onAction: () => update(m.id, { status: m.status, online: m.online }),
+    });
+  };
+
+  const resendInvite = (m: Member) => show({ status: "positive", title: `Invite sent again to ${m.email}` });
+
+  // The removed row's buttons are gone: focus the next row's "More" button, or the table title.
+  const removeFocusTarget = React.useRef<HTMLElement | null>(null);
+  const confirmRemove = () => {
+    if (!removeMember) return;
+    const index = rows.findIndex((r) => r.id === removeMember.id);
+    const next = rows[index + 1] ?? rows[index - 1];
+    removeFocusTarget.current = (next && moreButtons.current.get(next.id)) || titleRef.current;
+    setMembers((all) => all.filter((m) => m.id !== removeMember.id));
+    setRemoveId(null);
+    show({ status: "positive", title: `${removeMember.name} was removed from Northwind Studio` });
+  };
+
+  const invite = (emails: string[], role: Role) => {
+    const added: Member[] = emails.map((email, i) => ({
+      id: `inv-${Date.now()}-${i}`,
+      name: email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+      email,
+      role,
+      status: "invited",
+      online: false,
+      lastActive: "Not joined yet",
+      joined: "Invited Nov 27, 2026",
+      groups: [],
+    }));
+    setMembers((all) => [...added, ...all]);
+    setPage(1);
+    setInviteOpen(false);
+    show({
+      status: "positive",
+      title: emails.length === 1 ? `Invite sent to ${emails[0]}` : `${emails.length} invites sent`,
+      description: `They'll join as ${ROLES[role].label}s once they accept.`,
+    });
+  };
+
+  return (
+    <main className="min-h-screen bg-static-fill-background">
+      <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
+        <header className="flex flex-col gap-gap-9">
+          <Breadcrumbs>
+            <BreadcrumbItem href="#" icon={<Settings />}>
+              Settings
+            </BreadcrumbItem>
+            <BreadcrumbItem>Team members</BreadcrumbItem>
+          </Breadcrumbs>
+          <div className="flex flex-col gap-gap-11 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-gap-5">
+              <Typography as="h1" variant="title-small" tone="strong">
+                Team members
+              </Typography>
+              <Typography variant="body-large" tone="subtle">
+                People in the Northwind Studio workspace and what they can do.
+              </Typography>
+            </div>
+            <div className="flex flex-wrap items-center gap-gap-9">
+              <OnlineNow people={online} />
+              <Modal open={inviteOpen} onOpenChange={setInviteOpen}>
+                <ModalTrigger asChild>
+                  <Button prefixIcon={<UserPlus />}>Invite people</Button>
+                </ModalTrigger>
+                <ModalContent size="medium">{inviteOpen && <InviteForm existing={members} onInvite={invite} />}</ModalContent>
+              </Modal>
+            </div>
+          </div>
+        </header>
+
+        <Card>
+          <CardHeader className="flex-col gap-gap-9 sm:flex-col">
+            <div>
+              <CardTitle ref={titleRef} tabIndex={-1} className="focus-visible:outline-none">
+                Members
+              </CardTitle>
+              <CardDescription>
+                {members.length} people · {members.filter((m) => m.status === "invited").length} invites pending
+              </CardDescription>
+            </div>
+            <div className="flex w-full flex-col gap-gap-5 sm:flex-row sm:items-center">
+              <Search
+                label="Search members"
+                placeholder="Search by name or email"
+                size="small"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setPage(1);
+                }}
+                onClear={() => {
+                  setQuery("");
+                  setPage(1);
+                }}
+                wrapperClassName="w-full sm:max-w-sm"
+              />
+              <div role="group" aria-label="Filter by role" className="flex shrink-0 flex-wrap gap-gap-5">
+                {(Object.keys(ROLES) as Role[]).map((r) => (
+                  <Chip key={r} size="medium" pressed={roles.includes(r)} onPressedChange={(on) => toggleRole(r, on)}>
+                    {ROLES[r].label}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+          </CardHeader>
+
+          {rows.length === 0 ? (
+            <CardContent className="flex flex-col items-center gap-gap-7 py-gap-16 text-center">
+              <Typography as="p" variant="label-strong-medium" tone="strong">
+                No members match {q ? `“${query.trim()}”` : "these roles"}
+              </Typography>
+              <Typography variant="body-medium" tone="subtle">
+                Check the spelling, or clear the search and role filters to see everyone.
+              </Typography>
+              <Button
+                variant="secondary"
+                appearance="border"
+                size="small"
+                onClick={() => {
+                  setQuery("");
+                  setRoles([]);
+                  setPage(1);
+                }}
+              >
+                Clear filters
+              </Button>
+            </CardContent>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Person</TableHead>
+                  <TableHead className="hidden sm:table-cell">Role</TableHead>
+                  <TableHead className="hidden sm:table-cell">Status</TableHead>
+                  <TableHead className="hidden md:table-cell">Last active</TableHead>
+                  <TableHead className="w-0">
+                    <span className="sr-only">Actions</span>
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {rows.map((m) => (
+                  <TableRow key={m.id} selected={m.id === panelId}>
+                    <TableCell>
+                      {/* stand-in: Entity — GAPS.md "Entity" line (Figma Table Cell Type=Person) */}
+                      <div className="flex min-w-0 items-center gap-gap-7">
+                        <Avatar name={m.name} alt="" size="medium" status={m.online} statusLabel="Online" />
+                        <div className="flex min-w-0 flex-col">
+                          <LinkButton
+                            variant="secondary"
+                            // cn() does not merge token padding (px-gap-0 loses to px-gap-5), so cancel the padding with margins to align with the email.
+                            className="-mx-gap-5 -my-gap-3"
+                            ref={(el) => {
+                              if (el) nameButtons.current.set(m.id, el);
+                              else nameButtons.current.delete(m.id);
+                            }}
+                            onClick={() => setPanelId(m.id)}
+                            aria-label={`${m.name}, view details`}
+                          >
+                            {m.name}
+                          </LinkButton>
+                          <span className="truncate type-body-small text-static-text-subtle">
+                            {/* Role and Status columns are hidden below sm; they take the email's place there. */}
+                            <span className="sm:hidden">
+                              {ROLES[m.role].label} · {STATUS[m.status].label}
+                            </span>
+                            <span className="hidden sm:inline">{m.email}</span>
+                          </span>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="hidden sm:table-cell">{ROLES[m.role].label}</TableCell>
+                    <TableCell className="hidden sm:table-cell">
+                      <Badge status={STATUS[m.status].badge} size="small">
+                        {STATUS[m.status].label}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="hidden whitespace-nowrap md:table-cell">{m.lastActive}</TableCell>
+                    <TableCell>
+                      <RowActions
+                        member={m}
+                        triggerRef={(el) => {
+                          if (el) moreButtons.current.set(m.id, el);
+                          else moreButtons.current.delete(m.id);
+                        }}
+                        onRole={(r) => changeRole(m, r)}
+                        onResend={() => resendInvite(m)}
+                        onSuspend={(s) => setSuspended(m, s)}
+                        onRemove={() => setRemoveId(m.id)}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+
+          {filtered.length > 0 && (
+            <div className="border-t border-static-stroke-base px-gap-12 py-gap-9">
+              <Pagination
+                type="less-numbers"
+                page={current}
+                pageCount={pageCount}
+                onPageChange={setPage}
+                rowsPerPage={rowsPerPage}
+                rowsPerPageOptions={[10, 20, 50]}
+                onRowsPerPageChange={(n) => {
+                  setRowsPerPage(n);
+                  setPage(1);
+                }}
+                navLabel="Members pages"
+              />
+            </div>
+          )}
+        </Card>
+      </div>
+
+      <MemberPanel
+        member={panelMember}
+        onOpenChange={(open) => !open && setPanelId(null)}
+        returnFocus={() => panelId && nameButtons.current.get(panelId)?.focus()}
+        onSaveRole={(m, r) => changeRole(m, r)}
+      />
+
+      <StatusModal open={removeMember != null} onOpenChange={(open) => !open && setRemoveId(null)}>
+        {removeMember && (
+          <StatusModalContent
+            type="danger"
+            title={`Remove ${removeMember.name}?`}
+            description={`They lose access to Northwind Studio and its ${removeMember.groups.length || "no"} group${removeMember.groups.length === 1 ? "" : "s"} right away. Their files stay in the workspace. To bring them back, invite them again.`}
+            onCloseAutoFocus={(e) => {
+              e.preventDefault();
+              const target = removeFocusTarget.current ?? moreButtons.current.get(removeMember.id) ?? titleRef.current;
+              removeFocusTarget.current = null;
+              target?.focus();
+            }}
+            actions={
+              <>
+                <StatusModalClose asChild>
+                  <Button variant="secondary" appearance="border" size="small">
+                    Cancel
+                  </Button>
+                </StatusModalClose>
+                <Button variant="danger" size="small" onClick={confirmRemove}>
+                  Remove member
+                </Button>
+              </>
+            }
+          />
+        )}
+      </StatusModal>
+    </main>
+  );
+}
+
+/* ---------- Online now ---------- */
+
+function OnlineNow({ people }: { people: Member[] }) {
+  const [open, setOpen] = React.useState(false);
+  const groupRef = React.useRef<HTMLDivElement>(null);
+  if (people.length === 0) return null;
+  return (
+    <div className="flex items-center gap-gap-5">
+      <Popup open={open} onOpenChange={setOpen}>
+        <PopupAnchor asChild>
+          <AvatarGroup
+            ref={groupRef}
+            aria-label={`${people.length} members online now`}
+            size="medium"
+            max={4}
+            onMoreClick={() => setOpen(true)}
+            moreLabel={`Show all ${people.length} members online now`}
+          >
+            {people.map((p) => (
+              <Avatar key={p.id} name={p.name} />
+            ))}
+          </AvatarGroup>
+        </PopupAnchor>
+        <PopupContent
+          type="information"
+          align="end"
+          onCloseAutoFocus={(e) => {
+            // The "+N" counter isn't a PopupTrigger, so send focus back to it by hand.
+            e.preventDefault();
+            groupRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+          }}
+        >
+          <PopupHeader title="Online now" />
+          <PopupBody>
+            <ul className="m-0 flex list-none flex-col gap-gap-7 p-gap-0">
+              {people.map((p) => (
+                <li key={p.id} className="flex items-center gap-gap-5">
+                  {/* stand-in: Entity — GAPS.md "Entity" line */}
+                  <Avatar name={p.name} alt="" size="small" status statusLabel="Online" />
+                  <span className="type-label-small text-static-text-base">{p.name}</span>
+                </li>
+              ))}
+            </ul>
+          </PopupBody>
+        </PopupContent>
+      </Popup>
+      <Typography variant="caption-medium" tone="subtle">
+        {people.length} online
+      </Typography>
+    </div>
+  );
+}
+
+/* ---------- Row actions ---------- */
+
+function RowActions({
+  member: m,
+  triggerRef,
+  onRole,
+  onResend,
+  onSuspend,
+  onRemove,
+}: {
+  member: Member;
+  triggerRef: (el: HTMLButtonElement | null) => void;
+  onRole: (role: Role) => void;
+  onResend: () => void;
+  onSuspend: (suspend: boolean) => void;
+  onRemove: () => void;
+}) {
+  return (
+    // modal={false}: "Remove" opens a StatusModal; with a modal menu, Radix leaves pointer-events: none on <body>
+    // after the dialog closes and the page stops responding to clicks.
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <IconButton ref={triggerRef} size="small" icon={<MoreHorizontal />} aria-label={`More actions for ${m.name}`} />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger icon={<UserCog />}>Change role</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuRadioGroup value={m.role} onValueChange={(v) => onRole(v as Role)}>
+              {(Object.keys(ROLES) as Role[]).map((r) => (
+                <DropdownMenuRadioItem key={r} value={r}>
+                  {ROLES[r].label}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        {m.status === "invited" && (
+          <DropdownMenuItem icon={<Mail />} onSelect={onResend}>
+            Resend invite
+          </DropdownMenuItem>
+        )}
+        {m.status === "active" && (
+          <DropdownMenuItem icon={<PauseCircle />} description="They can't sign in until reactivated" onSelect={() => onSuspend(true)}>
+            Suspend
+          </DropdownMenuItem>
+        )}
+        {m.status === "suspended" && (
+          <DropdownMenuItem icon={<PlayCircle />} onSelect={() => onSuspend(false)}>
+            Reactivate
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="danger" icon={<Trash2 />} onSelect={onRemove}>
+          Remove from workspace
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/* ---------- Member details ---------- */
+
+function MemberPanel({
+  member,
+  onOpenChange,
+  returnFocus,
+  onSaveRole,
+}: {
+  member: Member | null;
+  onOpenChange: (open: boolean) => void;
+  returnFocus: () => void;
+  onSaveRole: (m: Member, role: Role) => void;
+}) {
+  const [role, setRole] = React.useState<Role>("viewer");
+  const [shownId, setShownId] = React.useState<string | null>(null);
+  // Reset the role field each time a different member opens.
+  if (member && member.id !== shownId) {
+    setShownId(member.id);
+    setRole(member.role);
+  }
+
+  return (
+    <SidePanel open={member != null} onOpenChange={onOpenChange}>
+      {member && (
+        <SidePanelContent
+          size="small"
+          onCloseAutoFocus={(e) => {
+            // Opened from the row's name button, which isn't a SidePanelTrigger.
+            e.preventDefault();
+            returnFocus();
+          }}
+        >
+          <SidePanelHeader
+            title={member.name}
+            description={member.email}
+            avatar={<Avatar name={member.name} alt="" size="xlarge" status={member.online} statusLabel="Online" />}
+          />
+          <SidePanelBody type="details">
+            {/* shrink-0: SidePanelBody is a flex column, so Cards would otherwise be squashed to fit. */}
+            <Card className="shrink-0">
+              <CardHeader>
+                <CardTitle as="h3">Profile</CardTitle>
+                <Badge status={STATUS[member.status].badge} size="small">
+                  {STATUS[member.status].label}
+                </Badge>
+              </CardHeader>
+              <CardContent>
+                <dl className="m-0 grid grid-cols-2 gap-gap-9">
+                  <Detail term="Last active" value={member.lastActive} />
+                  <Detail term="Member since" value={member.joined.replace(/^(Joined|Invited) /, "")} />
+                </dl>
+              </CardContent>
+            </Card>
+
+            <Card className="shrink-0">
+              <CardHeader>
+                <CardTitle as="h3">Role</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Select
+                  label="Workspace role"
+                  value={role}
+                  onValueChange={(v) => setRole(v as Role)}
+                  helperText={ROLES[role].description}
+                >
+                  {(Object.keys(ROLES) as Role[]).map((r) => (
+                    <SelectItem key={r} value={r}>
+                      {ROLES[r].label}
+                    </SelectItem>
+                  ))}
+                </Select>
+              </CardContent>
+            </Card>
+
+            <Card className="shrink-0">
+              <CardHeader>
+                <CardTitle as="h3">Groups</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {member.groups.length ? (
+                  <ul className="m-0 flex list-none flex-wrap gap-gap-5 p-gap-0">
+                    {member.groups.map((g) => (
+                      <li key={g}>
+                        <Tag color={GROUP_COLORS[g] ?? "brand"}>{g}</Tag>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <Typography variant="body-medium" tone="subtle">
+                    Not in any group yet.
+                  </Typography>
+                )}
+              </CardContent>
+            </Card>
+
+            <Card className="shrink-0">
+              <CardHeader>
+                <CardTitle as="h3">Recent activity</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {member.status === "invited" ? (
+                  <Typography variant="body-medium" tone="subtle">
+                    No activity until they accept the invite.
+                  </Typography>
+                ) : (
+                  <ul className="m-0 flex list-none flex-col gap-gap-7 p-gap-0">
+                    {ACTIVITY.map((a) => (
+                      <li key={a.what} className="flex flex-col gap-gap-3">
+                        <span className="type-label-small text-static-text-base">{a.what}</span>
+                        <span className="type-caption-medium text-static-text-subtle">{a.when}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </CardContent>
+            </Card>
+          </SidePanelBody>
+          <SidePanelFooter>
+            <Button
+              disabled={role === member.role}
+              onClick={() => {
+                onSaveRole(member, role);
+                onOpenChange(false);
+              }}
+            >
+              Save role
+            </Button>
+            <SidePanelClose asChild>
+              <Button variant="secondary" appearance="border">
+                Cancel
+              </Button>
+            </SidePanelClose>
+          </SidePanelFooter>
+        </SidePanelContent>
+      )}
+    </SidePanel>
+  );
+}
+
+function Detail({ term, value }: { term: string; value: string }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-gap-3">
+      <dt className="type-caption-medium text-static-text-subtle">{term}</dt>
+      <dd className="m-0 type-label-strong-small text-static-text-strong">{value}</dd>
+    </div>
+  );
+}
+
+/* ---------- Invite ---------- */
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function InviteForm({ existing, onInvite }: { existing: Member[]; onInvite: (emails: string[], role: Role) => void }) {
+  const [emails, setEmails] = React.useState("");
+  const [role, setRole] = React.useState<Role>("editor");
+  const [message, setMessage] = React.useState("");
+  const [error, setError] = React.useState<string | undefined>();
+  const [sending, setSending] = React.useState(false);
+
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const list = emails
+      .split(/[\s,;]+/)
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    const bad = list.find((s) => !EMAIL.test(s));
+    const taken = list.find((s) => existing.some((m) => m.email === s));
+    const found = !list.length
+      ? "Enter at least one email address, for example sam@northwind.studio."
+      : bad
+        ? `“${bad}” isn't a full email address. Check it has a name, an @ and a domain.`
+        : taken
+          ? `${taken} is already in this workspace. Remove it from the list to send the rest.`
+          : undefined;
+    setError(found);
+    if (found) {
+      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      return;
+    }
+    setSending(true);
+    window.setTimeout(() => onInvite(Array.from(new Set(list)), role), 700);
+  };
+
+  return (
+    <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
+      <ModalHeader title="Invite people" description="They'll get an email with a link to join Northwind Studio." />
+      <ModalBody className="grid gap-gap-11">
+        <TextArea
+          label="Email addresses"
+          rows={3}
+          placeholder="sam@northwind.studio, alex@northwind.studio"
+          value={emails}
+          onChange={(e) => {
+            setEmails(e.target.value);
+            if (error) setError(undefined);
+          }}
+          error={error}
+          helperText="Separate addresses with commas or new lines."
+        />
+        <Select label="Role" value={role} onValueChange={(v) => setRole(v as Role)} helperText={ROLES[role].description}>
+          {(Object.keys(ROLES) as Role[]).map((r) => (
+            <SelectItem key={r} value={r}>
+              {ROLES[r].label}
+            </SelectItem>
+          ))}
+        </Select>
+        <TextArea
+          label="Message"
+          optional
+          rows={3}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          helperText="Added to the invite email."
+        />
+      </ModalBody>
+      <ModalFooter>
+        <ModalClose asChild>
+          <Button type="button" variant="secondary" appearance="border" disabled={sending}>
+            Cancel
+          </Button>
+        </ModalClose>
+        <Button type="submit" loading={sending}>
+          Send invites
+        </Button>
+      </ModalFooter>
+    </form>
+  );
+}
