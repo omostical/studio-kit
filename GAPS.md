@@ -21,6 +21,8 @@ line to `CHANGELOG.md`.
 - Pagination links: page numbers as real links (an `href` per page) for server-rendered lists; code has buttons with `onPageChange` only — needed by `src/components/Pagination/Pagination.tsx`
 - Side Panel keyboard footer: the Details/Task footer of keyboard hints ("Navigate", "Return to parent", "Close") — needed by `src/components/SidePanel/SidePanel.tsx`; the panel has no keyboard navigation between items to hint at yet
 - Side Panel task header: the Task type's 64px action bar above the title and its progress tracker (Form type) — needed by `src/components/SidePanel/SidePanel.tsx`; compose with Button/IconButton in the header children until then
+- Media Card: a card led by a 16:9 video or image preview with title, metadata and tags, for grid views of media (catalog `planned`) — needed by `src/app/prototypes/project-overview/page.tsx` (Clips grid view)
+- Entity: a thumbnail or avatar beside a title and a short secondary line, for list and table cells (catalog `planned`) — needed by `src/app/prototypes/project-overview/page.tsx` (clip name cell)
 
 ## Tokens
 
