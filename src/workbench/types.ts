@@ -12,6 +12,18 @@ export interface ComponentPart {
   source: PartSource;
   /** One line on what the part is. */
   description: string;
+  /** Parent part in the breakdown tree; parts without one hang off the component itself. */
+  parent?: string;
+  /** Live preview of just this part, for its breakdown node. */
+  preview: (ctx: PartPreviewContext) => React.ReactNode;
+}
+
+export interface PartPreviewContext {
+  size: string;
+  /** All edited size classes, as passed to the component. */
+  className: string;
+  /** The edited class for each control, e.g. classes.textStyle = "type-label-strong-small". */
+  classes: Record<string, string>;
 }
 
 /** One tunable value. In this first version every control edits a class in the component's `cva` size map. */

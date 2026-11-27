@@ -6,7 +6,7 @@ import type { ComponentMeta } from "@/workbench/types";
 type Size = "xsmall" | "small" | "medium" | "large";
 
 /**
- * Workbench metadata for Button. The workbench sidebar, controls panel and (later) the breakdown view read this.
+ * Workbench metadata for Button. The workbench sidebar, controls panel and breakdown view read this.
  * The current values come from Button.tsx itself (the workbench reads the `size` map from the source).
  */
 export const buttonMeta: ComponentMeta<Size> = {
@@ -17,25 +17,64 @@ export const buttonMeta: ComponentMeta<Size> = {
   description: "Triggers an action. One Primary per section.",
   parts: [
     {
+      id: "slot",
+      label: "Slot",
+      file: "@radix-ui/react-slot",
+      source: "radix",
+      description: "With asChild, Button's styles go onto its child (e.g. a Next.js Link) instead of a <button>.",
+      preview: ({ size, className }) => (
+        <Button asChild size={size as Size} className={className}>
+          <a href="#">Link</a>
+        </Button>
+      ),
+    },
+    {
       id: "container",
       label: "Container",
       file: "src/components/Button/Button.tsx",
       source: "custom",
-      description: "The button box: height, padding, gap, corner radius.",
+      description: "The button box: height, padding, gap, corner radius. Colours come from _shared/controlColors.ts.",
+      preview: ({ size, className }) => (
+        <Button size={size as Size} className={className}>
+          <span className="invisible">Button</span>
+        </Button>
+      ),
     },
     {
       id: "label",
       label: "Label",
+      parent: "container",
       file: "src/components/Button/Button.tsx",
       source: "custom",
       description: "The text, in a Figma text style.",
+      preview: ({ classes }) => <span className={`${classes.textStyle} text-static-text-strong`}>Button</span>,
     },
     {
       id: "icon",
       label: "Icon",
+      parent: "container",
       file: "src/components/Button/Button.tsx",
       source: "custom",
       description: "Prefix and suffix icons (lucide-react).",
+      preview: ({ classes }) => (
+        <span className={`flex gap-gap-3 text-static-text-strong ${classes.iconSize}`}>
+          <Plus aria-hidden />
+          <ArrowRight aria-hidden />
+        </span>
+      ),
+    },
+    {
+      id: "spinner",
+      label: "Spinner",
+      parent: "container",
+      file: "src/components/Button/Button.tsx",
+      source: "custom",
+      description: "Replaces the prefix icon while loading; the button is blocked and aria-busy.",
+      preview: ({ size, className }) => (
+        <Button size={size as Size} className={className} loading>
+          Saving
+        </Button>
+      ),
     },
   ],
   controls: [

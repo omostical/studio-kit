@@ -326,6 +326,12 @@ export function Panel({
             </Folder>
           ))}
           {showColour && <Folder title="Colour">{renderColour()}</Folder>}
+          {folders.length === 0 && !showColour && current && (
+            <p className="border-t border-static-stroke-subtle px-gap-9 py-gap-7 type-body-small text-static-text-subtle">
+              {current.label} has no controls of its own; it takes its size and colours from the Container. Pick Container
+              or the whole {meta.name} to edit them.
+            </p>
+          )}
         </>
       )}
 

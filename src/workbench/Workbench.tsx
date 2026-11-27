@@ -216,6 +216,7 @@ function WorkbenchInner() {
         <Canvas
           meta={meta}
           size={size}
+          values={values ? values[size] : null}
           className={values ? classesFor(meta, values[size]) : ""}
           previewStyle={previewStyle(index, tokenEdits, colourMode)}
           part={part}

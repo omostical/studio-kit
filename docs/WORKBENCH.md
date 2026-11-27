@@ -4,7 +4,7 @@ A local `/workbench` route where you open a coded component, tune it with visual
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–5 built** (shell, panel kit, Button live controls, component vs token edits, save to code). Next: step 6, breakdown view. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–6 built** (shell, panel kit, Button live controls, component vs token edits, save to code, breakdown view). Next: step 7, versions and more components. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -67,8 +67,11 @@ CJ's screenshot and this repo.
    `tokens:build`. "Not in Figma" = `$value` ≠ `lastSyncedValue`; the panel shows a count and
    `npm run tokens:unsynced` lists them (exit 1 if any). `tokens.css` is imported from `layout.tsx` (not
    `@import`ed in globals.css) so the dev server picks up rebuilt token values without a restart.
-6. **Breakdown view**: top-down tree, live preview per node, file path, Radix/Custom badge, click to select
-   the part. Built from metadata, no graph library.
+6. **Breakdown view.** A Preview / Breakdown switch at the top left of the canvas. Breakdown draws the component
+   as a top-down tree from its metadata (`parts[].parent`): each node has a live, non-interactive preview of the
+   part (`parts[].preview`, so it follows your edits and the canvas theme), its file, and a Radix / Custom tag.
+   Clicking a node selects that part in the panel; parts with no controls (Slot, Spinner) say where their look
+   comes from. Button's tree: Button → Slot (Radix, for `asChild`) and Container → Label, Icon, Spinner.
 7. **Versions** (named, in `.workbench/<component>.json`), then IconButton, Input, Tabs (Tabs gets indicator
    motion controls, like CJ's Thumb).
 8. **Phase 2:** push unsynced tokens to Figma Variables via the Figma Console MCP.
