@@ -21,6 +21,7 @@ line to `CHANGELOG.md`.
 - Pagination links: page numbers as real links (an `href` per page) for server-rendered lists; code has buttons with `onPageChange` only — needed by `src/components/Pagination/Pagination.tsx`
 - Side Panel keyboard footer: the Details/Task footer of keyboard hints ("Navigate", "Return to parent", "Close") — needed by `src/components/SidePanel/SidePanel.tsx`; the panel has no keyboard navigation between items to hint at yet
 - Side Panel task header: the Task type's 64px action bar above the title and its progress tracker (Form type) — needed by `src/components/SidePanel/SidePanel.tsx`; compose with Button/IconButton in the header children until then
+- Checkbox error: a single required checkbox (accept the terms) with its own error message, Danger styling and aria-invalid, like Input `error`; today only CheckboxGroup takes `error`, so the terms checkbox sits in an unlabelled CheckboxGroup — needed by `src/app/prototypes/checkout/page.tsx`
 
 ## Tokens
 
