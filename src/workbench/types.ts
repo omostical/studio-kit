@@ -44,6 +44,8 @@ export interface ComponentMeta<Size extends string = string> {
   render: (props: { size: Size; variant: string; appearance: string; className: string; state?: "disabled" | "loading" }) => React.ReactNode;
   /** Variant × appearance grid for the preview matrix. */
   matrix: { variants: readonly string[]; appearances: readonly string[] };
+  /** The colour classes for one variant × appearance; the panel reads the colour tokens out of them. */
+  colorClasses?: (variant: string, appearance: string) => string;
   /** Which part a click on the rendered element belongs to. */
   partAt: (target: Element, root: Element) => string;
 }

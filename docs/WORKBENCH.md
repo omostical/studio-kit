@@ -4,7 +4,7 @@ A local `/workbench` route where you open a coded component, tune it with visual
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–3 built** (shell, panel kit, Button live controls). Next: step 4, component vs token edits. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–4 built** (shell, panel kit, Button live controls, component vs token edits). Next: step 5, save to code. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -53,7 +53,12 @@ CJ's screenshot and this repo.
    `ToggleRow`, `Folder`, `SaveBar`.
 3. **Button live.** `Button.meta.ts`, `data-part` attributes, controls: height, padding-x, gap, radius,
    fill/text/border per state, shadow, text style, icon size. Preview matrix with all states.
-4. **Component vs token toggle** on each control, with "used by N components".
+4. **Component vs token edits.** One switch at the top of the panel (`Button only` / `Tokens`) rather than one per
+   row. In Tokens mode each row edits the token the current size uses, re-pointing it along its primitive family
+   (Radius, Space), with "token path · N components" under it. Colours are always token edits: pick a variant,
+   style and state (or click a cell in the grid), then re-point Fill / Border / Text to a palette colour, with a
+   WCAG contrast badge on Text. Colours edit the canvas theme's mode; sizes edit Desktop. Text styles aren't
+   variables, so they stay component-only. Token data and usage come from `GET /workbench/api/tokens`.
 5. **Save with diff**: component `cva` edits, token JSON edits + `tokens:build`, unsynced badge,
    `tokens:unsynced` script, README guard.
 6. **Breakdown view**: top-down tree, live preview per node, file path, Radix/Custom badge, click to select

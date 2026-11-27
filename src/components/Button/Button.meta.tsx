@@ -1,5 +1,6 @@
 import { ArrowRight, Plus } from "lucide-react";
 import { Button, type ButtonAppearance, type ButtonVariant } from "./Button";
+import { controlColors } from "../_shared/controlColors";
 import type { ComponentMeta } from "@/workbench/types";
 
 type Size = "xsmall" | "small" | "medium" | "large";
@@ -72,6 +73,7 @@ export const buttonMeta: ComponentMeta<Size> = {
       Button
     </Button>
   ),
+  colorClasses: (variant, appearance) => controlColors[variant as ButtonVariant][appearance as ButtonAppearance],
   partAt: (target, root) => {
     if (target.closest("svg")) return "icon";
     if (target !== root && target.closest("span")) return "label";

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { IconButton } from "@/components/IconButton";
 import { Tooltip } from "@/components/Tooltip";
 import type { ComponentMeta } from "./types";
+import type { ColorTarget } from "./Panel";
 import type { Theme } from "./Sidebar";
 
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -29,8 +30,11 @@ export function Canvas({
   meta,
   size,
   className,
+  previewStyle,
   part,
   onPick,
+  colorTarget,
+  onPickCell,
   theme,
   onThemeChange,
   panelOpen,
@@ -40,8 +44,13 @@ export function Canvas({
   meta: ComponentMeta;
   size: string;
   className: string;
+  /** Token edits, as CSS variables set on the preview only. */
+  previewStyle: Record<string, string>;
   part: string;
   onPick: (part: string) => void;
+  /** The variant × style whose colours the panel is editing (token mode), outlined in the grid. */
+  colorTarget: ColorTarget | null;
+  onPickCell: (variant: string, appearance: string) => void;
   theme: Theme;
   onThemeChange: (t: Theme) => void;
   panelOpen: boolean;
@@ -86,7 +95,7 @@ export function Canvas({
 
       <div className="flex min-h-0 flex-1 flex-col gap-gap-7 px-gap-7 pb-gap-7 lg:flex-row">
         {/* Preview */}
-        <div className="relative min-h-[28rem] flex-1 overflow-auto">
+        <div className="relative min-h-[28rem] flex-1 overflow-auto" style={previewStyle as React.CSSProperties}>
           <div className="mx-auto flex min-h-full w-max min-w-full origin-top flex-col items-center gap-gap-16 px-gap-9 py-gap-14" style={{ transform: `scale(${zoom})` }}>
             <figure className="grid justify-items-center gap-gap-7">
               {/* Click a part to edit it; the panel's part picker does the same from the keyboard. */}
@@ -108,8 +117,21 @@ export function Canvas({
                   <React.Fragment key={v}>
                     <span className="type-caption-strong-medium capitalize text-static-text-subtle">{v}</span>
                     {meta.matrix.appearances.map((a) => (
-                      // Inverse is made for dark surfaces, so show it on one.
-                      <div key={a} className={cn("flex", v === "inverse" && "rounded-control-lg bg-static-fill-inverse-background p-gap-3")}>
+                      // Inverse is made for dark surfaces, so show it on one. Clicking a cell edits its colours.
+                      <div
+                        key={a}
+                        onClickCapture={(e) => {
+                          e.preventDefault();
+                          onPickCell(v, a);
+                        }}
+                        className={cn(
+                          "flex cursor-pointer rounded-control-lg [&_button]:cursor-pointer",
+                          v === "inverse" && "bg-static-fill-inverse-background p-gap-3",
+                          colorTarget?.variant === v &&
+                            colorTarget.appearance === a &&
+                            "outline-2 outline-offset-4 outline-dashed outline-dynamic-stroke-primary-default"
+                        )}
+                      >
                         {meta.render({ size, variant: v, appearance: a, className })}
                       </div>
                     ))}
@@ -120,6 +142,7 @@ export function Canvas({
                 <div className="flex">{meta.render({ size, variant: "primary", appearance: "filled", className, state: "loading" })}</div>
                 <span />
               </div>
+              <p className="type-caption-medium text-static-text-subtle">Click a button to edit its colours</p>
             </div>
           </div>
         </div>

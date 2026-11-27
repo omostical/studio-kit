@@ -75,6 +75,24 @@ function useCssVar(name?: string) {
 /** "9999px" (the pill radius) reads as noise; the step name "full" says it. */
 const isHuge = (px: string) => parseFloat(px) >= 999;
 
+/** Second line under a row: which token it edits and who else uses it. */
+function RowCaption({ children }: { children?: React.ReactNode }) {
+  if (!children) return null;
+  return <p className="col-span-4 -mt-gap-2 truncate pl-gap-3 font-mono type-caption-small text-static-text-subtle">{children}</p>;
+}
+
+function RowLabel({ htmlFor, changed, children }: { htmlFor?: string; changed: boolean; children: React.ReactNode }) {
+  const Comp = htmlFor ? "label" : "span";
+  return (
+    <Comp htmlFor={htmlFor} className="flex items-center gap-gap-3 truncate type-label-small text-static-text-base">
+      {changed && <span aria-hidden className="size-size-3 shrink-0 rounded-control-full bg-dynamic-fill-primary-default" />}
+      {children}
+    </Comp>
+  );
+}
+
+const ROW = "grid grid-cols-[5.5rem_1fr_5.75rem_1.5rem] items-center gap-x-gap-4 gap-y-gap-2";
+
 // ── SliderRow: snaps to a token scale ────────────────────────────────────────
 export function SliderRow({
   label,
@@ -82,12 +100,14 @@ export function SliderRow({
   value,
   defaultValue,
   onChange,
+  caption,
 }: {
   label: string;
-  scale: Scale;
+  scale: Pick<Scale, "steps">;
   value: string;
   defaultValue: string;
   onChange: (step: string) => void;
+  caption?: React.ReactNode;
 }) {
   const id = React.useId();
   const index = stepIndex(scale, value);
@@ -98,11 +118,10 @@ export function SliderRow({
   const changed = value !== defaultValue;
 
   return (
-    <div className="grid grid-cols-[5.5rem_1fr_5.75rem_1.5rem] items-center gap-gap-4">
-      <label htmlFor={id} className="flex items-center gap-gap-3 truncate type-label-small text-static-text-base">
-        {changed && <span aria-hidden className="size-size-3 shrink-0 rounded-control-full bg-dynamic-fill-primary-default" />}
+    <div className={ROW}>
+      <RowLabel htmlFor={id} changed={changed}>
         {label}
-      </label>
+      </RowLabel>
       <input
         id={id}
         type="range"
@@ -127,50 +146,174 @@ export function SliderRow({
         {px && !isHuge(px) && <span className="text-static-text-subtle"> · {px}</span>}
       </span>
       {changed ? <RowReset label={label} onReset={() => onChange(defaultValue)} /> : <span />}
+      <RowCaption>{caption}</RowCaption>
     </div>
   );
 }
 
-// ── SelectRow: pick a step by name (text styles) ─────────────────────────────
+// ── SelectRow: pick a named option (text styles, variants) ───────────────────
 export function SelectRow({
   label,
-  scale,
+  options,
   value,
   defaultValue,
   onChange,
+  caption,
+  disabled,
 }: {
   label: string;
-  scale: Scale;
+  options: readonly { value: string; label?: string }[];
   value: string;
-  defaultValue: string;
-  onChange: (step: string) => void;
+  defaultValue?: string;
+  onChange: (value: string) => void;
+  caption?: React.ReactNode;
+  disabled?: boolean;
 }) {
   const id = React.useId();
-  const changed = value !== defaultValue;
+  const changed = defaultValue != null && value !== defaultValue;
   return (
-    <div className="grid grid-cols-[5.5rem_1fr_5.75rem_1.5rem] items-center gap-gap-4">
-      <label htmlFor={id} className="flex items-center gap-gap-3 truncate type-label-small text-static-text-base">
-        {changed && <span aria-hidden className="size-size-3 shrink-0 rounded-control-full bg-dynamic-fill-primary-default" />}
+    <div className={ROW}>
+      <RowLabel htmlFor={id} changed={changed}>
         {label}
-      </label>
+      </RowLabel>
       <div className="relative col-span-2">
         <select
           id={id}
           value={value}
+          disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
-          className="h-forms-small w-full cursor-pointer appearance-none truncate rounded-control-md bg-static-fill-alpha-subtle pl-gap-5 pr-gap-12 font-mono type-caption-medium text-static-text-strong outline-none focus-visible:shadow-focus-base"
+          className="h-forms-small w-full cursor-pointer appearance-none truncate rounded-control-md bg-static-fill-alpha-subtle pl-gap-5 pr-gap-12 font-mono type-caption-medium text-static-text-strong outline-none focus-visible:shadow-focus-base disabled:cursor-not-allowed disabled:text-static-text-subtle"
         >
-          {scale.steps.map((s) => (
-            <option key={s.name} value={s.name}>
-              {s.name}
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label ?? o.value}
             </option>
           ))}
         </select>
         <ChevronDown aria-hidden className="pointer-events-none absolute right-gap-4 top-1/2 size-size-9 -translate-y-1/2 text-static-text-subtle" />
       </div>
-      {changed ? <RowReset label={label} onReset={() => onChange(defaultValue)} /> : <span />}
+      {changed && defaultValue != null ? <RowReset label={label} onReset={() => onChange(defaultValue)} /> : <span />}
+      <RowCaption>{caption}</RowCaption>
     </div>
   );
+}
+
+// ── ColorRow: point a colour token at another palette colour ─────────────────
+export interface Swatch {
+  /** Primitive CSS variable. */
+  cssVar: string;
+  /** Short name, e.g. "Brand/600". */
+  name: string;
+  /** Palette group, e.g. "Brand", "Brand alpha". */
+  group: string;
+}
+
+export function ColorRow({
+  label,
+  value,
+  defaultValue,
+  swatches,
+  onChange,
+  caption,
+  badge,
+}: {
+  label: string;
+  value: string;
+  defaultValue: string;
+  swatches: Swatch[];
+  onChange: (cssVar: string) => void;
+  caption?: React.ReactNode;
+  badge?: React.ReactNode;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const pickerId = React.useId();
+  const groupId = React.useId();
+  const current = swatches.find((s) => s.cssVar === value);
+  const groups = [...new Set(swatches.map((s) => s.group))];
+  const [group, setGroup] = React.useState(current?.group ?? groups[0]);
+  const changed = value !== defaultValue;
+
+  return (
+    <div className={ROW}>
+      <RowLabel changed={changed}>{label}</RowLabel>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={pickerId}
+        aria-label={`${label}: ${current?.name ?? value}. Change colour`}
+        onClick={() => {
+          setGroup(current?.group ?? groups[0]);
+          setOpen((o) => !o);
+        }}
+        className="col-span-2 flex h-forms-small items-center gap-gap-4 rounded-control-md bg-static-fill-alpha-subtle px-gap-3 text-left outline-none focus-visible:shadow-focus-base"
+      >
+        <span aria-hidden className="size-size-11 shrink-0 rounded-control-sm border border-static-stroke-base" style={{ background: `var(${value})` }} />
+        <span className="flex-1 truncate font-mono type-caption-medium text-static-text-strong">{current?.name ?? value}</span>
+        {badge}
+      </button>
+      {changed ? <RowReset label={label} onReset={() => onChange(defaultValue)} /> : <span />}
+      <RowCaption>{caption}</RowCaption>
+      {open && (
+        <div id={pickerId} className="col-span-4 grid gap-gap-4 rounded-control-lg border border-static-stroke-subtle p-gap-4">
+          <div className="flex items-center gap-gap-4">
+            <label htmlFor={groupId} className="type-caption-medium text-static-text-subtle">
+              Palette
+            </label>
+            <div className="relative flex-1">
+              <select
+                id={groupId}
+                value={group}
+                onChange={(e) => setGroup(e.target.value)}
+                className="h-forms-xsmall w-full cursor-pointer appearance-none rounded-control-md bg-static-fill-alpha-subtle pl-gap-4 pr-gap-11 type-caption-medium text-static-text-strong outline-none focus-visible:shadow-focus-base"
+              >
+                {groups.map((g) => (
+                  <option key={g}>{g}</option>
+                ))}
+              </select>
+              <ChevronDown aria-hidden className="pointer-events-none absolute right-gap-3 top-1/2 size-size-8 -translate-y-1/2 text-static-text-subtle" />
+            </div>
+          </div>
+          <div role="group" aria-label={`${group} colours`} className="flex flex-wrap gap-gap-2">
+            {swatches
+              .filter((s) => s.group === group)
+              .map((s) => (
+                <Tooltip key={s.cssVar} content={s.name} size="small">
+                  <button
+                    type="button"
+                    aria-label={s.name}
+                    aria-pressed={s.cssVar === value}
+                    onClick={() => onChange(s.cssVar)}
+                    className={cn(
+                      "size-size-11 rounded-control-sm border border-static-stroke-base outline-none focus-visible:shadow-focus-base",
+                      s.cssVar === value && "shadow-focus-base"
+                    )}
+                    style={{ background: `var(${s.cssVar})` }}
+                  />
+                </Tooltip>
+              ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** WCAG contrast ratio of two opaque hex colours; null when either is missing or translucent. */
+export function contrastRatio(fg?: string, bg?: string) {
+  const parse = (hex?: string) => {
+    if (!hex || !/^#([0-9a-f]{6}|[0-9a-f]{8})$/i.test(hex)) return null;
+    if (hex.length === 9 && hex.slice(7).toLowerCase() !== "ff") return null;
+    return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  };
+  const lum = (rgb: number[]) => {
+    const [r, g, b] = rgb.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const a = parse(fg);
+  const b = parse(bg);
+  if (!a || !b) return null;
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
 }
 
 // ── Segmented: one choice from a few (radio group) ───────────────────────────

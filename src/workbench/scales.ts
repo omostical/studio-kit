@@ -16,7 +16,7 @@ export interface ScaleStep {
 }
 
 export interface Scale {
-  id: ScaleId;
+  id: string;
   /** Figma collection path, for the panel's tooltip. */
   figma: string;
   steps: ScaleStep[];
@@ -115,7 +115,7 @@ export const scales: Record<ScaleId, Scale> = {
   },
 };
 
-export function stepIndex(scale: Scale, name: string) {
+export function stepIndex(scale: Pick<Scale, "steps">, name: string) {
   return Math.max(0, scale.steps.findIndex((s) => s.name === name));
 }
 
