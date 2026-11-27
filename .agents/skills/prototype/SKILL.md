@@ -22,6 +22,8 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 - If `node_modules` is missing, run `npm ci`.
 - Start Storybook in the background (`npm run storybook`) if port 6006 isn't already serving, wait for it, then
   use the `storybook` MCP: `docs-list`, then `docs-show` for each component you'll use (props, values, examples).
+  If `docs-list` lacks a component that `src/components/index.ts` exports, another checkout's Storybook holds port
+  6006: use the fallback below.
 - If the MCP still won't connect, use the table in `AGENTS.md`, the JSDoc in `src/components/<Name>/<Name>.tsx` and
   `docs/figma-descriptions/<component>.md` — and mention it in the report.
 
@@ -44,7 +46,8 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
   everything. `lint:tokens` also rejects arbitrary values (`w-[160px]`) in prototypes; use the Size scale in
   `DESIGN.md`.
 - Start the site (preview the `site` config in `.claude/launch.json`, or `npm run dev`), open
-  `http://localhost:3000/prototypes/<slug>`, and look at it:
+  `http://localhost:3000/prototypes/<slug>`, and look at it. If port 3000 is taken by another checkout, run
+  `npx next dev -p <free port>` instead and stop it when you're done:
   - light, dark (set `data-theme="dark"` on `<html>`; the theme animates, so wait a moment before a screenshot),
     and 375px wide — the page must not scroll sideways, and tables shouldn't either;
   - tab through it: every control reachable, focus ring visible; open each modal with Enter, close it with

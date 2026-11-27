@@ -14,16 +14,21 @@ and when to use each one: `DESIGN.md`.
 ## Layout recipes
 
 - **Page shell:** `<main className="min-h-screen bg-static-fill-background">` with content in
-  `mx-auto max-w-5xl px-gap-12 py-gap-16`; page title `Typography as="h1" variant="title-small"`; description
+  `mx-auto max-w-5xl px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16` (16px gutter on phones, 24px from `sm`, as in
+  `DESIGN.md`); page title `Typography as="h1" variant="title-small"`; description
   `body-large` + `tone="subtle"`; space sections with `gap-gap-14`.
 - **Forms:** a `Card` (or `container={false}` on a white page) with fields stacked `grid gap-gap-11`; actions in
-  `CardFooter` (secondary-border Cancel, then Primary). Two-column fields: `grid gap-gap-11 sm:grid-cols-2`.
+  `CardFooter` (secondary-border Cancel, then Primary; the same order in Modal, Popup and StatusModal footers).
+  Exception: `SidePanelFooter` follows its Figma footer, Primary first, then Cancel. Two-column fields: `grid gap-gap-11 sm:grid-cols-2`.
 - **Settings:** sections as Cards with a `CardHeader` title/description; rows `flex items-start justify-between
   gap-gap-9` with a `Switch` or control on the right; separate rows with `border-b border-static-stroke-base`.
 - **Lists / data:** toolbar row (`Input` with search prefix + filter/primary Buttons, `gap-gap-5`) above a `Table`
   in a Card; statuses as `Badge`; one or two row actions as `IconButton` + `Tooltip`, three or more as a `DropdownMenu` behind a "More" `IconButton` (`aria-label` names the row); numbers `numeric`.
-- **Dashboards:** responsive grid `grid gap-gap-12 sm:grid-cols-2 lg:grid-cols-4` of Cards; key number
-  `Typography as="p" variant="title-small"`, label `caption-medium tone="subtle"`.
+- **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of Cards; key number
+  `Typography as="p" variant="subtitle-large"` (`title-small` only from `lg`, when a value is short: "2 h 37 min"
+  at 48px doesn't fit half of a 375px screen), label `caption-medium tone="subtle"`.
+- **Grid and flex children:** a child that holds a Table, a horizontal ProgressStepper or other wide content needs
+  `min-w-0`, or it grows to its content and the whole page scrolls sideways.
 - **Empty / loading / error states:** every screen that has one shows it — empty: one sentence + one Primary
   action; error: `Alert status="error"` with a retry; loading: `Button loading` or skeleton blocks in
   `bg-static-fill-alpha-subtle`.
@@ -34,7 +39,7 @@ One `h1` (the page title), then `h2` per section — `CardTitle` is `h2` by defa
 `ModalHeader` titles are handled for you. Styled values that aren't headings (plan names, key numbers) get
 `as="p"`. Check in the browser: `document.querySelectorAll("h1,h2,h3,h4")` reads h1 → h2 → h3 with no skips.
 
-## Modals
+## Modals and other overlays
 
 - Put the opening button in `ModalTrigger asChild` — that's what returns focus to it on close. Use
   `open`/`onOpenChange` on `Modal` only when something else also opens it (e.g. an Alert action) or a submit must
@@ -52,6 +57,23 @@ One `h1` (the page title), then `h2` per section — `CardTitle` is `h2` by defa
 `Table` scrolls sideways inside its container, which hides the last columns (often the row actions). Keep 3–4
 columns on mobile: hide secondary ones with `hidden sm:table-cell` on both `TableHead` and `TableCell`, and show
 the most important hidden value in the first cell's `description` inside `<span className="sm:hidden">`. Rows have
-a fixed height, so that description is one line. The row-actions column always stays visible; a status column may
-fold into the description when the first column needs the width. Check at 375px: the table's container has
+a fixed height, so that description is one line. Add `className="table-fixed"` to `Table` and a width (`w-size-*`)
+to each narrow `TableHead`, or the first column grows to its content and `truncate` has no effect. The row-actions
+column always stays visible; a status column may fold into the description when the first column needs the width. Check at 375px: the table's container has
 `scrollWidth === clientWidth`.
+
+## Overlay recipes
+
+- **Row menu that opens a dialog** ("Remove" in a row's More menu → StatusModal): render the StatusModal (or Modal)
+  outside the `DropdownMenu`, controlled with `open`/`onOpenChange`, and set it open from the item's `onSelect`.
+  When the dialog closes, focus the row's More button (or the next row's, after a removal) in `onCloseAutoFocus`.
+- **One panel for many rows** (a row opens its details): one controlled `SidePanel` for the whole table, not a
+  `SidePanelTrigger` per row; keep the opening row in state and focus its name button in `onCloseAutoFocus`.
+- **A submit opens the dialog** (order placed → StatusModal): control it with `open`; there's no trigger, so point
+  `onCloseAutoFocus` at the next sensible element (the confirmation heading with `tabIndex={-1}`).
+- **Cards in a SidePanel:** put each group of details in a `Card`; `SidePanelBody` keeps them at full height.
+- **Responsive ProgressStepper:** render `position="vertical"` with `className="sm:hidden"` and
+  `position="horizontal"` with `className="hidden sm:flex"`; both share the same steps.
+- **Toast region:** `ToastProvider` labels its region "Messages"; pass another `label` only if the page already
+  has a landmark with that name.
+

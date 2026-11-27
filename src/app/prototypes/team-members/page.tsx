@@ -526,9 +526,7 @@ function RowActions({
   onRemove: () => void;
 }) {
   return (
-    // modal={false}: "Remove" opens a StatusModal; with a modal menu, Radix leaves pointer-events: none on <body>
-    // after the dialog closes and the page stops responding to clicks.
-    <DropdownMenu modal={false}>
+    <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <IconButton ref={triggerRef} size="small" icon={<MoreHorizontal />} aria-label={`More actions for ${m.name}`} />
       </DropdownMenuTrigger>

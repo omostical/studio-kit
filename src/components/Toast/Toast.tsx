@@ -137,7 +137,8 @@ function TimedToast({ item, dismiss }: { item: ToastItem; dismiss: (id: number) 
   );
 }
 
-export function ToastProvider({ children, label = "Notifications" }: { children: React.ReactNode; label?: string }) {
+/** Wrap the page once. `label` names the toast region (default "Messages"); keep it unique among the page's landmarks. */
+export function ToastProvider({ children, label = "Messages" }: { children: React.ReactNode; label?: string }) {
   const [items, setItems] = React.useState<ToastItem[]>([]);
   const nextId = React.useRef(1);
   const dismiss = React.useCallback((id: number) => setItems((all) => all.filter((t) => t.toastId !== id)), []);

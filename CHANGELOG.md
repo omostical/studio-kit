@@ -10,6 +10,10 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(DropdownMenu, Modal, StatusModal, SidePanel, Popup, Select, Tooltip): one shared Radix dismissable layer (Dialog, Select and Tooltip upgraded) — a dialog opened from a menu item left the page unclickable after it closed (#8)
+- refine(all components): `cn()` knows the token scales, so a `className` override of spacing, size, radius, shadow or a `type-*` style replaces the built-in value — before, both classes stayed and CSS order won (#8)
+- refine(SidePanel): body children keep their height — Cards in the details body were squashed (#8)
+- refine(Toast): the toast region is named "Messages" by default — "Notifications" clashed with the Notifications panel (#8)
 - refine(Pagination): fits a 375px screen — More numbers shows 5 slots below `sm`, Overflow shows only the Prev/Next arrows below `sm`, and the control no longer widens its container — 9 slots and the Overflow labels were cut off on phones (#7)
 - create(Search): Input with the search icon, clear button, Escape to clear and a shortcut hint, in a search landmark — batch 1 of the StudioKIT 2.0 form components
 - create(Slider): single and range slider on Radix Slider — side, bottom or input labels, min/max labels, disabled, 48px touch area — batch 1 of the StudioKIT 2.0 form components
