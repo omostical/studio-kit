@@ -64,6 +64,7 @@ export function Panel({
   copyText,
   onSave,
   unsyncedCount,
+  versions,
 }: {
   meta: ComponentMeta;
   size: string;
@@ -92,6 +93,8 @@ export function Panel({
   onSave: () => void;
   /** Token changes in tokens/figma that Figma doesn't have yet. */
   unsyncedCount: number;
+  /** The version picker, rendered under the header. */
+  versions?: React.ReactNode;
 }) {
   const [copied, setCopied] = React.useState(false);
   const [colorState, setColorState] = React.useState<ColorState>("default");
@@ -277,6 +280,8 @@ export function Panel({
           {current?.file ?? meta.file}
         </span>
       </p>
+
+      {versions}
 
       <div className="grid gap-gap-5 border-t border-static-stroke-subtle px-gap-9 py-gap-7">
         <Segmented

@@ -7,6 +7,7 @@ import { Canvas } from "./Canvas";
 import { Panel, type ColorTarget, type EditMode } from "./Panel";
 import { editable } from "./registry";
 import { ReviewModal } from "./ReviewModal";
+import { Versions } from "./Versions";
 import { stepClass } from "./scales";
 import { Sidebar, type Theme } from "./Sidebar";
 import { buildSaveRequest, deriveAll, postSave, useComponentSource, type SaveResult } from "./source";
@@ -204,6 +205,19 @@ function WorkbenchInner() {
         copyText={copyTextFor(meta, values, tokenEdits, index)}
         onSave={openReview}
         unsyncedCount={index?.unsynced.length ?? 0}
+        versions={
+          <Versions
+            componentId={meta.id}
+            values={values}
+            tokenEdits={tokenEdits}
+            onLoad={(v) => {
+              // Fill in any size the version doesn't have (e.g. saved before a size existed) from the source.
+              setValues(Object.fromEntries(meta.sizes.map((s) => [s, { ...defaults[s], ...v.values[s] }])));
+              setTokenEdits(v.tokenEdits ?? {});
+              toast.show({ status: "info", title: `Loaded “${v.name}”`, description: "Only the canvas changed. Save to write it to code." });
+            }}
+          />
+        }
       />
     </div>
   );

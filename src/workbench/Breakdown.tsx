@@ -121,7 +121,7 @@ export function Breakdown({
     label: meta.name,
     file: meta.file,
     source: "custom",
-    preview: meta.render({ size, variant: "primary", appearance: "filled", className }),
+    preview: meta.render({ size, variant: meta.matrix.variants[0], appearance: meta.matrix.appearances[0], className }),
     children: build(undefined),
   };
 

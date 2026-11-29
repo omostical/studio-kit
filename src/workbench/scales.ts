@@ -22,7 +22,7 @@ export interface Scale {
   steps: ScaleStep[];
 }
 
-export type ScaleId = "formsHeight" | "paddingX" | "gap" | "controlRadius" | "iconSize" | "textStyle";
+export type ScaleId = "formsHeight" | "formsSize" | "paddingX" | "gap" | "controlRadius" | "iconSize" | "textStyle";
 
 export const scales: Record<ScaleId, Scale> = {
   formsHeight: {
@@ -33,6 +33,16 @@ export const scales: Record<ScaleId, Scale> = {
       { name: "small", cssVar: "--components-forms-small", className: "h-forms-small" },
       { name: "medium", cssVar: "--components-forms-medium", className: "h-forms-medium" },
       { name: "large", cssVar: "--components-forms-large", className: "h-forms-large" },
+    ],
+  },
+  formsSize: {
+    id: "formsSize",
+    figma: "Components/Forms",
+    steps: [
+      { name: "xsmall", cssVar: "--components-forms-xsmall", className: "size-forms-xsmall" },
+      { name: "small", cssVar: "--components-forms-small", className: "size-forms-small" },
+      { name: "medium", cssVar: "--components-forms-medium", className: "size-forms-medium" },
+      { name: "large", cssVar: "--components-forms-large", className: "size-forms-large" },
     ],
   },
   paddingX: {

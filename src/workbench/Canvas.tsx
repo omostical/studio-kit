@@ -13,12 +13,6 @@ import type { Theme } from "./Sidebar";
 
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
-/** Outlines the selected part on the hero instance. Literal classes so Tailwind generates them. */
-const SELECTED_OUTLINE: Record<string, string> = {
-  container: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-dynamic-stroke-primary-default",
-  label: "[&_button>span]:outline-2 [&_button>span]:outline-offset-2 [&_button>span]:outline-dashed [&_button>span]:outline-dynamic-stroke-primary-default",
-  icon: "[&_button_svg]:outline-2 [&_button_svg]:outline-offset-2 [&_button_svg]:outline-dashed [&_button_svg]:outline-dynamic-stroke-primary-default",
-};
 
 function ToolButton({ label, icon, onClick, pressed }: { label: string; icon: React.ReactNode; onClick: () => void; pressed?: boolean }) {
   return (
@@ -69,8 +63,8 @@ export function Canvas({
 
   const pick = (e: React.MouseEvent) => {
     const target = e.target as Element;
-    const root = target.closest("button");
-    if (!root) return;
+    const root = (e.currentTarget as Element).firstElementChild;
+    if (!root || !root.contains(target)) return;
     e.preventDefault();
     onPick(meta.partAt(target, root));
   };
@@ -120,14 +114,17 @@ export function Canvas({
               <>
               <figure className="grid justify-items-center gap-gap-7">
                 {/* Click a part to edit it; the panel's part picker does the same from the keyboard. */}
-                <div onClickCapture={pick} className={cn("cursor-pointer [&_button]:cursor-pointer", SELECTED_OUTLINE[part])}>
-                  {meta.render({ size, variant: "primary", appearance: "filled", className })}
+                <div onClickCapture={pick} className={cn("cursor-pointer [&_*]:cursor-pointer", meta.outline?.[part])}>
+                  {meta.render({ size, variant: meta.matrix.variants[0], appearance: meta.matrix.appearances[0], className })}
                 </div>
-                <figcaption className="type-caption-medium text-static-text-subtle">Click a part of the button to edit it</figcaption>
+                <figcaption className="type-caption-medium text-static-text-subtle">Click a part to edit it</figcaption>
               </figure>
 
               <div role="group" aria-label={`${meta.name} variants`} className="grid gap-gap-9 rounded-container-lg border border-static-stroke-subtle bg-static-fill-foreground p-gap-11 shadow-default">
-                <div className="grid grid-cols-[5rem_repeat(3,auto)] items-center gap-x-gap-11 gap-y-gap-7">
+                <div
+                  className="grid items-center gap-x-gap-11 gap-y-gap-7"
+                  style={{ gridTemplateColumns: `5rem repeat(${meta.matrix.appearances.length}, auto)` }}
+                >
                   <span />
                   {meta.matrix.appearances.map((a) => (
                     <span key={a} className="type-caption-strong-medium capitalize text-static-text-subtle">
@@ -159,11 +156,16 @@ export function Canvas({
                     </React.Fragment>
                   ))}
                   <span className="type-caption-strong-medium text-static-text-subtle">States</span>
-                  <div className="flex">{meta.render({ size, variant: "primary", appearance: "filled", className, state: "disabled" })}</div>
-                  <div className="flex">{meta.render({ size, variant: "primary", appearance: "filled", className, state: "loading" })}</div>
-                  <span />
+                  {meta.matrix.appearances.map((a, i) => {
+                    const state = (meta.states ?? ["disabled", "loading"])[i];
+                    return (
+                      <div key={a} className="flex">
+                        {state && meta.render({ size, variant: meta.matrix.variants[0], appearance: meta.matrix.appearances[0], className, state })}
+                      </div>
+                    );
+                  })}
                 </div>
-                <p className="type-caption-medium text-static-text-subtle">Click a button to edit its colours</p>
+                <p className="type-caption-medium text-static-text-subtle">Click an item to edit its colours</p>
               </div>
               </>
             )}

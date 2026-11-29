@@ -4,7 +4,7 @@ A local `/workbench` route where you open a coded component, tune it with visual
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–6 built** (shell, panel kit, Button live controls, component vs token edits, save to code, breakdown view). Next: step 7, versions and more components. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–7 built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton and Input editable). Next: Tabs (needs a refactor, below), then Phase 2: Figma. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -72,8 +72,14 @@ CJ's screenshot and this repo.
    part (`parts[].preview`, so it follows your edits and the canvas theme), its file, and a Radix / Custom tag.
    Clicking a node selects that part in the panel; parts with no controls (Slot, Spinner) say where their look
    comes from. Button's tree: Button → Slot (Radix, for `asChild`) and Container → Label, Icon, Spinner.
-7. **Versions** (named, in `.workbench/<component>.json`), then IconButton, Input, Tabs (Tabs gets indicator
-   motion controls, like CJ's Thumb).
+7. **Versions and more components.** A Version picker under the panel header: save the current settings under a
+   name (`.workbench/<component>.json`, size values plus token edits), switch between versions to compare them
+   on the canvas, delete. Loading a version never writes code; Save does. IconButton and Input are editable too
+   (`IconButton.meta.tsx`, `Input.meta.tsx` plus a line in `server/components.ts`). Input's size map is the shared
+   field box in `_shared/field.tsx`, so its size edits also change Select; the panel says so.
+   **Tabs is not editable yet:** its sizes are inline ternaries rather than a `cva` size map, and it has no
+   sliding indicator, so CJ-style "Thumb" motion controls would first need Tabs refactored to a size map and an
+   animated indicator added. That is a component change of its own.
 8. **Phase 2:** push unsynced tokens to Figma Variables via the Figma Console MCP.
 
 ## Done when

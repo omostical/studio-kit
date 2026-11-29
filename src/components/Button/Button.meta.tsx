@@ -106,6 +106,11 @@ export const buttonMeta: ComponentMeta<Size> = {
       Button
     </Button>
   ),
+  outline: {
+    container: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-dynamic-stroke-primary-default",
+    label: "[&_button>span]:outline-2 [&_button>span]:outline-offset-2 [&_button>span]:outline-dashed [&_button>span]:outline-dynamic-stroke-primary-default",
+    icon: "[&_button_svg]:outline-2 [&_button_svg]:outline-offset-2 [&_button_svg]:outline-dashed [&_button_svg]:outline-dynamic-stroke-primary-default",
+  },
   colorClasses: (variant, appearance) => controlColors[variant as ButtonVariant][appearance as ButtonAppearance],
   partAt: (target, root) => {
     if (target.closest("svg")) return "icon";

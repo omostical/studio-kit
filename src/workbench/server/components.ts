@@ -9,6 +9,9 @@ import ts from "typescript";
  */
 export const componentSources: Record<string, { file: string; variable: string }> = {
   button: { file: "src/components/Button/Button.tsx", variable: "buttonVariants" },
+  iconbutton: { file: "src/components/IconButton/IconButton.tsx", variable: "iconButtonVariants" },
+  // Input's size map is the shared field box, so it also sizes Select.
+  input: { file: "src/components/_shared/field.tsx", variable: "fieldBoxVariants" },
 };
 
 export interface SizeLiteral {

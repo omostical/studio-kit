@@ -1,8 +1,10 @@
 import { buttonMeta } from "@/components/Button/Button.meta";
+import { iconButtonMeta } from "@/components/IconButton/IconButton.meta";
+import { inputMeta } from "@/components/Input/Input.meta";
 import type { ComponentMeta } from "./types";
 
 /** Components the workbench can edit. Adding one = adding its `<Name>.meta.tsx` here. */
-export const editable: ComponentMeta[] = [buttonMeta as unknown as ComponentMeta];
+export const editable: ComponentMeta[] = [buttonMeta, iconButtonMeta, inputMeta] as unknown as ComponentMeta[];
 
 /** Every component in the kit, for the sidebar. Ones without metadata show as "Soon". */
 export const allComponents = [

@@ -56,6 +56,10 @@ export interface ComponentMeta<Size extends string = string> {
   matrix: { variants: readonly string[]; appearances: readonly string[] };
   /** The colour classes for one variant × appearance; the panel reads the colour tokens out of them. */
   colorClasses?: (variant: string, appearance: string) => string;
-  /** Which part a click on the rendered element belongs to. */
+  /** States shown in the grid's last row (default: disabled, loading). */
+  states?: ("disabled" | "loading")[];
+  /** Classes that outline each selectable part on the large preview. Literal strings so Tailwind generates them. */
+  outline?: Record<string, string>;
+  /** Which part a click on the rendered element belongs to. `root` is the rendered component's outer element. */
   partAt: (target: Element, root: Element) => string;
 }
