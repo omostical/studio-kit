@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Tabs): the selected underline (Regular) or fill (Pill) slides to the new tab in 200 ms, without animating under reduced motion; trigger sizes move into a cva size map — so the workbench can edit Tabs; same props and ARIA (#8)
 - refine(Pagination): fits a 375px screen — More numbers shows 5 slots below `sm`, Overflow shows only the Prev/Next arrows below `sm`, and the control no longer widens its container — 9 slots and the Overflow labels were cut off on phones (#7)
 - create(Search): Input with the search icon, clear button, Escape to clear and a shortcut hint, in a search landmark — batch 1 of the StudioKIT 2.0 form components
 - create(Slider): single and range slider on Radix Slider — side, bottom or input labels, min/max labels, disabled, 48px touch area — batch 1 of the StudioKIT 2.0 form components
