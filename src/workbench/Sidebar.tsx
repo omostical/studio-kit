@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Moon, Search, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/Input";
-import { allComponents, editable, foundations } from "./registry";
+import { allComponents, editable } from "./registry";
+import { foundationList } from "./foundations";
 import { Segmented } from "./ui";
 
 export type Theme = "light" | "dark";
@@ -27,6 +28,25 @@ function SoonItem({ name }: { name: string }) {
     <li className="flex h-forms-small items-center justify-between px-gap-5 type-label-small text-static-text-subtle">
       {name}
       <span className="type-caption-small">Soon</span>
+    </li>
+  );
+}
+
+function NavItem({ name, active, onClick, note }: { name: string; active: boolean; onClick: () => void; note?: string }) {
+  return (
+    <li>
+      <button
+        type="button"
+        aria-current={active ? "page" : undefined}
+        onClick={onClick}
+        className={cn(
+          "flex h-forms-small w-full items-center justify-between rounded-control-lg px-gap-5 text-left type-label-small outline-none transition-colors duration-150 focus-visible:shadow-focus-base",
+          active ? "bg-static-fill-alpha-subtle type-label-strong-small text-static-text-strong" : "text-static-text-base hover:bg-static-fill-alpha-subtle"
+        )}
+      >
+        {name}
+        {note && <span className="type-caption-small text-static-text-subtle">{note}</span>}
+      </button>
     </li>
   );
 }
@@ -60,7 +80,7 @@ export function Sidebar({
   const q = query.trim().toLowerCase();
   const match = (name: string) => !q || name.toLowerCase().includes(q);
   const editableNames = new Map(editable.map((m) => [m.name, m.id]));
-  const shownFoundations = foundations.filter(match);
+  const shownFoundations = foundationList.filter((f) => match(f.name));
   const shownComponents = allComponents.filter(match);
 
   return (
@@ -84,9 +104,15 @@ export function Sidebar({
       />
 
       {shownFoundations.length > 0 && (
-        <Group title="Foundations" count={foundations.length}>
+        <Group title="Foundations" count={foundationList.length}>
           {shownFoundations.map((f) => (
-            <SoonItem key={f} name={f} />
+            <NavItem
+              key={f.id}
+              name={f.name}
+              active={selected === `foundation:${f.id}`}
+              onClick={() => onSelect(`foundation:${f.id}`)}
+              note={f.kind === "type" || f.kind === "elevation" ? "View" : f.kind === "none" ? "None yet" : undefined}
+            />
           ))}
         </Group>
       )}
@@ -96,24 +122,7 @@ export function Sidebar({
           {shownComponents.map((name) => {
             const id = editableNames.get(name);
             if (!id) return <SoonItem key={name} name={name} />;
-            const active = id === selected;
-            return (
-              <li key={name}>
-                <button
-                  type="button"
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => onSelect(id)}
-                  className={cn(
-                    "flex h-forms-small w-full items-center rounded-control-lg px-gap-5 text-left type-label-small outline-none transition-colors duration-150 focus-visible:shadow-focus-base",
-                    active
-                      ? "bg-static-fill-alpha-subtle type-label-strong-small text-static-text-strong"
-                      : "text-static-text-base hover:bg-static-fill-alpha-subtle"
-                  )}
-                >
-                  {name}
-                </button>
-              </li>
-            );
+            return <NavItem key={name} name={name} active={id === selected} onClick={() => onSelect(id)} />;
           })}
         </Group>
       )}
@@ -133,7 +142,7 @@ export function Sidebar({
           ]}
         />
         <p className="px-gap-3 type-caption-medium text-static-text-subtle">
-          {allComponents.length} components · {foundations.length} foundations · {editable.length} editable
+          {allComponents.length} components · {foundationList.length} foundations · {editable.length} editable
         </p>
       </div>
     </nav>

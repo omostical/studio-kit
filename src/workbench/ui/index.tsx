@@ -7,8 +7,9 @@
  * Styled with Studio Kit tokens so it follows the workbench theme.
  */
 import * as React from "react";
-import { ChevronDown, ChevronsUpDown, RotateCcw } from "lucide-react";
+import { Check, ChevronDown, ChevronsUpDown, CloudUpload, Copy, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";
 import { Tooltip } from "@/components/Tooltip";
 import type { Scale } from "../scales";
@@ -531,5 +532,61 @@ export function CountBadge({ count }: { count: number }) {
     <span className="inline-flex h-size-9 min-w-size-9 items-center justify-center rounded-control-full bg-static-fill-alpha-strong px-gap-2 type-caption-strong-small">
       {count}
     </span>
+  );
+}
+
+// ── SaveBar: reset, (copy), one wide Save (n), and the "not in Figma" link ────
+export function SaveBar({
+  changes,
+  onReset,
+  onSave,
+  copyText,
+  unsyncedCount,
+  onOpenFigmaSync,
+}: {
+  changes: number;
+  onReset: () => void;
+  /** Opens the review dialog. */
+  onSave: () => void;
+  /** When given, a Copy button copies it. */
+  copyText?: string;
+  unsyncedCount: number;
+  onOpenFigmaSync: () => void;
+}) {
+  const [copied, setCopied] = React.useState(false);
+  const noteId = React.useId();
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(copyText ?? "");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard blocked: the button just doesn't confirm.
+    }
+  };
+  return (
+    <div className="grid gap-gap-4">
+      <div className="flex items-center gap-gap-2">
+        <Tooltip content="Reset all changes" size="small">
+          <IconButton size="medium" aria-label="Reset all changes" icon={<RotateCcw />} onClick={onReset} disabled={changes === 0} />
+        </Tooltip>
+        {copyText !== undefined && (
+          <Tooltip content={copied ? "Copied" : "Copy the changes"} size="small">
+            <IconButton size="medium" aria-label="Copy the changes" icon={copied ? <Check /> : <Copy />} onClick={copy} disabled={changes === 0} />
+          </Tooltip>
+        )}
+        <Button className="ml-gap-3 flex-1" disabled={changes === 0} onClick={onSave} aria-describedby={noteId} suffixIcon={<CountBadge count={changes} />}>
+          Save
+        </Button>
+      </div>
+      <p id={noteId} className="sr-only">
+        You review a diff before anything is written to your local files.
+      </p>
+      {unsyncedCount > 0 && (
+        <Button size="small" variant="secondary" appearance="ghost" className="justify-self-center" prefixIcon={<CloudUpload />} onClick={onOpenFigmaSync}>
+          {unsyncedCount} token {unsyncedCount === 1 ? "change" : "changes"} not in Figma
+        </Button>
+      )}
+    </div>
   );
 }

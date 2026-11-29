@@ -74,6 +74,14 @@ export function buildSaveRequest(
   return { dryRun, component: { id: meta.id, sizes }, tokens };
 }
 
+/** A save of token edits only (from a foundation page). */
+export function buildTokenSaveRequest(edits: TokenEdits, dryRun: boolean): SaveRequest {
+  const tokens = Object.entries(edits).flatMap(([cssVar, modes]) =>
+    Object.entries(modes).map(([mode, primitive]) => ({ cssVar, mode, primitive }))
+  );
+  return { dryRun, tokens };
+}
+
 export async function postSave(req: SaveRequest): Promise<SaveResult> {
   const r = await fetch("/workbench/api/save", {
     method: "POST",

@@ -4,7 +4,7 @@ A local `/workbench` route where you open a coded component, tune it with visual
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–7 and Phase 2 built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton, Input and Tabs editable). Next: motion tokens for the Tabs indicator (below). Phase 2 was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–7, Phase 2 and Foundations built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton, Input and Tabs editable; Colour, Radius and Spacing editable as foundations). Next: motion tokens for the Tabs indicator (below). Phase 2 was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -101,6 +101,23 @@ CJ's screenshot and this repo.
      file of the collection), so the count goes to zero without a re-export.
    - `npm run tokens:discard` (also the dialog's **Discard changes**, via `POST /workbench/api/unsynced`) puts the
      tokens back to Figma's values and rebuilds.
+
+## Foundations
+
+The sidebar's Foundations open a page instead of a component (`src/workbench/foundations.ts` defines them,
+`Foundation.tsx` draws them; the canvas chrome is the shared `CanvasFrame`).
+
+| Foundation | What you can do |
+|---|---|
+| **Radius** | Re-point each Corner Radius step (Control none…full, Container none…xl) along the Radius scale. Specimen boxes and an "In use" strip of every editable component show the result live. |
+| **Spacing** | Pick a group (Gap, Size, Form heights, Control sizes) and re-point its steps along the Space scale. Edits apply to Desktop. |
+| **Colour** | Pick a group (Static/Text, Dynamic/Fill/Primary …) and point each colour at a palette colour, in the canvas theme's mode. Text colours show their WCAG contrast against the fill they sit on (`backgroundFor`); disabled text gets a neutral badge, since WCAG exempts it. |
+| **Type**, **Elevation** | Read-only specimens of every Figma text and effect style (`tokens/figma/styles.json`). Styles aren't variables, so they're changed in Figma and re-exported. |
+| **Motion** | An empty state: StudioKIT 2.0 has no motion variables yet. |
+
+Foundation edits are ordinary token edits: they share the same unsaved state as Tokens mode in a component, save
+through the same diff review (token files only), and show up in "not in Figma" for `/figma-push`. Tested: a Radius
+edit saved to `wds-measurements.desktop.tokens.json`, rebuilt, flagged as unsynced, then discarded.
 
 ## Done when
 

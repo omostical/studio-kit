@@ -3,7 +3,9 @@
 import * as React from "react";
 import { Alert } from "@/components/Alert";
 import { ToastProvider, useToast } from "@/components/Toast";
-import { Canvas } from "./Canvas";
+import { Canvas, CanvasFrame } from "./Canvas";
+import { FoundationPanel, FoundationStage } from "./Foundation";
+import { foundationById, type FoundationId } from "./foundations";
 import { Panel, type ColorTarget, type EditMode } from "./Panel";
 import { editable } from "./registry";
 import { FigmaSyncModal } from "./FigmaSyncModal";
@@ -11,7 +13,7 @@ import { ReviewModal } from "./ReviewModal";
 import { Versions } from "./Versions";
 import { stepClass } from "./scales";
 import { Sidebar, type Theme } from "./Sidebar";
-import { buildSaveRequest, deriveAll, postSave, useComponentSource, type SaveResult } from "./source";
+import { buildSaveRequest, buildTokenSaveRequest, deriveAll, postSave, useComponentSource, type SaveResult } from "./source";
 import { countEdits, previewStyle, primitiveName, useTokenIndex, type TokenEdits, type TokenIndex } from "./tokens";
 import type { ComponentMeta, SizeValues } from "./types";
 
@@ -51,6 +53,13 @@ function WorkbenchInner() {
   const [figmaSyncOpen, setFigmaSyncOpen] = React.useState(false);
   const [componentId, setComponentId] = React.useState(editable[0].id);
   const meta = editable.find((m) => m.id === componentId) ?? editable[0];
+  /** A foundation page (Colour, Radius …) replaces the component view while one is selected. */
+  const [foundationId, setFoundationId] = React.useState<FoundationId | null>(null);
+  const foundation = foundationId ? foundationById(foundationId) ?? null : null;
+  /** The group on show in each foundation (Colour: "Static/Text"; Spacing: "Gap/"), remembered per foundation. */
+  const [groups, setGroups] = React.useState<Record<string, string>>({ colour: "Static/Text" });
+  const group = foundationId ? groups[foundationId] ?? "" : "";
+  const setGroup = (g: string) => foundationId && setGroups((all) => ({ ...all, [foundationId]: g }));
 
   const [theme, setTheme] = React.useState<Theme>("light");
   const [canvasTheme, setCanvasTheme] = React.useState<Theme>("light");
@@ -106,6 +115,15 @@ function WorkbenchInner() {
     setCanvasTheme(t);
   };
 
+  const selectItem = (id: string) => {
+    if (id.startsWith("foundation:")) {
+      setFoundationId(id.slice("foundation:".length) as FoundationId);
+      return;
+    }
+    setFoundationId(null);
+    if (id !== componentId) selectComponent(id);
+  };
+
   const selectComponent = (id: string) => {
     const next = editable.find((m) => m.id === id);
     if (!next) return;
@@ -130,13 +148,18 @@ function WorkbenchInner() {
   const componentChanges = ready
     ? meta.sizes.reduce((n, s) => n + meta.controls.filter((c) => values[s][c.id] !== defaults[s][c.id]).length, 0)
     : 0;
-  const changes = componentChanges + countEdits(tokenEdits);
+  const changes = foundation ? countEdits(tokenEdits) : componentChanges + countEdits(tokenEdits);
+
+  // A foundation saves token edits only; a component saves its size map too.
+  const saveRequest = (dryRun: boolean) =>
+    foundation ? buildTokenSaveRequest(tokenEdits, dryRun) : buildSaveRequest(meta, source.sizes!, values!, tokenEdits, dryRun);
+  const canSave = foundation ? true : !!ready;
 
   const openReview = async () => {
-    if (!ready) return;
+    if (!canSave) return;
     setReview({ open: true, preview: null, error: null, saving: false });
     try {
-      const preview = await postSave(buildSaveRequest(meta, source.sizes!, values!, tokenEdits, true));
+      const preview = await postSave(saveRequest(true));
       setReview((r) => ({ ...r, preview }));
     } catch (e) {
       setReview((r) => ({ ...r, error: (e as Error).message }));
@@ -144,10 +167,10 @@ function WorkbenchInner() {
   };
 
   const confirmSave = async () => {
-    if (!ready) return;
+    if (!canSave) return;
     setReview((r) => ({ ...r, saving: true, error: null }));
     try {
-      const result = await postSave(buildSaveRequest(meta, source.sizes!, values!, tokenEdits, false));
+      const result = await postSave(saveRequest(false));
       setReview({ open: false, preview: null, error: null, saving: false });
       setTokenEdits({});
       source.reload();
@@ -160,6 +183,11 @@ function WorkbenchInner() {
     } catch (e) {
       setReview((r) => ({ ...r, saving: false, error: (e as Error).message }));
     }
+  };
+
+  const openFigmaSync = () => {
+    reloadIndex(); // a push from Claude Code may have changed it since the page loaded
+    setFigmaSyncOpen(true);
   };
 
   const panel = !ready ? (
@@ -207,10 +235,7 @@ function WorkbenchInner() {
         copyText={copyTextFor(meta, values, tokenEdits, index)}
         onSave={openReview}
         unsyncedCount={index?.unsynced.length ?? 0}
-        onOpenFigmaSync={() => {
-          reloadIndex(); // a push from Claude Code may have changed it since the page loaded
-          setFigmaSyncOpen(true);
-        }}
+        onOpenFigmaSync={openFigmaSync}
         versions={
           <Versions
             componentId={meta.id}
@@ -230,28 +255,61 @@ function WorkbenchInner() {
 
   return (
     <div className="flex min-h-screen flex-col bg-static-fill-foreground text-static-text-strong lg:h-screen lg:flex-row">
-      <Sidebar selected={meta.id} onSelect={selectComponent} theme={theme} onThemeChange={changeTheme} />
+      <Sidebar selected={foundation ? `foundation:${foundation.id}` : meta.id} onSelect={selectItem} theme={theme} onThemeChange={changeTheme} />
       <main className="flex min-w-0 flex-1 flex-col">
-        <h1 className="sr-only">{meta.name} workbench</h1>
-        <Canvas
-          meta={meta}
-          size={size}
-          values={values ? values[size] : null}
-          className={values ? classesFor(meta, values[size]) : ""}
-          previewStyle={previewStyle(index, tokenEdits, colourMode)}
-          part={part}
-          onPick={setPart}
-          colorTarget={editMode === "token" ? colorTarget : null}
-          onPickCell={(variant, appearance) => {
-            setColorTarget({ variant, appearance });
-            setEditMode("token");
-          }}
-          theme={canvasTheme}
-          onThemeChange={setCanvasTheme}
-          panelOpen={panelOpen}
-          onTogglePanel={() => setPanelOpen((o) => !o)}
-          panel={panel}
-        />
+        <h1 className="sr-only">{foundation ? foundation.name : meta.name} workbench</h1>
+        {foundation ? (
+          <CanvasFrame
+            fit
+            previewStyle={previewStyle(index, tokenEdits, colourMode)}
+            theme={canvasTheme}
+            onThemeChange={setCanvasTheme}
+            panelOpen={panelOpen}
+            onTogglePanel={() => setPanelOpen((o) => !o)}
+            panel={
+              <div data-theme={theme} className="contents">
+                <FoundationPanel
+                  foundation={foundation}
+                  index={index}
+                  indexError={indexError}
+                  onRetryIndex={reloadIndex}
+                  tokenEdits={tokenEdits}
+                  onTokenEdit={editToken}
+                  colourMode={colourMode}
+                  colourGroup={group}
+                  onColourGroupChange={setGroup}
+                  changes={changes}
+                  onReset={() => setTokenEdits({})}
+                  onSave={openReview}
+                  unsyncedCount={index?.unsynced.length ?? 0}
+                  onOpenFigmaSync={openFigmaSync}
+                />
+              </div>
+            }
+          >
+            <FoundationStage foundation={foundation} index={index} tokenEdits={tokenEdits} colourMode={colourMode} colourGroup={group} />
+          </CanvasFrame>
+        ) : (
+          <Canvas
+            meta={meta}
+            size={size}
+            values={values ? values[size] : null}
+            className={values ? classesFor(meta, values[size]) : ""}
+            previewStyle={previewStyle(index, tokenEdits, colourMode)}
+            part={part}
+            onPick={setPart}
+            colorTarget={editMode === "token" ? colorTarget : null}
+            onPickCell={(variant, appearance) => {
+              setColorTarget({ variant, appearance });
+              setEditMode("token");
+            }}
+            theme={canvasTheme}
+            onThemeChange={setCanvasTheme}
+            panelOpen={panelOpen}
+            onTogglePanel={() => setPanelOpen((o) => !o)}
+            panel={panel}
+          />
+        )}
       </main>
       <ReviewModal
         open={review.open}

@@ -26,6 +26,3 @@ export const allComponents = [
   "Tooltip",
   "Typography",
 ];
-
-/** Foundations, listed now and editable once token editing lands (step 4). */
-export const foundations = ["Colour", "Radius", "Spacing", "Type", "Elevation", "Motion"];

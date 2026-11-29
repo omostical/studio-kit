@@ -4,15 +4,11 @@ import * as React from "react";
 import {
   ArrowLeftRight,
   Bookmark,
-  Check,
-  CloudUpload,
-  Copy,
   Info,
   Layers,
   MoveVertical,
   Palette,
   Ruler,
-  RotateCcw,
   Scaling,
   Square,
   SquareRoundCorner,
@@ -36,7 +32,7 @@ import {
   type TokenIndex,
 } from "./tokens";
 import type { ComponentMeta, SizeValues } from "./types";
-import { ColorRow, CountBadge, Folder, PanelCard, Segmented, SelectRow, SliderRow } from "./ui";
+import { ColorRow, Folder, PanelCard, SaveBar, Segmented, SelectRow, SliderRow } from "./ui";
 
 const SIZE_LABEL: Record<string, string> = { xsmall: "XS", small: "S", medium: "M", large: "L" };
 const SIZE_NAME: Record<string, string> = { xsmall: "Extra small", small: "Small", medium: "Medium", large: "Large" };
@@ -129,7 +125,6 @@ export function Panel({
   /** The version picker, rendered under the header. */
   versions?: React.ReactNode;
 }) {
-  const [copied, setCopied] = React.useState(false);
   const [showVersions, setShowVersions] = React.useState(false);
   const versionsId = React.useId();
   const [colorState, setColorState] = React.useState<ColorState>("default");
@@ -140,15 +135,7 @@ export function Panel({
   const tokenMode = editMode === "token";
   const showColour = !!meta.colorClasses && (part === "all" || part === "container" || part === "label");
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(copyText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard blocked: the button just doesn't confirm.
-    }
-  };
+
 
   // ── One control, in either mode ────────────────────────────────────────────
   const renderControl = (c: ComponentMeta["controls"][number]) => {
@@ -412,27 +399,14 @@ export function Panel({
       )}
 
       {/* Save bar, like CJ's: reset, then one wide Save with the change count. */}
-      <div className="grid gap-gap-4">
-        <div className="flex items-center gap-gap-2">
-          <Tooltip content="Reset all changes" size="small">
-            <IconButton size="medium" aria-label="Reset all changes" icon={<RotateCcw />} onClick={onResetAll} disabled={changes === 0} />
-          </Tooltip>
-          <Tooltip content={copied ? "Copied" : "Copy the changes"} size="small">
-            <IconButton size="medium" aria-label="Copy the changes" icon={copied ? <Check /> : <Copy />} onClick={copy} disabled={changes === 0} />
-          </Tooltip>
-          <Button className="ml-gap-3 flex-1" disabled={changes === 0} onClick={onSave} aria-describedby="wb-save-note" suffixIcon={<CountBadge count={changes} />}>
-            Save
-          </Button>
-        </div>
-        <p id="wb-save-note" className="sr-only">
-          You review a diff before anything is written to your local files.
-        </p>
-        {unsyncedCount > 0 && (
-          <Button size="small" variant="secondary" appearance="ghost" className="justify-self-center" prefixIcon={<CloudUpload />} onClick={onOpenFigmaSync}>
-            {unsyncedCount} token {unsyncedCount === 1 ? "change" : "changes"} not in Figma
-          </Button>
-        )}
-      </div>
+      <SaveBar
+        changes={changes}
+        onReset={onResetAll}
+        onSave={onSave}
+        copyText={copyText}
+        unsyncedCount={unsyncedCount}
+        onOpenFigmaSync={onOpenFigmaSync}
+      />
     </PanelCard>
   );
 }
