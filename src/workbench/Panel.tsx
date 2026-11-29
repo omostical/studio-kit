@@ -45,6 +45,8 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** Row icons, by the scale a control edits (CJ's small glyph before each label). */
 const SCALE_ICON: Partial<Record<string, React.ReactNode>> = {
   formsHeight: <MoveVertical />,
+  regularTabHeight: <MoveVertical />,
+  pillTabHeight: <MoveVertical />,
   formsSize: <Square />,
   paddingX: <ArrowLeftRight />,
   gap: <SeparatorVertical />,

@@ -166,7 +166,7 @@ export function Canvas({
                       );
                     })}
                   </div>
-                  <p className="type-caption-medium text-static-text-subtle">Click an item to edit its colours</p>
+                  {meta.colorClasses && <p className="type-caption-medium text-static-text-subtle">Click an item to edit its colours</p>}
                 </div>
                 </>
               )}
