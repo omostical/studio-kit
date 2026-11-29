@@ -1,7 +1,24 @@
 "use client";
 
 import * as React from "react";
-import { Check, CloudUpload, Copy, RotateCcw } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Bookmark,
+  Check,
+  CloudUpload,
+  Copy,
+  Info,
+  Layers,
+  MoveVertical,
+  Palette,
+  Ruler,
+  RotateCcw,
+  Scaling,
+  Square,
+  SquareRoundCorner,
+  SeparatorVertical,
+  Type,
+} from "lucide-react";
 import { Alert } from "@/components/Alert";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
@@ -24,6 +41,17 @@ import { ColorRow, CountBadge, Folder, PanelCard, Segmented, SelectRow, SliderRo
 const SIZE_LABEL: Record<string, string> = { xsmall: "XS", small: "S", medium: "M", large: "L" };
 const SIZE_NAME: Record<string, string> = { xsmall: "Extra small", small: "Small", medium: "Medium", large: "Large" };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Row icons, by the scale a control edits (CJ's small glyph before each label). */
+const SCALE_ICON: Partial<Record<string, React.ReactNode>> = {
+  formsHeight: <MoveVertical />,
+  formsSize: <Square />,
+  paddingX: <ArrowLeftRight />,
+  gap: <SeparatorVertical />,
+  controlRadius: <SquareRoundCorner />,
+  iconSize: <Scaling />,
+  textStyle: <Type />,
+};
 
 export type EditMode = "component" | "token";
 export interface ColorTarget {
@@ -100,6 +128,8 @@ export function Panel({
   versions?: React.ReactNode;
 }) {
   const [copied, setCopied] = React.useState(false);
+  const [showVersions, setShowVersions] = React.useState(false);
+  const versionsId = React.useId();
   const [colorState, setColorState] = React.useState<ColorState>("default");
   const partId = React.useId();
   const current = meta.parts.find((p) => p.id === part);
@@ -129,6 +159,7 @@ export function Panel({
           <SelectRow
             key={c.id}
             label={c.label}
+            icon={SCALE_ICON[c.scale]}
             options={scale.steps.map((s) => ({ value: s.name }))}
             value={values[c.id]}
             defaultValue={componentDefault}
@@ -140,6 +171,7 @@ export function Panel({
         <SliderRow
           key={c.id}
           label={c.label}
+          icon={SCALE_ICON[c.scale]}
           scale={scale}
           value={values[c.id]}
           defaultValue={componentDefault}
@@ -155,11 +187,12 @@ export function Panel({
         <SelectRow
           key={c.id}
           label={c.label}
+          icon={SCALE_ICON[c.scale]}
           options={[{ value: values[c.id] }]}
           value={values[c.id]}
           onChange={() => {}}
           disabled
-          caption="Text styles aren't Figma variables, so edit this one under Button only."
+          caption={`Not a Figma variable; edit it under Component.`}
         />
       );
     }
@@ -172,6 +205,7 @@ export function Panel({
       <SliderRow
         key={c.id}
         label={c.label}
+        icon={SCALE_ICON[c.scale]}
         scale={{ steps }}
         value={nameOf(currentVar)}
         defaultValue={nameOf(defaultVar)}
@@ -188,13 +222,19 @@ export function Panel({
   const renderColour = () => {
     if (!tokenMode) {
       return (
-        <div className="grid gap-gap-4">
-          <p className="type-body-small text-static-text-subtle">
-            Colours come from shared tokens, so changing one changes every component that uses it.
-          </p>
-          <Button size="small" variant="secondary" appearance="border" onClick={() => onEditModeChange("token")}>
-            Edit colours as tokens
-          </Button>
+        <div className="grid gap-gap-2">
+          <div className="flex items-center justify-between gap-gap-5">
+            <span className="flex items-center gap-gap-4 pl-gap-2 type-label-small text-static-text-strong">
+              <span aria-hidden className="flex text-static-text-subtle [&_svg]:size-size-9">
+                <Palette />
+              </span>
+              Fill, border, text
+            </span>
+            <Button size="xsmall" variant="secondary" appearance="border" onClick={() => onEditModeChange("token")}>
+              Edit as tokens
+            </Button>
+          </div>
+          <p className="pl-gap-2 type-caption-small text-static-text-subtle">Shared tokens: a change reaches every component that uses them.</p>
         </div>
       );
     }
@@ -226,7 +266,7 @@ export function Panel({
           onChange={setColorState}
           options={(["default", "hover", "pressed", "disabled"] as const).map((s) => ({ value: s, label: cap(s) }))}
         />
-        {roles.length === 0 && <p className="type-body-small text-static-text-subtle">No colour tokens for this state.</p>}
+        {roles.length === 0 && <p className="pl-gap-2 type-caption-medium text-static-text-subtle">No colour tokens for this state.</p>}
         {roles.map((r) => {
           const token = index.tokens[r.cssVar];
           const defaultVar = token?.modes[colourMode]?.ref;
@@ -262,48 +302,74 @@ export function Panel({
   };
 
   return (
-    <PanelCard aria-label={`${meta.name} controls`} className="w-full shrink-0 lg:max-h-full lg:w-96 lg:self-start lg:overflow-y-auto">
-      {/* Header: part picker, like CJ's "Thumb ⌄" */}
-      <div className="flex items-center justify-between gap-gap-5 px-gap-7 pt-gap-7">
-        <label htmlFor={partId} className="sr-only">
-          Part to edit
-        </label>
-        <Select id={partId} size="small" appearance="ghost" value={part} onValueChange={onPartChange} className="type-label-strong-small" wrapperClassName="min-w-0 flex-1">
-          <SelectItem value="all">{meta.name} · all parts</SelectItem>
-          {meta.parts.map((p) => (
-            <SelectItem key={p.id} value={p.id}>
-              {p.label}
-            </SelectItem>
-          ))}
-        </Select>
+    <PanelCard aria-label={`${meta.name} controls`} className="w-full shrink-0 lg:max-h-full lg:w-80 lg:self-start lg:overflow-y-auto">
+      {/* Header: just the part picker, like CJ's "Thumb ⌄"; details and versions behind two small buttons. */}
+      <div className="-mx-gap-2 -mt-gap-2 grid gap-gap-4">
+        <div className="flex items-center gap-gap-2">
+          <label htmlFor={partId} className="sr-only">
+            Part to edit
+          </label>
+          <Select
+            id={partId}
+            size="small"
+            appearance="ghost"
+            value={part}
+            onValueChange={onPartChange}
+            className="type-label-strong-medium"
+            wrapperClassName="mr-auto w-auto min-w-0"
+          >
+            <SelectItem value="all">{meta.name}</SelectItem>
+            {meta.parts.map((p) => (
+              <SelectItem key={p.id} value={p.id}>
+                {p.label}
+              </SelectItem>
+            ))}
+          </Select>
+          <Tooltip content={current ? current.description : meta.description} description={current?.file ?? meta.file} size="small">
+            <IconButton size="small" aria-label={`About ${current?.label ?? meta.name}`} icon={<Info />} />
+          </Tooltip>
+          <Tooltip content="Versions" size="small">
+            <IconButton
+              size="small"
+              aria-label="Versions"
+              aria-expanded={showVersions}
+              aria-controls={versionsId}
+              icon={<Bookmark />}
+              className={showVersions ? "bg-static-fill-alpha-base" : undefined}
+              onClick={() => setShowVersions((v) => !v)}
+            />
+          </Tooltip>
+        </div>
+        {/* Stays mounted while hidden, so the selected version survives closing it. */}
+        <div id={versionsId} hidden={!showVersions} className="px-gap-2">
+          {versions}
+        </div>
       </div>
-      <p className="px-gap-9 pb-gap-7 pt-gap-2 type-caption-medium text-static-text-subtle">
-        {current ? current.description : meta.description}
-        <span className="mt-gap-2 block truncate font-mono type-caption-small" title={current?.file ?? meta.file}>
-          {current?.file ?? meta.file}
-        </span>
-      </p>
 
-      {versions}
-
-      <div className="grid gap-gap-5 border-t border-static-stroke-subtle px-gap-9 py-gap-7">
+      <div className="grid gap-gap-4">
         <Segmented
           label="Edit"
+          icon={<Layers />}
           value={editMode}
           onChange={onEditModeChange}
           options={[
-            { value: "component", label: `${meta.name} only` },
+            { value: "component", label: "Component" },
             { value: "token", label: "Tokens" },
           ]}
         />
+        {!tokenMode && meta.file.includes("/_shared/") && (
+          <p className="pl-gap-2 type-caption-small text-static-text-subtle">
+            Sizes live in <span className="font-mono">{meta.file.split("/").pop()}</span>, shared with other components.
+          </p>
+        )}
         {tokenMode && (
-          <p className="type-caption-medium text-static-text-subtle">
-            Changes the shared token, so every component that uses it changes. Colours edit the {colourMode} theme (switch it on the
-            canvas); sizes edit Desktop.
+          <p className="pl-gap-2 type-caption-small text-static-text-subtle">
+            Edits shared tokens: every component using them changes. Colours edit {colourMode}; sizes edit Desktop.
           </p>
         )}
         <Segmented
           label="Size"
+          icon={<Ruler />}
           value={size}
           onChange={onSizeChange}
           options={meta.sizes.map((s) => ({ value: s, label: SIZE_LABEL[s] ?? s, title: SIZE_NAME[s] ?? s }))}
@@ -311,7 +377,7 @@ export function Panel({
       </div>
 
       {tokenMode && !index && (
-        <div className="border-t border-static-stroke-subtle p-gap-9">
+        <div>
           {indexError ? (
             <Alert
               status="error"
@@ -335,7 +401,7 @@ export function Panel({
           ))}
           {showColour && <Folder title="Colour">{renderColour()}</Folder>}
           {folders.length === 0 && !showColour && current && (
-            <p className="border-t border-static-stroke-subtle px-gap-9 py-gap-7 type-body-small text-static-text-subtle">
+            <p className="pl-gap-2 type-caption-medium text-static-text-subtle">
               {current.label} has no controls of its own; it takes its size and colours from the Container. Pick Container
               or the whole {meta.name} to edit them.
             </p>
@@ -343,24 +409,24 @@ export function Panel({
         </>
       )}
 
-      {/* Save bar */}
-      <div className="grid gap-gap-4 border-t border-static-stroke-subtle p-gap-7">
-        <div className="flex items-center gap-gap-3">
+      {/* Save bar, like CJ's: reset, then one wide Save with the change count. */}
+      <div className="grid gap-gap-4">
+        <div className="flex items-center gap-gap-2">
           <Tooltip content="Reset all changes" size="small">
             <IconButton size="medium" aria-label="Reset all changes" icon={<RotateCcw />} onClick={onResetAll} disabled={changes === 0} />
           </Tooltip>
           <Tooltip content={copied ? "Copied" : "Copy the changes"} size="small">
             <IconButton size="medium" aria-label="Copy the changes" icon={copied ? <Check /> : <Copy />} onClick={copy} disabled={changes === 0} />
           </Tooltip>
-          <Button className="flex-1" disabled={changes === 0} onClick={onSave} aria-describedby="wb-save-note" suffixIcon={<CountBadge count={changes} />}>
+          <Button className="ml-gap-3 flex-1" disabled={changes === 0} onClick={onSave} aria-describedby="wb-save-note" suffixIcon={<CountBadge count={changes} />}>
             Save
           </Button>
         </div>
-        <p id="wb-save-note" className="type-caption-small text-static-text-subtle">
+        <p id="wb-save-note" className="sr-only">
           You review a diff before anything is written to your local files.
         </p>
         {unsyncedCount > 0 && (
-          <Button size="small" variant="secondary" appearance="border" className="justify-self-start" prefixIcon={<CloudUpload />} onClick={onOpenFigmaSync}>
+          <Button size="small" variant="secondary" appearance="ghost" className="justify-self-center" prefixIcon={<CloudUpload />} onClick={onOpenFigmaSync}>
             {unsyncedCount} token {unsyncedCount === 1 ? "change" : "changes"} not in Figma
           </Button>
         )}

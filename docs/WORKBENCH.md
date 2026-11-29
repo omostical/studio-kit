@@ -12,7 +12,7 @@ CJ's screenshot and this repo.
 | Question | Decision |
 |---|---|
 | Theme | White (light) by default, like CJ's. A theme switch changes the whole workbench to dark; the canvas has its own light/dark switch for previewing components. |
-| Panel look | CJ's: white card, part picker at top, grouped sections, primary-blue slider fills and toggles, reset + **Save (n)** at the bottom. From DialKit only the compact pill rows and click-to-type numbers. Styled with Studio Kit tokens. |
+| Panel look | CJ's: compact white card (20rem), the part picker as the only header ("Button ⌄", with an info tooltip and a Versions toggle), quiet grey section labels with no dividers, rows of icon + label + control, reset + **Save (n)** at the bottom. From DialKit: thick pill sliders (primary fill with the handle inside it) and the value in a chip you click to type into (a number or a step name; it snaps to the nearest token step, Esc cancels, an invalid value is explained under the row). Styled with Studio Kit tokens. Restyled after step 7, when a side-by-side check showed the first build had drifted from CJ's look. |
 | Canvas | Two views: **Preview** (variant × appearance × size × state matrix) and **Breakdown** (part tree, CJ's signature). |
 | Component edits | Snap to the token scale. Saving swaps a token class in the component's `cva` strings (e.g. `rounded-control-lg` → `rounded-control-xl`). No raw px, so `lint:tokens` keeps passing. |
 | Token edits | **Write to `tokens/figma/*.tokens.json`, run `tokens:build`, and flag the change as not yet in Figma.** |

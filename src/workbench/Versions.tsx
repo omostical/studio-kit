@@ -88,7 +88,7 @@ export function Versions({
   const remove = () => run(() => call(`${url}?name=${encodeURIComponent(selected)}`, { method: "DELETE" }), () => setSelected(""));
 
   return (
-    <div className="grid gap-gap-4 border-t border-static-stroke-subtle px-gap-9 py-gap-7">
+    <div className="grid gap-gap-4">
       <div className="flex items-center gap-gap-3">
         <label htmlFor={selectId} className="w-14 shrink-0 type-label-small text-static-text-base">
           Version
@@ -102,7 +102,7 @@ export function Versions({
               setSelected(e.target.value);
               if (v) onLoad(v);
             }}
-            className="h-forms-small w-full cursor-pointer appearance-none truncate rounded-control-md bg-static-fill-alpha-subtle pl-gap-5 pr-gap-12 type-label-small text-static-text-strong outline-none focus-visible:shadow-focus-base"
+            className="h-forms-xsmall w-full cursor-pointer appearance-none truncate rounded-control-md bg-static-fill-alpha-subtle pl-gap-5 pr-gap-12 type-label-small text-static-text-strong outline-none focus-visible:shadow-focus-base"
           >
             <option value="">{versions.length ? "Working copy" : "No saved versions"}</option>
             {versions.map((v) => (
