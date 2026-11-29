@@ -6,6 +6,7 @@ import { ToastProvider, useToast } from "@/components/Toast";
 import { Canvas } from "./Canvas";
 import { Panel, type ColorTarget, type EditMode } from "./Panel";
 import { editable } from "./registry";
+import { FigmaSyncModal } from "./FigmaSyncModal";
 import { ReviewModal } from "./ReviewModal";
 import { Versions } from "./Versions";
 import { stepClass } from "./scales";
@@ -47,6 +48,7 @@ export function Workbench() {
 
 function WorkbenchInner() {
   const toast = useToast();
+  const [figmaSyncOpen, setFigmaSyncOpen] = React.useState(false);
   const [componentId, setComponentId] = React.useState(editable[0].id);
   const meta = editable.find((m) => m.id === componentId) ?? editable[0];
 
@@ -205,6 +207,10 @@ function WorkbenchInner() {
         copyText={copyTextFor(meta, values, tokenEdits, index)}
         onSave={openReview}
         unsyncedCount={index?.unsynced.length ?? 0}
+        onOpenFigmaSync={() => {
+          reloadIndex(); // a push from Claude Code may have changed it since the page loaded
+          setFigmaSyncOpen(true);
+        }}
         versions={
           <Versions
             componentId={meta.id}
@@ -254,6 +260,15 @@ function WorkbenchInner() {
         error={review.error}
         saving={review.saving}
         onConfirm={confirmSave}
+      />
+      <FigmaSyncModal
+        open={figmaSyncOpen}
+        onOpenChange={setFigmaSyncOpen}
+        index={index}
+        onDiscarded={(message) => {
+          reloadIndex();
+          toast.show({ status: "positive", title: "Discarded the token changes", description: message });
+        }}
       />
     </div>
   );

@@ -13,7 +13,7 @@ Figma variables ──(1) export──▶ tokens/figma/*.tokens.json ──(2) n
 
 0. **Check for workbench edits first.** `npm run tokens:unsynced`. The workbench (`/workbench`) can save token
    edits straight into `tokens/figma/`, and the export below replaces those files. If it lists changes, push them
-   to Figma (or discard them) before exporting.
+   to Figma with `/figma-push` in Claude Code (or `npm run tokens:discard`) before exporting.
 1. **Export.** In a Claude Code session with the Figma Console MCP connected to StudioKIT 2.0, ask:
    > Export the StudioKIT 2.0 variables with figma_export_tokens: format dtcg, dialect legacy, sizeUnit px,
    > splitByCollection and splitByMode, strategy replace, outputPath `<repo>/tokens/figma/`.

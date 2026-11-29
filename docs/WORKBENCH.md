@@ -4,7 +4,7 @@ A local `/workbench` route where you open a coded component, tune it with visual
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–7 built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton and Input editable). Next: Tabs (needs a refactor, below), then Phase 2: Figma. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–7 and Phase 2 built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton and Input editable). Next: Tabs (needs a refactor, below). Phase 2 was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -80,7 +80,18 @@ CJ's screenshot and this repo.
    **Tabs is not editable yet:** its sizes are inline ternaries rather than a `cva` size map, and it has no
    sliding indicator, so CJ-style "Thumb" motion controls would first need Tabs refactored to a size map and an
    animated indicator added. That is a component change of its own.
-8. **Phase 2:** push unsynced tokens to Figma Variables via the Figma Console MCP.
+8. **Phase 2: push to Figma.** The panel's "N token changes not in Figma" button opens a dialog listing each
+   change (token, mode, Figma's value → the value here, with px or a swatch). The browser can't reach the Figma
+   Console MCP (and the Variables REST API needs an Enterprise plan), so the push runs from Claude Code:
+   **`/figma-push`** (`.claude/skills/figma-push`), which the dialog copies. Under it, `scripts/tokens-figma.mjs`:
+   - `npm run -s tokens:push` prints plugin code for `figma_execute`. It finds each variable by the exported
+     `variableId`, the mode by name, and sets the value (an alias to the primitive's `variableId`, or the literal).
+     It only writes when Figma still has the last-exported value; otherwise the row comes back `conflict`, so a
+     designer's change in Figma is never overwritten.
+   - `npm run -s tokens:mark-synced -- <result.json>` records what Figma accepted (`lastSyncedValue` in every mode
+     file of the collection), so the count goes to zero without a re-export.
+   - `npm run tokens:discard` (also the dialog's **Discard changes**, via `POST /workbench/api/unsynced`) puts the
+     tokens back to Figma's values and rebuilds.
 
 ## Done when
 

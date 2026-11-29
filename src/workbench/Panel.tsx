@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy, RotateCcw } from "lucide-react";
+import { Check, CloudUpload, Copy, RotateCcw } from "lucide-react";
 import { Alert } from "@/components/Alert";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
@@ -64,6 +64,7 @@ export function Panel({
   copyText,
   onSave,
   unsyncedCount,
+  onOpenFigmaSync,
   versions,
 }: {
   meta: ComponentMeta;
@@ -93,6 +94,8 @@ export function Panel({
   onSave: () => void;
   /** Token changes in tokens/figma that Figma doesn't have yet. */
   unsyncedCount: number;
+  /** Opens the "not in Figma" dialog. */
+  onOpenFigmaSync: () => void;
   /** The version picker, rendered under the header. */
   versions?: React.ReactNode;
 }) {
@@ -357,13 +360,9 @@ export function Panel({
           You review a diff before anything is written to your local files.
         </p>
         {unsyncedCount > 0 && (
-          <Tooltip content="npm run tokens:unsynced lists them. Push them to Figma before the next export." size="small">
-            <span tabIndex={0} className="justify-self-start rounded-control-md outline-none focus-visible:shadow-focus-base">
-              <Badge status="notice" size="small">
-                {unsyncedCount} token {unsyncedCount === 1 ? "change" : "changes"} not in Figma
-              </Badge>
-            </span>
-          </Tooltip>
+          <Button size="small" variant="secondary" appearance="border" className="justify-self-start" prefixIcon={<CloudUpload />} onClick={onOpenFigmaSync}>
+            {unsyncedCount} token {unsyncedCount === 1 ? "change" : "changes"} not in Figma
+          </Button>
         )}
       </div>
     </PanelCard>

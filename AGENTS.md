@@ -98,6 +98,8 @@ Full list: the `/tokens` page or `src/tokens/generated.ts`.
 
 - **Prototype a screen:** `/prototype "<screen>"` (`.claude/skills/prototype`) → `src/app/prototypes/<slug>/page.tsx`.
 - **New client / rebrand:** `/new-client <name>` (`.claude/skills/new-client`).
+- **Push workbench token edits to Figma:** `/figma-push` (`.claude/skills/figma-push`); `npm run tokens:unsynced`
+  lists them.
 - **Change a component:** keep the Figma property names, update its story and `docs/figma-descriptions/*.md`
   if behaviour changes, and run the checks above.
 
