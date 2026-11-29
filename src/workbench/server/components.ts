@@ -12,6 +12,7 @@ export const componentSources: Record<string, { file: string; variable: string }
   iconbutton: { file: "src/components/IconButton/IconButton.tsx", variable: "iconButtonVariants" },
   // Input's size map is the shared field box, so it also sizes Select.
   input: { file: "src/components/_shared/field.tsx", variable: "fieldBoxVariants" },
+  tabs: { file: "src/components/Tabs/Tabs.tsx", variable: "tabsTriggerVariants" },
 };
 
 export interface SizeLiteral {

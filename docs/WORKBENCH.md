@@ -4,7 +4,7 @@ A local `/workbench` route where you open a coded component, tune it with visual
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–7 and Phase 2 built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton and Input editable). Next: Tabs (needs a refactor, below). Phase 2 was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–7 and Phase 2 built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton, Input and Tabs editable). Next: motion tokens for the Tabs indicator (below). Phase 2 was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -77,9 +77,18 @@ CJ's screenshot and this repo.
    on the canvas, delete. Loading a version never writes code; Save does. IconButton and Input are editable too
    (`IconButton.meta.tsx`, `Input.meta.tsx` plus a line in `server/components.ts`). Input's size map is the shared
    field box in `_shared/field.tsx`, so its size edits also change Select; the panel says so.
-   **Tabs is not editable yet:** its sizes are inline ternaries rather than a `cva` size map, and it has no
-   sliding indicator, so CJ-style "Thumb" motion controls would first need Tabs refactored to a size map and an
-   animated indicator added. That is a component change of its own.
+   **Tabs** is editable too (`Tabs.meta.tsx`). Its size map is `tabsTriggerVariants` in `Tabs.tsx`. Regular and
+   Pill tabs have different heights at the same size, so the size map scopes each height to its variant
+   (`data-[variant=regular]:h-size-18 data-[variant=pill]:h-size-15`), with a scale for each
+   (`regularTabHeight`, `pillTabHeight`); the save route allows `=` for those classes. Controls: tab height, pill
+   height, icon gap, text style. Parts: List (Radix), Trigger (Radix), Indicator (the selected underline or fill,
+   which slides between tabs in 200 ms and doesn't animate with reduced motion).
+   **Not editable yet: the indicator's motion** (CJ's "Thumb" stretch and motion controls). The kit has no motion
+   tokens (duration, easing; the "Motion" foundation in the sidebar is still "Soon"), and every control here snaps
+   to a token scale, so a motion control would mean hard-coded `duration-*` / `ease-*` values. It needs Motion
+   tokens in Figma first (e.g. `Motion/Duration/fast|base|slow`, `Motion/Easing/standard`), then a `motionDuration`
+   scale, and a second place the workbench can save to, since the indicator's classes aren't in the size map.
+   Also not here yet: gap between tabs, pill padding and the divider, which TabsList sets per variant, not per size.
 8. **Phase 2: push to Figma.** The panel's "N token changes not in Figma" button opens a dialog listing each
    change (token, mode, Figma's value → the value here, with px or a swatch). The browser can't reach the Figma
    Console MCP (and the Variables REST API needs an Enterprise plan), so the push runs from Claude Code:

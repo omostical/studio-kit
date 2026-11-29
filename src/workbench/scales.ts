@@ -22,7 +22,16 @@ export interface Scale {
   steps: ScaleStep[];
 }
 
-export type ScaleId = "formsHeight" | "formsSize" | "paddingX" | "gap" | "controlRadius" | "iconSize" | "textStyle";
+export type ScaleId =
+  | "formsHeight"
+  | "formsSize"
+  | "paddingX"
+  | "gap"
+  | "controlRadius"
+  | "iconSize"
+  | "textStyle"
+  | "regularTabHeight"
+  | "pillTabHeight";
 
 export const scales: Record<ScaleId, Scale> = {
   formsHeight: {
@@ -105,6 +114,35 @@ export const scales: Record<ScaleId, Scale> = {
       { name: "11", cssVar: "--size-11", className: "[&_svg]:size-size-11" },
       { name: "12", cssVar: "--size-12", className: "[&_svg]:size-size-12" },
       { name: "13", cssVar: "--size-13", className: "[&_svg]:size-size-13" },
+    ],
+  },
+  // Tabs: Regular and Pill tabs have different heights at the same size, so each height is scoped to its variant.
+  regularTabHeight: {
+    id: "regularTabHeight",
+    figma: "Size",
+    steps: [
+      { name: "12", cssVar: "--size-12", className: "data-[variant=regular]:h-size-12" },
+      { name: "13", cssVar: "--size-13", className: "data-[variant=regular]:h-size-13" },
+      { name: "14", cssVar: "--size-14", className: "data-[variant=regular]:h-size-14" },
+      { name: "15", cssVar: "--size-15", className: "data-[variant=regular]:h-size-15" },
+      { name: "16", cssVar: "--size-16", className: "data-[variant=regular]:h-size-16" },
+      { name: "17", cssVar: "--size-17", className: "data-[variant=regular]:h-size-17" },
+      { name: "18", cssVar: "--size-18", className: "data-[variant=regular]:h-size-18" },
+      { name: "19", cssVar: "--size-19", className: "data-[variant=regular]:h-size-19" },
+    ],
+  },
+  pillTabHeight: {
+    id: "pillTabHeight",
+    figma: "Size",
+    steps: [
+      { name: "12", cssVar: "--size-12", className: "data-[variant=pill]:h-size-12" },
+      { name: "13", cssVar: "--size-13", className: "data-[variant=pill]:h-size-13" },
+      { name: "14", cssVar: "--size-14", className: "data-[variant=pill]:h-size-14" },
+      { name: "15", cssVar: "--size-15", className: "data-[variant=pill]:h-size-15" },
+      { name: "16", cssVar: "--size-16", className: "data-[variant=pill]:h-size-16" },
+      { name: "17", cssVar: "--size-17", className: "data-[variant=pill]:h-size-17" },
+      { name: "18", cssVar: "--size-18", className: "data-[variant=pill]:h-size-18" },
+      { name: "19", cssVar: "--size-19", className: "data-[variant=pill]:h-size-19" },
     ],
   },
   textStyle: {

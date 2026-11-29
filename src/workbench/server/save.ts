@@ -51,8 +51,8 @@ const MODE_FILES: Record<string, string> = {
   Mobile: "tokens/figma/wds-measurements.mobile.tokens.json",
 };
 
-/** Only characters a Tailwind token class list needs. */
-const SAFE_CLASSES = /^[a-z0-9\-:[\]&_ ]+$/;
+/** Only characters a Tailwind token class list needs (`=` for attribute variants such as `data-[variant=pill]:`). */
+const SAFE_CLASSES = /^[a-z0-9\-:[\]&_= ]+$/;
 
 /** Line diff with 2 lines of context. Edits here replace values in place, so line counts usually match. */
 export function diffLines(before: string, after: string, context = 2): DiffLine[] {
