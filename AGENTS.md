@@ -1,8 +1,16 @@
 # Studio Kit — instructions for AI agents
 
 Studio Kit is a design system: **Figma "StudioKIT 2.0" → design tokens → React components → prototypes.**
-Build UI only from the components in `src/components` and the tokens in `src/styles/generated`. This file is
-everything you need; you shouldn't have to read the component source to use them.
+Build UI only from the components in `src/components` and the tokens in `src/styles/generated`. This file routes
+you to everything else; you shouldn't have to read the component source to use them.
+
+## Read before you start
+
+| You are… | Read |
+|---|---|
+| Writing any UI code | `DESIGN.md` — every token with its light/dark value and when to use it |
+| Building a screen in `src/app/prototypes/` | `.agents/rules/screens.md` — page shell, headings, modals, tables at 375px |
+| Changing `src/components/` or `docs/figma-descriptions/` | `.agents/rules/components.md` — structure, Figma prop names, intent words, catalog status |
 
 ## Rules (must)
 
@@ -10,97 +18,151 @@ everything you need; you shouldn't have to read the component source to use them
    input, badge, tag, card, tabs, modal, tooltip, toast or table — the component already handles states, focus
    and accessibility.
 2. **Use tokens for every visual value.** Colours, spacing, radius, type and shadows come from the token classes
-   below. No hex codes, no `rgb()`, no Tailwind palette classes (`bg-blue-500`, `text-gray-700`), no arbitrary
-   values for things a token covers. `npm run lint:tokens` fails on raw colours **and** on token classes that
-   don't exist — run it.
-3. **Never edit generated files**: `tokens/figma/*`, `src/styles/generated/*`, `src/tokens/generated.ts`.
-   Design changes happen in Figma, then `npm run tokens:build` (see `tokens/README.md`).
+   in `DESIGN.md`. No hex codes, no `rgb()`, no Tailwind palette classes (`bg-blue-500`, `text-gray-700`), no
+   arbitrary values for things a token covers. `npm run lint:tokens` fails on raw colours, on token classes that
+   don't exist, and (in `src/app/prototypes` and `src/components`) on arbitrary values — run it. A value with no
+   token stays only with `token-lint-ignore: <why no token fits>` on its line or the line above.
+3. **Never edit generated files**: `tokens/figma/*`, `src/styles/generated/*`, `src/tokens/generated.ts`,
+   `DESIGN.md`, and the generated `docs/figma-descriptions/*.md` and `index.json`. Design changes happen in Figma,
+   then `npm run tokens:build` (see `tokens/README.md`); usage text lives in `tokens/usage.json`, then
+   `npm run design:build`; descriptions come from `docs/figma-descriptions/components.json`, then
+   `npm run descriptions:build`. In Claude Code, `.claude/hooks/pre-tool-use.sh` refuses edits to these files.
 4. **Props mirror Figma.** Figma "Variant" → `variant`, "Style" → `appearance`, "Size" → `size` with values
    `xsmall | small | medium | large`. Use those words when talking to designers.
 5. **Accessibility is part of done:** every field has a `label`; icon-only buttons have `aria-label` (and usually
-   a `Tooltip`); errors say how to fix the problem; one Primary button per section; status is never shown by
-   colour alone; headings are in order.
-6. **Before you finish:** `npx tsc --noEmit && npx eslint src && npm run lint:tokens && npm run build`, then look at
-   the result in the browser in light **and** dark (`data-theme="dark"` on a parent) and at 375px wide.
+   a `Tooltip`); every error message names the action that fixes it ("Enter the 16-digit number on the front of
+   the card."), never only "Invalid" or "Error"; one Primary button per section; status is never shown by colour
+   alone; headings go h1 → h2 → h3 without skips.
+6. **Before you finish:** `npm run tokens:check && npm run design:check && npm run descriptions:check &&
+   npm run lint:tokens && npx eslint src --max-warnings=0 && npx tsc --noEmit && npm run build` (what CI runs; `main` only merges green
+   pull requests), then look at the result in the browser in light **and** dark (`data-theme="dark"` on a parent)
+   and at 375px wide.
 
 ## Where to look up a component
 
-- **Storybook MCP** (best): with `npm run storybook` running, the `storybook` MCP server (`.mcp.json`,
-  `http://localhost:6006/mcp`) gives `docs-list` (all components), `docs-show` (props, types, defaults, JSDoc,
-  examples) and `stories-preview`. Prefer it over reading source.
+- **Catalog status:** `docs/figma-descriptions/index.json` lists every StudioKIT 2.0 component with its `status`:
+  `stable` (in code, the default answer), `beta` (in code, API may still change: stick to the documented props),
+  `planned` (Figma description only — **there is no code component**; don't import it, and don't build a lookalike
+  of it unnoticed). Each `docs/figma-descriptions/<component>.md` starts with the same status line.
+- **Storybook MCP** (best for props): the `storybook` MCP server (`.mcp.json`, `http://localhost:6006/mcp`) gives
+  `docs-list` (all components), `docs-show` (props, types, defaults, JSDoc, examples) and `stories-preview`.
+  Prefer it over reading source. It only answers while Storybook runs: if `node_modules` is missing run `npm ci`,
+  then start `npm run storybook` in the background and wait for port 6006; the MCP reconnects on the next call.
+  If it still won't connect, use the table below plus the JSDoc in `src/components/<Name>/<Name>.tsx`.
 - **Usage guidance** (when to use what, a11y): `docs/figma-descriptions/<component>.md` — the same text designers
   see in Figma.
 - **Live examples:** `src/components/<Name>/<Name>.stories.tsx`, and the docs site `/components`.
 
 ## Components
 
+Status: `beta` = Avatar, DropdownMenu, Modal, Tooltip, Tabs, Toast, Table, RadioButton, RadioGroup, TextArea, CheckboxGroup, SegmentedControl, Slider, Search, Divider, ProgressBar, Thumbnail, LinkButton, Chip, AvatarGroup, SplitButton, Breadcrumbs, Pagination, ProgressStepper, Accordion, SidePanel, Popup, StatusModal, SystemAlert, Notifications; every other component in this table is `stable`.
+
 | Component | Use it for | Key props |
 |---|---|---|
 | `Button` | Actions | `variant` primary·secondary·danger·success·inverse · `appearance` filled·border·ghost · `size` · `prefixIcon` `suffixIcon` `loading` `asChild` |
 | `IconButton` | Compact well-known actions (close, edit, more) | same as Button + `icon`, required `aria-label`; defaults secondary + ghost |
-| `Input` | Single-line text field | `label` `helperText` `error` `optional` `prefix` `suffix` · `size` small·medium·large · `appearance` border·ghost |
+| `DropdownMenu` + `DropdownMenuTrigger/Content/Item/CheckboxItem/RadioGroup/RadioItem/Label/Separator/Sub*` | Several actions behind one button (row "More", user menu) | `DropdownMenuTrigger asChild` around an `IconButton`/`Button` · `DropdownMenuItem icon description shortcut variant` default·danger (danger last) · radio/checkbox items for options |
+| `Input` | Single-line text field | `label` `helperText` `error` `optional` `prefix` `suffix` (icons or text) · `size` small·medium·large · `appearance` border·ghost · `wrapperClassName` (sizes the whole field; `className` styles the input) |
+| `Search` | Search or filter field (with search icon and clear button) | Input props + `label` (hidden by default) `hideLabel` `onClear` `shortcut` · `size` · `appearance` border·ghost |
+| `TextArea` | Multi-line text field (message, note, description) | same field props as Input · `rows` (default 3) `resizable` · `size` small·medium·large |
 | `Select` + `SelectItem` | Pick one value in a form | same field props as Input; `value`/`onValueChange` |
 | `Checkbox` | On/off option, multi-select, row selection | `checked` (true·false·"indeterminate") `label` `description` · `size` small·large |
+| `CheckboxGroup` + `Checkbox` | A labelled list of options where any number can be picked | `label` `helperText` `error` `optional` `disabled` · `orientation` vertical·horizontal |
+| `RadioButton` | One option of a pick-one set (always inside `RadioGroup`) | `value` `label` `description` · `size` small·large · `variant` primary·danger · `disabled` |
+| `RadioGroup` + `RadioButton` | Pick exactly one of 2–5 visible options in a form | `label` `helperText` `error` `optional` · `value`/`onValueChange` · `orientation` vertical·horizontal · `size` |
 | `Switch` | Setting that applies immediately | `label` `description` `labelPosition` · `size` small·large |
-| `Alert` | In-page message about nearby content | `status` error·warning·success·info · `title` `description` `actionLabel` `dismissible` |
+| `Slider` | Pick a value or range by dragging (volume, price range) | `label` `value`/`defaultValue` (number[]; two = range) `min` `max` `step` · `labelPosition` side·bottom·inputs · `minLabel` `maxLabel` `showLabels` |
+| `Alert` | In-page message about nearby content | `status` error·warning·success·info · `title` `description` `actionLabel` `onAction` `dismissible` · `position` horizontal·vertical (use vertical for page-wide alerts with an action, or the text squeezes at 375px) · `titleAs` (heading level, default h3) |
+| `SystemAlert` | Full-width banner about the whole app or account (maintenance, billing, outage) | `status` danger·warning·success·info·neutral · `emphasis` high·low · `message` `actionLabel` `onAction` `dismissible` · `role="status"` by default, `"alert"` only if urgent |
 | `Toast` via `ToastProvider` + `useToast().show()` | Short confirmation after an action | `status` neutral·info·positive·error · `emphasis` high·low · `title` `actionLabel` |
+| `Avatar` | A person (rounded) or organisation (square) | `name` `src` `alt` (`""` next to a visible name) · `type` rounded·square · `size` xsmall…xxlarge · `status` `statusLabel` `selected`; leave `variant` unset (photo → initials → icon) |
 | `Badge` | Status of an item (Active, Pending, Failed) | `status` negative·notice·positive·info·neutral · `emphasis` low·high · `size` |
 | `Tag` | Category / metadata label (not status) | `color` (13 categories) · `emphasis` filled·border · `size` · `rounded` |
-| `Card` + `CardHeader/Title/Description/Content/Footer` | Group content and its actions | `container` (false = no box, for grey backgrounds) |
+| `Card` + `CardHeader/Title/Description/Content/Footer` | Group content and its actions | `container` (false = no box, for grey backgrounds) · `CardTitle as` (h2 by default; h3 inside a titled section) |
 | `Tabs` + `TabsList/Trigger/Content` | Switch sections on one page | `variant` regular·pill · `size` small·large · `fullWidth` |
-| `Modal` + `ModalTrigger/Content/Header/Body/Footer/Close` | Focused task that blocks the page | `ModalContent size` small·medium·large · `ModalHeader title description` |
+| `SegmentedControl` + `SegmentedControlItem` | Switch the view or mode of the same content right away (List / Grid, Day / Week) | `aria-label` `value`/`onValueChange` · `variant` regular·full-width · `size` small·medium·large · item `icon` (icon-only items need `aria-label`) |
+| `Modal` + `ModalTrigger/Content/Header/Body/Footer/Close` | Focused task that blocks the page | `Modal open onOpenChange` · `ModalContent size` small·medium·large · `ModalHeader title description` · see `.agents/rules/screens.md` |
+| `SidePanel` + `SidePanelTrigger/Content/Header/Body/Footer/Close` | Details, filters or secondary editing in a drawer on the right | `SidePanelContent size` small·medium·large · `SidePanelHeader title description avatar actions tabs` · `SidePanelBody type` details·form·task · same focus rules as Modal |
+| `Popup` + `PopupTrigger/Content/Header/Body/Footer/Close` | Small non-modal panel anchored to a trigger: a quick form or extra details | `PopupContent type` action·information · `PopupHeader title closeButton` · `PopupFooter start` (Switch or link) + actions · Escape / click outside closes |
+| `StatusModal` + `StatusModalTrigger/Content/Close` | One result or confirmation with a status icon (delete?, payment received) | `StatusModalContent type` danger·success·info·warning·neutral · `orientation` vertical·horizontal · `title description actions footerStart` · danger defaults to `role="alertdialog"` |
+| `Notifications` + `NotificationsTrigger/Content/Header/Toolbar/Footer`, `NotificationList/Item/GroupLabel` | Activity panel opened from a bell button, read and unread | `NotificationItem avatar title time unread href content actions` · TabsList in `NotificationsToolbar` · bell `aria-label` includes the unread count |
 | `Tooltip` | Hint for icon buttons / truncated text | `content` `description` `variant` default·inverse `side` |
 | `Table` + `TableHeader/Body/Row/Head/Cell` | Structured data | `Table size` · `TableRow selected` · `TableHead sort onSort numeric` · `TableCell numeric description` |
-| `Typography` | Text in a Figma text style | `variant` e.g. title-small·subtitle-small·label-strong-small·body-medium·caption-medium · `tone` strong·base·subtle |
+| `Typography` | Text in a Figma text style | `variant` e.g. title-small·subtitle-small·label-strong-small·body-medium·caption-medium · `tone` strong·base·subtle · `as` — the tag follows the variant (title → h1/h2, subtitle → h3/h4, body → p, rest → span), so set `as="p"` when a title/subtitle style isn't a heading |
+| `SplitButton` | A main action plus a short menu of related alternatives ("Save" + "Save as draft") | Button props for the main part (`variant` `size` `prefixIcon` `loading` `onClick`) · `appearance` filled·border · `menu` (DropdownMenuItems) · required `menuLabel` for the arrow |
+| `AvatarGroup` | A set of people (members, assignees) with a "+N" counter | `Avatar` children · required `aria-label` ("12 members") · `layout` row·grid · `size` xsmall·small·medium·large · `max` `total` · `onMoreClick` `moreLabel` |
+| `Chip` | Filter toggles and removable entered values (not read-only labels: Tag) | `pressed` + `onPressedChange` (toggle, aria-pressed) · `onRemove` `removeLabel` (removable) · `variant` secondary·primary · `appearance` filled·border · `size` small·medium·large · `prefix` |
+| `LinkButton` | Text-only link or low-emphasis action ("View all", "Forgot your password?") | `variant` primary·secondary·danger·success·inverse · `size` small·large · `prefixIcon` `suffixIcon` · `asChild` around `next/link` / `<a>` for navigation |
+| `Thumbnail` | Small preview of a file or image (order lines, attachments) | `type` image·pdf·spreadsheet·document·video·picture·icon·logo·text · `size` xsmall 16…xlarge 40 · `src` `icon` `text` · `alt` (leave out next to a visible file name) |
+| `ProgressBar` | How far a measurable task has got (upload, setup, quota) | `label` (required) `value` 0–100 `valueText` `description` · `status` success·danger · `type` line·circle · `hideLabel` |
+| `Divider` | A line between groups when spacing isn't enough | `appearance` solid·dashed · `weight` thin·default·bold · `emphasis` base·strong·subtle · `label` `labelPosition` center·left · `semantic` (role=separator) |
 
-Choosing: action → Button; navigation link → `Button asChild` around `next/link` with `appearance="ghost"`, or a
-plain link; status → Badge; category → Tag; message in page → Alert; message after an action → Toast;
-blocking task → Modal; settings toggle → Switch; form choice → Checkbox / Select.
+Choosing (nothing fits? see "When the answer doesn't exist" below): action → Button; one main action plus related
+alternatives → SplitButton; three or more actions on one
+row or object → DropdownMenu behind a "More" IconButton; navigation link → `LinkButton asChild` around `next/link`
+(a link that must look like a button → `Button asChild`); status → Badge; category → Tag; filter toggle or removable value → Chip; message in page → Alert; message after an
+| `Breadcrumbs` + `BreadcrumbItem` | Where a page sits in the site hierarchy (pages two or more levels deep) | `separator` arrow·slash · `maxItems` (collapses the middle into …) · `BreadcrumbItem href icon currentPage asChild` (last item is the current page) |
+| `Pagination` | Pages of a long list or table | `type` less-numbers·more-numbers·overflow · `page` `pageCount` `onPageChange` · `rowsPerPage` `rowsPerPageOptions` `onRowsPerPageChange` (shows the page-size Select) |
+| `ProgressStepper` + `ProgressStep` | Steps of a multi-step flow (checkout, onboarding) and where people are | `position` horizontal·vertical · `ProgressStep type` completed·active·incomplete·danger · `label` `description` `disabled` · `onClick`/`href` to go back to a step |
+| `Accordion` + `AccordionGroup` | Sections people expand when they need them (FAQs, settings groups, filters) | `AccordionGroup contained type` (multiple by default) · `Accordion title icon value disabled headingLevel` · standalone `contained defaultExpanded` |
 
-## Tokens (Tailwind classes)
+Choosing (nothing fits? see "When the answer doesn't exist" below): action → Button; three or more actions on one
+row or object → DropdownMenu behind a "More" IconButton; site hierarchy → Breadcrumbs; pages of a list → Pagination; steps of a flow → ProgressStepper; collapsible sections → Accordion (Tabs when sections are peers); navigation link → `Button asChild` around `next/link` with
+`appearance="ghost"`, or a plain link; status → Badge; category → Tag; message in page → Alert; message after an
+action → Toast; blocking task → Modal; settings toggle → Switch; form choice → Checkbox / Select.
+row or object → DropdownMenu behind a "More" IconButton; navigation link → `Button asChild` around `next/link` with
+`appearance="ghost"`, or a plain link; status → Badge; category → Tag; message in page → Alert; message about the whole app or account → SystemAlert; message after an
+action → Toast; blocking task → Modal; single result or confirmation → StatusModal; item details or side editing → SidePanel; quick form or details anchored to a button → Popup; activity feed behind a bell → Notifications; settings toggle → Switch; form choice → Checkbox / Select.
 
-Names are the Figma variable path in kebab case: `Dynamic/Fill/Primary/Default` → `bg-dynamic-fill-primary-default`.
+**Intent words.** The team's canonical words are `danger` (failure, destructive) and `success`. Three components
+still use older values until they are renamed in Figma: `Alert` `status="error"`, `Toast` `status="error"` /
+`"positive"`, `Badge` `status="negative"` / `"positive"`. Use those values on those three components today; never
+introduce `error`, `negative` or `positive` as a new prop value.
 
-- **Surfaces:** `bg-static-fill-background` (page canvas, grey) · `bg-static-fill-foreground` (white sections) ·
-  `bg-static-fill-container` (cards) · `bg-static-fill-overlay` (menus, dialogs) · `bg-static-fill-alpha-subtle` (quiet fill)
-- **Text:** `text-static-text-strong` (headings, values) · `text-static-text-base` (body) · `text-static-text-subtle`
-  (secondary, hints) · status: `text-semantic-text-{positive|negative|notice|info}`
-- **Borders / dividers:** `border-static-stroke-base` (default) · `-subtle` · `-strong`
-- **Brand / status fills:** `bg-dynamic-fill-primary-default` · `bg-semantic-fill-{positive|negative|notice|info}` (tints)
-- **Spacing** (Gap scale, px): `gap-3`=4 `gap-5`=8 `gap-7`=12 `gap-9`=16 `gap-11`=20 `gap-12`=24 `gap-14`=32
-  `gap-16`=40 `gap-18`=48 `gap-20`=64 → use as `p-gap-9`, `gap-gap-5`, `mt-gap-12`, `px-gap-11` …
-- **Radius:** `rounded-control-{sm|md|lg|xl|full}` (controls) · `rounded-container-{sm|md|lg|xl}` (cards, dialogs)
-- **Type:** `type-title-{large|medium|small}` · `type-subtitle-{large|medium|small|xsmall}` · `type-label-{…}` ·
-  `type-label-strong-{…}` · `type-body-{large|medium|small}` · `type-body-strong-{…}` · `type-caption-{…}` ·
-  `type-number-{…}` (prefer the `Typography` component)
-- **Shadows:** `shadow-default` (cards) · `shadow-elevation-{low|medium|high}` (floating) · `shadow-focus-base` (focus ring)
-- **Heights:** `h-forms-{xsmall|small|medium|large}` = 24/32/40/48 (match controls)
+## When the answer doesn't exist
 
-Full list: the `/tokens` page or `src/tokens/generated.ts`.
+The kit doesn't cover everything. When you need a component, prop value or token it doesn't have, flag it:
+never invent it, and never build a lookalike of a component that exists.
 
-## Composing screens
+1. **Check it really is missing.** Search `docs/figma-descriptions/index.json` (a `planned` entry has no code) and
+   `GAPS.md`, and the "Choosing" line above. If a `stable` or `beta` component does the job, use it.
+2. **Log it.** Add one line to `GAPS.md`, under Components or Tokens:
+   `- <Name>: <what it must do> — needed by <file>`. `<Name>` is the component's `name` in `index.json` when it is
+   `planned` there (e.g. `Dropdown Menu`), otherwise a short noun. If the line exists, add your file to it.
+3. **Then either leave it out, or build a minimal stand-in.** A stand-in is composed only of Studio Kit
+   components and token classes, and sits right under a `// stand-in: <Name>` comment (`{/* stand-in: <Name> */}`
+   in JSX) that names its `GAPS.md` line. `npm run lint:tokens` fails on a stand-in without that line.
+   - A missing **token** has no stand-in: keep the literal with `token-lint-ignore: <why no token fits>` on its
+     line or the line above (never the nearest token's value), and log the token in `GAPS.md`.
+4. **Report it.** Your final message lists every gap you logged and every stand-in you built.
 
-- **Page shell:** `<main className="min-h-screen bg-static-fill-background">` with content in
-  `mx-auto max-w-5xl px-gap-12 py-gap-16`; page title `Typography variant="title-small"`; description
-  `body-large` + `tone="subtle"`; space sections with `gap-gap-14`.
-- **Forms:** a `Card` (or `container={false}` on a white page) with fields stacked `grid gap-gap-11`; actions in
-  `CardFooter` (secondary-border Cancel, then Primary). Two-column fields: `grid gap-gap-11 sm:grid-cols-2`.
-- **Settings:** sections as Cards with a `CardHeader` title/description; rows `flex items-start justify-between
-  gap-gap-9` with a `Switch` or control on the right; separate rows with `border-b border-static-stroke-base`.
-- **Lists / data:** toolbar row (`Input` with search prefix + filter/primary Buttons, `gap-gap-5`) above a `Table`
-  in a Card; statuses as `Badge`; row actions as `IconButton` + `Tooltip`; numbers `numeric`.
-- **Dashboards:** responsive grid `grid gap-gap-12 sm:grid-cols-2 lg:grid-cols-4` of Cards; key number
-  `Typography variant="title-small"`, label `caption-medium tone="subtle"`.
-- **Empty / loading / error states:** always design them — empty: short sentence + one Primary action;
-  error: `Alert status="error"` with a retry; loading: `Button loading` or skeleton blocks in `bg-static-fill-alpha-subtle`.
+
+`DESIGN.md` is the reference: every colour, spacing, size, radius, shadow and type token, its value in Light and
+Dark, and its usage. Token names are the Figma variable path in kebab case (`Dynamic/Fill/Primary/Default` →
+`dynamic-fill-primary-default`), used with a class prefix (`bg-`, `text-`, `border-`, `p-`, `gap-`, `rounded-`,
+`shadow-`, `h-`). Pick a token by its usage, never by the nearest value. Interactive browser view: the `/tokens`
+page.
 
 ## Workflows
 
-- **Prototype a screen:** `/prototype "<screen>"` (`.claude/skills/prototype`) → `src/app/prototypes/<slug>/page.tsx`.
-- **New client / rebrand:** `/new-client <name>` (`.claude/skills/new-client`).
-- **Push workbench token edits to Figma:** `/figma-push` (`.claude/skills/figma-push`); `npm run tokens:unsynced`
-  lists them.
-- **Change a component:** keep the Figma property names, update its story and `docs/figma-descriptions/*.md`
-  if behaviour changes, and run the checks above.
+- **Prototype a screen:** `/prototype "<screen>"` → `src/app/prototypes/<slug>/page.tsx`.
+- **New client / rebrand:** `/new-client <name>`.
+- **Push workbench token edits to Figma:** `/figma-push`; `npm run tokens:unsynced` lists them.
+- **Change a component:** `.agents/rules/components.md`.
+- **Change token usage text:** edit `tokens/usage.json`, then `npm run design:build`.
+- **Missing component or token:** a line in `GAPS.md` (see "When the answer doesn't exist").
+- **Open a pull request:** `main` only takes pull requests with the `tokens` check green. Fill in the template's
+  change type; component and token changes add a line to `CHANGELOG.md`.
+
+## Agent files
+
+One source for every tool. Real files live in `.agents/`; tool folders hold relative symlinks to them. Create new
+rules and skills under `.agents/`, then link them.
+
+| Tool | Reads | Checked |
+|---|---|---|
+| Claude Code | `CLAUDE.md` (imports this file), `.claude/rules/*.md` (`paths` frontmatter), `.claude/skills/*` | code.claude.com/docs, 2026-11-23 |
+| Cursor | `AGENTS.md`, `.cursor/rules/*.mdc` (`globs` frontmatter) | cursor.com/docs/context/rules, 2026-11-23; symlinked rules not confirmed by the docs |
+| Codex | `AGENTS.md`, skills in `.agents/skills/` | Codex AGENTS.md and skills docs, 2026-11-23; no path-scoped rules, so the table at the top of this file routes it |
 
 Project context: `docs/PLAN.md` (roadmap) and `docs/HANDOFF.md` (current state).

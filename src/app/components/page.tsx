@@ -3,12 +3,24 @@
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";
+import { Avatar } from "@/components/Avatar";
 import { Badge, type BadgeStatus } from "@/components/Badge";
 import { Input } from "@/components/Input";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/Card";
 import { Typography, type TypographyVariant } from "@/components/Typography";
 import { Switch } from "@/components/Switch";
 import { Checkbox } from "@/components/Checkbox";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from "@/components/DropdownMenu";
 import { Alert } from "@/components/Alert";
 import { Select, SelectItem } from "@/components/Select";
 import { Tag, tagColors } from "@/components/Tag";
@@ -17,9 +29,31 @@ import { Tooltip } from "@/components/Tooltip";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs";
 import { Toast, ToastProvider, useToast } from "@/components/Toast";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/Table";
-import { Search, Mail, ArrowRight, Plus, Eye, Pencil, X } from "lucide-react";
+import { Search, ArrowRight, BarChart3, Bell, Copy, Download, Eye, Folder, Home, LayoutGrid, List, Mail, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Trash2, X } from "lucide-react";
 import { PreviewFrame } from "@/site/PreviewFrame";
-import { W } from "@/site/wideset";
+import { Search as SearchField } from "@/components/Search";
+import { Slider } from "@/components/Slider";
+import { SegmentedControl, SegmentedControlItem } from "@/components/SegmentedControl";
+import { CheckboxGroup } from "@/components/CheckboxGroup";
+import { TextArea } from "@/components/TextArea";
+import { RadioButton } from "@/components/RadioButton";
+import { RadioGroup } from "@/components/RadioGroup";
+import { Divider } from "@/components/Divider";
+import { ProgressBar } from "@/components/ProgressBar";
+import { Thumbnail } from "@/components/Thumbnail";
+import { LinkButton } from "@/components/LinkButton";
+import { Chip } from "@/components/Chip";
+import { AvatarGroup } from "@/components/AvatarGroup";
+import { SplitButton } from "@/components/SplitButton";
+import { Breadcrumbs, BreadcrumbItem } from "@/components/Breadcrumbs";
+import { Pagination, type PaginationType } from "@/components/Pagination";
+import { ProgressStepper, ProgressStep } from "@/components/ProgressStepper";
+import { Accordion, AccordionGroup } from "@/components/Accordion";
+import { SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelFooter } from "@/components/SidePanel";
+import { Popup, PopupTrigger, PopupClose, PopupContent, PopupHeader, PopupBody, PopupFooter } from "@/components/Popup";
+import { StatusModal, StatusModalTrigger, StatusModalClose, StatusModalContent } from "@/components/StatusModal";
+import { SystemAlert, type SystemAlertStatus } from "@/components/SystemAlert";
+import { Notifications, NotificationsTrigger, NotificationsContent, NotificationsHeader, NotificationsToolbar, NotificationList, NotificationItem, NotificationGroupLabel, NotificationsFooter } from "@/components/Notifications";
 
 const controlVariants = ["primary", "secondary", "danger", "success", "inverse"] as const;
 const appearances = ["filled", "border", "ghost"] as const;
@@ -32,6 +66,30 @@ const typeSamples: TypographyVariant[] = [
 ];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
+function MenuOptionsDemo() {
+  const [sort, setSort] = useState("newest");
+  const [showPaid, setShowPaid] = useState(true);
+  const [showFailed, setShowFailed] = useState(false);
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="secondary" appearance="border">View options</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
+          <DropdownMenuRadioItem value="newest">Newest first</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="oldest">Oldest first</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>Show</DropdownMenuLabel>
+        <DropdownMenuCheckboxItem checked={showPaid} onCheckedChange={(v) => setShowPaid(v === true)} onSelect={(e) => e.preventDefault()}>Paid</DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem checked={showFailed} onCheckedChange={(v) => setShowFailed(v === true)} onSelect={(e) => e.preventDefault()}>Failed</DropdownMenuCheckboxItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function ToastDemo() {
   const { show } = useToast();
   return (
@@ -39,6 +97,44 @@ function ToastDemo() {
   );
 }
 
+
+function ChipDemo() {
+  const [filters, setFilters] = useState<Record<string, boolean>>({ Paid: true, Pending: false, Failed: false });
+  const [tags, setTags] = useState(["Design", "Research", "Billing"]);
+  return (
+    <div className="grid gap-gap-9">
+      <div className="flex flex-wrap gap-gap-5" role="group" aria-label="Filter by status">
+        {Object.keys(filters).map((k) => (
+          <Chip key={k} pressed={filters[k]} onPressedChange={(p) => setFilters({ ...filters, [k]: p })}>{k}</Chip>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-gap-5">
+        {tags.map((t) => (
+          <Chip key={t} appearance="border" onRemove={() => setTags(tags.filter((x) => x !== t))}>{t}</Chip>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PaginationDemo({ type, pageCount }: { type: PaginationType; pageCount: number }) {
+  const [page, setPage] = useState(1);
+  const [rows, setRows] = useState(10);
+  return (
+    <Pagination
+      className="w-full"
+      type={type}
+      page={page}
+      pageCount={pageCount}
+      onPageChange={setPage}
+      rowsPerPage={rows}
+      onRowsPerPageChange={(n) => {
+        setRows(n);
+        setPage(1);
+      }}
+    />
+  );
+}
 
 // ─── Reusable doc section header ──────────────────────────────────────────────
 function ComponentSection({
@@ -61,7 +157,7 @@ function ComponentSection({
         style={{
           fontFamily: "var(--font-plex-mono), monospace",
           fontSize: "11px",
-          color: W.gray500,
+          color: "var(--static-text-subtle)",
           letterSpacing: "0.05em",
         }}
       >
@@ -74,7 +170,7 @@ function ComponentSection({
           fontSize: "32px",
           letterSpacing: "-0.03em",
           lineHeight: 1.1,
-          color: W.black,
+          color: "var(--static-text-strong)",
           fontFamily: "var(--font-inter), system-ui, sans-serif",
         }}
       >
@@ -85,7 +181,7 @@ function ComponentSection({
         style={{
           fontSize: "15px",
           lineHeight: 1.55,
-          color: W.gray600,
+          color: "var(--static-text-base)",
         }}
       >
         {description}
@@ -112,7 +208,7 @@ function SubBlock({
         style={{
           fontSize: "16px",
           letterSpacing: "-0.01em",
-          color: W.black,
+          color: "var(--static-text-strong)",
           fontFamily: "var(--font-inter), system-ui, sans-serif",
         }}
       >
@@ -137,7 +233,7 @@ export default function ComponentsPage() {
           style={{
             fontFamily: "var(--font-plex-mono), monospace",
             fontSize: "11px",
-            color: W.gray500,
+            color: "var(--static-text-subtle)",
             letterSpacing: "0.05em",
           }}
         >
@@ -149,7 +245,7 @@ export default function ComponentsPage() {
             fontSize: "clamp(40px, 5vw, 56px)",
             letterSpacing: "-0.04em",
             lineHeight: 0.96,
-            color: W.black,
+            color: "var(--static-text-strong)",
             fontFamily: "var(--font-inter), system-ui, sans-serif",
           }}
         >
@@ -160,7 +256,7 @@ export default function ComponentsPage() {
           style={{
             fontSize: "16px",
             lineHeight: 1.55,
-            color: W.gray600,
+            color: "var(--static-text-base)",
           }}
         >
           Accessible React components built on Radix UI and Tailwind, with
@@ -264,6 +360,41 @@ export default function ComponentsPage() {
         </SubBlock>
       </ComponentSection>
 
+      {/* ─── Link Button ─────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="link-button"
+        eyebrow="Actions / 03"
+        title="Link Button"
+        description="Figma Link Button: Variant × Size (small · large). Its own component, not a Button style. Navigation renders a link with asChild; in-page actions render a button."
+      >
+        <SubBlock id="link-button-variants" title="Variants and sizes">
+          <PreviewFrame>
+            <LinkButton asChild suffixIcon={<ArrowRight />}><a href="#link-button">View all</a></LinkButton>
+            <LinkButton variant="secondary">Forgot your password?</LinkButton>
+            <LinkButton variant="danger">Remove card</LinkButton>
+            <LinkButton variant="success" prefixIcon={<Plus />}>Add address</LinkButton>
+            <LinkButton size="large">View invoice</LinkButton>
+            <LinkButton disabled>Resend code</LinkButton>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Split Button ────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="split-button"
+        eyebrow="Actions / 04"
+        title="Split Button"
+        description="Figma Split Button: Variant × Style (filled · border) × Size. The main part runs the common action; the arrow opens a menu of related alternatives."
+      >
+        <SubBlock id="split-button-variants" title="Styles and sizes">
+          <PreviewFrame>
+            <SplitButton menuLabel="More save options" menu={<><DropdownMenuItem>Save as draft</DropdownMenuItem><DropdownMenuItem>Save and duplicate</DropdownMenuItem></>}>Save</SplitButton>
+            <SplitButton variant="secondary" appearance="border" size="small" prefixIcon={<Download />} menuLabel="More export options" menu={<><DropdownMenuItem>Export as PDF</DropdownMenuItem><DropdownMenuItem>Export as CSV</DropdownMenuItem></>}>Export</SplitButton>
+            <SplitButton variant="secondary" size="large" menuLabel="More send options" menu={<DropdownMenuItem>Schedule send</DropdownMenuItem>}>Send</SplitButton>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
       {/* ─── Input ──────────────────────────────────────────────────────────── */}
       <ComponentSection
         id="input"
@@ -363,6 +494,168 @@ export default function ComponentsPage() {
         </SubBlock>
       </ComponentSection>
 
+      {/* ─── Radio Button ───────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="radio-button"
+        eyebrow="Form / 05"
+        title="Radio Button"
+        description="One option of a set where exactly one can be chosen. Always inside a Radio Group, which holds the value and the label."
+      >
+        <SubBlock id="radio-button-states" title="Types, sizes and states">
+          <PreviewFrame align="start">
+            <RadioGroup aria-label="Radio button states" defaultValue="selected" className="grid grid-cols-1 gap-gap-9 sm:grid-cols-3">
+              <RadioButton value="unselected" label="Unselected" description="Helper description" />
+              <RadioButton value="selected" label="Selected" />
+              <RadioButton value="small" size="small" label="Small" />
+              <RadioButton value="disabled" label="Disabled" disabled />
+              <RadioButton value="danger" variant="danger" label="Danger" />
+            </RadioGroup>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Radio Group ────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="radio-group"
+        eyebrow="Form / 06"
+        title="Radio Group"
+        description="A labelled set of 2–5 options where exactly one can be chosen. Arrow keys move the selection; use Select for longer lists."
+      >
+        <SubBlock id="radio-group-orientation" title="Orientation">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-12 sm:grid-cols-2">
+              <RadioGroup label="Billing period" helperText="You can change this later." defaultValue="monthly">
+                <RadioButton value="monthly" label="Monthly" />
+                <RadioButton value="yearly" label="Yearly" description="Two months free." />
+                <RadioButton value="custom" label="Custom" />
+              </RadioGroup>
+              <RadioGroup label="Team size" orientation="horizontal" error="Choose a team size to continue.">
+                <RadioButton value="1" label="Just me" />
+                <RadioButton value="10" label="2–10" />
+                <RadioButton value="50" label="11–50" />
+              </RadioGroup>
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Text Area ──────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="text-area"
+        eyebrow="Form / 07"
+        title="Text Area"
+        description="Multi-line text with the same label, helper text and error as Input. Size it with rows; people can drag it taller."
+      >
+        <SubBlock id="text-area-states" title="States and sizes">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-9 sm:grid-cols-2">
+              <TextArea label="Message" placeholder="Tell us what happened" helperText="Up to 500 characters." />
+              <TextArea label="Note" optional defaultValue="Delivered to the side door." size="small" />
+              <TextArea label="Description" error="Describe the problem so we can reproduce it." />
+              <TextArea label="Disabled" disabled defaultValue="Read-only note" size="large" />
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Checkbox Group ─────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="checkbox-group"
+        eyebrow="Form / 08"
+        title="Checkbox Group"
+        description="A labelled list of checkboxes where people pick any number. Renders a fieldset with a legend; use Multi Select for long lists."
+      >
+        <SubBlock id="checkbox-group-orientation" title="Orientation">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-12 sm:grid-cols-2">
+              <CheckboxGroup label="Notify me by" helperText="Pick all that apply.">
+                <Checkbox label="Email" defaultChecked />
+                <Checkbox label="SMS" />
+                <Checkbox label="Push notification" />
+              </CheckboxGroup>
+              <CheckboxGroup label="Channels" orientation="horizontal" error="Choose at least one channel.">
+                <Checkbox label="Web" />
+                <Checkbox label="iOS" />
+                <Checkbox label="Android" />
+              </CheckboxGroup>
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Segmented Control ──────────────────────────────────────────────── */}
+      <ComponentSection
+        id="segmented-control"
+        eyebrow="Form / 09"
+        title="Segmented Control"
+        description="2–5 options that switch the view or mode of the same content right away. Use Tabs for sections and Radio Group in forms."
+      >
+        <SubBlock id="segmented-control-sizes" title="Sizes, full width and icons">
+          <PreviewFrame align="start">
+            <div className="flex w-full flex-col items-start gap-gap-9">
+              <SegmentedControl aria-label="Period, small" size="small" defaultValue="week">
+                <SegmentedControlItem value="day">Day</SegmentedControlItem>
+                <SegmentedControlItem value="week">Week</SegmentedControlItem>
+                <SegmentedControlItem value="month">Month</SegmentedControlItem>
+              </SegmentedControl>
+              <SegmentedControl aria-label="Period" defaultValue="week">
+                <SegmentedControlItem value="day">Day</SegmentedControlItem>
+                <SegmentedControlItem value="week">Week</SegmentedControlItem>
+                <SegmentedControlItem value="month">Month</SegmentedControlItem>
+                <SegmentedControlItem value="year" disabled>Year</SegmentedControlItem>
+              </SegmentedControl>
+              <SegmentedControl aria-label="Period, large" size="large" variant="full-width" defaultValue="month">
+                <SegmentedControlItem value="day">Day</SegmentedControlItem>
+                <SegmentedControlItem value="week">Week</SegmentedControlItem>
+                <SegmentedControlItem value="month">Month</SegmentedControlItem>
+              </SegmentedControl>
+              <SegmentedControl aria-label="Layout" defaultValue="list">
+                <SegmentedControlItem value="list" icon={<List />} aria-label="List view" />
+                <SegmentedControlItem value="grid" icon={<LayoutGrid />} aria-label="Grid view" />
+              </SegmentedControl>
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Slider ─────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="slider"
+        eyebrow="Form / 10"
+        title="Slider"
+        description="Picks a value or a range by dragging. Arrow keys step; add inputs when people need an exact value."
+      >
+        <SubBlock id="slider-labels" title="Labels, range and inputs">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-12 sm:grid-cols-2">
+              <Slider label="Volume" defaultValue={[40]} />
+              <Slider label="Price" defaultValue={[20, 80]} minLabel="$0" maxLabel="$100" labelPosition="bottom" />
+              <Slider label="Budget" defaultValue={[25, 75]} labelPosition="inputs" />
+              <Slider label="Disabled" defaultValue={[60]} disabled />
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Search ─────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="search"
+        eyebrow="Form / 11"
+        title="Search"
+        description="Input with a search icon, a clear button and an optional shortcut hint, in a search landmark. Say what's searchable in the label."
+      >
+        <SubBlock id="search-states" title="States and styles">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-9 sm:grid-cols-2">
+              <SearchField label="Search projects" shortcut="⌘K" />
+              <SearchField label="Search members" defaultValue="Ada" />
+              <SearchField label="Filter rows" appearance="ghost" size="small" />
+              <SearchField label="Search invoices" hideLabel={false} size="large" disabled />
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
       {/* ─── Alert ──────────────────────────────────────────────────────────── */}
       <ComponentSection
         id="alert"
@@ -382,92 +675,79 @@ export default function ComponentsPage() {
         </SubBlock>
       </ComponentSection>
 
-      {/* ─── Badge ──────────────────────────────────────────────────────────── */}
+      {/* ─── System Alert ───────────────────────────────────────────────────── */}
       <ComponentSection
-        id="badge"
-        eyebrow="Data display / 01"
-        title="Badge"
-        description="Figma Status Badge: Status × Emphasis (low · high) × Shape × Size. For categories, use Tag."
+        id="system-alert"
+        eyebrow="Feedback / 02"
+        title="System Alert"
+        description="Figma System Alert: a full-width banner about the whole app or account, above the page header. Use Alert for messages about one part of the page."
       >
-        <SubBlock id="badge-variants" title="Status × Emphasis">
-          <PreviewFrame align="start">
-            <div className="grid gap-gap-7">
-              {(["low", "high"] as const).map((emphasis) => (
-                <div key={emphasis} className="flex flex-wrap gap-gap-5">
-                  {badgeStatuses.map((status) => (
-                    <Badge key={status} status={status} emphasis={emphasis}>{cap(status)}</Badge>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </PreviewFrame>
-        </SubBlock>
-        <SubBlock id="badge-sizes" title="Sizes and shape">
-          <PreviewFrame>
-            <Badge size="small" status="info">Small</Badge>
-            <Badge size="medium" status="info">Medium</Badge>
-            <Badge size="large" status="info">Large</Badge>
-            <Badge size="medium" status="info" shape="square">Square</Badge>
-          </PreviewFrame>
+        <SubBlock id="system-alert-statuses" title="Status × Emphasis">
+          <div className="flex flex-col gap-gap-5 overflow-hidden rounded-container-md">
+            {(["high", "low"] as const).flatMap((emphasis) =>
+              (["danger", "warning", "success", "info", "neutral"] as SystemAlertStatus[]).map((status) => (
+                <SystemAlert
+                  key={emphasis + status}
+                  status={status}
+                  emphasis={emphasis}
+                  message={status === "danger" ? "Payment failed. Update your card to keep your projects." : status === "warning" ? "Your trial ends in 3 days." : status === "success" ? "Your workspace is back online." : status === "info" ? "Maintenance on Sunday 02:00–04:00 UTC." : "You're viewing a shared workspace."}
+                  actionLabel={status === "danger" ? "Update card" : "Learn more"}
+                  dismissible={status !== "danger"}
+                />
+              ))
+            )}
+          </div>
         </SubBlock>
       </ComponentSection>
 
-      {/* ─── Tag ────────────────────────────────────────────────────────────── */}
+      {/* ─── Toast ──────────────────────────────────────────────────────────── */}
       <ComponentSection
-        id="tag"
-        eyebrow="Data display / 02"
-        title="Tag"
-        description="Figma Tag: 13 category colours × Emphasis (filled · border) × Size × Rounded. Colours mean categories, never status."
+        id="toast"
+        eyebrow="Feedback / 03"
+        title="Toast"
+        description="Figma Toast: a short message after an action, with one action at most. Wrap the app in ToastProvider and call useToast().show()."
       >
-        <SubBlock id="tag-types" title="Colours">
-          <PreviewFrame align="start">
-            <div className="grid gap-gap-7">
-              {(["filled", "border"] as const).map((emphasis) => (
-                <div key={emphasis} className="flex flex-wrap gap-gap-5">
-                  {tagColors.map((color) => (
-                    <Tag key={color} color={color} emphasis={emphasis}>{cap(color)}</Tag>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </PreviewFrame>
-        </SubBlock>
-        <SubBlock id="tag-sizes" title="Sizes">
-          <PreviewFrame>
-            <Tag size="small">Small</Tag>
-            <Tag size="medium">Medium</Tag>
-            <Tag size="large">Large</Tag>
-            <Tag size="medium" rounded>Rounded</Tag>
-          </PreviewFrame>
-        </SubBlock>
-        <SubBlock id="tag-dark" title="Dark mode">
-          <PreviewFrame dark align="start">
-            <div className="flex flex-wrap gap-gap-5">
-              {tagColors.map((color) => (
-                <Tag key={color} color={color}>{cap(color)}</Tag>
-              ))}
-            </div>
-          </PreviewFrame>
-        </SubBlock>
-      </ComponentSection>
-
-      {/* ─── Typography ─────────────────────────────────────────────────────── */}
-      <ComponentSection
-        id="typography"
-        eyebrow="Data display / 03"
-        title="Typography"
-        description="The Figma text styles, generated from the Typography variables. variant = style name in kebab case."
-      >
-        <SubBlock id="type-scale" title="Text styles">
+        <SubBlock id="toast-variants" title="Emphasis and status">
           <PreviewFrame align="start">
             <div className="grid w-full gap-gap-7">
-              {typeSamples.map((v) => (
-                <div key={v} className="grid grid-cols-[180px_1fr] items-baseline gap-gap-9">
-                  <Typography variant="caption-medium" tone="subtle">{v}</Typography>
-                  <Typography variant={v}>Design systems at scale</Typography>
-                </div>
-              ))}
+              <Toast status="positive" title="Changes saved" actionLabel="Undo" />
+              <Toast status="neutral" title="Message archived" />
+              <Toast status="error" title="Couldn't upload report.pdf" actionLabel="Retry" />
+              <Toast emphasis="low" status="info" title="New version available" description="Reload to get the latest changes." actionLabel="Reload" />
             </div>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="toast-live" title="Live">
+          <PreviewFrame>
+            <ToastProvider>
+              <ToastDemo />
+            </ToastProvider>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Progress Bar ──────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="progress-bar"
+        eyebrow="Feedback / 04"
+        title="Progress Bar"
+        description="Figma Progress Bar: Type (line · circle) × Progress, plus Success and Error end states. The value is always shown as text too."
+      >
+        <SubBlock id="progress-bar-line" title="Line">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-11">
+              <ProgressBar label="Uploading report.pdf" value={60} description="2 of 5 files" />
+              <ProgressBar label="Uploading report.pdf" status="success" description="All 5 files uploaded" />
+              <ProgressBar label="Uploading report.pdf" value={50} status="danger" description="Upload stopped. Check your connection, then try again." />
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="progress-bar-circle" title="Circle">
+          <PreviewFrame>
+            <ProgressBar type="circle" label="Profile setup" value={30} />
+            <ProgressBar type="circle" label="Profile setup" value={80} />
+            <ProgressBar type="circle" label="Profile setup" status="success" />
+            <ProgressBar type="circle" label="Profile setup" status="danger" />
           </PreviewFrame>
         </SubBlock>
       </ComponentSection>
@@ -498,6 +778,115 @@ export default function ComponentsPage() {
             </div>
           </PreviewFrame>
         </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Breadcrumbs ────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="breadcrumbs"
+        eyebrow="Navigation / 02"
+        title="Breadcrumbs"
+        description="Figma Breadcrumbs and Breadcrumb Item: the trail from the top level to the current page. The last item is the current page (not a link); long trails collapse the middle into a … button."
+      >
+        <SubBlock id="breadcrumbs-separators" title="Separator">
+          <PreviewFrame align="start">
+            <div className="grid gap-gap-7">
+              {(["arrow", "slash"] as const).map((separator) => (
+                <Breadcrumbs key={separator} separator={separator}>
+                  <BreadcrumbItem href="#breadcrumbs" icon={<Folder />}>Projects</BreadcrumbItem>
+                  <BreadcrumbItem href="#breadcrumbs">Website redesign</BreadcrumbItem>
+                  <BreadcrumbItem href="#breadcrumbs">Assets</BreadcrumbItem>
+                  <BreadcrumbItem>Logo files</BreadcrumbItem>
+                </Breadcrumbs>
+              ))}
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="breadcrumbs-collapsed" title="Long trail">
+          <PreviewFrame align="start">
+            <Breadcrumbs>
+              {["Workspace", "Projects", "Website redesign", "Assets", "Brand", "Logo files"].map((label, i, all) => (
+                <BreadcrumbItem key={label} href={i < all.length - 1 ? "#breadcrumbs" : undefined} icon={i === 0 ? <Home /> : undefined}>
+                  {label}
+                </BreadcrumbItem>
+              ))}
+            </Breadcrumbs>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Pagination ─────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="pagination"
+        eyebrow="Navigation / 03"
+        title="Pagination"
+        description="Figma Pagination: Less numbers (5 slots), More numbers (9 slots) or Overflow (a page picker), with an optional Rows per page control. Page buttons are named “Page 3”; the current one has aria-current."
+      >
+        <SubBlock id="pagination-types" title="Type">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-9">
+              <PaginationDemo type="less-numbers" pageCount={5} />
+              <PaginationDemo type="more-numbers" pageCount={99} />
+              <PaginationDemo type="overflow" pageCount={45} />
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Progress Stepper ───────────────────────────────────────────────── */}
+      <ComponentSection
+        id="progress-stepper"
+        eyebrow="Navigation / 04"
+        title="Progress Stepper"
+        description="Figma Progress Stepper: the steps of a flow as an ordered list. The current step has aria-current=“step”; each step says its state in text. Completed steps can link back."
+      >
+        <SubBlock id="progress-stepper-horizontal" title="Horizontal">
+          <PreviewFrame align="start">
+            <ProgressStepper className="max-w-full">
+              <ProgressStep type="completed" label="Account" href="#progress-stepper" />
+              <ProgressStep type="active" label="Plan" />
+              <ProgressStep label="Billing" />
+              <ProgressStep label="Team" />
+              <ProgressStep label="Review" />
+            </ProgressStepper>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="progress-stepper-vertical" title="Vertical, with a step to fix">
+          <PreviewFrame align="start">
+            <ProgressStepper position="vertical" className="w-full max-w-sm">
+              <ProgressStep type="completed" label="Account" description="ada@example.com" href="#progress-stepper" />
+              <ProgressStep type="danger" label="Billing" description="Add a payment method to continue" href="#progress-stepper" />
+              <ProgressStep type="active" label="Team" />
+              <ProgressStep label="Review" disabled />
+            </ProgressStepper>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Accordion ──────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="accordion"
+        eyebrow="Navigation / 05"
+        title="Accordion"
+        description="Figma Accordion and Accordion Group: headings that expand a section. Each heading is a button with aria-expanded; Enter and Space toggle, arrow keys move between headings."
+      >
+        {[true, false].map((contained) => (
+          <SubBlock key={String(contained)} id={contained ? "accordion-contained" : "accordion-dividers"} title={contained ? "Contained" : "Dividers"}>
+            <PreviewFrame align="start">
+              <AccordionGroup contained={contained} className="w-full max-w-md" defaultValue={contained ? ["breathe"] : []}>
+                <Accordion value="breathe" title="Quick way to de-stress in 2 minutes?" icon={<BarChart3 />}>
+                  Breathe in for 4 seconds, hold for 4, breathe out for 4, hold for 4. Do it 4 times.
+                  <Button variant="secondary" size="small">Start a timer</Button>
+                </Accordion>
+                <Accordion value="plan" title="Can I change my plan later?" icon={<BarChart3 />}>
+                  Yes. Plan changes apply from your next billing date.
+                </Accordion>
+                <Accordion value="advanced" title="Advanced settings" icon={<BarChart3 />} disabled>
+                  Not available on your plan.
+                </Accordion>
+              </AccordionGroup>
+            </PreviewFrame>
+          </SubBlock>
+        ))}
       </ComponentSection>
 
       {/* ─── Modal ──────────────────────────────────────────────────────────── */}
@@ -553,28 +942,330 @@ export default function ComponentsPage() {
         </SubBlock>
       </ComponentSection>
 
-      {/* ─── Toast ──────────────────────────────────────────────────────────── */}
+      {/* ─── Dropdown Menu ──────────────────────────────────────────────────── */}
       <ComponentSection
-        id="toast"
-        eyebrow="Feedback / 02"
-        title="Toast"
-        description="Figma Toast: a short message after an action, with one action at most. Wrap the app in ToastProvider and call useToast().show()."
+        id="dropdown-menu"
+        eyebrow="Overlays / 03"
+        title="Dropdown Menu"
+        description="Figma Dropdown Menu and Menu Item: actions (destructive last) or options behind a button. Arrow keys move, Enter activates, Escape closes and returns focus to the trigger."
       >
-        <SubBlock id="toast-variants" title="Emphasis and status">
+        <SubBlock id="dropdown-menu-actions" title="Row actions">
+          <PreviewFrame>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <IconButton appearance="border" icon={<MoreHorizontal />} aria-label="More actions for order 1042" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem icon={<RotateCcw />}>Reorder</DropdownMenuItem>
+                <DropdownMenuItem icon={<Download />} shortcut="⌘D">Download invoice</DropdownMenuItem>
+                <DropdownMenuItem icon={<Copy />} description="Copies the order number">Copy order ID</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="danger" icon={<Trash2 />}>Cancel order</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="dropdown-menu-options" title="Options">
+          <PreviewFrame>
+            <MenuOptionsDemo />
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Side Panel ─────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="side-panel"
+        eyebrow="Overlays / 04"
+        title="Side Panel"
+        description="Figma Side Panel, on Radix Dialog: a drawer on the right for details or side editing. Focus is trapped inside, Escape closes, focus returns to the trigger."
+      >
+        <SubBlock id="side-panel-types" title="Details and Form types">
+          <PreviewFrame>
+            <SidePanel>
+              <SidePanelTrigger asChild><Button variant="secondary" appearance="border">View member</Button></SidePanelTrigger>
+              <SidePanelContent>
+                <SidePanelHeader
+                  title="Adam Smith"
+                  description="adam.smith@example.com"
+                  avatar={<Avatar name="Adam Smith" size="xlarge" alt="" />}
+                >
+                  <div className="flex flex-wrap gap-gap-5">
+                    <Button size="small" variant="secondary" appearance="border">Message</Button>
+                    <Button size="small" variant="secondary" appearance="border">Email</Button>
+                  </div>
+                </SidePanelHeader>
+                <SidePanelBody type="details">
+                  <Card>
+                    <CardContent className="grid grid-cols-2 gap-gap-9">
+                      {[["First name", "Adam"], ["Last name", "Smith"], ["Job title", "UI Designer"], ["Country", "Poland"]].map(([k, v]) => (
+                        <div key={k} className="flex flex-col gap-gap-3">
+                          <Typography variant="label-small" tone="subtle">{k}</Typography>
+                          <Typography variant="label-strong-small" tone="strong">{v}</Typography>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </SidePanelBody>
+              </SidePanelContent>
+            </SidePanel>
+            <SidePanel>
+              <SidePanelTrigger asChild><Button>Add employee</Button></SidePanelTrigger>
+              <SidePanelContent size="medium">
+                <SidePanelHeader title="Add employee" description="Step 1 of 4" />
+                <SidePanelBody type="form" className="gap-gap-11">
+                  <Input label="First name" />
+                  <Input label="Last name" />
+                  <Input label="Work email" />
+                </SidePanelBody>
+                <SidePanelFooter>
+                  <Button>Save</Button>
+                  <SidePanelClose asChild><Button variant="secondary" appearance="border">Cancel</Button></SidePanelClose>
+                </SidePanelFooter>
+              </SidePanelContent>
+            </SidePanel>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Pop-up ─────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="popup"
+        eyebrow="Overlays / 05"
+        title="Pop-up"
+        description="Figma Pop-up, on Radix Popover: a small non-modal panel anchored to its trigger. Focus moves in on open, Escape or a click outside closes it, focus returns to the trigger."
+      >
+        <SubBlock id="popup-types" title="Action and Information types">
+          <PreviewFrame>
+            <Popup>
+              <PopupTrigger asChild><Button>New shift</Button></PopupTrigger>
+              <PopupContent>
+                <PopupHeader title="New shift" />
+                <PopupBody>
+                  <Input label="Shift name" placeholder="e.g. Afternoon shift" />
+                  <Input label="Date" placeholder="DD/MM/YYYY" />
+                </PopupBody>
+                <PopupFooter start={<Switch label="Repeat weekly" />}>
+                  <PopupClose asChild><Button size="small" variant="secondary" appearance="border">Cancel</Button></PopupClose>
+                  <Button size="small">Create shift</Button>
+                </PopupFooter>
+              </PopupContent>
+            </Popup>
+            <Popup>
+              <PopupTrigger asChild><Button variant="secondary" appearance="border">Cookie settings</Button></PopupTrigger>
+              <PopupContent type="information">
+                <PopupHeader title="Accept cookies" />
+                <PopupBody>We use cookies to remember your settings and to measure how the app is used.</PopupBody>
+                <PopupFooter>
+                  <PopupClose asChild><Button size="small" variant="secondary" appearance="border">Only necessary</Button></PopupClose>
+                  <PopupClose asChild><Button size="small">Accept all</Button></PopupClose>
+                </PopupFooter>
+              </PopupContent>
+            </Popup>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Status Modal ───────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="status-modal"
+        eyebrow="Overlays / 06"
+        title="Status Modal"
+        description="Figma Status Modal, built on Modal: one result or confirmation with a status icon. A danger confirmation is an alertdialog."
+      >
+        <SubBlock id="status-modal-orientation" title="Vertical and horizontal">
+          <PreviewFrame>
+            <StatusModal>
+              <StatusModalTrigger asChild><Button variant="danger" appearance="border">Delete project</Button></StatusModalTrigger>
+              <StatusModalContent
+                type="danger"
+                title="Delete this project?"
+                description="This can't be undone. The project and its 24 files are deleted for everyone."
+                actions={
+                  <>
+                    <StatusModalClose asChild><Button size="small" variant="secondary" appearance="border">Cancel</Button></StatusModalClose>
+                    <Button size="small" variant="danger">Delete project</Button>
+                  </>
+                }
+              />
+            </StatusModal>
+            <StatusModal>
+              <StatusModalTrigger asChild><Button variant="secondary" appearance="border">Finish payment</Button></StatusModalTrigger>
+              <StatusModalContent
+                type="success"
+                orientation="horizontal"
+                title="Payment received"
+                description="We emailed the receipt to the billing contact."
+                footerStart={<Button size="small" variant="secondary" appearance="ghost">Contact support</Button>}
+                actions={<StatusModalClose asChild><Button size="small">Done</Button></StatusModalClose>}
+              />
+            </StatusModal>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Notifications ──────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="notifications"
+        eyebrow="Overlays / 07"
+        title="Notifications"
+        description="Figma Notifications: an activity panel opened from a bell button, composed from Popover, Avatar, Tabs and Button. The bell's name carries the unread count; unread rows say so in text as well as colour."
+      >
+        <SubBlock id="notifications-panel" title="Panel with tabs, groups and unread rows">
+          <PreviewFrame>
+            <Notifications>
+              <NotificationsTrigger asChild>
+                <IconButton appearance="border" icon={<Bell />} aria-label="Notifications, 1 unread" />
+              </NotificationsTrigger>
+              <NotificationsContent>
+                <Tabs size="small" defaultValue="all" className="min-h-0 gap-gap-0">
+                  <NotificationsHeader action={<Button size="small" variant="secondary" appearance="ghost">Mark all as read</Button>} />
+                  <NotificationsToolbar>
+                    <TabsList divider={false}>
+                      <TabsTrigger value="all">All</TabsTrigger>
+                      <TabsTrigger value="unread">Unread</TabsTrigger>
+                    </TabsList>
+                    <IconButton size="small" icon={<Settings />} aria-label="Notification settings" />
+                  </NotificationsToolbar>
+                  <TabsContent value="all" className="min-h-0 overflow-y-auto">
+                    <NotificationList>
+                      <NotificationItem unread href="#notifications" avatar={<Avatar size="small" name="Studio Kit" alt="" />} title={<><strong>Studio Kit</strong> launched a new feature in Projects</>} time="Just now" />
+                      <NotificationItem href="#notifications" avatar={<Avatar size="small" name="Darya Lee" alt="" />} title={<><strong>Darya Lee</strong> sent a message</>} time="13 min ago" content="Hi all, sharing the diagram we talked about yesterday." />
+                      <NotificationGroupLabel>March</NotificationGroupLabel>
+                      <NotificationItem
+                        href="#notifications"
+                        avatar={<Avatar size="small" name="Ralph Ito" alt="" />}
+                        title={<><strong>Ralph Ito</strong> asked to swap the Friday shift</>}
+                        time="Mar 4"
+                        actions={<><Button size="xsmall">Accept</Button><Button size="xsmall" variant="secondary" appearance="border">Decline</Button></>}
+                      />
+                    </NotificationList>
+                  </TabsContent>
+                  <TabsContent value="unread" className="min-h-0 overflow-y-auto">
+                    <NotificationList>
+                      <NotificationItem unread href="#notifications" avatar={<Avatar size="small" name="Studio Kit" alt="" />} title={<><strong>Studio Kit</strong> launched a new feature in Projects</>} time="Just now" />
+                    </NotificationList>
+                  </TabsContent>
+                  <NotificationsFooter><Button size="small" variant="secondary" appearance="ghost">Show more</Button></NotificationsFooter>
+                </Tabs>
+              </NotificationsContent>
+            </Notifications>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Avatar ─────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="avatar"
+        eyebrow="Data display / 01"
+        title="Avatar"
+        description="Figma Avatar: Variant (image · initials · icon) × Type (rounded for people, square for organisations) × Size × Selected × Status. Leave variant unset: photo, then initials, then icon."
+      >
+        <SubBlock id="avatar-variants" title="Variants and type">
+          <PreviewFrame>
+            <Avatar src="/avatars/sample-person.svg" name="Ada Lovelace" />
+            <Avatar name="Ada Lovelace" />
+            <Avatar alt="Unknown member" />
+            <Avatar type="square" src="/avatars/sample-team.svg" name="Northwind" />
+            <Avatar type="square" name="Northwind Traders" />
+            <Avatar type="square" alt="Workspace" />
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="avatar-sizes" title="Sizes, status and selected">
+          <PreviewFrame>
+            {(["xsmall", "small", "medium", "large", "xlarge", "xxlarge"] as const).map((size) => (
+              <Avatar key={size} size={size} name="Grace Hopper" status />
+            ))}
+            <Avatar size="large" src="/avatars/sample-person.svg" name="Ada Lovelace" selected />
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Badge ──────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="badge"
+        eyebrow="Data display / 02"
+        title="Badge"
+        description="Figma Status Badge: Status × Emphasis (low · high) × Shape × Size. For categories, use Tag."
+      >
+        <SubBlock id="badge-variants" title="Status × Emphasis">
           <PreviewFrame align="start">
-            <div className="grid w-full gap-gap-7">
-              <Toast status="positive" title="Changes saved" actionLabel="Undo" />
-              <Toast status="neutral" title="Message archived" />
-              <Toast status="error" title="Couldn't upload report.pdf" actionLabel="Retry" />
-              <Toast emphasis="low" status="info" title="New version available" description="Reload to get the latest changes." actionLabel="Reload" />
+            <div className="grid gap-gap-7">
+              {(["low", "high"] as const).map((emphasis) => (
+                <div key={emphasis} className="flex flex-wrap gap-gap-5">
+                  {badgeStatuses.map((status) => (
+                    <Badge key={status} status={status} emphasis={emphasis}>{cap(status)}</Badge>
+                  ))}
+                </div>
+              ))}
             </div>
           </PreviewFrame>
         </SubBlock>
-        <SubBlock id="toast-live" title="Live">
+        <SubBlock id="badge-sizes" title="Sizes and shape">
           <PreviewFrame>
-            <ToastProvider>
-              <ToastDemo />
-            </ToastProvider>
+            <Badge size="small" status="info">Small</Badge>
+            <Badge size="medium" status="info">Medium</Badge>
+            <Badge size="large" status="info">Large</Badge>
+            <Badge size="medium" status="info" shape="square">Square</Badge>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Tag ────────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="tag"
+        eyebrow="Data display / 03"
+        title="Tag"
+        description="Figma Tag: 13 category colours × Emphasis (filled · border) × Size × Rounded. Colours mean categories, never status."
+      >
+        <SubBlock id="tag-types" title="Colours">
+          <PreviewFrame align="start">
+            <div className="grid gap-gap-7">
+              {(["filled", "border"] as const).map((emphasis) => (
+                <div key={emphasis} className="flex flex-wrap gap-gap-5">
+                  {tagColors.map((color) => (
+                    <Tag key={color} color={color} emphasis={emphasis}>{cap(color)}</Tag>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="tag-sizes" title="Sizes">
+          <PreviewFrame>
+            <Tag size="small">Small</Tag>
+            <Tag size="medium">Medium</Tag>
+            <Tag size="large">Large</Tag>
+            <Tag size="medium" rounded>Rounded</Tag>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="tag-dark" title="Dark mode">
+          <PreviewFrame dark align="start">
+            <div className="flex flex-wrap gap-gap-5">
+              {tagColors.map((color) => (
+                <Tag key={color} color={color}>{cap(color)}</Tag>
+              ))}
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Typography ─────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="typography"
+        eyebrow="Data display / 04"
+        title="Typography"
+        description="The Figma text styles, generated from the Typography variables. variant = style name in kebab case."
+      >
+        <SubBlock id="type-scale" title="Text styles">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-7">
+              {typeSamples.map((v) => (
+                <div key={v} className="grid grid-cols-[180px_1fr] items-baseline gap-gap-9">
+                  <Typography variant="caption-medium" tone="subtle">{v}</Typography>
+                  <Typography variant={v}>Design systems at scale</Typography>
+                </div>
+              ))}
+            </div>
           </PreviewFrame>
         </SubBlock>
       </ComponentSection>
@@ -582,7 +1273,7 @@ export default function ComponentsPage() {
       {/* ─── Table ──────────────────────────────────────────────────────────── */}
       <ComponentSection
         id="table"
-        eyebrow="Data display / 04"
+        eyebrow="Data display / 05"
         title="Table"
         description="Figma Column + Table Cell as real table markup: sortable headers, selectable rows, right-aligned tabular numbers."
       >
@@ -618,6 +1309,84 @@ export default function ComponentsPage() {
         </SubBlock>
       </ComponentSection>
 
+      {/* ─── Thumbnail ───────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="thumbnail"
+        eyebrow="Data display / 06"
+        title="Thumbnail"
+        description="Figma Thumbnail: Type × Size (16 · 20 · 24 · 32 · 40px). Radius follows the size: Control/sm, then md, then lg. Decorative next to a file name."
+      >
+        <SubBlock id="thumbnail-types" title="Types">
+          <PreviewFrame>
+            <Thumbnail src="/avatars/sample-team.svg" alt="Team photo" />
+            <Thumbnail type="pdf" alt="PDF file" />
+            <Thumbnail type="spreadsheet" alt="Spreadsheet" />
+            <Thumbnail type="document" alt="Document" />
+            <Thumbnail type="video" alt="Video" />
+            <Thumbnail type="picture" alt="Picture" />
+            <Thumbnail type="icon" alt="Report" />
+            <Thumbnail type="text" text="W" alt="Word document" />
+            <Thumbnail type="logo" icon={<Mail />} alt="Mail app" />
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="thumbnail-sizes" title="Sizes">
+          <PreviewFrame>
+            {(["xsmall", "small", "medium", "large", "xlarge"] as const).map((size) => (
+              <Thumbnail key={size} size={size} src="/avatars/sample-team.svg" alt={`Team photo, ${size}`} />
+            ))}
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Chip ────────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="chip"
+        eyebrow="Data display / 07"
+        title="Chip"
+        description="Figma Chip: Variant × Style × Size, with a prefix and a remove ×. Filter chips toggle (aria-pressed); input chips have a Remove button. Use Tag for read-only labels."
+      >
+        <SubBlock id="chip-kinds" title="Filter and removable">
+          <PreviewFrame>
+            <ChipDemo />
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="chip-sizes" title="Sizes and styles">
+          <PreviewFrame>
+            <Chip size="small">Small</Chip>
+            <Chip>Medium</Chip>
+            <Chip size="large" prefix={<Search />}>Large</Chip>
+            <Chip variant="primary" appearance="border">Border</Chip>
+            <Chip disabled>Disabled</Chip>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Avatar Group ────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="avatar-group"
+        eyebrow="Data display / 08"
+        title="Avatar Group"
+        description="Figma Avatar Group: Layout (row · grid) × Size, with a +N counter when there are more people. Name the group with its total."
+      >
+        <SubBlock id="avatar-group-row" title="Row and grid">
+          <PreviewFrame>
+            {(["xsmall", "small", "medium", "large"] as const).map((size) => (
+              <AvatarGroup key={size} size={size} aria-label="12 members" total={12}>
+                <Avatar src="/avatars/sample-person.svg" name="Ada Lovelace" />
+                <Avatar name="Grace Hopper" />
+                <Avatar name="Alan Turing" />
+                <Avatar name="Katherine Johnson" />
+              </AvatarGroup>
+            ))}
+            <AvatarGroup layout="grid" aria-label="8 members" total={8} onMoreClick={() => {}} moreLabel="Show all 8 members">
+              <Avatar src="/avatars/sample-person.svg" name="Ada Lovelace" />
+              <Avatar name="Grace Hopper" />
+              <Avatar name="Alan Turing" />
+            </AvatarGroup>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
       {/* ─── Card ───────────────────────────────────────────────────────────── */}
       <ComponentSection
         id="card"
@@ -646,6 +1415,26 @@ export default function ComponentsPage() {
                   </CardFooter>
                 </Card>
               ))}
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Divider ─────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="divider"
+        eyebrow="Layout / 02"
+        title="Divider"
+        description="Figma Divider: Style (solid · dashed) × Weight (thin · default · bold) × Emphasis (base · strong · subtle), with an optional label. Use spacing first."
+      >
+        <SubBlock id="divider-variants" title="Weights, emphasis and labels">
+          <PreviewFrame align="start">
+            <div className="grid w-full gap-gap-9">
+              <Divider />
+              <Divider weight="default" emphasis="strong" />
+              <Divider appearance="dashed" weight="bold" emphasis="subtle" />
+              <Divider label="March" emphasis="subtle" />
+              <Divider label="March" labelPosition="left" />
             </div>
           </PreviewFrame>
         </SubBlock>
