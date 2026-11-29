@@ -147,6 +147,7 @@ page.
 
 - **Prototype a screen:** `/prototype "<screen>"` → `src/app/prototypes/<slug>/page.tsx`.
 - **New client / rebrand:** `/new-client <name>`.
+- **Push workbench token edits to Figma:** `/figma-push`; `npm run tokens:unsynced` lists them.
 - **Change a component:** `.agents/rules/components.md`.
 - **Change token usage text:** edit `tokens/usage.json`, then `npm run design:build`.
 - **Missing component or token:** a line in `GAPS.md` (see "When the answer doesn't exist").

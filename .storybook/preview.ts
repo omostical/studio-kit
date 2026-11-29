@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/nextjs-vite";
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
+import "../src/styles/generated/tokens.css";
 import "../src/app/globals.css";
 
 const preview: Preview = {

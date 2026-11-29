@@ -19,3 +19,4 @@ Switches between related sections of content on the same page. Use **Segmented C
 
 **Accessibility**
 - Follow the ARIA tabs pattern: `role="tablist"`, `tab` and `tabpanel` with `aria-selected`; arrow keys move between tabs.
+- The selected underline (Regular) or fill (Pill) slides to the new tab in 200 ms; with reduced motion turned on it moves without animating.
