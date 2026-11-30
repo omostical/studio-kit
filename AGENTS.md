@@ -96,23 +96,20 @@ Status: `beta` = Avatar, DropdownMenu, Modal, Tooltip, Tabs, Toast, Table, Radio
 | `Thumbnail` | Small preview of a file or image (order lines, attachments) | `type` image·pdf·spreadsheet·document·video·picture·icon·logo·text · `size` xsmall 16…xlarge 40 · `src` `icon` `text` · `alt` (leave out next to a visible file name) |
 | `ProgressBar` | How far a measurable task has got (upload, setup, quota) | `label` (required) `value` 0–100 `valueText` `description` · `status` success·danger · `type` line·circle · `hideLabel` |
 | `Divider` | A line between groups when spacing isn't enough | `appearance` solid·dashed · `weight` thin·default·bold · `emphasis` base·strong·subtle · `label` `labelPosition` center·left · `semantic` (role=separator) |
-
-Choosing (nothing fits? see "When the answer doesn't exist" below): action → Button; one main action plus related
-alternatives → SplitButton; three or more actions on one
-row or object → DropdownMenu behind a "More" IconButton; navigation link → `LinkButton asChild` around `next/link`
-(a link that must look like a button → `Button asChild`); status → Badge; category → Tag; filter toggle or removable value → Chip; message in page → Alert; message after an
 | `Breadcrumbs` + `BreadcrumbItem` | Where a page sits in the site hierarchy (pages two or more levels deep) | `separator` arrow·slash · `maxItems` (collapses the middle into …) · `BreadcrumbItem href icon currentPage asChild` (last item is the current page) |
 | `Pagination` | Pages of a long list or table | `type` less-numbers·more-numbers·overflow · `page` `pageCount` `onPageChange` · `rowsPerPage` `rowsPerPageOptions` `onRowsPerPageChange` (shows the page-size Select) |
 | `ProgressStepper` + `ProgressStep` | Steps of a multi-step flow (checkout, onboarding) and where people are | `position` horizontal·vertical · `ProgressStep type` completed·active·incomplete·danger · `label` `description` `disabled` · `onClick`/`href` to go back to a step |
 | `Accordion` + `AccordionGroup` | Sections people expand when they need them (FAQs, settings groups, filters) | `AccordionGroup contained type` (multiple by default) · `Accordion title icon value disabled headingLevel` · standalone `contained defaultExpanded` |
 
-Choosing (nothing fits? see "When the answer doesn't exist" below): action → Button; three or more actions on one
-row or object → DropdownMenu behind a "More" IconButton; site hierarchy → Breadcrumbs; pages of a list → Pagination; steps of a flow → ProgressStepper; collapsible sections → Accordion (Tabs when sections are peers); navigation link → `Button asChild` around `next/link` with
-`appearance="ghost"`, or a plain link; status → Badge; category → Tag; message in page → Alert; message after an
-action → Toast; blocking task → Modal; settings toggle → Switch; form choice → Checkbox / Select.
-row or object → DropdownMenu behind a "More" IconButton; navigation link → `Button asChild` around `next/link` with
-`appearance="ghost"`, or a plain link; status → Badge; category → Tag; message in page → Alert; message about the whole app or account → SystemAlert; message after an
-action → Toast; blocking task → Modal; single result or confirmation → StatusModal; item details or side editing → SidePanel; quick form or details anchored to a button → Popup; activity feed behind a bell → Notifications; settings toggle → Switch; form choice → Checkbox / Select.
+Choosing (nothing fits? see "When the answer doesn't exist" below): action → Button; one main action plus related
+alternatives → SplitButton; three or more actions on one row or object → DropdownMenu behind a "More" IconButton;
+navigation link → `LinkButton asChild` around `next/link` (a link that must look like a button → `Button asChild`);
+site hierarchy → Breadcrumbs; pages of a list → Pagination; steps of a flow → ProgressStepper; collapsible sections →
+Accordion (Tabs when sections are peers); status → Badge; category → Tag; filter toggle or removable value → Chip;
+message in page → Alert; message about the whole app or account → SystemAlert; message after an action → Toast;
+blocking task → Modal; single result or confirmation → StatusModal; item details or side editing → SidePanel; quick
+form or details anchored to a button → Popup; activity feed behind a bell → Notifications; settings toggle → Switch;
+form choice → Checkbox / Select.
 
 **Intent words.** The team's canonical words are `danger` (failure, destructive) and `success`. Three components
 still use older values until they are renamed in Figma: `Alert` `status="error"`, `Toast` `status="error"` /
