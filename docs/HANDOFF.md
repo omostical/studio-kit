@@ -14,8 +14,8 @@ Context for any session (human or Claude) picking up this project.
 - **Merged pull requests:** #1–#2 setup weeks · #3 docs site on tokens · #4 Avatar · #5 DropdownMenu ·
   #6 25 components · #7 Pagination at 375px · #8 workbench · #10 fresh-agent test screens and kit fixes.
 - **Open:** #9 (six more components editable in the workbench).
-- **Next:** Phase 4, the design playground: prototype index (4a), page templates (4b), `/prototype` from a
-  template (4c), preview deploys (4d, needs Vercel signed in), the done-when test (4e). See [PLAN.md](./PLAN.md).
+- **Next:** Phase 4, the design playground: 4a–4c are done (PR #12); next are the preview login check (4d) and the
+  done-when test with a fresh agent (4e). See [PLAN.md](./PLAN.md).
 - **Not blocking Phase 4:** workbench motion tokens (Figma first), the open decisions in PLAN.md §7, Dark and
   Mobile values (Figma Starter), the 25 `planned` components and the lines in `GAPS.md`.
 
