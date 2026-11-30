@@ -25,12 +25,18 @@ export default meta;
 type Story = StoryObj<typeof SplitButton>;
 
 export const Playground: Story = {};
+/** Variant × Style. Inverse sits on an inverse surface, where it is meant to be used. */
 export const Variants: Story = {
   render: (args) => (
     <div className="grid gap-gap-7">
       {(["filled", "border"] as const).map((a) => (
         <div key={a} className="flex flex-wrap gap-gap-5">
-          {variants.map((v) => <SplitButton key={v} {...args} variant={v} appearance={a} />)}
+          {variants.map((v) => (
+            // Inverse is meant for dark or image backgrounds, as on the Button page.
+            <span key={v} className={v === "inverse" ? "rounded-control-lg bg-static-fill-inverse-background p-gap-3" : ""}>
+              <SplitButton {...args} variant={v} appearance={a} />
+            </span>
+          ))}
         </div>
       ))}
     </div>

@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(SystemAlert): on a coloured high-emphasis banner the action label and close icon take the banner's OnInverse text colour; Figma rebound to match — in dark mode they were near-black on red, green and indigo
 - refine(Avatar, DropdownMenu, Pagination, SidePanel): promoted from beta to stable — their Figma gaps are built (#15) and they pass the stable checklist; props signed off by the team
 - extend(Avatar): `variant="orb"` for an AI assistant: brand blobs turning around a light glow (still under reduced motion), as Figma Variant=Orb — closes the GAPS.md "Avatar Orb" line
 - extend(DropdownMenu): `DropdownMenuSearch` (filter field; typing stays in the field, ↓ moves to the items, Escape clears then closes), `DropdownMenuProgress` (read-only usage line) and an indeterminate Select all on `DropdownMenuCheckboxItem` — Figma Dropdown Menu Type=Selection and Menu Item Type=Progress
