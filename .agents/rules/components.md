@@ -47,7 +47,23 @@ The team chose one word pair for failure and success (`design-system-audit.md`, 
 - Each component's status lives in `docs/figma-descriptions/components.json` (`status`, and `code` for components
   that exist in code). Statuses: `stable` (reviewed, the default answer), `beta` (in code, API may still change),
   `planned` (Figma description only, no code).
-- A new component enters as `beta` with its `code` path. Moving it to `stable` is a team decision.
+- A new component enters as `beta` with its `code` path. It moves to `stable` only when it meets all five points of
+  the stable checklist below, and the team signs off on point 5.
+
+### Stable checklist (team decision, 2026-12-01)
+
+A `beta` component becomes `stable` when:
+
+1. **Matches Figma:** sizes, spacing, colours and states checked against the Figma spec in the browser.
+2. **Light, dark and 375px:** looks right in all three.
+3. **Accessible:** keyboard works, focus is visible, screen-reader names are correct, contrast passes.
+4. **Used for real:** in at least one prototype or template without hitting a gap or needing a workaround.
+5. **Props final:** the team is happy with the prop names, so they won't change.
+
+Points 1–4 can be checked by anyone (or an agent) and are recorded in the pull request that promotes the
+component. Point 5 is the team's call: an agent proposes, a person confirms. Promotion is one pull request per
+batch: set `status` to `stable` in `docs/figma-descriptions/components.json`, run `npm run descriptions:build`,
+update the beta list in `AGENTS.md`, and add a `CHANGELOG.md` line.
 - Descriptions are generated: edit `docs/figma-descriptions/components.json`, then run
   `npm run descriptions:build`. Only `button.md` and `input.md` are hand-written. `npm run descriptions:check` (in
   CI) fails when a generated file differs from its source.
