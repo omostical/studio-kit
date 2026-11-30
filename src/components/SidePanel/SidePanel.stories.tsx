@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Share2 } from "lucide-react";
+import { Share2 } from "@/icons";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
 import { Switch } from "../Switch/Switch";

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeftRight, Info, Layers, MoveVertical, Palette, SquareRoundCorner } from "lucide-react";
+import { ArrowLeftRight, Info, Layers, MoveVertical, Palette, SquareRoundCorner } from "@/icons";
 import { Alert } from "@/components/Alert";
 import { Badge } from "@/components/Badge";
 import { IconButton } from "@/components/IconButton";

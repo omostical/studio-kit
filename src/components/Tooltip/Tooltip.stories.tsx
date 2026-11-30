@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Pencil } from "lucide-react";
+import { Pencil } from "@/icons";
 import { Tooltip } from "./Tooltip";
 import { IconButton } from "../IconButton/IconButton";
 

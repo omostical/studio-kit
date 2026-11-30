@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refactor(icons): every icon now comes from `@/icons`, the team's Nucleo UI outline 18px set (76 icons plus the Nucleo GitHub logo), instead of `lucide-react`, which is removed and blocked by lint; same component APIs, icons look slightly different — the team chose its own licensed icon library
 - refine(RadioButton, RadioGroup, CheckboxGroup, Slider, Divider, Thumbnail, LinkButton, Chip, AvatarGroup, SplitButton, Breadcrumbs, ProgressStepper, Accordion, Popup, StatusModal, Notifications): promoted from beta to stable — they pass the stable checklist; props signed off by the team
 - refine(SystemAlert): on a coloured high-emphasis banner the action label and close icon take the banner's OnInverse text colour; Figma rebound to match — in dark mode they were near-black on red, green and indigo
 - refine(Avatar, DropdownMenu, Pagination, SidePanel): promoted from beta to stable — their Figma gaps are built (#15) and they pass the stable checklist; props signed off by the team

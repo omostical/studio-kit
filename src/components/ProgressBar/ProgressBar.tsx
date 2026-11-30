@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CircleAlert, Check } from "lucide-react";
+import { CircleAlert, Check } from "@/icons";
 import { cn } from "@/lib/utils";
 
 /**

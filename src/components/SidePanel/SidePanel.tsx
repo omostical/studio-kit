@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { ArrowDown, ArrowLeft, ArrowUp, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton/IconButton";
 import { Button } from "../Button/Button";

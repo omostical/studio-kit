@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Grid3x3, Maximize, Minus, Moon, PanelRightClose, PanelRightOpen, Plus, Square, Sun } from "lucide-react";
+import { Grid3x3, Maximize, Minus, Moon, PanelRightClose, PanelRightOpen, Plus, Square, Sun } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "@/components/IconButton";
 import { Tooltip } from "@/components/Tooltip";

@@ -1,4 +1,4 @@
-import { LayoutGrid, List, Rows3 } from "lucide-react";
+import { LayoutGrid, List, Rows3 } from "@/icons";
 import { SegmentedControl, SegmentedControlItem } from "./SegmentedControl";
 import type { ComponentMeta } from "@/workbench/types";
 

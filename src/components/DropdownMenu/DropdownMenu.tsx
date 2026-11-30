@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as MenuPrimitive from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronRight, Minus } from "lucide-react";
+import { Check, ChevronRight, Minus } from "@/icons";
 import { cn } from "@/lib/utils";
 import { checkboxVariants } from "@/components/Checkbox/Checkbox";
 import { Search, type SearchProps } from "@/components/Search/Search";

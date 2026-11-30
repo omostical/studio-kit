@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { AlertTriangle, CheckCircle2, Info, X, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Info, X, XCircle } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton/IconButton";
 import { Modal, ModalTrigger, ModalClose, ModalContent } from "../Modal/Modal";

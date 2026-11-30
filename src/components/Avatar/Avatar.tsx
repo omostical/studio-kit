@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { Building2, User } from "lucide-react";
+import { Building2, User } from "@/icons";
 import { cn } from "@/lib/utils";
 
 /**

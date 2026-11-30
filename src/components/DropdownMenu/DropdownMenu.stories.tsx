@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { BarChart3, ChevronDown, Copy, Download, MoreHorizontal, Pencil, Plus, RotateCcw, Share2, Trash2 } from "lucide-react";
+import { BarChart3, ChevronDown, Copy, Download, MoreHorizontal, Pencil, Plus, RotateCcw, Share2, Trash2 } from "@/icons";
 import { Button } from "../Button";
 import { IconButton } from "../IconButton";
 import {

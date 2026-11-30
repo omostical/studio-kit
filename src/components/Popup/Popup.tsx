@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
-import { X } from "lucide-react";
+import { X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton/IconButton";
 

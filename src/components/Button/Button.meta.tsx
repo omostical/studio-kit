@@ -1,4 +1,4 @@
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, Plus } from "@/icons";
 import { Button, type ButtonAppearance, type ButtonVariant } from "./Button";
 import { controlColors } from "../_shared/controlColors";
 import type { ComponentMeta } from "@/workbench/types";
@@ -55,7 +55,7 @@ export const buttonMeta: ComponentMeta<Size> = {
       parent: "container",
       file: "src/components/Button/Button.tsx",
       source: "custom",
-      description: "Prefix and suffix icons (lucide-react).",
+      description: "Prefix and suffix icons, from @/icons (Nucleo UI).",
       preview: ({ classes }) => (
         <span className={`flex gap-gap-3 text-static-text-strong ${classes.iconSize}`}>
           <Plus aria-hidden />

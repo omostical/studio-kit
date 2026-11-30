@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { Info, CheckCircle2, AlertTriangle, XCircle, X } from "lucide-react";
+import { Info, CheckCircle2, AlertTriangle, XCircle, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";

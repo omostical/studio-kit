@@ -1,4 +1,4 @@
-import { Circle } from "lucide-react";
+import { Circle } from "@/icons";
 import { Badge, badgeVariants, type BadgeStatus } from "./Badge";
 import type { ComponentMeta } from "@/workbench/types";
 

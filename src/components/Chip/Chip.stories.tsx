@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
-import { Globe } from "lucide-react";
+import { Globe } from "@/icons";
 import { Avatar } from "@/components/Avatar";
 import { Chip } from "./Chip";
 

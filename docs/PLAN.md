@@ -299,8 +299,9 @@ of answers stays in [design-system-audit.md](../design-system-audit.md) ("Team d
 **Answered**
 - When a beta component becomes stable → the five-point stable checklist in `.agents/rules/components.md`
   (matches Figma; light, dark and 375px; accessible; used for real; props final, signed off by the team). 2026-12-01.
-- Icons → the team's own icon library, not Wideset's Remix icons; the Figma asset pages (icons, logos, flags,
-  payment marks, cursors, illustrations) stay out of code for now. Which library replaces `lucide-react`: to come.
+- Icons → the team's Nucleo UI icons, outline style at 18px, in `src/icons` (`@/icons`), replacing `lucide-react`;
+  not Wideset's Remix icons. The Figma asset pages (logos, flags, payment marks, cursors, illustrations) stay out of
+  code for now. The repository is public, so the Nucleo Standard licence caps it at 100 icons (checked in CI).
 - danger or error → `danger` and `success` everywhere; Alert, Toast and Badge keep their old values until
   renamed in Figma (audit decision 2, enforced by `lint:tokens`).
 - Ghost card / Default badge invisible on canvas → Card `container={false}` replaces the ghost card.

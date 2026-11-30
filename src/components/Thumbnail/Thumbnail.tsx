@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { BarChart3, FileSpreadsheet, FileText, FileType, Image as ImageIcon, Video } from "lucide-react";
+import { BarChart3, FileSpreadsheet, FileText, FileType, Image as ImageIcon, Video } from "@/icons";
 import { cn } from "@/lib/utils";
 
 /**

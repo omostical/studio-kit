@@ -1,6 +1,6 @@
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { ChevronDown, Check } from "lucide-react";
+import { ChevronDown, Check } from "@/icons";
 import { cn } from "@/lib/utils";
 import { FieldShell, fieldAriaProps, fieldBoxVariants, type FieldAppearance, type FieldSize, type FieldVariant } from "../_shared/field";
 

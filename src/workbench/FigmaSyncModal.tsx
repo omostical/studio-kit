@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@/icons";
 import { Alert } from "@/components/Alert";
 import { Button } from "@/components/Button";
 import { Modal, ModalBody, ModalClose, ModalContent, ModalFooter, ModalHeader } from "@/components/Modal";
