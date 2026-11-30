@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Pagination`.
+**Status: stable** — in code as `Pagination`.
 
 Moves through pages of a long list or table. Consider "Load more" or infinite scroll for feeds.
 

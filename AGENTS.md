@@ -58,7 +58,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Avatar, DropdownMenu, Toast, RadioButton, RadioGroup, TextArea, CheckboxGroup, SegmentedControl, Slider, Divider, Thumbnail, LinkButton, Chip, AvatarGroup, SplitButton, Breadcrumbs, Pagination, ProgressStepper, Accordion, SidePanel, Popup, StatusModal, SystemAlert, Notifications; every other component in this table is `stable`.
+Status: `beta` = Toast, RadioButton, RadioGroup, TextArea, CheckboxGroup, SegmentedControl, Slider, Divider, Thumbnail, LinkButton, Chip, AvatarGroup, SplitButton, Breadcrumbs, ProgressStepper, Accordion, Popup, StatusModal, SystemAlert, Notifications; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|

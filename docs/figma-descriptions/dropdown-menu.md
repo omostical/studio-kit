@@ -1,4 +1,4 @@
-**Status: beta** — in code as `DropdownMenu`.
+**Status: stable** — in code as `DropdownMenu`.
 
 A list of actions or options that opens from a button ("More", user menu, Split Button). Use **Single Select** to choose a value in a form.
 

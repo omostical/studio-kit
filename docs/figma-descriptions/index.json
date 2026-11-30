@@ -43,7 +43,7 @@
   {
     "id": "7807:149649",
     "name": "Avatar",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Avatar",
     "file": "avatar.md"
   },
@@ -148,14 +148,14 @@
   {
     "id": "1490:38985",
     "name": "Dropdown Menu",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/DropdownMenu",
     "file": "dropdown-menu.md"
   },
   {
     "id": "1294:41224",
     "name": "Dropdown Menu / Menu Item",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/DropdownMenu",
     "file": "dropdown-menu-menu-item.md"
   },
@@ -240,7 +240,7 @@
   {
     "id": "2646:12655",
     "name": "Pagination",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Pagination",
     "file": "pagination.md"
   },
@@ -321,7 +321,7 @@
   {
     "id": "557:76753",
     "name": "Side Panel",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/SidePanel",
     "file": "side-panel.md"
   },

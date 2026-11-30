@@ -1,4 +1,4 @@
-**Status: beta** — in code as `SidePanel`.
+**Status: stable** — in code as `SidePanel`.
 
 A panel that slides in from the side for details or editing while keeping the page visible. Use **Modal** when the task must block the page.
 
