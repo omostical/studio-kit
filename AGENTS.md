@@ -150,7 +150,8 @@ page.
 
 ## Workflows
 
-- **Prototype a screen:** `/prototype "<screen>"` → `src/app/prototypes/<slug>/page.tsx`.
+- **Prototype a screen:** `/prototype "<screen>"` → `src/app/prototypes/<slug>/page.tsx`, started from a template in
+  `src/app/prototypes/templates/` and listed in `src/app/prototypes/catalog.ts` (the index at `/prototypes`).
 - **New client / rebrand:** `/new-client <name>`.
 - **Push workbench token edits to Figma:** `/figma-push`; `npm run tokens:unsynced` lists them.
 - **Change a component:** `.agents/rules/components.md`.

@@ -213,16 +213,17 @@ the tool for shaping the components, while Phase 4 is for building screens from 
 - Open: PR #9 (Badge, Tag, Checkbox, RadioButton, SegmentedControl, Avatar editable); motion tokens for the Tabs
   indicator, which need motion variables created in Figma first.
 
-### ▶ Phase 4: design playground (next)
+### ▶ Phase 4: design playground (in progress — 4a–4c done in PR #12)
 "Playground" means this phase only. The older `/playground` page is a component demo and stays as it is.
-- 4a. A prototype index at `/prototypes`: every screen with its title, a one-line description and its status.
-- 4b. Page templates in `src/app/prototypes/templates/`: dashboard, settings, sign-in, list/detail, built only
-  from the kit and `.agents/rules/screens.md`, using Wideset's Screens and Grab & Go pages as references.
-- 4c. `/prototype` starts from a template and adds the new screen to the index.
+- ✅ 4a. A prototype index at `/prototypes`: every template and screen from `src/app/prototypes/catalog.ts`, with
+  its status (draft · in review · approved) and last change.
+- ✅ 4b. Page templates in `src/app/prototypes/templates/`: dashboard, settings, sign-in, list-detail, built only
+  from the kit and `.agents/rules/screens.md`, each with its empty, loading or error state.
+- ✅ 4c. `/prototype` starts from the closest template, adds the screen to the catalog and reports the preview link.
 - 4d. A preview deploy per branch or pull request, so every prototype gets a shareable link. **Already on:** the
   Vercel GitHub integration builds every pull request and comments its preview URL
-  (`studio-kit-git-<branch>-…vercel.app`). Left to do: make `/prototype` report that link, and check whether
-  previews need a Vercel login to open (deployment protection).
+  (`studio-kit-git-<branch>-…vercel.app`), and `/prototype` reports it. Left to do: check whether previews need a
+  Vercel login to open (deployment protection).
 - 4e. Done-when test: a fresh agent turns "prototype a <screen>" into a shareable link.
 - **Done when:** a designer goes from prompt to shareable link in minutes.
 
