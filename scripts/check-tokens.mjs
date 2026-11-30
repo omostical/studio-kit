@@ -178,7 +178,13 @@ for (const file of markerFiles) {
 // ─── Intent words ────────────────────────────────────────────────────────────
 // The canonical intent words are `danger` and `success` (AGENTS.md "Intent words"). Only these components still
 // define the older values, until the Figma rename. No other component may introduce them as a prop value.
-const OLD_INTENT_ALLOWED = ["src/components/Alert/Alert.tsx", "src/components/Toast/Toast.tsx", "src/components/Badge/Badge.tsx"];
+// Badge.meta.tsx (workbench metadata) has to name Badge's current status values, so it follows Badge.tsx.
+const OLD_INTENT_ALLOWED = [
+  "src/components/Alert/Alert.tsx",
+  "src/components/Toast/Toast.tsx",
+  "src/components/Badge/Badge.tsx",
+  "src/components/Badge/Badge.meta.tsx",
+];
 const OLD_INTENT = /["'](error|negative|positive)["']/g;
 for (const file of tryWalk("src/components").filter((f) => !/\.stories\.tsx$/.test(f))) {
   if (OLD_INTENT_ALLOWED.includes(relative(ROOT, file))) continue;

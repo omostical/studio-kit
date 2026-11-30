@@ -161,7 +161,6 @@ export function Canvas({
         <Segmented
           label="View"
           hideLabel
-          className="w-56 rounded-control-xl border border-static-stroke-subtle bg-static-fill-foreground p-gap-1 shadow-elevation-low"
           value={view}
           onChange={setView}
           options={[
@@ -224,15 +223,20 @@ export function Canvas({
                   ))}
                 </React.Fragment>
               ))}
-              <span className="type-caption-strong-medium text-static-text-subtle">States</span>
-              {meta.matrix.appearances.map((a, i) => {
-                const state = (meta.states ?? ["disabled", "loading"])[i];
-                return (
-                  <div key={a} className="flex">
-                    {state && meta.render({ size, variant: meta.matrix.variants[0], appearance: meta.matrix.appearances[0], className, state })}
-                  </div>
-                );
-              })}
+              {/* States row, unless the component has none (Badge, Tag, Avatar). */}
+              {(meta.states ?? ["disabled", "loading"]).length > 0 && (
+                <>
+                  <span className="type-caption-strong-medium text-static-text-subtle">States</span>
+                  {meta.matrix.appearances.map((a, i) => {
+                    const state = (meta.states ?? ["disabled", "loading"])[i];
+                    return (
+                      <div key={a} className="flex">
+                        {state && meta.render({ size, variant: meta.matrix.variants[0], appearance: meta.matrix.appearances[0], className, state })}
+                      </div>
+                    );
+                  })}
+                </>
+              )}
             </div>
             {meta.colorClasses && <p className="type-caption-medium text-static-text-subtle">Click an item to edit its colours</p>}
           </div>

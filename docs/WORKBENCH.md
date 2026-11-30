@@ -7,7 +7,7 @@ A local `/workbench` route where you open a coded component, tune it with visual
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–7, Figma push and Foundations built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton, Input and Tabs editable; Colour, Radius and Spacing editable as foundations). Next: motion tokens for the Tabs indicator (below). Figma push was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–7, Figma push and Foundations built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton, Input, Tabs, Badge, Tag, Checkbox, RadioButton, SegmentedControl and Avatar editable; Colour, Radius and Spacing editable as foundations). Next: motion tokens for the Tabs indicator (below). Figma push was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -105,6 +105,22 @@ CJ's screenshot and this repo.
    - `npm run tokens:discard` (also the dialog's **Discard changes**, via `POST /workbench/api/unsynced`) puts the
      tokens back to Figma's values and rebuilds.
 
+## Adding a component
+
+A component is editable when its `cva` call has a `variants.size` map of string literals. Then it takes:
+
+1. `src/components/<Name>/<Name>.meta.tsx`: parts (for Breakdown), controls (each on a scale in `scales.ts`),
+   sizes, a variant × appearance matrix, `render`, and optionally `colorClasses` for colour editing.
+2. One line in `src/workbench/registry.ts` and one in `src/workbench/server/components.ts` (file + cva variable).
+
+A size map written in two token families reads through `aliases` on a scale step (Badge large is `h-size-13`,
+read as Control XLarge, 28px). An unedited size keeps its class as written, so saving never rewrites it.
+
+Not editable yet, because the values aren't in the one size map the workbench reads:
+- **RadioButton** dot (`dotVariants`), **SegmentedControl** items' padding and text style (`itemVariants` and
+  compound variants), **Avatar** square radius (`radius()` in code).
+- Components without a size map (Switch, Slider, Select, Card …) need it added first, as Tabs did.
+
 ## Foundations
 
 The sidebar's Foundations open a page instead of a component (`src/workbench/foundations.ts` defines them,
@@ -128,4 +144,4 @@ edit saved to `wds-measurements.desktop.tokens.json`, rebuilt, flagged as unsync
   a diff, and `tsc`, `eslint`, `lint:tokens` and `build` still pass.
 - A token change saves to `tokens/figma/`, rebuilds, and shows as "not in Figma".
 - The breakdown shows Button's parts with live previews and file paths.
-- Adding a second component only needs a metadata file (plus `data-part` attributes).
+- Adding a component only needs a metadata file and two registry lines (see "Adding a component").

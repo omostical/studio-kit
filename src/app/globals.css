@@ -10,6 +10,28 @@
  * Pulled in here with @import, it isn't watched and stays stale until a restart. */
 @import "../styles/generated/theme.css";
 
+/* ─── Fonts ───────────────────────────────────────────────────────────────
+ * The tokens name the families as Figma does ("Geist", "Geist Mono"), so the font files are registered under
+ * exactly those names. Variable files (100–900) so the in-between weights the tokens use (480, 520, 545) render
+ * as designed instead of snapping to 400/500/600. Files: public/fonts, copied from the `geist` package (1.7.0,
+ * SIL OFL, see Geist-LICENSE.txt). Loaded here so the app, the workbench and Storybook all get them.
+ * New client font? Add its files to public/fonts and an @font-face with the family name its token uses. */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   --font-sans: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-family-monospace), ui-monospace, monospace;
