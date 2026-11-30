@@ -25,6 +25,9 @@ const SCOPES = [
   "src/app/components",
   "src/app/tokens",
   "src/site",
+  // The workbench (/workbench) and its UI.
+  "src/app/workbench",
+  "src/workbench",
 ];
 
 // No arbitrary values either (`max-w-[400px]`) in screens and components. A component that needs a value the

@@ -1,29 +1,34 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-/**
- * tailwind-merge only knows Tailwind's default scales. Without this config it treats Studio Kit token classes
- * (`px-gap-5`, `rounded-control-md`, `shadow-focus-base`, `type-label-small` …) as unknown, keeps both sides of a
- * conflict, and the one later in the CSS wins — so a `className` override silently does nothing.
- * The patterns follow the token namespaces in src/styles/generated/theme.css.
- */
-const twMerge = extendTailwindMerge<"typography">({
+// Teach tailwind-merge Studio Kit's token names, so a className override replaces the component's own class
+// (`rounded-control-full` beats `rounded-control-lg`) instead of both landing in the DOM and CSS order deciding.
+// The patterns follow the token namespaces in src/styles/generated/theme.css.
+const isSpacingToken = (v: string) => /^(gap|size|forms|control)-[a-z0-9]+$/.test(v);
+const isRadiusToken = (v: string) => /^(control|container)-[a-z]+$/.test(v);
+const isColorToken = (v: string) => /^(static|dynamic|semantic|non-semantic|colors)-[a-z0-9-]+$/.test(v);
+const isShadowToken = (v: string) => /^((elevation|focus|forms|controls)-[a-z]+|default|md-strong)$/.test(v);
+const isNumericScale = (v: string) => /^\d+$/.test(v); // text-250 … text-1800, leading-250 …
+const isTrackingToken = (v: string) => /^(tight|wide)-\d+$/.test(v);
+const isFontToken = (v: string) => /^(body|display|code)$/.test(v);
+
+const twMerge = extendTailwindMerge<"text-style">({
   extend: {
     theme: {
-      spacing: [(v: string) => /^(gap|size|control|forms)-[a-z0-9]+$/.test(v)],
-      radius: [(v: string) => /^(container|control)-[a-z]+$/.test(v)],
-      shadow: [(v: string) => /^(elevation|controls|forms|focus)-[a-z]+$/.test(v) || v === "md-strong" || v === "default"],
-      text: [(v: string) => /^\d+$/.test(v)],
-      leading: [(v: string) => /^\d+$/.test(v)],
-      tracking: [(v: string) => /^(tight|wide)-\d+$/.test(v)],
-      font: [(v: string) => /^(body|display|code)$/.test(v)],
+      spacing: [isSpacingToken],
+      radius: [isRadiusToken],
+      color: [isColorToken],
+      shadow: [isShadowToken],
+      text: [isNumericScale],
+      leading: [isNumericScale],
+      tracking: [isTrackingToken],
+      font: [isFontToken],
     },
-    classGroups: {
-      // The `type-*` text styles set size, line height, weight, tracking and family together.
-      typography: [{ type: [(v: string) => /^(title|subtitle|body|label|caption|number)(-strong)?-[a-z]+$/.test(v)] }],
-    },
+    // Text styles (type-label-strong-small …) set font, size, line height and tracking together: one group,
+    // and a later text style replaces any of those set on their own.
+    classGroups: { "text-style": [{ type: [() => true] }] },
     conflictingClassGroups: {
-      typography: ["font-size", "leading", "font-weight", "tracking", "font-family"],
+      "text-style": ["font-size", "leading", "font-weight", "tracking", "font-family"],
     },
   },
 });
