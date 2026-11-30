@@ -161,7 +161,6 @@ export function Canvas({
         <Segmented
           label="View"
           hideLabel
-          className="w-56 rounded-control-xl border border-static-stroke-subtle bg-static-fill-foreground p-gap-1 shadow-elevation-low"
           value={view}
           onChange={setView}
           options={[

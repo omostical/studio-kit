@@ -137,8 +137,8 @@ export function Sidebar({
           value={theme}
           onChange={onThemeChange}
           options={[
-            { value: "light", label: <><Sun aria-hidden /> Light</> },
-            { value: "dark", label: <><Moon aria-hidden /> Dark</> },
+            { value: "light", label: "Light", icon: <Sun /> },
+            { value: "dark", label: "Dark", icon: <Moon /> },
           ]}
         />
         <p className="px-gap-3 type-caption-medium text-static-text-subtle">

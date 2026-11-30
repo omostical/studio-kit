@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";
 import { Tooltip } from "@/components/Tooltip";
+import { SegmentedControl, SegmentedControlItem } from "@/components/SegmentedControl";
 import type { Scale } from "../scales";
 import { stepIndex } from "../scales";
 
@@ -453,7 +454,7 @@ export function contrastRatio(fg?: string, bg?: string) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// ── Segmented: one choice from a few (radio group) ───────────────────────────
+// ── Segmented: one choice from a few — a label row around the kit SegmentedControl ──
 export function Segmented<T extends string>({
   label,
   options,
@@ -464,7 +465,7 @@ export function Segmented<T extends string>({
   icon,
 }: {
   label: string;
-  options: readonly { value: T; label: React.ReactNode; title?: string }[];
+  options: readonly { value: T; label: React.ReactNode; title?: string; icon?: React.ReactNode }[];
   value: T;
   onChange: (value: T) => void;
   hideLabel?: boolean;
@@ -472,56 +473,40 @@ export function Segmented<T extends string>({
   icon?: React.ReactNode;
 }) {
   const labelId = React.useId();
-  const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
-  const move = (from: number, delta: number) => {
-    const next = (from + delta + options.length) % options.length;
-    onChange(options[next].value);
-    refs.current[next]?.focus();
-  };
+  const control = (
+    <SegmentedControl
+      size="small"
+      aria-labelledby={labelId}
+      value={value}
+      onValueChange={(v) => onChange(v as T)}
+      className={hideLabel ? className : "ml-auto"}
+    >
+      {options.map((o) => (
+        <SegmentedControlItem key={o.value} value={o.value} icon={o.icon} aria-label={o.title}>
+          {o.label}
+        </SegmentedControlItem>
+      ))}
+    </SegmentedControl>
+  );
+  if (hideLabel) {
+    return (
+      <>
+        <span id={labelId} className="sr-only">
+          {label}
+        </span>
+        {control}
+      </>
+    );
+  }
   return (
     <div className={cn("flex flex-wrap items-center justify-between gap-x-gap-5 gap-y-gap-2", className)}>
-      <span id={labelId} className={cn("flex items-center gap-gap-4 pl-gap-2 type-label-small text-static-text-strong", hideLabel && "sr-only")}>
+      <span id={labelId} className="flex items-center gap-gap-4 pl-gap-2 type-label-small text-static-text-strong">
         <span aria-hidden className="flex size-size-9 shrink-0 items-center justify-center text-static-text-subtle [&_svg]:size-size-9">
           {icon}
         </span>
         {label}
       </span>
-      <div role="radiogroup" aria-labelledby={labelId} className={cn("flex min-w-0 gap-gap-1 rounded-control-md bg-static-fill-alpha-subtle p-gap-1", hideLabel ? "flex-1" : "ml-auto")}>
-        {options.map((o, i) => {
-          const selected = o.value === value;
-          return (
-            <button
-              key={o.value}
-              ref={(el) => {
-                refs.current[i] = el;
-              }}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              aria-label={o.title}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => onChange(o.value)}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-                  e.preventDefault();
-                  move(i, 1);
-                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-                  e.preventDefault();
-                  move(i, -1);
-                }
-              }}
-              className={cn(
-                "flex h-size-11 min-w-size-14 flex-1 items-center justify-center gap-gap-2 rounded-control-sm px-gap-4 type-caption-strong-medium outline-none transition-colors duration-150 focus-visible:shadow-focus-base [&_svg]:size-size-9",
-                selected
-                  ? "bg-static-fill-foreground text-static-text-strong shadow-elevation-low"
-                  : "text-static-text-subtle hover:text-static-text-strong"
-              )}
-            >
-              {o.label}
-            </button>
-          );
-        })}
-      </div>
+      {control}
     </div>
   );
 }
