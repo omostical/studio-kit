@@ -41,7 +41,7 @@ you to everything else; you shouldn't have to read the component source to use t
 ## Where to look up a component
 
 - **Catalog status:** `docs/figma-descriptions/index.json` lists every StudioKIT 2.0 component with its `status`:
-  `stable` (in code, the default answer), `beta` (in code, API may still change: stick to the documented props),
+  `stable` (in code, passed the stable checklist in `.agents/rules/components.md`; the default answer), `beta` (in code, API may still change: stick to the documented props),
   `planned` (Figma description only — **there is no code component**; don't import it, and don't build a lookalike
   of it unnoticed). Each `docs/figma-descriptions/<component>.md` starts with the same status line.
 - **Storybook MCP** (best for props): the `storybook` MCP server (`.mcp.json`, `http://localhost:6006/mcp`) gives
