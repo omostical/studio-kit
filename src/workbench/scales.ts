@@ -13,6 +13,11 @@ export interface ScaleStep {
   cssVar?: string;
   /** Utility class the component uses for this step. */
   className: string;
+  /**
+   * Classes from another token family with the same value, read as this step (Badge large is `h-size-13`, the
+   * same 28px as Control XLarge). A size that keeps its value keeps its class; an edited one gets `className`.
+   */
+  aliases?: string[];
 }
 
 export interface Scale {
@@ -31,7 +36,12 @@ export type ScaleId =
   | "iconSize"
   | "textStyle"
   | "regularTabHeight"
-  | "pillTabHeight";
+  | "pillTabHeight"
+  | "controlHeight"
+  | "sizeHeight"
+  | "controlSize"
+  | "boxSize"
+  | "childIconSize";
 
 export const scales: Record<ScaleId, Scale> = {
   formsHeight: {
@@ -145,6 +155,97 @@ export const scales: Record<ScaleId, Scale> = {
       { name: "19", cssVar: "--size-19", className: "data-[variant=pill]:h-size-19" },
     ],
   },
+  // Component heights on the Control scale (Badge). Badge large is written h-size-13 (28px), read as xlarge.
+  controlHeight: {
+    id: "controlHeight",
+    figma: "Components/Control",
+    steps: [
+      { name: "xsmall", cssVar: "--components-control-xsmall", className: "h-control-xsmall" },
+      { name: "small", cssVar: "--components-control-small", className: "h-control-small" },
+      { name: "medium", cssVar: "--components-control-medium", className: "h-control-medium" },
+      { name: "large", cssVar: "--components-control-large", className: "h-control-large" },
+      { name: "xlarge", cssVar: "--components-control-xlarge", className: "h-control-xlarge", aliases: ["h-size-13"] },
+      { name: "xxlarge", cssVar: "--components-control-xxlarge", className: "h-control-xxlarge" },
+    ],
+  },
+  // Heights on the Size scale (Tag).
+  sizeHeight: {
+    id: "sizeHeight",
+    figma: "Size",
+    steps: [
+      { name: "9", cssVar: "--size-9", className: "h-size-9" },
+      { name: "10", cssVar: "--size-10", className: "h-size-10" },
+      { name: "11", cssVar: "--size-11", className: "h-size-11" },
+      { name: "12", cssVar: "--size-12", className: "h-size-12" },
+      { name: "13", cssVar: "--size-13", className: "h-size-13" },
+      { name: "14", cssVar: "--size-14", className: "h-size-14" },
+      { name: "15", cssVar: "--size-15", className: "h-size-15" },
+      { name: "16", cssVar: "--size-16", className: "h-size-16" },
+      { name: "17", cssVar: "--size-17", className: "h-size-17" },
+      { name: "18", cssVar: "--size-18", className: "h-size-18" },
+      { name: "19", cssVar: "--size-19", className: "h-size-19" },
+      { name: "20", cssVar: "--size-20", className: "h-size-20" },
+      { name: "21", cssVar: "--size-21", className: "h-size-21" },
+      { name: "22", cssVar: "--size-22", className: "h-size-22" },
+      { name: "23", cssVar: "--size-23", className: "h-size-23" },
+      { name: "24", cssVar: "--size-24", className: "h-size-24" },
+    ],
+  },
+  // Square controls on the Control scale (Checkbox box, RadioButton circle).
+  controlSize: {
+    id: "controlSize",
+    figma: "Components/Control",
+    steps: [
+      { name: "xsmall", cssVar: "--components-control-xsmall", className: "size-control-xsmall" },
+      { name: "small", cssVar: "--components-control-small", className: "size-control-small" },
+      { name: "medium", cssVar: "--components-control-medium", className: "size-control-medium" },
+      { name: "large", cssVar: "--components-control-large", className: "size-control-large" },
+      { name: "xlarge", cssVar: "--components-control-xlarge", className: "size-control-xlarge" },
+      { name: "xxlarge", cssVar: "--components-control-xxlarge", className: "size-control-xxlarge" },
+    ],
+  },
+  // Square boxes on the Size scale (Avatar).
+  boxSize: {
+    id: "boxSize",
+    figma: "Size",
+    steps: [
+      { name: "9", cssVar: "--size-9", className: "size-size-9" },
+      { name: "10", cssVar: "--size-10", className: "size-size-10" },
+      { name: "11", cssVar: "--size-11", className: "size-size-11" },
+      { name: "12", cssVar: "--size-12", className: "size-size-12" },
+      { name: "13", cssVar: "--size-13", className: "size-size-13" },
+      { name: "14", cssVar: "--size-14", className: "size-size-14" },
+      { name: "15", cssVar: "--size-15", className: "size-size-15" },
+      { name: "16", cssVar: "--size-16", className: "size-size-16" },
+      { name: "17", cssVar: "--size-17", className: "size-size-17" },
+      { name: "18", cssVar: "--size-18", className: "size-size-18" },
+      { name: "19", cssVar: "--size-19", className: "size-size-19" },
+      { name: "20", cssVar: "--size-20", className: "size-size-20" },
+      { name: "21", cssVar: "--size-21", className: "size-size-21" },
+      { name: "22", cssVar: "--size-22", className: "size-size-22" },
+      { name: "23", cssVar: "--size-23", className: "size-size-23" },
+      { name: "24", cssVar: "--size-24", className: "size-size-24" },
+    ],
+  },
+  // Icons that are direct children (Avatar's fallback icon: [&>svg]).
+  childIconSize: {
+    id: "childIconSize",
+    figma: "Size",
+    steps: [
+      { name: "5", cssVar: "--size-5", className: "[&>svg]:size-size-5" },
+      { name: "6", cssVar: "--size-6", className: "[&>svg]:size-size-6" },
+      { name: "7", cssVar: "--size-7", className: "[&>svg]:size-size-7" },
+      { name: "8", cssVar: "--size-8", className: "[&>svg]:size-size-8" },
+      { name: "9", cssVar: "--size-9", className: "[&>svg]:size-size-9" },
+      { name: "10", cssVar: "--size-10", className: "[&>svg]:size-size-10" },
+      { name: "11", cssVar: "--size-11", className: "[&>svg]:size-size-11" },
+      { name: "12", cssVar: "--size-12", className: "[&>svg]:size-size-12" },
+      { name: "13", cssVar: "--size-13", className: "[&>svg]:size-size-13" },
+      { name: "14", cssVar: "--size-14", className: "[&>svg]:size-size-14" },
+      { name: "15", cssVar: "--size-15", className: "[&>svg]:size-size-15" },
+      { name: "16", cssVar: "--size-16", className: "[&>svg]:size-size-16" },
+    ],
+  },
   textStyle: {
     id: "textStyle",
     figma: "Text styles",
@@ -157,6 +258,9 @@ export const scales: Record<ScaleId, Scale> = {
       { name: "label-strong-small", className: "type-label-strong-small" },
       { name: "label-strong-medium", className: "type-label-strong-medium" },
       { name: "label-strong-large", className: "type-label-strong-large" },
+      { name: "subtitle-small", className: "type-subtitle-small" },
+      { name: "subtitle-medium", className: "type-subtitle-medium" },
+      { name: "subtitle-large", className: "type-subtitle-large" },
       { name: "body-strong-small", className: "type-body-strong-small" },
       { name: "body-strong-medium", className: "type-body-strong-medium" },
     ],

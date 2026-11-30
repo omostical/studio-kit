@@ -34,8 +34,15 @@ import {
 import type { ComponentMeta, SizeValues } from "./types";
 import { ColorRow, Folder, PanelCard, SaveBar, Segmented, SelectRow, SliderRow } from "./ui";
 
-const SIZE_LABEL: Record<string, string> = { xsmall: "XS", small: "S", medium: "M", large: "L" };
-const SIZE_NAME: Record<string, string> = { xsmall: "Extra small", small: "Small", medium: "Medium", large: "Large" };
+const SIZE_LABEL: Record<string, string> = { xsmall: "XS", small: "S", medium: "M", large: "L", xlarge: "XL", xxlarge: "2XL" };
+const SIZE_NAME: Record<string, string> = {
+  xsmall: "Extra small",
+  small: "Small",
+  medium: "Medium",
+  large: "Large",
+  xlarge: "Extra large",
+  xxlarge: "Extra extra large",
+};
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Row icons, by the scale a control edits (CJ's small glyph before each label). */
@@ -44,6 +51,11 @@ const SCALE_ICON: Partial<Record<string, React.ReactNode>> = {
   regularTabHeight: <MoveVertical />,
   pillTabHeight: <MoveVertical />,
   formsSize: <Square />,
+  controlHeight: <MoveVertical />,
+  sizeHeight: <MoveVertical />,
+  controlSize: <Square />,
+  boxSize: <Square />,
+  childIconSize: <Scaling />,
   paddingX: <ArrowLeftRight />,
   gap: <SeparatorVertical />,
   controlRadius: <SquareRoundCorner />,

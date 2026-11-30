@@ -75,7 +75,7 @@ export function colorTokensFrom(classes: string, state: ColorState) {
     const hit = list.find((c) => {
       if (!c.startsWith(`${mod}${role.prefix}-`)) return false;
       const rest = c.slice(mod.length + role.prefix.length + 1);
-      return (mod !== "" || !c.includes(":")) && /^(static|dynamic|semantic)-/.test(rest);
+      return (mod !== "" || !c.includes(":")) && /^(static|dynamic|semantic|non-semantic)-/.test(rest);
     });
     if (!hit) return [];
     return [{ role: role.label, part: role.part, cssVar: "--" + hit.slice(mod.length + role.prefix.length + 1) }];

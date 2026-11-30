@@ -13,6 +13,14 @@ export const componentSources: Record<string, { file: string; variable: string }
   // Input's size map is the shared field box, so it also sizes Select.
   input: { file: "src/components/_shared/field.tsx", variable: "fieldBoxVariants" },
   tabs: { file: "src/components/Tabs/Tabs.tsx", variable: "tabsTriggerVariants" },
+  badge: { file: "src/components/Badge/Badge.tsx", variable: "badgeVariants" },
+  tag: { file: "src/components/Tag/Tag.tsx", variable: "tagVariants" },
+  checkbox: { file: "src/components/Checkbox/Checkbox.tsx", variable: "boxVariants" },
+  // The circle's size map; the dot inside has its own (dotVariants), not edited yet.
+  radiobutton: { file: "src/components/RadioButton/RadioButton.tsx", variable: "controlVariants" },
+  // The track's size map; items have their own (itemVariants), not edited yet.
+  segmentedcontrol: { file: "src/components/SegmentedControl/SegmentedControl.tsx", variable: "trackVariants" },
+  avatar: { file: "src/components/Avatar/Avatar.tsx", variable: "avatarVariants" },
 };
 
 export interface SizeLiteral {

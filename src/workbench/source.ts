@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { scales } from "./scales";
+import { scales, type ScaleStep } from "./scales";
 import type { TokenEdits } from "./tokens";
 import type { ComponentMeta, SizeValues } from "./types";
 import type { SaveRequest, SaveResult } from "./server/save";
@@ -26,13 +26,16 @@ export function useComponentSource(id: string) {
   return { sizes: state?.id === id ? state.sizes : null, error, reload: load };
 }
 
+/** A class list uses this step: its own class, or one of its aliases. */
+const matchesStep = (step: ScaleStep, list: string[]) => list.includes(step.className) || !!step.aliases?.some((a) => list.includes(a));
+
 /** Which step each control is on, read from a size's class string. */
 export function deriveValues(meta: ComponentMeta, classes: string): SizeValues {
   const list = classes.split(/\s+/);
   return Object.fromEntries(
     meta.controls.map((c) => {
       const steps = scales[c.scale].steps;
-      return [c.id, (steps.find((s) => list.includes(s.className)) ?? steps[0]).name];
+      return [c.id, (steps.find((s) => matchesStep(s, list)) ?? steps[0]).name];
     })
   );
 }
@@ -46,11 +49,13 @@ export function applyValues(meta: ComponentMeta, classes: string, values: SizeVa
   const list = classes.split(/\s+/).filter(Boolean);
   for (const c of meta.controls) {
     const steps = scales[c.scale].steps;
-    const next = steps.find((s) => s.name === values[c.id])?.className;
-    if (!next) continue;
-    const i = list.findIndex((cls) => steps.some((s) => s.className === cls));
-    if (i === -1) list.push(next);
-    else list[i] = next;
+    const step = steps.find((s) => s.name === values[c.id]);
+    if (!step) continue;
+    // Unchanged: keep the class as written (it may be an alias from another token family).
+    if (matchesStep(step, list)) continue;
+    const i = list.findIndex((cls) => steps.some((s) => s.className === cls || s.aliases?.includes(cls)));
+    if (i === -1) list.push(step.className);
+    else list[i] = step.className;
   }
   return list.join(" ");
 }
