@@ -1,10 +1,13 @@
 # Workbench: visual editor for Studio Kit components
 
+> Part of the roadmap in [PLAN.md](./PLAN.md) (the Workbench track). "Phase" there means a roadmap phase; here the
+> steps are numbered and the Figma step is called "Figma push".
+
 A local `/workbench` route where you open a coded component, tune it with visual controls, see it update live,
 and save the change back into the code. Reference: CJ's (@CJfromJBW) breakdown prototype, Nov 2026. We copy the
 idea and layout, not her code. Sits alongside `/playground` (which stays). Storybook stays for tests and the agent MCP.
 
-Status: **steps 1–7, Phase 2 and Foundations built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton, Input and Tabs editable; Colour, Radius and Spacing editable as foundations). Next: motion tokens for the Tabs indicator (below). Phase 2 was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
+Status: **steps 1–7, Figma push and Foundations built** (shell, panel kit, live controls, component vs token edits, save to code, breakdown view, versions; Button, IconButton, Input and Tabs editable; Colour, Radius and Spacing editable as foundations). Next: motion tokens for the Tabs indicator (below). Figma push was tested live on StudioKIT 2.0: Corner Radius/Control/lg pushed Radius/200 → 400 and back, marked synced each way. Source brief: `design-system-playground-brief` (Downloads), reviewed against
 CJ's screenshot and this repo.
 
 ## Decisions
@@ -16,7 +19,7 @@ CJ's screenshot and this repo.
 | Canvas | Two views: **Preview** (variant × appearance × size × state matrix) and **Breakdown** (part tree, CJ's signature). |
 | Component edits | Snap to the token scale. Saving swaps a token class in the component's `cva` strings (e.g. `rounded-control-lg` → `rounded-control-xl`). No raw px, so `lint:tokens` keeps passing. |
 | Token edits | **Write to `tokens/figma/*.tokens.json`, run `tokens:build`, and flag the change as not yet in Figma.** |
-| Figma | Phase 2 pushes flagged token changes to Figma Variables via the Figma Console MCP. |
+| Figma | Figma push sends flagged token changes to Figma Variables via the Figma Console MCP. |
 | Source badges | **Radix** / **Custom** (the system uses Radix + cva, not shadcn or Base UI). |
 | Scope | Local development only. No hosting, multi-user, drag-and-drop layout, or "Articles". |
 
@@ -35,7 +38,7 @@ CJ's screenshot and this repo.
   primitive changes its raw value. The panel edits the mode the canvas shows (Light/Dark, Desktop/Mobile).
 - **"Not in Figma" flag comes from the export itself.** Every token carries
   `$extensions.figma-console-mcp.lastSyncedValue` and its `variableId`. A token whose value differs from
-  `lastSyncedValue` is unsynced. The workbench shows a "N changes not in Figma" badge from that, and Phase 2
+  `lastSyncedValue` is unsynced. The workbench shows a "N changes not in Figma" badge from that, and Figma push
   uses `variableId` to push them. No separate pending file.
 - **Guard against losing edits.** `tokens/README.md` gains a step: push or discard unsynced changes before a
   Figma export (the export uses `strategy replace` and would overwrite them). A `tokens:unsynced` script lists them.
@@ -89,7 +92,7 @@ CJ's screenshot and this repo.
    tokens in Figma first (e.g. `Motion/Duration/fast|base|slow`, `Motion/Easing/standard`), then a `motionDuration`
    scale, and a second place the workbench can save to, since the indicator's classes aren't in the size map.
    Also not here yet: gap between tabs, pill padding and the divider, which TabsList sets per variant, not per size.
-8. **Phase 2: push to Figma.** The panel's "N token changes not in Figma" button opens a dialog listing each
+8. **Figma push.** The panel's "N token changes not in Figma" button opens a dialog listing each
    change (token, mode, Figma's value → the value here, with px or a swatch). The browser can't reach the Figma
    Console MCP (and the Variables REST API needs an Enterprise plan), so the push runs from Claude Code:
    **`/figma-push`** (`.claude/skills/figma-push`), which the dialog copies. Under it, `scripts/tokens-figma.mjs`:
