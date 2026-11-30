@@ -1,8 +1,12 @@
 # Studio Kit: the full plan
 
-> The single reference for where this project is going, what has been done, what was found,
+> The single roadmap: where this project is going, what has been done, what was found,
 > and exactly how to continue. Read this before starting a session.
-> Branch: `claude/relaxed-pascal-s33fzv` · Repo: `omostical/studio-kit`
+> Work lands on `main` through pull requests · Repo: `omostical/studio-kit` · Status in brief: [HANDOFF.md](./HANDOFF.md)
+>
+> Two detail files hang off this roadmap: the design-system setup audit ([design-system-audit.md](../design-system-audit.md),
+> under Phase 3) and the workbench ([WORKBENCH.md](./WORKBENCH.md), its own track below). "Phase" in this repo
+> always means a phase of this file.
 
 ---
 
@@ -132,9 +136,10 @@ lets the API edit the first mode of a collection. Details and what's unverified:
 > ⚠️ **Before Phase 1:** the Starter mode limit also blocks edits to the Dark mode of WDS Color Tokens.
 > Move StudioKIT 2.0 to a Professional team (or upgrade) before work that edits modes.
 
-### ▶ Next: compare against StudioKIT_v1
-Put a few rebranded components (Button first) next to StudioKIT_v1 and list what still feels like
-Wideset. That list feeds open decision 5 (signature components) and Phase 2.
+### ✅ Compare against StudioKIT_v1 (done 2026-11-21)
+All 16 StudioKIT_v1 components were compared with the rebranded Wideset ones. Only standard improvements were
+adopted (Button colour states and spacing); where Wideset matched or beat v1, Wideset stayed. Details:
+[HANDOFF.md](./HANDOFF.md) history.
 
 ### ✅ Phase 1: one-way token pipeline (Figma → code) — done 2026-11-21
 Built without Style Dictionary: `figma_export_tokens` writes W3C DTCG to `tokens/figma/`, and
@@ -171,12 +176,25 @@ Original plan:
 - Then build: Modal, Tabs, Tooltip, Toast, Table, each with a description in the StudioKIT format.
 - **Done when:** every code component maps 1:1 to a Figma component, with matching prop names.
 
-### ✅ Phase 3: agent-ready — done 2026-11-21 (pending the fresh-agent test)
+### ✅ Phase 3: agent-ready — done 2026-11-27
 `AGENTS.md` holds the rules, component catalog, token cheat-sheet and screen recipes; `CLAUDE.md` imports it.
-Storybook is on 10.6.8 with the components manifest (`/manifests/components.json`; all 16 components and every
-prop documented) and the MCP addon (`http://localhost:6006/mcp`, registered in `.mcp.json`). Skills:
-`/prototype` and `/new-client` in `.claude/skills/`. The Figma descriptions were done in Phase 2.
-**Test still to run:** a fresh agent given only "prototype a <screen>" builds it correctly.
+Storybook is on 10.6.8 with the components manifest (`/manifests/components.json`) and the MCP addon
+(`http://localhost:6006/mcp`, registered in `.mcp.json`). Skills: `/prototype`, `/new-client`, `/figma-push`.
+**Fresh-agent test passed:** three new agents each built a screen from `/prototype` alone (team members, checkout,
+project overview); the kit bugs and doc problems they found were fixed in PR #10.
+
+**Design-system setup, weeks 1–3 (done 2026-11-26, PRs #1–#2).** An audit with the `grounded-design-system`
+skill measured how well agents follow the kit, then closed all five top gaps. Evidence, levels and readiness
+tests: [design-system-audit.md](../design-system-audit.md).
+- Week 1, describe: `DESIGN.md` (every token with its Light/Dark value and usage), catalog `status`
+  (`stable`·`beta`·`planned`) in `docs/figma-descriptions/index.json`, tool-neutral rules in `.agents/`.
+- Week 2, enforce: `main` protected and only merges with the `tokens` check green; the generated-file hook;
+  ESLint rules against raw elements and Radix imports; the intent-word check; the docs site under the token rules.
+- Week 3, gaps: `GAPS.md` and the "When the answer doesn't exist" rule, lint-checked stand-ins, the PR template
+  (change type) and `CHANGELOG.md`.
+
+**Components since Phase 2:** Avatar and DropdownMenu (PRs #4–#5), then 25 more in four batches (PR #6): 50 in
+code, 16 `stable` and 34 `beta`; 25 Figma components are still `planned`.
 
 Original plan:
 - `AGENTS.md`/`CLAUDE.md` with the rules (tokens only, one folder per component, how to compose screens).
@@ -185,14 +203,30 @@ Original plan:
 - Figma: move the canvas docs into component descriptions (agents read those).
 - **Done when:** an agent builds a correct screen without being told which files to read.
 
-### Phase 4: design playground
-- `src/app/prototypes/<name>/` routes with page templates (dashboard, settings, auth, list/detail),
-  using Wideset's Screens and Grab & Go pages as references.
-- A preview deploy (e.g. Vercel) per prototype, so every prototype gets a shareable link.
+### 🛠 Workbench: visual editor (separate track, mostly built — PR #8)
+A local `/workbench` page: open a component or foundation, tune it with visual controls, save the change into the
+code after a diff, and push token edits to Figma Variables (`/figma-push`). Not one of the numbered phases: it is
+the tool for shaping the components, while Phase 4 is for building screens from them. Full plan and build order:
+[WORKBENCH.md](./WORKBENCH.md).
+- Built: steps 1–7, Figma push, Foundations (Colour, Radius, Spacing editable; Type and Elevation read-only).
+  Editable components: Button, IconButton, Input, Tabs.
+- Open: PR #9 (Badge, Tag, Checkbox, RadioButton, SegmentedControl, Avatar editable); motion tokens for the Tabs
+  indicator, which need motion variables created in Figma first.
+
+### ▶ Phase 4: design playground (next)
+"Playground" means this phase only. The older `/playground` page is a component demo and stays as it is.
+- 4a. A prototype index at `/prototypes`: every screen with its title, a one-line description and its status.
+- 4b. Page templates in `src/app/prototypes/templates/`: dashboard, settings, sign-in, list/detail, built only
+  from the kit and `.agents/rules/screens.md`, using Wideset's Screens and Grab & Go pages as references.
+- 4c. `/prototype` starts from a template and adds the new screen to the index.
+- 4d. A preview deploy (Vercel) per branch or pull request, so every prototype gets a shareable link.
+- 4e. Done-when test: a fresh agent turns "prototype a <screen>" into a shareable link.
 - **Done when:** a designer goes from prompt to shareable link in minutes.
 
 ### Phase 5: Figma ↔ code loop
-- Code Connect for each component; two-way variable sync; push prototypes back to Figma for review.
+- Done through the workbench: token edits in code → Figma Variables (`/figma-push`).
+- Still to do: Code Connect for each component; pulling Figma variable changes into code without a manual
+  export; pushing prototypes back to Figma for review.
 
 ### Phase 6: template it
 - GitHub template or `create-studio-kit` CLI; a `brands/<client>.tokens.json` per client;
@@ -237,13 +271,35 @@ Then publish Studio Kit 2.0 as a library.
 
 ## 7. Open decisions (yours)
 
-1. **danger or error:** one word for the destructive/failure intent (Wideset: `Danger` variant; code: `error`).
-2. **Container radius values** (cards, modals): currently sm 8 · md 12 · lg 16 · xl 20; the plan's scale
+The one list of decisions for the whole project. The setup audit's team questions are folded in here; its record
+of answers stays in [design-system-audit.md](../design-system-audit.md) ("Team decisions").
+
+**Open**
+1. **Container radius values** (cards, modals): currently sm 8 · md 12 · lg 16 · xl 20; the plan's scale
    stops at 16. Control radius is settled (matches the Button spec).
-3. **Ghost card / Default badge** are invisible on the grey canvas (`surface-muted` = `canvas` = `#F3F3F3`).
-4. **Dark `error-disabled`:** `#444444` (tokens.json) vs `#161A20` (CSS). Likely moot after Phase 1.
-5. **Signature components** to redesign for your craft: Button, Input, Card, and maybe navigation?
-6. **Licence:** confirm Wideset allows use across multiple clients and a derived library.
+2. **Licence:** confirm Wideset allows use across multiple clients and a derived library.
+3. **Figma plan:** Starter lets the API edit only the first mode, so the Dark colour values and the Mobile
+   fonts/radius can't be set. Move StudioKIT 2.0 to a Professional team, then re-run them.
+4. **Dark Brand/500** (`#465FB6`): pin it closer to StudioKIT 500 (`#5B79E3`)?
+5. **Info in Dark:** `semantic-fill-inverse-info` and `semantic-text-info` alias indigo, every other info token
+   aliases blue. Move them to blue in Figma, or keep indigo? (audit question 13)
+6. **Images in screens:** may prototypes use a plain `<img>` or `next/image`? (audit question 14; thumbnails
+   use the `Thumbnail` component)
+7. **Dark tertiary fill:** `dynamic-fill-tertiary-default` equals the dark page canvas, so it's invisible there.
+   Intended? (audit question 12)
+8. **Client repositories** (Phase 6): install Studio Kit as a package, or copy the whole repository? (audit
+   question 1)
+9. **Subtle text on tints:** 39 near-miss contrast cases (3.9–4.45:1, `Static/Text/Subtle` on hover/selected
+   tints); use `Static/Text/Base` on tinted rows?
+
+**Answered**
+- danger or error → `danger` and `success` everywhere; Alert, Toast and Badge keep their old values until
+  renamed in Figma (audit decision 2, enforced by `lint:tokens`).
+- Ghost card / Default badge invisible on canvas → Card `container={false}` replaces the ghost card.
+- Dark `error-disabled` → moot since Phase 1; values come from Figma.
+- Signature components → compared all 16 with StudioKIT_v1; Wideset kept except Button colour states and spacing.
+- DESIGN.md, GAPS.md, catalog status words, branch protection, docs site under the token rules, the hook, and
+  `.agents/` for Cursor and Codex → audit decisions 3–11.
 
 ---
 
@@ -308,9 +364,13 @@ light/dark palettes), Material and Apple HIG (dark-mode elevation).
 
 ## 11. Key files
 
-- `docs/PLAN.md`: this plan · `docs/HANDOFF.md`: short status
+- `docs/PLAN.md`: this roadmap · `docs/HANDOFF.md`: where things stand now, plus history
+- `design-system-audit.md`: agent-readiness audit, setup weeks 1–3 · `docs/WORKBENCH.md`: the workbench plan
+- `AGENTS.md` (+ `CLAUDE.md`), `.agents/rules/`, `.agents/skills/`: what agents read
+- `DESIGN.md`: every token with Light/Dark value and usage (generated) · `GAPS.md`: missing components and tokens
+- `CHANGELOG.md`: component and token changes · `.github/pull_request_template.md`: change type
 - `figma-plugins/studio-kit-rebrand/`: rebrand plugin (`code.js`, `manifest.json`, `README.md`)
-- `scripts/setup-figma-console-mcp.sh`: registers Figma Console MCP
-- `scripts/check-tokens.mjs`: token guardrail
-- `src/components/`: the design system · `src/site/`: docs-site chrome
-- `src/styles/tokens.{light,dark}.css`, `src/tokens/tokens.json`: current tokens (replaced in Phase 1)
+- `scripts/check-tokens.mjs`: token guardrail · `scripts/build-tokens.mjs`: token build
+- `src/components/`: the design system · `src/app/prototypes/`: screens · `src/workbench/`: the workbench ·
+  `src/site/`: docs-site chrome
+- `tokens/figma/`: the Figma export · `src/styles/generated/`, `src/tokens/generated.ts`: generated tokens
