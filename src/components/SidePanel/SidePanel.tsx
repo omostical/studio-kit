@@ -138,7 +138,7 @@ export interface SidePanelBodyProps extends React.HTMLAttributes<HTMLDivElement>
 /** Scrolling content area of a Side Panel. In the details type put each group in a <Card>. */
 const SidePanelBody = ({ className, type = "details", ...props }: SidePanelBodyProps) => (
   <div
-    className={cn("flex min-h-0 flex-1 flex-col gap-gap-7 overflow-y-auto p-gap-12 type-body-medium text-static-text-base", bodyType[type], className)}
+    className={cn("flex min-h-0 flex-1 flex-col gap-gap-7 overflow-y-auto p-gap-12 type-body-medium text-static-text-base [&>*]:shrink-0", bodyType[type], className)}
     {...props}
   />
 );
