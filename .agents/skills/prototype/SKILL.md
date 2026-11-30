@@ -10,6 +10,9 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 
 ## 1. Plan (briefly, in your reply)
 - Name the screen and pick a slug (`billing-settings`).
+- Pick the closest template in `src/app/prototypes/templates/` (listed in `src/app/prototypes/catalog.ts`):
+  `dashboard` (key numbers, table, goals), `settings` (tabs, form, switches, danger zone), `sign-in` (auth form),
+  `list-detail` (search, filter, table, details panel). Say which one you start from, or "none" if none fits.
 - List the sections and, for each, which components it uses (see the table in `AGENTS.md`). If a need isn't
   covered by a component, follow "When the answer doesn't exist" in `AGENTS.md`: log it in `GAPS.md`, then leave
   it out or build a minimal stand-in marked `// stand-in: <Name>`. Never a lookalike of an existing component.
@@ -28,7 +31,12 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
   `docs/figma-descriptions/<component>.md` — and mention it in the report.
 
 ## 3. Build
-- Create `src/app/prototypes/<slug>/page.tsx`. Add `"use client";` if it has state or handlers.
+- Create `src/app/prototypes/<slug>/page.tsx`: copy the template's `page.tsx` when you picked one (it already
+  follows the screen rules, the 375px table recipe and the empty/loading/error states), then replace its content.
+  Remove the template's header comment and any "Preview state" control the screen doesn't need. Add
+  `"use client";` if it has state or handlers.
+- Add the screen to `screens` in `src/app/prototypes/catalog.ts` (`path`, `title`, one-sentence `description`,
+  `status: "draft"`, today's date as `updated`), so it shows on the index at `/prototypes`.
 - Import only from `@/components/*`, `lucide-react` (icons) and `react`. Styling only with token classes
   (`bg-static-fill-*`, `text-static-text-*`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
   pick each token by its usage column.
@@ -57,6 +65,8 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 - Fix what you see before reporting.
 
 ## 5. Report
-- The URL (`/prototypes/<slug>`), the components used, the check results, every gap you added to `GAPS.md` and
+- The URL (`/prototypes/<slug>`) and, if the work is on a pull request, its shareable preview link: Vercel builds
+  every pull request and posts the link as a comment (`gh pr view <n> --comments`; it looks like
+  `studio-kit-git-<branch>-….vercel.app/prototypes/<slug>`). The template you started from, the components used, the check results, every gap you added to `GAPS.md` and
   every stand-in you built (file:line), anything you assumed, and anything in `AGENTS.md`, `DESIGN.md`, `.agents/rules/screens.md` or this skill that was
   missing or wrong.
