@@ -15,9 +15,12 @@ import { cn } from "@/lib/utils";
  * Rounded: Corner Radius/Control/full. Square: Control/sm (xsmall), md (small), lg (medium and up).
  * Initials: Non-Semantic/Fill/Brand/Subtle + Non-Semantic/Text/Brand/OnSubtle. Icon: Static/Fill/Alpha/Base +
  * Static/Text/Base. Selected: the Focus/Base effect. Status dot: Semantic/Fill/Inverse/Positive, ringed in
- * Static/Fill/Overlay. The Figma `Orb` variant is not in code yet (GAPS.md).
+ * Static/Fill/Overlay.
+ * Orb (an AI assistant or bot): a Non-Semantic/Fill/Brand/Subtle ball with four blurred Non-Semantic/Fill/Brand/Strong
+ * blobs that turn slowly (still under prefers-reduced-motion) and a Static/Fill/Highlight/Base glare. Figma adds two
+ * texture images on top; code leaves them out, so the orb needs no image files.
  */
-export type AvatarVariant = "image" | "initials" | "icon";
+export type AvatarVariant = "image" | "initials" | "icon" | "orb";
 export type AvatarType = "rounded" | "square";
 export type AvatarSize = "xsmall" | "small" | "medium" | "large" | "xlarge" | "xxlarge";
 
@@ -38,6 +41,7 @@ const avatarVariants = cva(
         image: "bg-static-fill-alpha-base",
         initials: "bg-non-semantic-fill-brand-subtle text-non-semantic-text-brand-onsubtle",
         icon: "bg-static-fill-alpha-base text-static-text-base",
+        orb: "overflow-hidden bg-non-semantic-fill-brand-subtle",
       },
       selected: { true: "shadow-focus-base", false: "" },
     },
@@ -61,6 +65,31 @@ const statusDot: Record<AvatarSize, string> = {
   xxlarge: "size-size-11 border-2 bottom-gap-2 right-gap-2",
 };
 
+/** Pixel size per Avatar size, for the orb's blur (filters take lengths, and the blur scales with the avatar). */
+const sizePx: Record<AvatarSize, number> = { xsmall: 20, small: 24, medium: 32, large: 40, xlarge: 48, xxlarge: 80 };
+
+/** Figma Avatar Variant=Orb: a glossy ball, brand blobs turning around a light glow, with a glare and a rim. */
+function Orb({ size }: { size: AvatarSize }) {
+  const px = sizePx[size];
+  const blob = "absolute rounded-control-full bg-non-semantic-fill-brand-strong";
+  const blur = (f: number) => ({ filter: `blur(${Math.max(1, Math.round(px * f))}px)` });
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Blobs hug the top and right edges and leave a light area low on the left, as in Figma; one turn every 12s. */}
+      <span className="absolute inset-0 motion-safe:animate-spin" style={{ animationDuration: "12s" }}>
+        <span className={cn(blob, "-right-1/4 -top-1/4 size-full")} style={blur(0.12)} />
+        <span className={cn(blob, "-bottom-1/2 -right-1/4 size-full opacity-80")} style={blur(0.12)} />
+        <span className={cn(blob, "-left-1/2 -top-1/2 size-full opacity-60")} style={blur(0.14)} />
+      </span>
+      {/* Glow low on the left, and a small glare at the top. */}
+      <span className="absolute bottom-1/4 left-gap-0 size-1/2 rounded-control-full bg-static-fill-highlight-base opacity-70" style={blur(0.1)} />
+      <span className="absolute left-1/4 top-gap-0 h-1/4 w-1/2 rounded-control-full bg-static-fill-highlight-base opacity-40" style={blur(0.05)} />
+      {/* Rim. */}
+      <span className="absolute inset-0 rounded-control-full border border-non-semantic-fill-brand-strong opacity-50" />
+    </span>
+  );
+}
+
 /** First letter of the first and last word: "Ada Lovelace" → "AL", "ada" → "A". */
 export function initialsOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -73,7 +102,8 @@ export function initialsOf(name: string): string {
 export interface AvatarProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> {
   /**
    * What the avatar shows (Figma "Variant"). Leave it out to pick automatically: the photo when `src` is set
-   * (falling back if it fails to load), initials when `name` or `initials` is set, the icon otherwise.
+   * (falling back if it fails to load), initials when `name` or `initials` is set, the icon otherwise. Set `orb`
+   * for an AI assistant or bot (give it a `name`, e.g. "Studio assistant").
    */
   variant?: AvatarVariant;
   /** Figma "Type": `rounded` (circle) for people, `square` for organisations, teams and workspaces. */
@@ -152,6 +182,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
           />
         )}
         {shown === "initials" && <span aria-hidden="true">{text}</span>}
+        {shown === "orb" && <Orb size={size} />}
         {shown === "icon" && (icon ?? (type === "square" ? <Building2 aria-hidden="true" /> : <User aria-hidden="true" />))}
         {status && (
           <>

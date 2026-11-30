@@ -10,6 +10,10 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- extend(Avatar): `variant="orb"` for an AI assistant: brand blobs turning around a light glow (still under reduced motion), as Figma Variant=Orb — closes the GAPS.md "Avatar Orb" line
+- extend(DropdownMenu): `DropdownMenuSearch` (filter field; typing stays in the field, ↓ moves to the items, Escape clears then closes), `DropdownMenuProgress` (read-only usage line) and an indeterminate Select all on `DropdownMenuCheckboxItem` — Figma Dropdown Menu Type=Selection and Menu Item Type=Progress
+- extend(Pagination): `getPageHref` and `linkAs` render page numbers, Previous and Next as real links; `onPageChange` is now optional — server-rendered lists need addresses per page
+- extend(SidePanel): `SidePanelActionBar` (the Task type's 64px bar) and `SidePanelKeyboardFooter` (↑ ↓ Navigate, ← Return to parent, esc Close — each hint is a button and its key works in the panel) — Figma Side Panel Header Type=Task and the Details/Task footer
 - refine(Modal, Tabs, Tooltip, ProgressBar, Search, Table): promoted from beta to stable — they pass the five-point stable checklist (Figma match, light/dark/375px, accessibility, real use, props signed off by the team)
 - refine(Toast): on a coloured high-emphasis toast the action button label takes the toast's OnInverse text colour, as in Figma — in dark mode it was near-black on indigo, green and red (3.2:1)
 - refine(Font/Family): the "Geist" and "Geist Mono" token families now load the variable Geist files (public/fonts) under those exact names, in the app, workbench and Storybook — before, nothing was registered as "Geist", so every component fell back to the system font and the 480/520/545 weights never rendered as designed

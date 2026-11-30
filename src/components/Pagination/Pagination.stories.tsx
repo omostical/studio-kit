@@ -52,3 +52,6 @@ export const MiddlePage: Story = { args: { type: "more-numbers", page: 50, pageC
 
 /** Without the Rows per page control. */
 export const WithoutRowsPerPage: Story = { args: { rowsPerPage: undefined } };
+
+/** Page numbers, Previous and Next as real links (`getPageHref`), for server-rendered lists. Pass `linkAs={Link}` from next/link in the app. */
+export const WithLinks: Story = { args: { type: "less-numbers", page: 3, pageCount: 8, rowsPerPage: undefined, onPageChange: undefined, getPageHref: (p: number) => `?page=${p}` } };
