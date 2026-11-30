@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Toast): on a coloured high-emphasis toast the action button label takes the toast's OnInverse text colour, as in Figma — in dark mode it was near-black on indigo, green and red (3.2:1)
 - refine(Font/Family): the "Geist" and "Geist Mono" token families now load the variable Geist files (public/fonts) under those exact names, in the app, workbench and Storybook — before, nothing was registered as "Geist", so every component fell back to the system font and the 480/520/545 weights never rendered as designed
 - refine(DropdownMenu, Modal, StatusModal, SidePanel, Popup, Select, Tooltip): one shared Radix dismissable layer (Dialog, Select and Tooltip upgraded) — a dialog opened from a menu item left the page unclickable after it closed (#10)
 - refine(all components): `cn()` also knows the font-size, line-height, tracking and font-family scales, and a `type-*` style replaces them — completes the token-aware merge from #8 (#10)
