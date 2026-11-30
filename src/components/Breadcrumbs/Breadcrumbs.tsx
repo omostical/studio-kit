@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@/icons";
 import { cn } from "@/lib/utils";
 
 /**

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Bell, LayoutGrid, List, Plus, RotateCcw, Settings2 } from "lucide-react";
+import { Bell, LayoutGrid, List, Plus, RotateCcw, Settings2 } from "@/icons";
 import {
   Accordion,
   Avatar,

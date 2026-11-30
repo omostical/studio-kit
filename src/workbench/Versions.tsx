@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { BookmarkPlus, ChevronDown, Trash2 } from "lucide-react";
+import { BookmarkPlus, ChevronDown, Trash2 } from "@/icons";
 import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";
 import { Input } from "@/components/Input";

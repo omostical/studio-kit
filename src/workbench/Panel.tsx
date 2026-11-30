@@ -14,7 +14,7 @@ import {
   SquareRoundCorner,
   SeparatorVertical,
   Type,
-} from "lucide-react";
+} from "@/icons";
 import { Alert } from "@/components/Alert";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";

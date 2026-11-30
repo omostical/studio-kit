@@ -1,4 +1,4 @@
-import { User } from "lucide-react";
+import { User } from "@/icons";
 import { Input } from "./Input";
 import { fieldBoxVariants, type FieldAppearance, type FieldSize } from "../_shared/field";
 import type { ComponentMeta } from "@/workbench/types";

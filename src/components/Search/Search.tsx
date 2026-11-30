@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Search as SearchIcon, X } from "lucide-react";
+import { Search as SearchIcon, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Input, type InputProps } from "../Input";
 import { IconButton } from "../IconButton";

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { AlertTriangle, CheckCircle2, Info, X, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Info, X, XCircle } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";

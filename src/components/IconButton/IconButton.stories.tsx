@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { X, Pencil, Trash2, MoreHorizontal } from "lucide-react";
+import { X, Pencil, Trash2, MoreHorizontal } from "@/icons";
 import { IconButton } from "./IconButton";
 
 const variants = ["primary", "secondary", "danger", "success", "inverse"] as const;

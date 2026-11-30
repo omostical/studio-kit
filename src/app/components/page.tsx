@@ -29,7 +29,7 @@ import { Tooltip } from "@/components/Tooltip";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs";
 import { Toast, ToastProvider, useToast } from "@/components/Toast";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/Table";
-import { Search, ArrowRight, BarChart3, Bell, Copy, Download, Eye, Folder, Home, LayoutGrid, List, Mail, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Trash2, X } from "lucide-react";
+import { Search, ArrowRight, BarChart3, Bell, Copy, Download, Eye, Folder, Home, LayoutGrid, List, Mail, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Trash2, X } from "@/icons";
 import { PreviewFrame } from "@/site/PreviewFrame";
 import { Search as SearchField } from "@/components/Search";
 import { Slider } from "@/components/Slider";

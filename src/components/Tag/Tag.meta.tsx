@@ -1,4 +1,4 @@
-import { Hash } from "lucide-react";
+import { Hash } from "@/icons";
 import { Tag } from "./Tag";
 import { tagColorClasses, type TagColor } from "./tagColors";
 import type { ComponentMeta } from "@/workbench/types";

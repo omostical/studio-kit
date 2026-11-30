@@ -5,7 +5,7 @@ import {
   Github,
   Search,
   Mail,
-} from "lucide-react";
+} from "@/icons";
 import { Button, IconButton } from "@/components";
 import { Badge } from "@/components/Badge";
 import { Tag } from "@/components/Tag";

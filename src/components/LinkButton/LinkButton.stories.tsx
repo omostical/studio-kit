@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, Plus } from "@/icons";
 import { LinkButton } from "./LinkButton";
 
 const variants = ["primary", "secondary", "danger", "success", "inverse"] as const;

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "lucide-react";
+import { Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "@/icons";
 import {
   Avatar,
   AvatarGroup,

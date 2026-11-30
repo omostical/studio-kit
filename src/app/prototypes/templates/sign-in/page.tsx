@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { KeyRound } from "lucide-react";
+import { KeyRound } from "@/icons";
 import {
   Alert,
   Button,

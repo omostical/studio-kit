@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { Download, RefreshCw } from "lucide-react";
+import { Download, RefreshCw } from "@/icons";
 import {
   Alert,
   Badge,

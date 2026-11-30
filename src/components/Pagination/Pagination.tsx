@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
 import { IconButton, iconButtonVariants } from "@/components/IconButton";

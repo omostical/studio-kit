@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Folder, Home } from "lucide-react";
+import { Folder, Home } from "@/icons";
 import { Breadcrumbs, BreadcrumbItem } from "./Breadcrumbs";
 
 const meta: Meta<typeof Breadcrumbs> = {

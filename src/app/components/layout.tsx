@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Github } from "lucide-react";
+import { ArrowRight, Github } from "@/icons";
 import { Sidebar } from "@/site/Sidebar";
 import { TOC } from "@/site/TOC";
 

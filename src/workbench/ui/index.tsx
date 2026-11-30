@@ -7,7 +7,7 @@
  * Styled with Studio Kit tokens so it follows the workbench theme.
  */
 import * as React from "react";
-import { Check, ChevronDown, ChevronsUpDown, CloudUpload, Copy, RotateCcw } from "lucide-react";
+import { Check, ChevronDown, ChevronsUpDown, CloudUpload, Copy, RotateCcw } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";

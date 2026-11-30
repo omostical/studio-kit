@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Moon, Search, Sun } from "lucide-react";
+import { Moon, Search, Sun } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/Input";
 import { allComponents, editable } from "./registry";

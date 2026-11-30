@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, CreditCard, Download } from "lucide-react";
+import { ArrowUpRight, CreditCard, Download } from "@/icons";
 import {
   Alert,
   Badge,

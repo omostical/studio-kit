@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus } from "@/icons";
 import { IconButton } from "./IconButton";
 import { controlColors, type ControlAppearance, type ControlVariant } from "../_shared/controlColors";
 import type { ComponentMeta } from "@/workbench/types";
@@ -27,7 +27,7 @@ export const iconButtonMeta: ComponentMeta<Size> = {
       parent: "container",
       file: "src/components/IconButton/IconButton.tsx",
       source: "custom",
-      description: "The icon (lucide-react).",
+      description: "The icon, from @/icons (Nucleo UI).",
       preview: ({ classes }) => (
         <span className={`flex text-static-text-strong ${classes.iconSize}`}>
           <Plus aria-hidden />

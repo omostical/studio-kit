@@ -17,6 +17,26 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   ]),
   ...storybook.configs["flat/recommended"],
+  // Icons come from @/icons (the team's Nucleo UI set) everywhere in src. The src/app block below repeats this rule,
+  // because a later block's no-restricted-imports replaces this one for the files it matches.
+  {
+    files: ["src/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"],
+    ignores: ["src/icons/**"],
+    rules: {
+      "no-restricted-imports": [
+        "warn",
+        {
+          paths: [
+            {
+              name: "lucide-react",
+              message:
+                "Studio Kit uses the team's Nucleo UI icons: import from @/icons. If the icon you need isn't there, add it from Nucleo (family ui, outline, 18px) as described at the top of src/icons/index.ts.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Screens are built from Studio Kit components (AGENTS.md rule 1). Warnings, and CI runs eslint with
   // --max-warnings=0: a raw element merges only with `// eslint-disable-next-line no-restricted-syntax --
   // stand-in: <Gap name>`, and lint:tokens checks that name against GAPS.md.
@@ -38,6 +58,13 @@ const eslintConfig = defineConfig([
       "no-restricted-imports": [
         "warn",
         {
+          paths: [
+            {
+              name: "lucide-react",
+              message:
+                "Studio Kit uses the team's Nucleo UI icons: import from @/icons. If the icon you need isn't there, add it from Nucleo (family ui, outline, 18px) as described at the top of src/icons/index.ts.",
+            },
+          ],
           patterns: [
             {
               group: ["@radix-ui/*"],

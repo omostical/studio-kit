@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Search, Mail } from "lucide-react";
+import { Search, Mail } from "@/icons";
 import { Input } from "./Input";
 
 const meta: Meta<typeof Input> = {

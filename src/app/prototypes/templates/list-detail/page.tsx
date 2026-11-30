@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { Plus } from "lucide-react";
+import { Plus } from "@/icons";
 import {
   Badge,
   type BadgeStatus,

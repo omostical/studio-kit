@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Box, Component } from "lucide-react";
+import { Box, Component } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Tag } from "@/components/Tag";
 import { stepClass } from "./scales";

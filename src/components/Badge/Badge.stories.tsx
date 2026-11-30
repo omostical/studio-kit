@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "@/icons";
 import { Badge } from "./Badge";
 
 const statuses = ["negative", "notice", "positive", "info", "neutral"] as const;

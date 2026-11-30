@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Hash } from "lucide-react";
+import { Hash } from "@/icons";
 import { Tag } from "./Tag";
 import { tagColors } from "./tagColors";
 

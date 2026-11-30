@@ -7,7 +7,7 @@ import { Badge, type BadgeStatus } from "@/components/Badge";
 import { Input } from "@/components/Input";
 import { Switch } from "@/components/Switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/Tabs";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download } from "@/icons";
 
 // ── Code snippet ─────────────────────────────────────────────────────────────
 function CodeBlock({ code }: { code: string }) {

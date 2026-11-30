@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { LayoutGrid, List } from "lucide-react";
+import { LayoutGrid, List } from "@/icons";
 import { SegmentedControl, SegmentedControlItem } from "./SegmentedControl";
 
 const meta: Meta<typeof SegmentedControl> = {

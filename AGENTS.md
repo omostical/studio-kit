@@ -17,6 +17,10 @@ you to everything else; you shouldn't have to read the component source to use t
 1. **Use the components.** Import from `@/components` (or `@/components/<Name>`). Don't hand-build a button,
    input, badge, tag, card, tabs, modal, tooltip, toast or table — the component already handles states, focus
    and accessibility.
+   **Icons** come from `@/icons`: the team's Nucleo UI icons (outline, 18px), named for what they show (`Check`,
+   `ChevronDown`, `Settings`). Never import an icon package (`lucide-react` fails lint). If an icon is missing, add it
+   as described at the top of `src/icons/index.ts`; the repository is public and the Nucleo licence allows 100 icons,
+   which `npm run lint:tokens` enforces.
 2. **Use tokens for every visual value.** Colours, spacing, radius, type and shadows come from the token classes
    in `DESIGN.md`. No hex codes, no `rgb()`, no Tailwind palette classes (`bg-blue-500`, `text-gray-700`), no
    arbitrary values for things a token covers. `npm run lint:tokens` fails on raw colours, on token classes that

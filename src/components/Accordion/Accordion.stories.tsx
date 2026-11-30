@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { BarChart3 } from "lucide-react";
+import { BarChart3 } from "@/icons";
 import { Button } from "@/components/Button";
 import { Accordion, AccordionGroup } from "./Accordion";
 
