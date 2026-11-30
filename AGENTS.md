@@ -49,6 +49,9 @@ you to everything else; you shouldn't have to read the component source to use t
   Prefer it over reading source. It only answers while Storybook runs: if `node_modules` is missing run `npm ci`,
   then start `npm run storybook` in the background and wait for port 6006; the MCP reconnects on the next call.
   If it still won't connect, use the table below plus the JSDoc in `src/components/<Name>/<Name>.tsx`.
+  **Check it's your checkout:** port 6006 may be served by another worktree's Storybook with an older component
+  set. If `docs-list` lacks a component that `src/components/index.ts` exports, it is answering for another
+  checkout: use the JSDoc and `<Name>.stories.tsx` instead, and don't stop a process you didn't start.
 - **Usage guidance** (when to use what, a11y): `docs/figma-descriptions/<component>.md` — the same text designers
   see in Figma.
 - **Live examples:** `src/components/<Name>/<Name>.stories.tsx`, and the docs site `/components`.
@@ -71,7 +74,7 @@ Status: `beta` = Avatar, DropdownMenu, Modal, Tooltip, Tabs, Toast, Table, Radio
 | `RadioButton` | One option of a pick-one set (always inside `RadioGroup`) | `value` `label` `description` · `size` small·large · `variant` primary·danger · `disabled` |
 | `RadioGroup` + `RadioButton` | Pick exactly one of 2–5 visible options in a form | `label` `helperText` `error` `optional` · `value`/`onValueChange` · `orientation` vertical·horizontal · `size` |
 | `Switch` | Setting that applies immediately | `label` `description` `labelPosition` · `size` small·large |
-| `Slider` | Pick a value or range by dragging (volume, price range) | `label` `value`/`defaultValue` (number[]; two = range) `min` `max` `step` · `labelPosition` side·bottom·inputs · `minLabel` `maxLabel` `showLabels` |
+| `Slider` | Pick a value or range by dragging (volume, price range) | `label` `value`/`defaultValue` (number[]; two = range) `min` `max` `step` · `labelPosition` side·bottom·inputs (`inputs` shows the current value) · `minLabel` `maxLabel` `showLabels` · `onValueCommit` fires once on release: confirm or save there, not in `onValueChange` |
 | `Alert` | In-page message about nearby content | `status` error·warning·success·info · `title` `description` `actionLabel` `onAction` `dismissible` · `position` horizontal·vertical (use vertical for page-wide alerts with an action, or the text squeezes at 375px) · `titleAs` (heading level, default h3) |
 | `SystemAlert` | Full-width banner about the whole app or account (maintenance, billing, outage) | `status` danger·warning·success·info·neutral · `emphasis` high·low · `message` `actionLabel` `onAction` `dismissible` · `role="status"` by default, `"alert"` only if urgent |
 | `Toast` via `ToastProvider` + `useToast().show()` | Short confirmation after an action | `status` neutral·info·positive·error · `emphasis` high·low · `title` `actionLabel` |
@@ -101,15 +104,20 @@ Status: `beta` = Avatar, DropdownMenu, Modal, Tooltip, Tabs, Toast, Table, Radio
 | `ProgressStepper` + `ProgressStep` | Steps of a multi-step flow (checkout, onboarding) and where people are | `position` horizontal·vertical · `ProgressStep type` completed·active·incomplete·danger · `label` `description` `disabled` · `onClick`/`href` to go back to a step |
 | `Accordion` + `AccordionGroup` | Sections people expand when they need them (FAQs, settings groups, filters) | `AccordionGroup contained type` (multiple by default) · `Accordion title icon value disabled headingLevel` · standalone `contained defaultExpanded` |
 
-Choosing (nothing fits? see "When the answer doesn't exist" below): action → Button; one main action plus related
-alternatives → SplitButton; three or more actions on one row or object → DropdownMenu behind a "More" IconButton;
-navigation link → `LinkButton asChild` around `next/link` (a link that must look like a button → `Button asChild`);
-site hierarchy → Breadcrumbs; pages of a list → Pagination; steps of a flow → ProgressStepper; collapsible sections →
-Accordion (Tabs when sections are peers); status → Badge; category → Tag; filter toggle or removable value → Chip;
-message in page → Alert; message about the whole app or account → SystemAlert; message after an action → Toast;
-blocking task → Modal; single result or confirmation → StatusModal; item details or side editing → SidePanel; quick
-form or details anchored to a button → Popup; activity feed behind a bell → Notifications; settings toggle → Switch;
-form choice → Checkbox / Select.
+**Choosing** (nothing fits? see "When the answer doesn't exist" below):
+
+- **Actions:** one action → Button; one main action plus related alternatives → SplitButton; three or more actions
+  on one row or object → DropdownMenu behind a "More" IconButton.
+- **Navigation:** link → `LinkButton asChild` around `next/link`; a link that must look like a button →
+  `Button asChild`; where a page sits → Breadcrumbs; pages of a list → Pagination; steps of a flow →
+  ProgressStepper; collapsible sections → Accordion (Tabs when the sections are peers).
+- **Labels:** status → Badge; category → Tag; filter toggle or removable value → Chip.
+- **Messages:** about nearby content → Alert; about the whole app or account → SystemAlert; after an action →
+  Toast; activity feed behind a bell → Notifications.
+- **Overlays:** blocking task → Modal; single result or confirmation → StatusModal; item details or side editing →
+  SidePanel; quick form or details anchored to a button → Popup.
+- **Form controls:** setting that applies at once → Switch; on/off or multi-select → Checkbox; pick one of a few
+  visible options → RadioGroup; pick one of many → Select.
 
 **Intent words.** The team's canonical words are `danger` (failure, destructive) and `success`. Three components
 still use older values until they are renamed in Figma: `Alert` `status="error"`, `Toast` `status="error"` /
@@ -122,7 +130,7 @@ The kit doesn't cover everything. When you need a component, prop value or token
 never invent it, and never build a lookalike of a component that exists.
 
 1. **Check it really is missing.** Search `docs/figma-descriptions/index.json` (a `planned` entry has no code) and
-   `GAPS.md`, and the "Choosing" line above. If a `stable` or `beta` component does the job, use it.
+   `GAPS.md`, and the "Choosing" list above. If a `stable` or `beta` component does the job, use it.
 2. **Log it.** Add one line to `GAPS.md`, under Components or Tokens:
    `- <Name>: <what it must do> — needed by <file>`. `<Name>` is the component's `name` in `index.json` when it is
    `planned` there (e.g. `Dropdown Menu`), otherwise a short noun. If the line exists, add your file to it.
@@ -142,7 +150,8 @@ page.
 
 ## Workflows
 
-- **Prototype a screen:** `/prototype "<screen>"` → `src/app/prototypes/<slug>/page.tsx`.
+- **Prototype a screen:** `/prototype "<screen>"` → `src/app/prototypes/<slug>/page.tsx`, started from a template in
+  `src/app/prototypes/templates/` and listed in `src/app/prototypes/catalog.ts` (the index at `/prototypes`).
 - **New client / rebrand:** `/new-client <name>`.
 - **Push workbench token edits to Figma:** `/figma-push`; `npm run tokens:unsynced` lists them.
 - **Change a component:** `.agents/rules/components.md`.

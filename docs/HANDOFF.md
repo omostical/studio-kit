@@ -1,8 +1,28 @@
 # Studio Kit — handoff notes
 
-> Full plan, research references and runbooks: see [PLAN.md](./PLAN.md).
+> The roadmap, research references, runbooks and open decisions: [PLAN.md](./PLAN.md).
 
-Context for any session (human or Claude) picking up this project. Branch: `claude/relaxed-pascal-s33fzv`.
+Context for any session (human or Claude) picking up this project.
+
+## Where we are (2026-11-30)
+
+- **All work is on `main`.** Start every task on a new branch from `origin/main` and land it through a pull
+  request; `main` only merges with the `tokens` check green. The old `claude/relaxed-pascal-s33fzv` branch is
+  history, not the base.
+- **Done:** Phases 0–3, the StudioKIT_v1 comparison, the design-system setup weeks 1–3, 50 components in code
+  (16 `stable`, 34 `beta`), and the workbench (steps 1–7, Figma push, Foundations).
+- **Merged pull requests:** #1–#2 setup weeks · #3 docs site on tokens · #4 Avatar · #5 DropdownMenu ·
+  #6 25 components · #7 Pagination at 375px · #8 workbench · #10 fresh-agent test screens and kit fixes.
+- **Open:** #9 (six more components editable in the workbench).
+- **Next:** Phase 4, the design playground: 4a–4c are done (PR #12); next are the preview login check (4d) and the
+  done-when test with a fresh agent (4e). See [PLAN.md](./PLAN.md).
+- **Not blocking Phase 4:** workbench motion tokens (Figma first), the open decisions in PLAN.md §7, Dark and
+  Mobile values (Figma Starter), the 25 `planned` components and the lines in `GAPS.md`.
+
+## History
+
+The sections below are the log of earlier sessions, kept as they were written. Branch names and "next" steps in
+them are out of date.
 
 ## Goal
 
@@ -125,14 +145,9 @@ it timed out); dark mode on canvas; Screens pages.
 **Gotcha:** changing a font-family variable re-lays out every text layer — do one variable per call
 or the Desktop Bridge times out.
 
-## Open decisions (owner: designer)
+## Open decisions
 
-- `danger` or `error` as the single intent word (code currently uses `error`).
-- Container radius values (currently sm 8 · md 12 · lg 16 · xl 20; the plan's scale stops at 16).
-- Whether dark Brand/500 (`#465FB6`) should be pinned closer to StudioKIT 500 (`#5B79E3`).
-- Ghost card / Default badge are invisible on canvas (`surface-muted` == `canvas` in light mode).
-- Dark `error-disabled`: `#444444` (tokens.json) vs `#161A20` (CSS).
-- Check the Wideset licence allows use across multiple clients and a derived library.
+Moved to [PLAN.md §7](./PLAN.md), the one list for the project.
 
 ## Done (2026-11-21) — Phase 1: token pipeline
 
@@ -232,8 +247,8 @@ Every component uses only Figma tokens. Each file's header comment links its Fig
 - `/prototype` skill: sets up `npm ci` + Storybook, adds `npm run build`, and checks modals, form errors and heading
   order in the browser.
 
-## Next
+## Then (2026-11-21 → 2026-11-29)
 
-- **Merge Phase 3 to `main`**, then re-run the fresh-agent test from a new worktree with a different screen
-  (Phase 3 done-when): a new session with only `/prototype <screen>` builds it correctly.
-- **Phase 4:** prototype index page, page templates (dashboard, settings, auth, list/detail), preview deploys.
+Phase 3 merged to `main` (PR #1), the setup weeks ran (PRs #1–#2), the component batches landed (PRs #4–#7),
+the workbench landed (PR #8), and the re-run fresh-agent test passed (PR #10). Current state: "Where we are" at
+the top of this file.

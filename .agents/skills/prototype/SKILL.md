@@ -10,6 +10,9 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 
 ## 1. Plan (briefly, in your reply)
 - Name the screen and pick a slug (`billing-settings`).
+- Pick the closest template in `src/app/prototypes/templates/` (listed in `src/app/prototypes/catalog.ts`):
+  `dashboard` (key numbers, table, goals), `settings` (tabs, form, switches, danger zone), `sign-in` (auth form),
+  `list-detail` (search, filter, table, details panel). Say which one you start from, or "none" if none fits.
 - List the sections and, for each, which components it uses (see the table in `AGENTS.md`). If a need isn't
   covered by a component, follow "When the answer doesn't exist" in `AGENTS.md`: log it in `GAPS.md`, then leave
   it out or build a minimal stand-in marked `// stand-in: <Name>`. Never a lookalike of an existing component.
@@ -22,11 +25,18 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 - If `node_modules` is missing, run `npm ci`.
 - Start Storybook in the background (`npm run storybook`) if port 6006 isn't already serving, wait for it, then
   use the `storybook` MCP: `docs-list`, then `docs-show` for each component you'll use (props, values, examples).
+  If `docs-list` lacks a component that `src/components/index.ts` exports, another checkout's Storybook holds port
+  6006: use the fallback below.
 - If the MCP still won't connect, use the table in `AGENTS.md`, the JSDoc in `src/components/<Name>/<Name>.tsx` and
   `docs/figma-descriptions/<component>.md` — and mention it in the report.
 
 ## 3. Build
-- Create `src/app/prototypes/<slug>/page.tsx`. Add `"use client";` if it has state or handlers.
+- Create `src/app/prototypes/<slug>/page.tsx`: copy the template's `page.tsx` when you picked one (it already
+  follows the screen rules, the 375px table recipe and the empty/loading/error states), then replace its content.
+  Remove the template's header comment and any "Preview state" control the screen doesn't need. Add
+  `"use client";` if it has state or handlers.
+- Add the screen to `screens` in `src/app/prototypes/catalog.ts` (`path`, `title`, one-sentence `description`,
+  `status: "draft"`, today's date as `updated`), so it shows on the index at `/prototypes`.
 - Import only from `@/components/*`, `lucide-react` (icons) and `react`. Styling only with token classes
   (`bg-static-fill-*`, `text-static-text-*`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
   pick each token by its usage column.
@@ -44,7 +54,8 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
   everything. `lint:tokens` also rejects arbitrary values (`w-[160px]`) in prototypes; use the Size scale in
   `DESIGN.md`.
 - Start the site (preview the `site` config in `.claude/launch.json`, or `npm run dev`), open
-  `http://localhost:3000/prototypes/<slug>`, and look at it:
+  `http://localhost:3000/prototypes/<slug>`, and look at it. If port 3000 is taken by another checkout, run
+  `npx next dev -p <free port>` instead and stop it when you're done:
   - light, dark (set `data-theme="dark"` on `<html>`; the theme animates, so wait a moment before a screenshot),
     and 375px wide — the page must not scroll sideways, and tables shouldn't either;
   - tab through it: every control reachable, focus ring visible; open each modal with Enter, close it with
@@ -54,6 +65,8 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 - Fix what you see before reporting.
 
 ## 5. Report
-- The URL (`/prototypes/<slug>`), the components used, the check results, every gap you added to `GAPS.md` and
+- The URL (`/prototypes/<slug>`) and, if the work is on a pull request, its shareable preview link: Vercel builds
+  every pull request and posts the link as a comment (`gh pr view <n> --comments`; it looks like
+  `studio-kit-git-<branch>-….vercel.app/prototypes/<slug>`). The template you started from, the components used, the check results, every gap you added to `GAPS.md` and
   every stand-in you built (file:line), anything you assumed, and anything in `AGENTS.md`, `DESIGN.md`, `.agents/rules/screens.md` or this skill that was
   missing or wrong.
