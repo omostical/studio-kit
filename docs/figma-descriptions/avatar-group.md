@@ -1,4 +1,4 @@
-**Status: beta** — in code as `AvatarGroup`.
+**Status: stable** — in code as `AvatarGroup`.
 
 Overlapping avatars for a set of people (members, assignees), with a "+N" counter when there are more.
 

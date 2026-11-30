@@ -104,6 +104,9 @@ const SystemAlert = React.forwardRef<HTMLDivElement, SystemAlertProps>(
     const high = emphasis === "high";
     // Figma: high-emphasis Warning sits on a light fill, so it keeps the Secondary controls.
     const controlVariant = high && status !== "warning" ? "inverse" : "secondary";
+    // Figma (fixed 2026-12-01): on a coloured banner the action label and close icon take the banner's OnInverse
+    // text colour; the inverse button's own colour is near-black in dark mode.
+    const onColour = high && status !== "warning" && status !== "neutral" ? "text-current hover:text-current active:text-current" : undefined;
     const Icon = s.Icon;
     const iconNode =
       icon === null || (!icon && !Icon) ? null : (
@@ -114,7 +117,7 @@ const SystemAlert = React.forwardRef<HTMLDivElement, SystemAlertProps>(
     const actionNode =
       action ??
       (actionLabel ? (
-        <Button size="xsmall" variant={controlVariant} appearance="border" onClick={onAction}>
+        <Button size="xsmall" variant={controlVariant} appearance="border" className={onColour} onClick={onAction}>
           {actionLabel}
         </Button>
       ) : null);
@@ -138,7 +141,7 @@ const SystemAlert = React.forwardRef<HTMLDivElement, SystemAlertProps>(
           <div className="flex shrink-0 items-center gap-gap-3">
             {actionNode}
             {dismissible && (
-              <IconButton size="xsmall" variant={controlVariant} appearance="ghost" icon={<X />} aria-label={dismissLabel} onClick={onDismiss} />
+              <IconButton size="xsmall" variant={controlVariant} appearance="ghost" className={onColour} icon={<X />} aria-label={dismissLabel} onClick={onDismiss} />
             )}
           </div>
         )}

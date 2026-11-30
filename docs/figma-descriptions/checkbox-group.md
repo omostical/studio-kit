@@ -1,4 +1,4 @@
-**Status: beta** — in code as `CheckboxGroup`.
+**Status: stable** — in code as `CheckboxGroup`.
 
 A labelled list of **Checkbox** options where people can pick any number.
 

@@ -1,4 +1,4 @@
-**Status: beta** — in code as `RadioGroup`.
+**Status: stable** — in code as `RadioGroup`.
 
 A labelled set of **Radio Button** options where exactly one can be chosen.
 

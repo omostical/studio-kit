@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Notifications`.
+**Status: stable** — in code as `Notifications`.
 
 A panel listing activity and messages for the user, with read and unread states.
 

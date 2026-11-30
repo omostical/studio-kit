@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Breadcrumbs`.
+**Status: stable** — in code as `Breadcrumbs`.
 
 One link in **Breadcrumbs**. Use the Breadcrumbs component in layouts; this is the building block.
 

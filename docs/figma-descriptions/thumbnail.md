@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Thumbnail`.
+**Status: stable** — in code as `Thumbnail`.
 
 A small preview of a file or media item by type (PDF, image, video, document).
 

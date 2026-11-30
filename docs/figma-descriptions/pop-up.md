@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Popup`.
+**Status: stable** — in code as `Popup`.
 
 A small floating panel anchored to a trigger, for extra details or quick actions that don't need a full Modal.
 
