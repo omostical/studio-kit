@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Avatar`.
+**Status: stable** — in code as `Avatar`.
 
 A picture, initials or icon that represents a person or organisation. Use **Avatar Group** for several people.
 
