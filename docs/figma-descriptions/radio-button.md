@@ -1,4 +1,4 @@
-**Status: beta** — in code as `RadioButton`.
+**Status: stable** — in code as `RadioButton`.
 
 Lets people pick exactly one option from a short list. Use **Radio Group** to lay them out, **Single Select** for more than about 5 options, and **Checkbox** when several can be chosen.
 

@@ -9,28 +9,28 @@
   {
     "id": "4402:90631",
     "name": "Split Button",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/SplitButton",
     "file": "split-button.md"
   },
   {
     "id": "557:15154",
     "name": "Link Button",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/LinkButton",
     "file": "link-button.md"
   },
   {
     "id": "557:9948",
     "name": "Accordion",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Accordion",
     "file": "accordion.md"
   },
   {
     "id": "2746:2110",
     "name": "Accordion Group",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Accordion",
     "file": "accordion-group.md"
   },
@@ -50,21 +50,21 @@
   {
     "id": "7807:149985",
     "name": "Avatar Group",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/AvatarGroup",
     "file": "avatar-group.md"
   },
   {
     "id": "9728:22669",
     "name": "Breadcrumbs",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Breadcrumbs",
     "file": "breadcrumbs.md"
   },
   {
     "id": "9728:18794",
     "name": "Breadcrumb Item",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Breadcrumbs",
     "file": "breadcrumb-item.md"
   },
@@ -109,14 +109,14 @@
   {
     "id": "1584:59304",
     "name": "Checkbox Group",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/CheckboxGroup",
     "file": "checkbox-group.md"
   },
   {
     "id": "557:80335",
     "name": "Chip",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Chip",
     "file": "chip.md"
   },
@@ -141,7 +141,7 @@
   {
     "id": "13101:22726",
     "name": "Divider",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Divider",
     "file": "divider.md"
   },
@@ -208,7 +208,7 @@
   {
     "id": "9987:42531",
     "name": "Status Modal",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/StatusModal",
     "file": "status-modal.md"
   },
@@ -233,7 +233,7 @@
   {
     "id": "10785:99185",
     "name": "Notifications",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Notifications",
     "file": "notifications.md"
   },
@@ -247,7 +247,7 @@
   {
     "id": "10852:61592",
     "name": "Pop-up",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Popup",
     "file": "pop-up.md"
   },
@@ -261,7 +261,7 @@
   {
     "id": "10034:31374",
     "name": "Progress Stepper",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/ProgressStepper",
     "file": "progress-stepper.md"
   },
@@ -274,14 +274,14 @@
   {
     "id": "557:58107",
     "name": "Radio Button",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/RadioButton",
     "file": "radio-button.md"
   },
   {
     "id": "1584:59135",
     "name": "Radio Group",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/RadioGroup",
     "file": "radio-group.md"
   },
@@ -328,7 +328,7 @@
   {
     "id": "557:71428",
     "name": "Slider",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Slider",
     "file": "slider.md"
   },
@@ -473,7 +473,7 @@
   {
     "id": "938:36926",
     "name": "Thumbnail",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Thumbnail",
     "file": "thumbnail.md"
   },

@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Breadcrumbs`.
+**Status: stable** — in code as `Breadcrumbs`.
 
 Shows where the current page sits in the site hierarchy and lets people go back up. Use on pages two or more levels deep; not for a flow of steps (use **Progress Stepper**).
 

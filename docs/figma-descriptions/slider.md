@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Slider`.
+**Status: stable** — in code as `Slider`.
 
 Picks a value or range by dragging along a track (volume, price range). Use an **Input** when people need an exact value.
 

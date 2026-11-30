@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(RadioButton, RadioGroup, CheckboxGroup, Slider, Divider, Thumbnail, LinkButton, Chip, AvatarGroup, SplitButton, Breadcrumbs, ProgressStepper, Accordion, Popup, StatusModal, Notifications): promoted from beta to stable — they pass the stable checklist; props signed off by the team
 - refine(SystemAlert): on a coloured high-emphasis banner the action label and close icon take the banner's OnInverse text colour; Figma rebound to match — in dark mode they were near-black on red, green and indigo
 - refine(Avatar, DropdownMenu, Pagination, SidePanel): promoted from beta to stable — their Figma gaps are built (#15) and they pass the stable checklist; props signed off by the team
 - extend(Avatar): `variant="orb"` for an AI assistant: brand blobs turning around a light glow (still under reduced motion), as Figma Variant=Orb — closes the GAPS.md "Avatar Orb" line

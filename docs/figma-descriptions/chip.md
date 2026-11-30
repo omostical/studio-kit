@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Chip`.
+**Status: stable** — in code as `Chip`.
 
 A small interactive element for filters, choices and entered values (filter chips, selected tags in a field). Use **Tag** for read-only labels and **Segmented Control** for switching views.
 

@@ -1,4 +1,4 @@
-**Status: beta** — in code as `StatusModal`.
+**Status: stable** — in code as `StatusModal`.
 
 A small dialog for a result or confirmation (success, warning, danger) with an icon, message and one or two actions.
 

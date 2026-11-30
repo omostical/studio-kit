@@ -1,4 +1,4 @@
-**Status: beta** — in code as `ProgressStepper`.
+**Status: stable** — in code as `ProgressStepper`.
 
 Shows the steps of a multi-step flow (checkout, onboarding) and where people are. Use **Breadcrumbs** for site hierarchy.
 
