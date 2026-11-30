@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Search`.
+**Status: stable** — in code as `Search`.
 
 A field for searching content, with a search icon and optional clear button and shortcut hint.
 

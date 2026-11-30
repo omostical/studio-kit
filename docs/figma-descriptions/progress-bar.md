@@ -1,4 +1,4 @@
-**Status: beta** — in code as `ProgressBar`.
+**Status: stable** — in code as `ProgressBar`.
 
 Shows how far a task has got (upload, setup, quota). Use a spinner when progress can't be measured.
 

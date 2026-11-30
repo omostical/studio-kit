@@ -201,7 +201,7 @@
   {
     "id": "9855:38649",
     "name": "Modal",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Modal",
     "file": "modal.md"
   },
@@ -254,7 +254,7 @@
   {
     "id": "4716:92306",
     "name": "Progress Bar",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/ProgressBar",
     "file": "progress-bar.md"
   },
@@ -288,7 +288,7 @@
   {
     "id": "9986:109308",
     "name": "Search",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Search",
     "file": "search.md"
   },
@@ -368,7 +368,7 @@
   {
     "id": "9234:85146",
     "name": "Column",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Table",
     "file": "column.md"
   },
@@ -381,14 +381,14 @@
   {
     "id": "9233:69238",
     "name": "Table Cell",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Table",
     "file": "table-cell.md"
   },
   {
     "id": "2014:13749",
     "name": "Tabs",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Tabs",
     "file": "tabs.md"
   },
@@ -428,7 +428,7 @@
   {
     "id": "557:88017",
     "name": "Tooltip",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Tooltip",
     "file": "tooltip.md"
   },

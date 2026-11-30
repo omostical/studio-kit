@@ -70,7 +70,14 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
     const actionNode =
       action ??
       (actionLabel ? (
-        <Button size="small" variant={isHigh ? "inverse" : "secondary"} appearance="border" onClick={onAction}>
+        <Button
+          size="small"
+          variant={isHigh ? "inverse" : "secondary"}
+          appearance="border"
+          // Figma: on a coloured toast the action label takes the toast's OnInverse text colour, not the inverse button's.
+          className={isHigh && status !== "neutral" ? "text-current hover:text-current active:text-current" : undefined}
+          onClick={onAction}
+        >
           {actionLabel}
         </Button>
       ) : null);
