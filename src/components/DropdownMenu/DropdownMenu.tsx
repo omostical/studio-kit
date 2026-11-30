@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import * as MenuPrimitive from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { checkboxVariants } from "@/components/Checkbox/Checkbox";
+import { Search, type SearchProps } from "@/components/Search/Search";
 
 /**
  * DropdownMenu — Figma: StudioKIT 2.0 › Dropdown Menu (1490:38985) and Dropdown Menu / Menu Item (1294:41224).
@@ -23,8 +24,13 @@ import { checkboxVariants } from "@/components/Checkbox/Checkbox";
  * container-width token yet, recorded exception). Item: 32px, padding Gap/3 × Gap/5, gap Gap/5, Control/md, Label/Small
  * in Dynamic/Text/Secondary; hover and keyboard focus Dynamic/Fill/Secondary/Alpha/Hover; selected
  * Dynamic/Fill/Primary/Alpha/Strong; keyboard focus adds the Focus/Base ring (Figma's item ring is bound to
- * Static/Background/* variables that aren't in the token export). The Figma Search, Select All and Create slots and the Progress item type are
- * not in code yet (GAPS.md).
+ * Static/Background/* variables that aren't in the token export).
+ *
+ * Dropdown Menu Type=Selection slots: Search → DropdownMenuSearch (Search small, padding Gap/5, then a Divider) ·
+ * Select All → a DropdownMenuCheckboxItem with `checked="indeterminate"` when only some are on · Create → a
+ * DropdownMenuItem with a plus `icon` at the end. Menu Item Type=Progress → DropdownMenuProgress (padding Gap/7,
+ * gap Gap/5, Label/Small title and value in Dynamic/Text/Secondary, a 4px bar Static/Fill/Alpha/Base with
+ * Dynamic/Fill/Primary, Body/Medium description in Static/Text/Subtle).
  */
 const DropdownMenu = MenuPrimitive.Root;
 const DropdownMenuTrigger = MenuPrimitive.Trigger;
@@ -40,18 +46,43 @@ const panel =
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof MenuPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof MenuPrimitive.Content>
->(({ className, sideOffset = 4, align = "start", collisionPadding = 8, ...props }, ref) => (
-  <MenuPrimitive.Portal>
-    <MenuPrimitive.Content
-      ref={ref}
-      sideOffset={sideOffset}
-      align={align}
-      collisionPadding={collisionPadding}
-      className={cn(panel, className)}
-      {...props}
-    />
-  </MenuPrimitive.Portal>
-));
+>(({ className, sideOffset = 4, align = "start", collisionPadding = 8, onEscapeKeyDown, children, ...props }, ref) => {
+  // A DropdownMenuSearch first: a text field isn't allowed inside role="menu", so the panel becomes a plain
+  // container and the items get their own role="menu" under the field.
+  const kids = React.Children.toArray(children);
+  const search = kids[0];
+  const hasSearch = React.isValidElement(search) && search.type === DropdownMenuSearch;
+  return (
+    <MenuPrimitive.Portal>
+      <MenuPrimitive.Content
+        ref={ref}
+        sideOffset={sideOffset}
+        align={align}
+        collisionPadding={collisionPadding}
+        className={cn(panel, className)}
+        onEscapeKeyDown={(e) => {
+          onEscapeKeyDown?.(e);
+          // Escape in a DropdownMenuSearch with text clears the text (DropdownMenuSearch does it); the menu stays open.
+          const el = document.activeElement;
+          if (el instanceof HTMLInputElement && el.value !== "" && el.closest("[data-menu-search]")) e.preventDefault();
+        }}
+        {...props}
+        {...(hasSearch ? { role: "none", "aria-labelledby": undefined, "aria-orientation": undefined } : {})}
+      >
+        {hasSearch ? (
+          <>
+            {search}
+            <div role="menu" aria-label={(search.props as DropdownMenuSearchProps).label ?? "Options"} aria-orientation="vertical">
+              {kids.slice(1)}
+            </div>
+          </>
+        ) : (
+          children
+        )}
+      </MenuPrimitive.Content>
+    </MenuPrimitive.Portal>
+  );
+});
 DropdownMenuContent.displayName = "DropdownMenuContent";
 
 const row =
@@ -130,9 +161,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
       data-state={checked === "indeterminate" ? "indeterminate" : checked ? "checked" : "unchecked"}
       className={checkboxVariants({ size: "large" })}
     >
-      <MenuPrimitive.ItemIndicator>
-        <Check />
-      </MenuPrimitive.ItemIndicator>
+      <MenuPrimitive.ItemIndicator>{checked === "indeterminate" ? <Minus /> : <Check />}</MenuPrimitive.ItemIndicator>
     </span>
     <ItemContent description={description} shortcut={shortcut}>
       {children}
@@ -234,7 +263,108 @@ const DropdownMenuSubContent = React.forwardRef<
 ));
 DropdownMenuSubContent.displayName = "DropdownMenuSubContent";
 
+export interface DropdownMenuSearchProps extends Omit<SearchProps, "size"> {
+  /** Accessible name of the field (hidden; default "Filter options"). */
+  label?: string;
+}
+
+/**
+ * Figma Dropdown Menu "Search": a filter field at the top of a long menu. Put it first in DropdownMenuContent and
+ * filter the items yourself from `value`. It takes focus when the menu opens; typing goes to the field (not the
+ * menu's jump-to-item search), ↓ moves to the first item, Escape clears the field and then closes the menu.
+ */
+const DropdownMenuSearch = React.forwardRef<HTMLInputElement, DropdownMenuSearchProps>(
+  ({ label = "Filter options", onKeyDown, searchClassName, ...props }, ref) => {
+    const inner = React.useRef<HTMLInputElement>(null);
+    React.useImperativeHandle(ref, () => inner.current as HTMLInputElement);
+    React.useEffect(() => {
+      const id = requestAnimationFrame(() => inner.current?.focus());
+      return () => cancelAnimationFrame(id);
+    }, []);
+    return (
+      <>
+        <div data-menu-search="" className="p-gap-5">
+          <Search
+            ref={inner}
+            size="small"
+            label={label}
+            searchClassName={searchClassName}
+            onKeyDown={(e) => {
+              onKeyDown?.(e);
+              if (e.key === "ArrowDown") {
+                e.preventDefault();
+                const panel = e.currentTarget.closest("[data-radix-menu-content]");
+                panel?.querySelector<HTMLElement>('[role^="menuitem"]:not([data-disabled])')?.focus();
+                return;
+              }
+              if (e.key === "Escape" && e.currentTarget.value !== "") {
+                // The menu's Escape handler runs first and keeps the menu open; clear the field here.
+                const input = e.currentTarget;
+                Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "");
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+                return;
+              }
+              // Other keys stay in the field (not the menu's jump-to-item search); Tab leaves.
+              if (e.key !== "Escape" && e.key !== "Tab") e.stopPropagation();
+            }}
+            {...props}
+          />
+        </div>
+        <DropdownMenuSeparator className="mt-gap-0" />
+      </>
+    );
+  }
+);
+DropdownMenuSearch.displayName = "DropdownMenuSearch";
+
+export interface DropdownMenuProgressProps
+  extends Omit<React.ComponentPropsWithoutRef<typeof MenuPrimitive.Item>, "children" | "disabled"> {
+  /** What is measured, e.g. "Views". Names the progress bar. */
+  label: string;
+  /** How far, 0–100. */
+  value: number;
+  /** The value as people read it, e.g. "8,495 / 12K". Also read out by screen readers. */
+  valueText?: string;
+  /** A line under the bar, e.g. "Monthly usage resets in 14 days". */
+  description?: React.ReactNode;
+}
+
+/** Figma Menu Item "Progress": a read-only usage line in a menu. Not an action: the arrow keys skip it, and screen readers read its label, value and description. */
+const DropdownMenuProgress = React.forwardRef<React.ElementRef<typeof MenuPrimitive.Item>, DropdownMenuProgressProps>(
+  ({ className, label, value, valueText, description, ...props }, ref) => {
+    const id = React.useId();
+    const pct = Math.min(100, Math.max(0, value));
+    return (
+      // A menu may only hold menu items, so this is a disabled item (skipped by the arrow keys) whose name reads the value.
+      <MenuPrimitive.Item
+        ref={ref}
+        disabled
+        aria-describedby={description != null ? id : undefined}
+        aria-label={`${label}: ${valueText ?? `${Math.round(pct)}%`}`}
+        className={cn("flex cursor-default flex-col gap-gap-5 p-gap-7 outline-none", className)}
+        {...props}
+      >
+        <div aria-hidden="true" className="flex items-center justify-between gap-gap-5 type-label-small text-dynamic-text-secondary-default">
+          <span>{label}</span>
+          {valueText && <span>{valueText}</span>}
+        </div>
+        <div aria-hidden="true" className="h-gap-3 overflow-hidden rounded-control-full bg-static-fill-alpha-base">
+          <div className="h-full rounded-control-full bg-dynamic-fill-primary-default" style={{ width: `${pct}%` }} />
+        </div>
+        {description != null && (
+          <p id={id} className="m-0 type-body-medium text-static-text-subtle">
+            {description}
+          </p>
+        )}
+      </MenuPrimitive.Item>
+    );
+  }
+);
+DropdownMenuProgress.displayName = "DropdownMenuProgress";
+
 export {
+  DropdownMenuSearch,
+  DropdownMenuProgress,
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,

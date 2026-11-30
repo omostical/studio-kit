@@ -9,7 +9,7 @@ const meta: Meta<typeof Avatar> = {
   tags: ["autodocs"],
   args: { name: "Ada Lovelace", type: "rounded", size: "medium", selected: false, status: false },
   argTypes: {
-    variant: { control: "inline-radio", options: [undefined, "image", "initials", "icon"], description: "Figma: Variant (leave unset to pick automatically)" },
+    variant: { control: "inline-radio", options: [undefined, "image", "initials", "icon", "orb"], description: "Figma: Variant (leave unset to pick automatically)" },
     type: { control: "inline-radio", options: ["rounded", "square"], description: "Figma: Type" },
     size: { control: "inline-radio", options: sizes, description: "Figma: Size" },
     selected: { control: "boolean", description: "Figma: Selected" },
@@ -60,6 +60,17 @@ export const WithName: Story = {
     <div className="flex items-center gap-gap-5">
       <Avatar {...args} alt="" status />
       <span className="type-label-strong-small text-static-text-strong">Ada Lovelace</span>
+    </div>
+  ),
+};
+
+/** Figma Variant=Orb: an AI assistant or bot. The blobs turn slowly; they stay still under reduced motion. */
+export const Orb: Story = {
+  render: () => (
+    <div className="flex items-center gap-gap-9">
+      {sizes.map((size) => (
+        <Avatar key={size} variant="orb" size={size} name="Studio assistant" />
+      ))}
     </div>
   ),
 };

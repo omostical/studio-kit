@@ -1,9 +1,10 @@
 "use client";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton/IconButton";
+import { Button } from "../Button/Button";
 
 /**
  * SidePanel — Figma: StudioKIT 2.0 › Side Panel (557:76753) with Assets / Side Panel Header.
@@ -23,8 +24,11 @@ import { IconButton } from "../IconButton/IconButton";
  * Static/Stroke/Base. Body: padding Space/600, gap Gap/7; Details Static/Fill/Alpha/Subtle, Form Static/Fill/Container,
  * Task Static/Fill/Foreground. Footer (Form): padding Space/600, Static/Fill/Container, top divider Static/Stroke/Base,
  * buttons gap Gap/5, start-aligned as in Figma.
- * Not in code yet (GAPS.md): the Details keyboard-hint footer ("Navigate", "Return to parent") and the Task header
- * action bar.
+ * Task header action bar (Figma Action Bar): SidePanelActionBar, 64px, padding Gap/9 × Gap/12, gap Gap/7,
+ * Static/Fill/Foreground with a bottom divider; put it first inside SidePanelContent, before SidePanelHeader.
+ * Keyboard-hint footer (Figma Footer, Details/Task): SidePanelKeyboardFooter, padding Gap/9 × Gap/12,
+ * Static/Fill/Alpha/Subtle, hints in Body/Medium Static/Text/Subtle next to XSmall Secondary Border buttons. Each hint
+ * is also a working button and its key works anywhere in the panel (not while typing in a field).
  *
  *   <SidePanel>
  *     <SidePanelTrigger asChild><Button>View details</Button></SidePanelTrigger>
@@ -151,4 +155,126 @@ const SidePanelFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivEl
   />
 );
 
-export { SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelFooter };
+export interface SidePanelActionBarProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Controls on the left, e.g. a "Private" Switch or secondary Buttons. */
+  start?: React.ReactNode;
+  /** Controls on the right, e.g. an AvatarGroup and Secondary Border icon buttons (each with an aria-label). */
+  end?: React.ReactNode;
+}
+
+/** The Task type's 64px action bar above the header (Figma Side Panel Header › Action Bar). Put it first in SidePanelContent. */
+const SidePanelActionBar = ({ className, start, end, children, ...props }: SidePanelActionBarProps) => (
+  <div
+    className={cn(
+      "flex h-size-20 shrink-0 items-center justify-between gap-gap-7 border-b border-static-stroke-base bg-static-fill-foreground px-gap-12 py-gap-9",
+      className
+    )}
+    {...props}
+  >
+    <div className="flex min-w-0 items-center gap-gap-5">{start}</div>
+    {children}
+    <div className="flex shrink-0 items-center gap-gap-5">{end}</div>
+  </div>
+);
+
+export interface SidePanelKeyboardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Go to the previous item in the list the panel belongs to (↑ key). Leave out when there is no previous item. */
+  onPrevious?: () => void;
+  /** Go to the next item (↓ key). Leave out when there is no next item. */
+  onNext?: () => void;
+  /** Go back to the parent item (← key), e.g. from a subtask to its task. Shows "Return to parent" only when set. */
+  onBack?: () => void;
+  /** Text of the navigate hint (default "Navigate"). */
+  navigateLabel?: string;
+  /** Text of the back hint (default "Return to parent"). */
+  backLabel?: string;
+  /** Text of the close hint (default "Close"). */
+  closeLabel?: string;
+}
+
+const isTyping = (el: EventTarget | null) =>
+  el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || !!el.closest('[role="menu"],[role="listbox"]'));
+
+/**
+ * Footer of keyboard hints for the Details and Task types (Figma Footer): Navigate ↑ ↓, Return to parent ←, Close esc.
+ * Each hint is a button that does the same as its key, and the keys work anywhere in the panel except while typing.
+ * Only the hints whose handler you pass are shown; Close (Escape) is always there.
+ */
+const SidePanelKeyboardFooter = ({
+  className,
+  onPrevious,
+  onNext,
+  onBack,
+  navigateLabel = "Navigate",
+  backLabel = "Return to parent",
+  closeLabel = "Close",
+  ...props
+}: SidePanelKeyboardFooterProps) => {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const handlers = React.useRef({ onPrevious, onNext, onBack });
+  React.useEffect(() => {
+    handlers.current = { onPrevious, onNext, onBack };
+  });
+  React.useEffect(() => {
+    const panel = ref.current?.closest('[role="dialog"]');
+    if (!panel) return;
+    const onKey = (e: Event) => {
+      const k = e as KeyboardEvent;
+      if (k.defaultPrevented || k.altKey || k.ctrlKey || k.metaKey || isTyping(k.target)) return;
+      const h = handlers.current;
+      const run = k.key === "ArrowUp" ? h.onPrevious : k.key === "ArrowDown" ? h.onNext : k.key === "ArrowLeft" ? h.onBack : undefined;
+      if (run) {
+        k.preventDefault();
+        run();
+      }
+    };
+    panel.addEventListener("keydown", onKey);
+    return () => panel.removeEventListener("keydown", onKey);
+  }, []);
+  const hint = "type-body-medium text-static-text-subtle";
+  return (
+    <div
+      ref={ref}
+      className={cn("flex shrink-0 flex-wrap items-center justify-between gap-gap-5 bg-static-fill-alpha-subtle px-gap-12 py-gap-9", className)}
+      {...props}
+    >
+      <div className="flex flex-wrap items-center gap-gap-12">
+        {(onPrevious || onNext) && (
+          <div className="flex items-center gap-gap-5">
+            <div className="flex items-center gap-gap-3">
+              <IconButton size="xsmall" appearance="border" icon={<ArrowUp />} aria-label="Previous item" aria-keyshortcuts="ArrowUp" disabled={!onPrevious} onClick={onPrevious} />
+              <IconButton size="xsmall" appearance="border" icon={<ArrowDown />} aria-label="Next item" aria-keyshortcuts="ArrowDown" disabled={!onNext} onClick={onNext} />
+            </div>
+            <span className={hint} aria-hidden="true">{navigateLabel}</span>
+          </div>
+        )}
+        {onBack && (
+          <div className="flex items-center gap-gap-5">
+            <IconButton size="xsmall" appearance="border" icon={<ArrowLeft />} aria-label={backLabel} aria-keyshortcuts="ArrowLeft" onClick={onBack} />
+            <span className={hint} aria-hidden="true">{backLabel}</span>
+          </div>
+        )}
+      </div>
+      <div className="flex items-center gap-gap-5">
+        <DialogPrimitive.Close asChild>
+          <Button size="xsmall" variant="secondary" appearance="border" aria-label={closeLabel} aria-keyshortcuts="Escape">
+            esc
+          </Button>
+        </DialogPrimitive.Close>
+        <span className={hint} aria-hidden="true">{closeLabel}</span>
+      </div>
+    </div>
+  );
+};
+
+export {
+  SidePanel,
+  SidePanelTrigger,
+  SidePanelClose,
+  SidePanelContent,
+  SidePanelActionBar,
+  SidePanelHeader,
+  SidePanelBody,
+  SidePanelFooter,
+  SidePanelKeyboardFooter,
+};

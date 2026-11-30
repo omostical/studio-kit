@@ -4,7 +4,8 @@ import * as React from "react";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
-import { IconButton } from "@/components/IconButton";
+import { IconButton, iconButtonVariants } from "@/components/IconButton";
+import { controlColors, controlFocus } from "@/components/_shared/controlColors";
 import { Select, SelectItem } from "@/components/Select";
 
 /**
@@ -24,6 +25,8 @@ import { Select, SelectItem } from "@/components/Select";
  * Overflow: Prev / Next are Button secondary ghost small with arrow icons (only the arrow below `sm`, so it fits
  * 375px); the page is a Single Select (small, 72px) followed by "of N" (Label/Small); gap Gap/9 between the three,
  * Gap/7 inside.
+ * Links: with `getPageHref` the page numbers, Previous and Next are links (`linkAs`, default `<a>`); a disabled
+ * Previous/Next stays a disabled button, since a link can't be disabled.
  */
 export type PaginationType = "less-numbers" | "more-numbers" | "overflow";
 
@@ -52,8 +55,18 @@ export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   page: number;
   /** Total number of pages (1 or more). */
   pageCount: number;
-  /** Called with the page to show. */
-  onPageChange: (page: number) => void;
+  /**
+   * Called with the page to show. Optional when `getPageHref` is set; then it runs as well as following the link
+   * (useful for client-side routing).
+   */
+  onPageChange?: (page: number) => void;
+  /**
+   * Page numbers, Previous and Next become real links: return the URL of a page (e.g. `` p => `?page=${p}` ``). Use
+   * it for server-rendered lists, so each page has its own address people can open in a new tab or share.
+   */
+  getPageHref?: (page: number) => string;
+  /** The link element for `getPageHref`, e.g. `next/link`'s `Link`. Default `"a"`. */
+  linkAs?: React.ElementType;
   /** Figma "Rows per page": the current page size. Set it to show the page-size control. */
   rowsPerPage?: number;
   /** Page sizes people can pick. Default 10, 25, 50, 100. */
@@ -72,6 +85,8 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
       page,
       pageCount,
       onPageChange,
+      getPageHref,
+      linkAs: LinkTag = "a",
       rowsPerPage,
       rowsPerPageOptions = [10, 25, 50, 100],
       onRowsPerPageChange,
@@ -85,8 +100,19 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
     const total = Math.max(1, pageCount);
     const current = Math.min(Math.max(1, page), total);
     const go = (p: number) => {
-      if (p >= 1 && p <= total && p !== current) onPageChange(p);
+      if (p < 1 || p > total || p === current) return;
+      if (onPageChange) onPageChange(p);
+      else if (getPageHref) window.location.assign(getPageHref(p));
     };
+    /** With getPageHref, a link to page p (the control is rendered with asChild); otherwise undefined. */
+    const link = (p: number, children: React.ReactNode) =>
+      getPageHref ? (
+        <LinkTag href={getPageHref(p)} onClick={onPageChange ? () => onPageChange(p) : undefined}>
+          {children}
+        </LinkTag>
+      ) : undefined;
+    const enabled = (p: number) => p >= 1 && p <= total && p !== current;
+    const iconLinkClass = cn(iconButtonVariants({ size: "small" }), controlColors.secondary.ghost, controlFocus.secondary);
 
     return (
       <div
@@ -128,17 +154,23 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
         >
           {type === "overflow" ? (
             <div className="flex items-center gap-gap-9">
-              <Button
-                variant="secondary"
-                appearance="ghost"
-                size="small"
-                prefixIcon={<ArrowLeft aria-hidden="true" />}
-                aria-label="Previous page"
-                disabled={current <= 1}
-                onClick={() => go(current - 1)}
-              >
-                <span className="hidden sm:inline">Prev</span>
-              </Button>
+              {getPageHref && current > 1 ? (
+                <Button asChild variant="secondary" appearance="ghost" size="small" aria-label="Previous page">
+                  {link(current - 1, <><ArrowLeft aria-hidden="true" /><span className="hidden sm:inline">Prev</span></>)}
+                </Button>
+              ) : (
+                <Button
+                  variant="secondary"
+                  appearance="ghost"
+                  size="small"
+                  prefixIcon={<ArrowLeft aria-hidden="true" />}
+                  aria-label="Previous page"
+                  disabled={current <= 1}
+                  onClick={() => go(current - 1)}
+                >
+                  <span className="hidden sm:inline">Prev</span>
+                </Button>
+              )}
               <div className="flex items-center gap-gap-7">
                 <label htmlFor={`${id}-page`} className="sr-only">
                   Page
@@ -152,22 +184,39 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
                 </Select>
                 <span className="whitespace-nowrap type-label-small text-static-text-base">of {total}</span>
               </div>
-              <Button
-                variant="secondary"
-                appearance="ghost"
-                size="small"
-                suffixIcon={<ArrowRight aria-hidden="true" />}
-                aria-label="Next page"
-                disabled={current >= total}
-                onClick={() => go(current + 1)}
-              >
-                <span className="hidden sm:inline">Next</span>
-              </Button>
+              {getPageHref && current < total ? (
+                <Button asChild variant="secondary" appearance="ghost" size="small" aria-label="Next page">
+                  {link(current + 1, <><span className="hidden sm:inline">Next</span><ArrowRight aria-hidden="true" /></>)}
+                </Button>
+              ) : (
+                <Button
+                  variant="secondary"
+                  appearance="ghost"
+                  size="small"
+                  suffixIcon={<ArrowRight aria-hidden="true" />}
+                  aria-label="Next page"
+                  disabled={current >= total}
+                  onClick={() => go(current + 1)}
+                >
+                  <span className="hidden sm:inline">Next</span>
+                </Button>
+              )}
             </div>
           ) : (
             <ul className="flex items-center gap-gap-7">
               <li>
-                <IconButton size="small" icon={<ChevronLeft />} aria-label="Previous page" disabled={current <= 1} onClick={() => go(current - 1)} />
+                {getPageHref && enabled(current - 1) ? (
+                  <LinkTag
+                    href={getPageHref(current - 1)}
+                    aria-label="Previous page"
+                    className={iconLinkClass}
+                    onClick={onPageChange ? () => onPageChange(current - 1) : undefined}
+                  >
+                    <ChevronLeft aria-hidden="true" />
+                  </LinkTag>
+                ) : (
+                  <IconButton size="small" icon={<ChevronLeft />} aria-label="Previous page" disabled={current <= 1} onClick={() => go(current - 1)} />
+                )}
               </li>
               {/* More numbers: 5 slots on phones, 9 from sm (9 slots are about 460px). */}
               {(type === "more-numbers" ? MORE_SLOTS : LESS_SLOTS).map(([slots, visibility]) => (
@@ -180,17 +229,31 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
                       </li>
                     ) : (
                       <li key={item}>
-                        <Button
-                          variant="secondary"
-                          appearance={item === current ? "filled" : "ghost"}
-                          size="small"
-                          className="min-w-size-14"
-                          aria-label={`Page ${item}`}
-                          aria-current={item === current ? "page" : undefined}
-                          onClick={() => go(item)}
-                        >
-                          {item}
-                        </Button>
+                        {getPageHref ? (
+                          <Button
+                            asChild
+                            variant="secondary"
+                            appearance={item === current ? "filled" : "ghost"}
+                            size="small"
+                            className="min-w-size-14"
+                            aria-label={`Page ${item}`}
+                            aria-current={item === current ? "page" : undefined}
+                          >
+                            {link(item, item)}
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="secondary"
+                            appearance={item === current ? "filled" : "ghost"}
+                            size="small"
+                            className="min-w-size-14"
+                            aria-label={`Page ${item}`}
+                            aria-current={item === current ? "page" : undefined}
+                            onClick={() => go(item)}
+                          >
+                            {item}
+                          </Button>
+                        )}
                       </li>
                     )
                   )}
@@ -198,7 +261,18 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
               </li>
               ))}
               <li>
-                <IconButton size="small" icon={<ChevronRight />} aria-label="Next page" disabled={current >= total} onClick={() => go(current + 1)} />
+                {getPageHref && enabled(current + 1) ? (
+                  <LinkTag
+                    href={getPageHref(current + 1)}
+                    aria-label="Next page"
+                    className={iconLinkClass}
+                    onClick={onPageChange ? () => onPageChange(current + 1) : undefined}
+                  >
+                    <ChevronRight aria-hidden="true" />
+                  </LinkTag>
+                ) : (
+                  <IconButton size="small" icon={<ChevronRight />} aria-label="Next page" disabled={current >= total} onClick={() => go(current + 1)} />
+                )}
               </li>
             </ul>
           )}
