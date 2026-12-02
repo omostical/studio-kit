@@ -33,7 +33,7 @@ Figma variables ──(1) export──▶ tokens/figma/*.tokens.json ──(2) n
 | `Gap/9` (16px) | `var(--gap-9)` | `p-gap-9`, `gap-gap-9` |
 | `Components/Forms/Medium` (40px) | `var(--components-forms-medium)` | `h-forms-medium` |
 | `Font/Size/350`, `Font/Lineheight/500` | `var(--font-size-350)` … | `text-350 leading-500` |
-| `Font/Weight/Medium` (520) | `var(--font-weight-medium)` | `font-medium` |
+| `Font/Weight/Medium` (500) | `var(--font-weight-medium)` | `font-medium` |
 | Text style `Label/Strong/Small` | — | `type-label-strong-small` |
 | Effect style `Focus/Base`, `Shadow/default` | — | `shadow-focus-base`, `shadow-default` |
 

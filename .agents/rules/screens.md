@@ -25,8 +25,8 @@ and when to use each one: `DESIGN.md`.
 - **Lists / data:** toolbar row (`Input` with search prefix + filter/primary Buttons, `gap-gap-5`) above a `Table`
   in a Card; statuses as `Badge`; one or two row actions as `IconButton` + `Tooltip`, three or more as a `DropdownMenu` behind a "More" `IconButton` (`aria-label` names the row); numbers `numeric`.
 - **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of Cards; key number
-  `Typography as="p" variant="subtitle-large"` (`title-small` only from `lg`, when a value is short: "2 h 37 min"
-  at 48px doesn't fit half of a 375px screen), label `caption-medium tone="subtle"`.
+  `Typography as="p" variant="subtitle-large"` (32px; `title-small` is the same size in semibold, for the page h1),
+  label `caption-medium tone="subtle"`.
 - **Grid and flex children:** a child that holds a Table, a horizontal ProgressStepper or other wide content needs
   `min-w-0`, or it grows to its content and the whole page scrolls sideways.
 - **Empty / loading / error states:** every screen that has one shows it — empty: one sentence + one Primary

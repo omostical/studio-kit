@@ -145,17 +145,17 @@
   --colors-dark-lime-opacity-300-4pct: #A1C4160A;
   --colors-dark-lime-opacity-300-8pct: #A1C41614;
   --colors-dark-neutral-0: #FFFFFF;
-  --colors-dark-neutral-100: #EDEDED;
-  --colors-dark-neutral-200: #DBDBDB;
-  --colors-dark-neutral-300: #C2C2C2;
-  --colors-dark-neutral-400: #ADADAD;
-  --colors-dark-neutral-500: #999999;
-  --colors-dark-neutral-600: #858585;
-  --colors-dark-neutral-700: #525252;
-  --colors-dark-neutral-800: #333333;
-  --colors-dark-neutral-900: #292929;
-  --colors-dark-neutral-1000: #141414;
-  --colors-dark-neutral-1100: #0A0A0A;
+  --colors-dark-neutral-100: #ECEDF1;
+  --colors-dark-neutral-200: #D9DBE0;
+  --colors-dark-neutral-300: #C0C2C8;
+  --colors-dark-neutral-400: #AAADB4;
+  --colors-dark-neutral-500: #9699A1;
+  --colors-dark-neutral-600: #82858E;
+  --colors-dark-neutral-700: #4F525A;
+  --colors-dark-neutral-800: #313338;
+  --colors-dark-neutral-900: #27292E;
+  --colors-dark-neutral-1000: #131417;
+  --colors-dark-neutral-1100: #090A0C;
   --colors-dark-neutral-opacity-0-0pct: #FFFFFF00;
   --colors-dark-neutral-opacity-0-12pct: #FFFFFF1F;
   --colors-dark-neutral-opacity-0-16pct: #FFFFFF29;
@@ -416,17 +416,18 @@
   --colors-light-lime-opacity-600-4pct: #74B4340A;
   --colors-light-lime-opacity-600-8pct: #74B43414;
   --colors-light-neutral-0: #FFFFFF;
-  --colors-light-neutral-100: #F5F5F5;
-  --colors-light-neutral-200: #EDEDED;
-  --colors-light-neutral-300: #DBDBDB;
-  --colors-light-neutral-400: #C2C2C2;
-  --colors-light-neutral-500: #ADADAD;
-  --colors-light-neutral-600: #999999;
-  --colors-light-neutral-700: #6E6E6E;
-  --colors-light-neutral-800: #3B3B3B;
-  --colors-light-neutral-900: #2E2E2E;
-  --colors-light-neutral-1000: #1A1A1A;
-  --colors-light-neutral-1100: #0F0F0F;
+  --colors-light-neutral-100: #F4F5F8;
+  --colors-light-neutral-200: #ECEDF0;
+  --colors-light-neutral-300: #D9DBDF;
+  --colors-light-neutral-400: #C0C2C7;
+  --colors-light-neutral-500: #ABADB3;
+  --colors-light-neutral-600: #9699A0;
+  --colors-light-neutral-700: #6B6E76;
+  --colors-light-neutral-750: #5F6269;
+  --colors-light-neutral-800: #393B40;
+  --colors-light-neutral-900: #2C2E32;
+  --colors-light-neutral-1000: #191A1D;
+  --colors-light-neutral-1100: #0E0F11;
   --colors-light-neutral-opacity-0-0pct: #FFFFFF00;
   --colors-light-neutral-opacity-0-12pct: #FFFFFF1F;
   --colors-light-neutral-opacity-0-16pct: #FFFFFF29;
@@ -633,11 +634,11 @@
   --components-forms-medium: 40px;
   --components-forms-small: 32px;
   --components-forms-xsmall: 24px;
-  --corner-radius-container-lg: var(--radius-400);
-  --corner-radius-container-md: var(--radius-300);
+  --corner-radius-container-lg: var(--radius-300);
+  --corner-radius-container-md: var(--radius-250);
   --corner-radius-container-none: var(--radius-0);
   --corner-radius-container-sm: var(--radius-200);
-  --corner-radius-container-xl: var(--radius-500);
+  --corner-radius-container-xl: var(--radius-400);
   --corner-radius-control-full: var(--radius-full);
   --corner-radius-control-lg: var(--radius-200);
   --corner-radius-control-md: var(--radius-150);
@@ -700,8 +701,8 @@
   --size-26: var(--space-3200);
   --size-27: var(--space-3600);
   --size-28: var(--space-4000);
-  --font-family-body: "Geist";
-  --font-family-display: "Geist";
+  --font-family-body: "Inter";
+  --font-family-display: "Inter";
   --font-family-monospace: "Geist Mono";
   --font-lineheight-250: 10px;
   --font-lineheight-300: 12px;
@@ -747,9 +748,9 @@
   --font-weight-extrabold: 800;
   --font-weight-extralight: 200;
   --font-weight-light: 340;
-  --font-weight-medium: 520;
-  --font-weight-normal: 480;
-  --font-weight-semibold: 545;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
   --font-weight-thin: 100;
 }
 
@@ -1021,7 +1022,7 @@
   --static-text-inverse-strong: var(--colors-light-neutral-0);
   --static-text-inverse-subtle: var(--colors-light-neutral-500);
   --static-text-strong: var(--colors-light-neutral-1100);
-  --static-text-subtle: var(--colors-light-neutral-700);
+  --static-text-subtle: var(--colors-light-neutral-750);
 }
 
 /* Colour tokens — Dark */
