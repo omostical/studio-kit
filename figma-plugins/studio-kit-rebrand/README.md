@@ -5,7 +5,7 @@ Turns a **duplicate** of Wideset Core 1.0 into **Studio Kit 2.0**:
 1. **Brand ramp:** recolours `Colors/Light/Brand/*` and `Colors/Dark/Brand/*` to the StudioKIT blue.
    Light steps 100–1000 get the exact StudioKIT hex. Every other step keeps Wideset's
    lightness (its contrast tuning) and takes the StudioKIT hue and saturation.
-2. **Typeface:** font-family variables become Geist / Geist Mono. Text styles follow.
+2. **Typeface:** font-family variables become Inter (Body, Display) / Geist Mono. Text styles follow.
 3. **Radius:** re-points the `Corner Radius/*` tokens listed in `CONFIG.radius` to a `Radius/*`
    primitive (keeps the alias). Default: `Control/xl` → `Radius/300` (12), so Button Large = 12.
 
