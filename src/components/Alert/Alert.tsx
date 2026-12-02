@@ -12,16 +12,16 @@ import { IconButton } from "../IconButton/IconButton";
  * short confirmations → Toast.
  * Figma property → prop:  Status → status · Position → position · Message → description ·
  * Actions → action / actionLabel · Dismiss → dismissible.
- * Box: Semantic/Fill/<Status>, Corner Radius/Container/md, padding Gap/7 × 16; title Label/Strong/Small and
- * message Body/Medium in Semantic/Text/OnSubtle/<Status>; icon 20px in Semantic/Text/<Status>.
+ * Box: bg/status/<status>-subtle, Corner Radius/Container/md, padding Gap/7 × 16; title Label/Strong/Small and
+ * message Body/Medium in text/on-status-<status>-subtle; icon 20px in text/status-<status>.
  */
 export type AlertStatus = "error" | "warning" | "success" | "info";
 
 const statusStyle: Record<AlertStatus, { box: string; text: string; icon: string; Icon: React.ComponentType<{ className?: string }> }> = {
-  error: { box: "bg-semantic-fill-negative", text: "text-semantic-text-onsubtle-negative", icon: "text-semantic-text-negative", Icon: XCircle },
-  warning: { box: "bg-semantic-fill-notice", text: "text-semantic-text-onsubtle-notice", icon: "text-semantic-text-notice", Icon: AlertTriangle },
-  success: { box: "bg-semantic-fill-positive", text: "text-semantic-text-onsubtle-positive", icon: "text-semantic-text-positive", Icon: CheckCircle2 },
-  info: { box: "bg-semantic-fill-info", text: "text-semantic-text-onsubtle-info", icon: "text-semantic-text-info", Icon: Info },
+  error: { box: "bg-status-danger-subtle", text: "text-on-status-danger-subtle", icon: "text-status-danger", Icon: XCircle },
+  warning: { box: "bg-status-warning-subtle", text: "text-on-status-warning-subtle", icon: "text-status-warning", Icon: AlertTriangle },
+  success: { box: "bg-status-success-subtle", text: "text-on-status-success-subtle", icon: "text-status-success", Icon: CheckCircle2 },
+  info: { box: "bg-status-info-subtle", text: "text-on-status-info-subtle", icon: "text-status-info", Icon: Info },
 };
 
 const alertVariants = cva("flex rounded-container-md px-gap-9 py-gap-7", {

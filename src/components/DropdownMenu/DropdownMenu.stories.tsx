@@ -128,7 +128,7 @@ export const SearchableSelection: Story = {
               {l}
             </DropdownMenuCheckboxItem>
           ))}
-          {shown.length === 0 && <p className="m-0 px-gap-5 py-gap-3 type-body-medium text-static-text-subtle">No labels match “{query}”.</p>}
+          {shown.length === 0 && <p className="m-0 px-gap-5 py-gap-3 type-body-medium text-secondary">No labels match “{query}”.</p>}
           <DropdownMenuSeparator />
           <DropdownMenuItem icon={<Plus />}>{query ? `Create “${query}”` : "Create label"}</DropdownMenuItem>
         </DropdownMenuContent>

@@ -10,23 +10,23 @@ import { controlFocus, type ControlVariant } from "../_shared/controlColors";
  * two sizes. Figma property → prop:  Variant → variant · Size → size (small · large) · Prefix / Suffix (+ icons) →
  * prefixIcon / suffixIcon · Label → children · State → interaction / disabled.
  * Padding Gap/3 × Gap/5, gap Space/200 (8px = Gap/5), icons 16px. Text Label/Strong/Small (small) or
- * Label/Strong/Medium (large) in Dynamic/Text/<Variant>/Default · Hover · Pressed · Disabled.
- * Focused: Dynamic/Fill/<Variant>/Alpha/Default behind the text, the Focus/* ring, Corner Radius/Control/sm.
+ * Label/Strong/Medium (large) in text/<variant>[-hover|-pressed|-disabled].
+ * Focused: bg/fill/<variant>-ghost behind the text, the Focus/* ring, Corner Radius/Control/sm.
  * No underline, as in Figma.
  */
 export type LinkButtonSize = "small" | "large";
 
 const text: Record<ControlVariant, string> = {
   primary:
-    "text-dynamic-text-primary-default hover:text-dynamic-text-primary-hover active:text-dynamic-text-primary-pressed focus-visible:bg-dynamic-fill-primary-alpha-default aria-disabled:text-dynamic-text-primary-disabled disabled:text-dynamic-text-primary-disabled",
+    "text-brand hover:text-brand-hover active:text-brand-pressed focus-visible:bg-fill-brand-ghost aria-disabled:text-brand-disabled disabled:text-brand-disabled",
   secondary:
-    "text-dynamic-text-secondary-default hover:text-dynamic-text-secondary-hover active:text-dynamic-text-secondary-pressed focus-visible:bg-dynamic-fill-secondary-alpha-default aria-disabled:text-dynamic-text-secondary-disabled disabled:text-dynamic-text-secondary-disabled",
+    "text-control hover:text-control-hover active:text-control-pressed focus-visible:bg-fill-ghost aria-disabled:text-control-disabled disabled:text-control-disabled",
   danger:
-    "text-dynamic-text-danger-default hover:text-dynamic-text-danger-hover active:text-dynamic-text-danger-pressed focus-visible:bg-dynamic-fill-danger-alpha-default aria-disabled:text-dynamic-text-danger-disabled disabled:text-dynamic-text-danger-disabled",
+    "text-danger hover:text-danger-hover active:text-danger-pressed focus-visible:bg-fill-danger-ghost aria-disabled:text-danger-disabled disabled:text-danger-disabled",
   success:
-    "text-dynamic-text-success-default hover:text-dynamic-text-success-hover active:text-dynamic-text-success-pressed focus-visible:bg-dynamic-fill-success-alpha-default aria-disabled:text-dynamic-text-success-disabled disabled:text-dynamic-text-success-disabled",
+    "text-success hover:text-success-hover active:text-success-pressed focus-visible:bg-fill-success-ghost aria-disabled:text-success-disabled disabled:text-success-disabled",
   inverse:
-    "text-dynamic-text-inverse-default hover:text-dynamic-text-inverse-hover active:text-dynamic-text-inverse-pressed focus-visible:bg-dynamic-fill-inverse-alpha-default aria-disabled:text-dynamic-text-inverse-disabled disabled:text-dynamic-text-inverse-disabled",
+    "text-inverse-control hover:text-inverse-control-hover active:text-inverse-control-pressed focus-visible:bg-fill-inverse-ghost aria-disabled:text-inverse-control-disabled disabled:text-inverse-control-disabled",
 };
 
 export interface LinkButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

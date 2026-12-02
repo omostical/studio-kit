@@ -39,12 +39,12 @@ function Value({ index, raw }: { index: TokenIndex; raw: string }) {
     <span className="flex flex-wrap items-center gap-x-gap-3">
       {isColor && (
         // A swatch of a token value: the colour is data here, so it is set inline rather than with a class.
-        <span aria-hidden className="size-size-9 shrink-0 rounded-control-sm border border-static-stroke-subtle" style={{ background: value }} />
+        <span aria-hidden className="size-size-9 shrink-0 rounded-control-sm border border-subtle" style={{ background: value }} />
       )}
       <span className="font-mono">
         <Path path={name} />
       </span>
-      {value !== undefined && <span className="text-static-text-subtle">{typeof value === "number" ? `${value}px` : value}</span>}
+      {value !== undefined && <span className="text-secondary">{typeof value === "number" ? `${value}px` : value}</span>}
     </span>
   );
 }
@@ -124,21 +124,21 @@ export function FigmaSyncModal({
           {error && <Alert status="error" title="Something went wrong" description={error} />}
 
           {index && rows.length > 0 && (
-            <ul className="divide-y divide-static-stroke-subtle rounded-container-sm border border-static-stroke-subtle">
+            <ul className="divide-y divide-border-subtle rounded-container-sm border border-subtle">
               {rows.map((r) => (
                 <li key={`${r.path}|${r.mode}`} className="grid gap-gap-4 p-gap-7 sm:grid-cols-2 sm:gap-gap-9">
                   <div>
-                    <p className="font-mono type-label-strong-small text-static-text-strong">
+                    <p className="font-mono type-label-strong-small text-primary">
                       <Path path={r.path} />
                     </p>
-                    <p className="type-caption-medium text-static-text-subtle">{r.mode} mode</p>
+                    <p className="type-caption-medium text-secondary">{r.mode} mode</p>
                   </div>
-                  <dl className="grid grid-cols-[auto_1fr] content-start gap-x-gap-5 gap-y-gap-2 type-label-small text-static-text-base">
-                    <dt className="text-static-text-subtle">Figma</dt>
+                  <dl className="grid grid-cols-[auto_1fr] content-start gap-x-gap-5 gap-y-gap-2 type-label-small text-body">
+                    <dt className="text-secondary">Figma</dt>
                     <dd>
                       <Value index={index} raw={r.figma} />
                     </dd>
-                    <dt className="text-static-text-subtle">Here</dt>
+                    <dt className="text-secondary">Here</dt>
                     <dd>
                       <Value index={index} raw={r.current} />
                     </dd>
@@ -166,7 +166,7 @@ export function FigmaSyncModal({
               <Button size="small" variant="danger" appearance="border" onClick={discard} loading={busy}>
                 {confirming ? `Yes, discard ${rows.length} ${rows.length === 1 ? "change" : "changes"}` : "Discard changes"}
               </Button>
-              <p className="type-caption-medium text-static-text-subtle">
+              <p className="type-caption-medium text-secondary">
                 {confirming ? "This puts the tokens back to Figma's values. It can't be undone." : "Or put the tokens back to Figma's values."}
               </p>
             </div>

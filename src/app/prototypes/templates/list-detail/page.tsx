@@ -95,7 +95,7 @@ export default function ListDetailTemplate() {
   }
 
   return (
-    <main className="min-h-screen bg-static-fill-background">
+    <main className="min-h-screen bg-canvas">
       <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
         <header>
           <Typography as="h1" variant="title-small">
@@ -145,7 +145,7 @@ export default function ListDetailTemplate() {
           </CardContent>
 
           {visible.length === 0 ? (
-            <CardContent className="flex flex-col items-start gap-gap-7 border-t border-static-stroke-base">
+            <CardContent className="flex flex-col items-start gap-gap-7 border-t border-default">
               <Typography variant="body-medium">No projects match &ldquo;{query || status}&rdquo;.</Typography>
               <Button variant="secondary" appearance="border" onClick={clearFilters}>
                 Clear search and filters
@@ -198,7 +198,7 @@ export default function ListDetailTemplate() {
                 </TableBody>
               </Table>
               {pageCount > 1 && (
-                <CardContent className="flex justify-end border-t border-static-stroke-base">
+                <CardContent className="flex justify-end border-t border-default">
                   <Pagination page={page} pageCount={pageCount} onPageChange={setPage} navLabel="Projects pages" />
                 </CardContent>
               )}

@@ -12,7 +12,7 @@ Turns a **duplicate** of Wideset Core 1.0 into **Studio Kit 2.0**:
 > **Figma Starter:** the plugin API can only edit the **first mode** of a collection (Desktop, not
 > Mobile; Light, not Dark). Changes to other modes are logged as `✗ … not changed` and skipped.
 4. **Bug fixes:** `Size=Xsmall` → `Size=XSmall` (Button), CSS-named danger variable →
-   `Dynamic/Fill/Danger/Default`, `Mutli Select` → `Multi Select`.
+   `bg/fill/danger`, `Mutli Select` → `Multi Select`.
 
 ## Run it (Figma desktop app)
 

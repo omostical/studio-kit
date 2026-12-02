@@ -240,7 +240,7 @@ function TeamMembers() {
   };
 
   return (
-    <main className="min-h-screen bg-static-fill-background">
+    <main className="min-h-screen bg-canvas">
       <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
         <header className="flex flex-col gap-gap-9">
           <Breadcrumbs>
@@ -361,7 +361,7 @@ function TeamMembers() {
                           >
                             {m.name}
                           </LinkButton>
-                          <span className="truncate type-body-small text-static-text-subtle">
+                          <span className="truncate type-body-small text-secondary">
                             {/* Role and Status columns are hidden below sm; they take the email's place there. */}
                             <span className="sm:hidden">
                               {ROLES[m.role].label} · {STATUS[m.status].label}
@@ -398,7 +398,7 @@ function TeamMembers() {
           )}
 
           {filtered.length > 0 && (
-            <div className="border-t border-static-stroke-base px-gap-12 py-gap-9">
+            <div className="border-t border-default px-gap-12 py-gap-9">
               <Pagination
                 type="less-numbers"
                 page={current}
@@ -494,7 +494,7 @@ function OnlineNow({ people }: { people: Member[] }) {
                 <li key={p.id} className="flex items-center gap-gap-5">
                   {/* stand-in: Entity — GAPS.md "Entity" line */}
                   <Avatar name={p.name} alt="" size="small" status statusLabel="Online" />
-                  <span className="type-label-small text-static-text-base">{p.name}</span>
+                  <span className="type-label-small text-body">{p.name}</span>
                 </li>
               ))}
             </ul>
@@ -675,8 +675,8 @@ function MemberPanel({
                   <ul className="m-0 flex list-none flex-col gap-gap-7 p-gap-0">
                     {ACTIVITY.map((a) => (
                       <li key={a.what} className="flex flex-col gap-gap-3">
-                        <span className="type-label-small text-static-text-base">{a.what}</span>
-                        <span className="type-caption-medium text-static-text-subtle">{a.when}</span>
+                        <span className="type-label-small text-body">{a.what}</span>
+                        <span className="type-caption-medium text-secondary">{a.when}</span>
                       </li>
                     ))}
                   </ul>
@@ -709,8 +709,8 @@ function MemberPanel({
 function Detail({ term, value }: { term: string; value: string }) {
   return (
     <div className="flex min-w-0 flex-col gap-gap-3">
-      <dt className="type-caption-medium text-static-text-subtle">{term}</dt>
-      <dd className="m-0 type-label-strong-small text-static-text-strong">{value}</dd>
+      <dt className="type-caption-medium text-secondary">{term}</dt>
+      <dd className="m-0 type-label-strong-small text-primary">{value}</dd>
     </div>
   );
 }

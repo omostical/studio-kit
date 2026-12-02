@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
  * Figma property → prop:  Size → size · Selected → checked · Label (None/Left/Right) → labelPosition ·
  * State → interaction / disabled · Description → description.
  * Track: large 32×20 (Control/XXLarge × Control/Medium), small 28×16 (Control/XLarge × Control/Small);
- * off Dynamic/Fill/Secondary/Alpha/Strong/Default, on Dynamic/Fill/Primary/Default.
- * Thumb: 16 / 12, Dynamic/Text/OnPrimary/Default with the Elevation/Medium shadow.
+ * off bg/fill/subtle, on bg/fill/brand.
+ * Thumb: 16 / 12, text/on-brand with the Elevation/Medium shadow.
  */
 export interface SwitchProps extends React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root> {
   /** Figma Size: `large` (32×20, default) or `small` (28×16). */
@@ -38,9 +38,9 @@ const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, S
         className={cn(
           "peer inline-flex shrink-0 cursor-pointer items-center rounded-control-full p-gap-2 transition-colors duration-150",
           "focus-visible:outline-none focus-visible:shadow-focus-base",
-          "data-[state=unchecked]:bg-dynamic-fill-secondary-alpha-strong-default data-[state=unchecked]:hover:bg-dynamic-fill-secondary-alpha-strong-hover",
-          "data-[state=checked]:bg-dynamic-fill-primary-default data-[state=checked]:hover:bg-dynamic-fill-primary-hover",
-          "disabled:cursor-not-allowed disabled:data-[state=checked]:bg-dynamic-fill-primary-disabled disabled:data-[state=unchecked]:bg-static-fill-alpha-subtle",
+          "data-[state=unchecked]:bg-fill-subtle data-[state=unchecked]:hover:bg-fill-subtle-hover",
+          "data-[state=checked]:bg-fill-brand data-[state=checked]:hover:bg-fill-brand-hover",
+          "disabled:cursor-not-allowed disabled:data-[state=checked]:bg-fill-brand-disabled disabled:data-[state=unchecked]:bg-surface-muted",
           large ? "h-control-medium w-control-xxlarge" : "h-control-small w-control-xlarge",
           className
         )}
@@ -48,7 +48,7 @@ const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, S
       >
         <SwitchPrimitive.Thumb
           className={cn(
-            "pointer-events-none block rounded-control-full bg-dynamic-text-onprimary-default shadow-elevation-medium transition-transform duration-150",
+            "pointer-events-none block rounded-control-full bg-text-on-brand shadow-elevation-medium transition-transform duration-150",
             "data-[state=unchecked]:translate-x-0",
             large ? "size-control-small data-[state=checked]:translate-x-3" : "size-control-xsmall data-[state=checked]:translate-x-3"
           )}
@@ -63,13 +63,13 @@ const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, S
         {label != null && (
           <label
             htmlFor={switchId}
-            className={cn("type-label-small", disabled ? "cursor-not-allowed text-dynamic-text-secondary-disabled" : "cursor-pointer text-dynamic-text-secondary-default")}
+            className={cn("type-label-small", disabled ? "cursor-not-allowed text-control-disabled" : "cursor-pointer text-control")}
           >
             {label}
           </label>
         )}
         {description != null && (
-          <p id={`${switchId}-description`} className="type-body-small text-static-text-subtle">
+          <p id={`${switchId}-description`} className="type-body-small text-secondary">
             {description}
           </p>
         )}

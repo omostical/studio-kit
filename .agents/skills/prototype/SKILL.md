@@ -38,7 +38,7 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 - Add the screen to `screens` in `src/app/prototypes/catalog.ts` (`path`, `title`, one-sentence `description`,
   `status: "draft"`, today's date as `updated`), so it shows on the index at `/prototypes`.
 - Import only from `@/components/*`, `@/icons` (icons: Nucleo UI outline) and `react`. Styling only with token classes
-  (`bg-static-fill-*`, `text-static-text-*`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
+  (`bg-canvas`, `bg-fill-brand`, `text-primary`, `border-default`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
   pick each token by its usage column.
 - Before writing the page, read `.agents/rules/screens.md` and follow it: page shell, one Primary action per section, labels on every field,
   `aria-label` on icon buttons, statuses as `Badge`, errors as `Alert`, confirmations as `Toast` (wrap the page

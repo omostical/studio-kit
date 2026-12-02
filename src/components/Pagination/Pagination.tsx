@@ -17,7 +17,7 @@ import { Select, SelectItem } from "@/components/Select";
  * Figma property → prop:  Type → `type` (Less numbers → `less-numbers` · More numbers → `more-numbers` · Overflow →
  * `overflow`) · Rows per page (show/hide) → shown when `rowsPerPage` is set.
  * Layout: rows-per-page on the left, page controls on the right (wraps on narrow screens).
- * Rows per page: Label/Small in Static/Text/Base + Single Select (small, 72px = Size/21), gap Gap/7.
+ * Rows per page: Label/Small in text/body + Single Select (small, 72px = Size/21), gap Gap/7.
  * Numbers: previous/next are Icon Button secondary ghost small, gap Gap/7 to the pages; pages are Button secondary
  * small, min width Size/14, gap Gap/5 — Filled for the current page, Ghost for the others. Less numbers shows at most
  * 5 slots, More numbers 9 (first, last, current and its neighbours, "…" for the gaps); below the `sm` breakpoint More
@@ -126,7 +126,7 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
       >
         {rowsPerPage != null && (
           <div className="flex items-center gap-gap-7">
-            <label htmlFor={`${id}-rows`} className="type-label-small text-static-text-base">
+            <label htmlFor={`${id}-rows`} className="type-label-small text-body">
               Rows per page
             </label>
             <Select
@@ -182,7 +182,7 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
                     </SelectItem>
                   ))}
                 </Select>
-                <span className="whitespace-nowrap type-label-small text-static-text-base">of {total}</span>
+                <span className="whitespace-nowrap type-label-small text-body">of {total}</span>
               </div>
               {getPageHref && current < total ? (
                 <Button asChild variant="secondary" appearance="ghost" size="small" aria-label="Next page">
@@ -224,7 +224,7 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
                 <ul className="flex items-center gap-gap-5">
                   {pageItems(current, total, slots).map((item, i) =>
                     item === "ellipsis" ? (
-                      <li key={`e${i}`} aria-hidden="true" className="flex min-w-size-14 justify-center type-label-strong-small text-dynamic-text-secondary-default">
+                      <li key={`e${i}`} aria-hidden="true" className="flex min-w-size-14 justify-center type-label-strong-small text-control">
                         …
                       </li>
                     ) : (

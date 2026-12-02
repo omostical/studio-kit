@@ -6,16 +6,16 @@ import { cn } from "@/lib/utils";
  * Shared pieces of Figma's Form Field (557:51656), Field Label (4803:158547) and Helper Text (1902:22669),
  * used by Input, Select and other field-type components.
  *
- * Field box (Figma Input / Single Select): Static/Fill/Highlight/Base fill, 1px Dynamic/Stroke/Secondary border,
- * Forms/Base shadow; focused ("Active") → Dynamic/Stroke/Primary/Strong/Default + Forms/Active glow;
- * Danger → Dynamic/Stroke/Danger/Strong/Default + Forms/Danger glow; disabled → Static/Fill/Alpha/Subtle.
+ * Field box (Figma Input / Single Select): bg/field fill, 1px border/control border,
+ * Forms/Base shadow; focused ("Active") → border/brand-strong + Forms/Active glow;
+ * Danger → border/danger-strong + Forms/Danger glow; disabled → bg/surface-muted.
  */
 export type FieldSize = "small" | "medium" | "large";
 export type FieldVariant = "primary" | "danger";
 export type FieldAppearance = "border" | "ghost";
 
 export const fieldBoxVariants = cva(
-  "flex w-full items-center transition-[border-color,box-shadow,background-color] duration-150 text-static-text-strong",
+  "flex w-full items-center transition-[border-color,box-shadow,background-color] duration-150 text-primary",
   {
     variants: {
       size: {
@@ -25,17 +25,17 @@ export const fieldBoxVariants = cva(
       },
       appearance: {
         border:
-          "border bg-static-fill-highlight-base border-dynamic-stroke-secondary-default shadow-forms-base hover:border-dynamic-stroke-secondary-hover",
-        ghost: "border border-transparent bg-transparent hover:bg-dynamic-fill-secondary-alpha-hover",
+          "border bg-field border-control shadow-forms-base hover:border-control-hover",
+        ghost: "border border-transparent bg-transparent hover:bg-fill-ghost-hover",
       },
       variant: {
         primary:
-          "focus-within:border-dynamic-stroke-primary-strong-default focus-within:shadow-forms-active",
+          "focus-within:border-brand-strong focus-within:shadow-forms-active",
         danger:
-          "border-dynamic-stroke-danger-strong-default hover:border-dynamic-stroke-danger-strong-hover focus-within:border-dynamic-stroke-danger-strong-default focus-within:shadow-forms-danger",
+          "border-danger-strong hover:border-danger-strong-hover focus-within:border-danger-strong focus-within:shadow-forms-danger",
       },
       disabled: {
-        true: "cursor-not-allowed border-dynamic-stroke-secondary-disabled bg-static-fill-alpha-subtle text-dynamic-text-secondary-disabled shadow-none hover:border-dynamic-stroke-secondary-disabled",
+        true: "cursor-not-allowed border-control-disabled bg-surface-muted text-control-disabled shadow-none hover:border-control-disabled",
         false: "",
       },
     },
@@ -45,7 +45,7 @@ export const fieldBoxVariants = cva(
 
 /** Prefix / suffix slot inside a field (icon or short text such as "$" or "kg"). */
 export const FieldAffix = ({ children }: { children: React.ReactNode }) => (
-  <span className="flex shrink-0 items-center text-static-text-subtle">{children}</span>
+  <span className="flex shrink-0 items-center text-secondary">{children}</span>
 );
 
 export interface FieldShellProps {
@@ -72,18 +72,18 @@ export function FieldShell({ id, label, optional, optionalLabel = "Optional", he
         <div className="flex items-baseline gap-gap-3">
           <label
             htmlFor={id}
-            className={cn("type-label-strong-small", disabled ? "text-dynamic-text-secondary-disabled" : "text-static-text-strong")}
+            className={cn("type-label-strong-small", disabled ? "text-control-disabled" : "text-primary")}
           >
             {label}
           </label>
-          {optional && <span className="type-label-small text-static-text-subtle">{optionalLabel}</span>}
+          {optional && <span className="type-label-small text-secondary">{optionalLabel}</span>}
         </div>
       )}
       {children}
       {message != null && (
         <p
           id={`${id}-message`}
-          className={cn("type-body-small", error != null ? "text-semantic-text-negative" : "text-static-text-subtle")}
+          className={cn("type-body-small", error != null ? "text-status-danger" : "text-secondary")}
         >
           {message}
         </p>
@@ -124,13 +124,13 @@ export function FieldGroupShell({ id, as = "fieldset", label, optional, optional
     >
       {label != null && (
         <LabelTag id={labelId} className="flex items-baseline gap-gap-3 p-0">
-          <span className={cn("type-label-strong-small", disabled ? "text-dynamic-text-secondary-disabled" : "text-static-text-strong")}>{label}</span>
-          {optional && <span className="type-label-small text-static-text-subtle">{optionalLabel}</span>}
+          <span className={cn("type-label-strong-small", disabled ? "text-control-disabled" : "text-primary")}>{label}</span>
+          {optional && <span className="type-label-small text-secondary">{optionalLabel}</span>}
         </LabelTag>
       )}
       {children({ labelId, messageId })}
       {message != null && (
-        <p id={messageId} className={cn("type-body-small", error != null ? "text-semantic-text-negative" : "text-static-text-subtle")}>
+        <p id={messageId} className={cn("type-body-small", error != null ? "text-status-danger" : "text-secondary")}>
           {message}
         </p>
       )}

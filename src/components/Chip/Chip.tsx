@@ -17,9 +17,9 @@ import { cn } from "@/lib/utils";
  *   small  Forms/XSmall · Gap/3 × Gap/2 · Gap/0 · Control/md · Caption/Strong/Medium · 16
  *   medium Forms/Small  · Gap/6 × Gap/2 · Gap/2 · Control/lg · Label/Strong/Small    · 16
  *   large  Forms/Medium · Gap/7 × Gap/4 · Gap/3 · Control/lg · Label/Strong/Small    · 20
- * Label wrapper padding Gap/2. Colours: Secondary Filled Dynamic/Fill/Secondary/Alpha/Strong/* + Dynamic/Text/Secondary;
- * Primary Filled Dynamic/Fill/Primary/* + Dynamic/Text/OnPrimary/*; Border Static/Fill/Highlight/Base +
- * Dynamic/Stroke/<V>/* + Dynamic/Text/<V>/*. Focused: Focus/Base.
+ * Label wrapper padding Gap/2. Colours: Secondary Filled bg/fill/subtle/* + text/control;
+ * Primary Filled bg/fill/brand/* + text/on-brand/*; Border bg/field +
+ * border/<v>* + text/<v>*. Focused: Focus/Base.
  */
 export type ChipVariant = "primary" | "secondary";
 export type ChipAppearance = "filled" | "border";
@@ -35,26 +35,26 @@ type Tone = { base: string; interactive: string; disabled: string };
 const tones: Record<ChipVariant, Record<ChipAppearance, Tone>> = {
   primary: {
     filled: {
-      base: "bg-dynamic-fill-primary-default text-dynamic-text-onprimary-default",
-      interactive: "hover:bg-dynamic-fill-primary-hover hover:text-dynamic-text-onprimary-hover active:bg-dynamic-fill-primary-pressed active:text-dynamic-text-onprimary-pressed",
-      disabled: "bg-dynamic-fill-primary-disabled text-dynamic-text-onprimary-disabled",
+      base: "bg-fill-brand text-on-brand",
+      interactive: "hover:bg-fill-brand-hover hover:text-on-brand-hover active:bg-fill-brand-pressed active:text-on-brand-pressed",
+      disabled: "bg-fill-brand-disabled text-on-brand-disabled",
     },
     border: {
-      base: "border border-dynamic-stroke-primary-default bg-static-fill-highlight-base text-dynamic-text-primary-default",
-      interactive: "hover:border-dynamic-stroke-primary-hover hover:text-dynamic-text-primary-hover active:border-dynamic-stroke-primary-pressed active:text-dynamic-text-primary-pressed",
-      disabled: "border border-dynamic-stroke-primary-disabled bg-static-fill-highlight-base text-dynamic-text-primary-disabled",
+      base: "border border-brand bg-field text-brand",
+      interactive: "hover:border-brand-hover hover:text-brand-hover active:border-brand-pressed active:text-brand-pressed",
+      disabled: "border border-brand-disabled bg-field text-brand-disabled",
     },
   },
   secondary: {
     filled: {
-      base: "bg-dynamic-fill-secondary-alpha-strong-default text-dynamic-text-secondary-default",
-      interactive: "hover:bg-dynamic-fill-secondary-alpha-strong-hover active:bg-dynamic-fill-secondary-alpha-strong-pressed",
-      disabled: "bg-dynamic-fill-secondary-alpha-strong-default text-dynamic-text-onsecondary-disabled",
+      base: "bg-fill-subtle text-control",
+      interactive: "hover:bg-fill-subtle-hover active:bg-fill-subtle-pressed",
+      disabled: "bg-fill-subtle text-on-neutral-disabled",
     },
     border: {
-      base: "border border-dynamic-stroke-secondary-default bg-static-fill-highlight-base text-dynamic-text-secondary-default",
-      interactive: "hover:border-dynamic-stroke-secondary-hover hover:text-dynamic-text-secondary-hover active:border-dynamic-stroke-secondary-pressed active:text-dynamic-text-secondary-pressed",
-      disabled: "border border-dynamic-stroke-secondary-default bg-static-fill-highlight-base text-dynamic-text-onsecondary-disabled",
+      base: "border border-control bg-field text-control",
+      interactive: "hover:border-control-hover hover:text-control-hover active:border-control-pressed active:text-control-pressed",
+      disabled: "border border-control bg-field text-on-neutral-disabled",
     },
   },
 };

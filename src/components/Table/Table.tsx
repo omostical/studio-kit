@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
  *
  * Real <table> markup. Figma property → prop:  Size → size (on Table) · Selected → TableRow selected ·
  * Type (Header / Text / Number …) → TableHead / TableCell (+ numeric) · Sorting → TableHead sort.
- * Rows: small 40 · medium 48 · large 64 (Size/16, /18, /19), 1px Static/Stroke/Base divider;
- * hover Dynamic/Fill/Secondary/Alpha/Hover; selected Dynamic/Fill/Primary/Alpha/Strong/Default.
- * Header: 2px Static/Stroke/Base divider, Label/Strong/Small. Cells: Label/Small (Label/Medium when large);
+ * Rows: small 40 · medium 48 · large 64 (Size/16, /18, /19), 1px border/default divider;
+ * hover bg/fill/ghost-hover; selected bg/fill/brand-subtle.
+ * Header: 2px border/default divider, Label/Strong/Small. Cells: Label/Small (Label/Medium when large);
  * numbers Number/Small, right-aligned with tabular figures.
  */
 type TableSize = "small" | "medium" | "large";
@@ -27,14 +27,14 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
 const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, size = "medium", ...props }, ref) => (
   <TableSizeContext.Provider value={size}>
     <div className="w-full overflow-x-auto">
-      <table ref={ref} className={cn("w-full border-collapse text-left text-static-text-base", className)} {...props} />
+      <table ref={ref} className={cn("w-full border-collapse text-left text-body", className)} {...props} />
     </div>
   </TableSizeContext.Provider>
 ));
 Table.displayName = "Table";
 
 const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("border-b-2 border-static-stroke-base", className)} {...props} />
+  <thead ref={ref} className={cn("border-b-2 border-default", className)} {...props} />
 ));
 TableHeader.displayName = "TableHeader";
 
@@ -51,8 +51,8 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(({ classNa
     aria-selected={selected || undefined}
     data-selected={selected || undefined}
     className={cn(
-      "border-b border-static-stroke-base transition-colors [tbody_&]:hover:bg-dynamic-fill-secondary-alpha-hover",
-      "data-[selected=true]:bg-dynamic-fill-primary-alpha-strong-default",
+      "border-b border-default transition-colors [tbody_&]:hover:bg-fill-ghost-hover",
+      "data-[selected=true]:bg-fill-brand-subtle",
       className
     )}
     {...props}
@@ -75,7 +75,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ clas
       ref={ref}
       scope="col"
       aria-sort={sort}
-      className={cn("px-gap-9 align-middle type-label-strong-small text-static-text-base", rowHeight[size], numeric && "text-right", className)}
+      className={cn("px-gap-9 align-middle type-label-strong-small text-body", rowHeight[size], numeric && "text-right", className)}
       {...props}
     >
       {sort ? (
@@ -83,7 +83,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ clas
           type="button"
           onClick={onSort}
           className={cn(
-            "inline-flex items-center gap-gap-3 rounded-control-sm focus-visible:outline-none focus-visible:shadow-focus-base [&_svg]:size-size-9 [&_svg]:text-static-text-subtle",
+            "inline-flex items-center gap-gap-3 rounded-control-sm focus-visible:outline-none focus-visible:shadow-focus-base [&_svg]:size-size-9 [&_svg]:text-secondary",
             numeric && "flex-row-reverse"
           )}
         >
@@ -118,7 +118,7 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ clas
       {...props}
     >
       {children}
-      {description != null && <div className="type-body-small text-static-text-subtle">{description}</div>}
+      {description != null && <div className="type-body-small text-secondary">{description}</div>}
     </td>
   );
 });

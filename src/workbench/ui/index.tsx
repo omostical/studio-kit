@@ -21,7 +21,7 @@ export function PanelCard({ className, children, ...props }: React.HTMLAttribute
   return (
     <aside
       className={cn(
-        "flex flex-col gap-gap-9 rounded-container-xl border border-static-stroke-subtle bg-static-fill-foreground p-gap-7 shadow-elevation-medium",
+        "flex flex-col gap-gap-9 rounded-container-xl border border-subtle bg-surface-section p-gap-7 shadow-elevation-medium",
         className
       )}
       {...props}
@@ -36,7 +36,7 @@ export function Folder({ title, children }: { title: string; children: React.Rea
   const id = React.useId();
   return (
     <section aria-labelledby={id} className="grid gap-gap-5">
-      <h3 id={id} className="px-gap-2 type-caption-medium text-static-text-subtle">
+      <h3 id={id} className="px-gap-2 type-caption-medium text-secondary">
         {title}
       </h3>
       <div className="grid gap-gap-5">{children}</div>
@@ -69,20 +69,20 @@ const isHuge = (px: string) => parseFloat(px) >= 999;
 /** Second line under a row: which token it edits and who else uses it. */
 function RowCaption({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
-  return <p className="col-span-4 -mt-gap-3 truncate pl-gap-2 font-mono type-caption-small text-static-text-subtle">{children}</p>;
+  return <p className="col-span-4 -mt-gap-3 truncate pl-gap-2 font-mono type-caption-small text-secondary">{children}</p>;
 }
 
 function RowLabel({ htmlFor, changed, icon, children }: { htmlFor?: string; changed: boolean; icon?: React.ReactNode; children: React.ReactNode }) {
   const Comp = htmlFor ? "label" : "span";
   return (
-    <Comp htmlFor={htmlFor} className="flex min-w-0 items-center gap-gap-4 pl-gap-2 type-label-small text-static-text-strong">
-      <span aria-hidden className="flex size-size-9 shrink-0 items-center justify-center text-static-text-subtle [&_svg]:size-size-9">
+    <Comp htmlFor={htmlFor} className="flex min-w-0 items-center gap-gap-4 pl-gap-2 type-label-small text-primary">
+      <span aria-hidden className="flex size-size-9 shrink-0 items-center justify-center text-secondary [&_svg]:size-size-9">
         {icon}
       </span>
       <span className="truncate">{children}</span>
       {changed && (
         <>
-          <span aria-hidden className="size-size-3 shrink-0 rounded-control-full bg-dynamic-fill-primary-default" />
+          <span aria-hidden className="size-size-3 shrink-0 rounded-control-full bg-fill-brand" />
           <span className="sr-only">(changed)</span>
         </>
       )}
@@ -122,7 +122,7 @@ function ValueChip({
       buttonRef.current?.focus();
     }
   }, [editing]);
-  const chip = "h-forms-xsmall w-full rounded-control-md bg-static-fill-alpha-subtle px-gap-3 font-mono type-caption-medium tabular-nums text-static-text-strong";
+  const chip = "h-forms-xsmall w-full rounded-control-md bg-surface-muted px-gap-3 font-mono type-caption-medium tabular-nums text-primary";
 
   const close = (focusChip: boolean) => {
     refocus.current = focusChip;
@@ -142,7 +142,7 @@ function ValueChip({
             setText(display);
             setEditing(true);
           }}
-          className={cn(chip, "truncate text-right outline-none hover:bg-static-fill-alpha-base focus-visible:shadow-focus-base")}
+          className={cn(chip, "truncate text-right outline-none hover:bg-surface-hover focus-visible:shadow-focus-base")}
         >
           {display}
         </button>
@@ -241,14 +241,14 @@ export function SliderRow({
       <RowLabel htmlFor={id} changed={changed} icon={icon}>
         {label}
       </RowLabel>
-      <div className="relative h-forms-xsmall rounded-control-full bg-static-fill-alpha-subtle has-[:focus-visible]:shadow-focus-base">
+      <div className="relative h-forms-xsmall rounded-control-full bg-surface-muted has-[:focus-visible]:shadow-focus-base">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 flex items-center justify-end rounded-control-full bg-dynamic-fill-primary-default pr-gap-4 transition-[width] duration-150 ease-out motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-y-0 left-0 flex items-center justify-end rounded-control-full bg-fill-brand pr-gap-4 transition-[width] duration-150 ease-out motion-reduce:transition-none"
           style={{ width: `calc(${THUMB} + (100% - ${THUMB}) * ${frac})` }}
         >
           {/* The handle sits on the primary fill, so it takes the on-primary colour (white in both themes). */}
-          <span className="h-size-9 w-gap-3 rounded-control-full bg-dynamic-text-onprimary-default shadow-elevation-low" />
+          <span className="h-size-9 w-gap-3 rounded-control-full bg-text-on-brand shadow-elevation-low" />
         </div>
         <input
           id={id}
@@ -276,7 +276,7 @@ export function SliderRow({
       />
       {changed ? <RowReset label={label} onReset={() => onChange(defaultValue)} /> : <span />}
       <RowCaption>{caption}</RowCaption>
-      <p id={errorId} role="alert" className="col-span-4 pl-gap-2 type-caption-medium text-semantic-text-negative empty:hidden">
+      <p id={errorId} role="alert" className="col-span-4 pl-gap-2 type-caption-medium text-status-danger empty:hidden">
         {error}
       </p>
     </div>
@@ -316,7 +316,7 @@ export function SelectRow({
           value={value}
           disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
-          className="h-forms-xsmall w-full cursor-pointer appearance-none truncate rounded-control-md bg-static-fill-alpha-subtle pl-gap-5 pr-gap-12 type-label-small text-static-text-strong outline-none focus-visible:shadow-focus-base disabled:cursor-not-allowed disabled:text-static-text-subtle"
+          className="h-forms-xsmall w-full cursor-pointer appearance-none truncate rounded-control-md bg-surface-muted pl-gap-5 pr-gap-12 type-label-small text-primary outline-none focus-visible:shadow-focus-base disabled:cursor-not-allowed disabled:text-secondary"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>
@@ -324,7 +324,7 @@ export function SelectRow({
             </option>
           ))}
         </select>
-        <ChevronsUpDown aria-hidden className="pointer-events-none absolute right-gap-4 top-1/2 size-size-8 -translate-y-1/2 text-static-text-subtle" />
+        <ChevronsUpDown aria-hidden className="pointer-events-none absolute right-gap-4 top-1/2 size-size-8 -translate-y-1/2 text-secondary" />
       </div>
       {changed && defaultValue != null ? <RowReset label={label} onReset={() => onChange(defaultValue)} /> : <span />}
       <RowCaption>{caption}</RowCaption>
@@ -383,18 +383,18 @@ export function ColorRow({
           setGroup(current?.group ?? groups[0]);
           setOpen((o) => !o);
         }}
-        className="col-span-2 flex h-forms-xsmall min-w-0 items-center gap-gap-4 rounded-control-md bg-static-fill-alpha-subtle px-gap-2 text-left outline-none focus-visible:shadow-focus-base"
+        className="col-span-2 flex h-forms-xsmall min-w-0 items-center gap-gap-4 rounded-control-md bg-surface-muted px-gap-2 text-left outline-none focus-visible:shadow-focus-base"
       >
-        <span aria-hidden className="size-size-9 shrink-0 rounded-control-sm border border-static-stroke-base" style={{ background: `var(${value})` }} />
-        <span className="flex-1 truncate font-mono type-caption-medium text-static-text-strong">{current?.name ?? value}</span>
+        <span aria-hidden className="size-size-9 shrink-0 rounded-control-sm border border-default" style={{ background: `var(${value})` }} />
+        <span className="flex-1 truncate font-mono type-caption-medium text-primary">{current?.name ?? value}</span>
         {badge}
       </button>
       {changed ? <RowReset label={label} onReset={() => onChange(defaultValue)} /> : <span />}
       <RowCaption>{caption}</RowCaption>
       {open && (
-        <div id={pickerId} className="col-span-4 grid gap-gap-4 rounded-control-lg border border-static-stroke-subtle p-gap-4">
+        <div id={pickerId} className="col-span-4 grid gap-gap-4 rounded-control-lg border border-subtle p-gap-4">
           <div className="flex items-center gap-gap-4">
-            <label htmlFor={groupId} className="type-caption-medium text-static-text-subtle">
+            <label htmlFor={groupId} className="type-caption-medium text-secondary">
               Palette
             </label>
             <div className="relative flex-1">
@@ -402,13 +402,13 @@ export function ColorRow({
                 id={groupId}
                 value={group}
                 onChange={(e) => setGroup(e.target.value)}
-                className="h-forms-xsmall w-full cursor-pointer appearance-none rounded-control-md bg-static-fill-alpha-subtle pl-gap-4 pr-gap-11 type-caption-medium text-static-text-strong outline-none focus-visible:shadow-focus-base"
+                className="h-forms-xsmall w-full cursor-pointer appearance-none rounded-control-md bg-surface-muted pl-gap-4 pr-gap-11 type-caption-medium text-primary outline-none focus-visible:shadow-focus-base"
               >
                 {groups.map((g) => (
                   <option key={g}>{g}</option>
                 ))}
               </select>
-              <ChevronDown aria-hidden className="pointer-events-none absolute right-gap-3 top-1/2 size-size-8 -translate-y-1/2 text-static-text-subtle" />
+              <ChevronDown aria-hidden className="pointer-events-none absolute right-gap-3 top-1/2 size-size-8 -translate-y-1/2 text-secondary" />
             </div>
           </div>
           <div role="group" aria-label={`${group} colours`} className="flex flex-wrap gap-gap-2">
@@ -422,7 +422,7 @@ export function ColorRow({
                     aria-pressed={s.cssVar === value}
                     onClick={() => onChange(s.cssVar)}
                     className={cn(
-                      "size-size-11 rounded-control-sm border border-static-stroke-base outline-none focus-visible:shadow-focus-base",
+                      "size-size-11 rounded-control-sm border border-default outline-none focus-visible:shadow-focus-base",
                       s.cssVar === value && "shadow-focus-base"
                     )}
                     style={{ background: `var(${s.cssVar})` }}
@@ -500,8 +500,8 @@ export function Segmented<T extends string>({
   }
   return (
     <div className={cn("flex flex-wrap items-center justify-between gap-x-gap-5 gap-y-gap-2", className)}>
-      <span id={labelId} className="flex items-center gap-gap-4 pl-gap-2 type-label-small text-static-text-strong">
-        <span aria-hidden className="flex size-size-9 shrink-0 items-center justify-center text-static-text-subtle [&_svg]:size-size-9">
+      <span id={labelId} className="flex items-center gap-gap-4 pl-gap-2 type-label-small text-primary">
+        <span aria-hidden className="flex size-size-9 shrink-0 items-center justify-center text-secondary [&_svg]:size-size-9">
           {icon}
         </span>
         {label}
@@ -514,7 +514,7 @@ export function Segmented<T extends string>({
 // ── CountBadge (inside the Save button) ──────────────────────────────────────
 export function CountBadge({ count }: { count: number }) {
   return (
-    <span className="inline-flex h-size-9 min-w-size-9 items-center justify-center rounded-control-full bg-static-fill-alpha-strong px-gap-2 type-caption-strong-small">
+    <span className="inline-flex h-size-9 min-w-size-9 items-center justify-center rounded-control-full bg-surface-selected px-gap-2 type-caption-strong-small">
       {count}
     </span>
   );

@@ -46,7 +46,7 @@ export const WithFileName: Story = {
   render: () => (
     <div className="flex items-center gap-gap-5">
       <Thumbnail type="spreadsheet" />
-      <span className="type-label-strong-small text-static-text-strong">Q3 budget.xlsx</span>
+      <span className="type-label-strong-small text-primary">Q3 budget.xlsx</span>
     </div>
   ),
 };

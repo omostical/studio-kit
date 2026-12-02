@@ -39,8 +39,8 @@ The team chose one word pair for failure and success (`design-system-audit.md`, 
   - `Alert` `status`: `error` → `danger`
   - `Toast` `status`: `error` → `danger`, `positive` → `success`
   - `Badge` `status`: `negative` → `danger`, `positive` → `success`
-- Token names stay as they are: `semantic-*-negative` and `semantic-*-positive` are the status tokens behind
-  `danger` and `success`. Only component props are renamed.
+- Status tokens already use the new words (`bg-status-danger-subtle`, `text-on-status-success`); only the three
+  component props above still carry the old ones.
 
 ## Catalog status and descriptions
 

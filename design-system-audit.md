@@ -66,8 +66,8 @@ Fresh agents, repository files only, instruction: "Flag missing context. Do not 
 9. Are the 8 arbitrary values in `Toast.tsx`, `Modal.tsx` and `Switch.tsx` accepted exceptions? If yes, what is the reason for each; if no, which tokens replace them? Is `token-lint-ignore` the exception marker?
 10. Should Claude Code hook files (`.claude/settings.json`, `.claude/hooks/`) be committed to the repository?
 11. Which agents besides Claude Code work here (Cursor, Codex…)? The answer decides whether rules go in `.agents/` with symlinks.
-12. `dynamic-fill-tertiary-default` is `#0A0A0A` in Dark, the same value as `static-fill-background` (the dark page canvas), so a tertiary fill is invisible on the page in dark mode. Is that intended, or should the Figma Dark value change? No component uses tertiary today (found during the 2026-11-24 usage review).
-13. Every `semantic-*-info` token aliases the blue scale except two: `semantic-fill-inverse-info` (`var(--colors-dark-indigo-400)`) and `semantic-text-info` (`var(--colors-light-indigo-400)`) in `src/styles/generated/tokens.css:1235,1249` (Dark block). Should they move to blue in Figma, or is indigo intended there? (found during setup week2, 2026-11-26)
+12. `bg-fill-tertiary` is `#0A0A0A` in Dark, the same value as `bg-canvas` (the dark page canvas), so a tertiary fill is invisible on the page in dark mode. Is that intended, or should the Figma Dark value change? No component uses tertiary today (found during the 2026-11-24 usage review).
+13. Every `semantic-*-info` token aliases the blue scale except two: `bg-status-info` (`var(--colors-dark-indigo-400)`) and `text-status-info` (`var(--colors-light-indigo-400)`) in `src/styles/generated/tokens.css:1235,1249` (Dark block). Should they move to blue in Figma, or is indigo intended there? (found during setup week2, 2026-11-26)
 14. Image guidance: may screens use a plain `<img>` or `next/image` (the prototype skill allows imports only from `@/components/*`, `lucide-react`, `react`), and which radius token frames an image thumbnail? (found by the week-3 readiness test) Radius answered by Figma Thumbnail (938:36926): `rounded-control-sm` at 16px, `rounded-control-md` at 20–24px, `rounded-control-lg` at 32–40px; use the `Thumbnail` component. The `<img>` question stays open for screens.
 
 ## Team decisions (2026-11-21)
@@ -272,11 +272,11 @@ components: 17; imported nowhere: 0; files importing src/components as a barrel:
    3  "grid w-full max-w-sm gap-gap-11"  in 1 file: src/app/components/page.tsx
    2  "block py-1.5 px-2 rounded-md transition-colors"  in 1 file: src/site/Sidebar.tsx
    2  "flex flex-1 flex-col gap-gap-11"  in 1 file: src/app/prototypes/billing-settings/page.tsx
-   2  "flex size-7 items-center justify-center rounded-control-lg bg-dynamic-fill-primary-default"  in 2 files: src/app/playground/page.tsx, src/app/tokens/page.tsx
+   2  "flex size-7 items-center justify-center rounded-control-lg bg-fill-brand"  in 2 files: src/app/playground/page.tsx, src/app/tokens/page.tsx
    2  "hidden md:flex items-center gap-7"  in 2 files: src/app/components/layout.tsx, src/app/page.tsx
    2  "hidden md:inline-flex items-center gap-1.5 text-sm font-medium"  in 2 files: src/app/components/layout.tsx, src/app/page.tsx
    2  "inline-flex items-center gap-1.5 text-sm font-medium"  in 1 file: src/app/page.tsx
-   2  "m-0 truncate type-label-strong-medium text-static-text-strong"  in 1 file: src/app/prototypes/billing-settings/page.tsx
+   2  "m-0 truncate type-label-strong-medium text-primary"  in 1 file: src/app/prototypes/billing-settings/page.tsx
    2  "mx-auto flex h-14 max-w-6xl items-center justify-between px-gap-12"  in 2 files: src/app/playground/page.tsx, src/app/tokens/page.tsx
    2  "mx-auto max-w-6xl px-gap-12 py-gap-18"  in 2 files: src/app/playground/page.tsx, src/app/tokens/page.tsx
    2  "size-7 flex items-center justify-center text-white text-xs font-bold shrink-0"  in 2 files: src/app/components/layout.tsx, src/app/page.tsx

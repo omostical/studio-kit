@@ -15,16 +15,16 @@ import type { ControlVariant } from "../_shared/controlColors";
  * Built from Button, IconButton and DropdownMenu, so colours, sizes, focus and the menu pattern are theirs.
  * Figma property → prop:  Variant → variant · Style → appearance (filled · border) · Size → size.
  * Joined edge: inner corners Corner Radius/Control/none, outer corners keep the Button radius for the size.
- * Filled: a 1px divider on the arrow's left edge — Static/Stroke/Inverse/Strong (primary, danger, success),
- * Static/Text/Inverse/Base (secondary), Static/Stroke/Strong (inverse). Border: the two borders overlap by 1px.
+ * Filled: a 1px divider on the arrow's left edge — border/inverse-strong (primary, danger, success),
+ * text/inverse-body (secondary), border/strong (inverse). Border: the two borders overlap by 1px.
  * Figma names the Success variants "Variant=Danger" (component-set error); code follows the intended Success.
  */
 const divider: Record<ControlVariant, string> = {
-  primary: "border-l border-static-stroke-inverse-strong",
-  danger: "border-l border-static-stroke-inverse-strong",
-  success: "border-l border-static-stroke-inverse-strong",
-  secondary: "border-l border-static-text-inverse-base",
-  inverse: "border-l border-static-stroke-strong",
+  primary: "border-l border-inverse-strong",
+  danger: "border-l border-inverse-strong",
+  success: "border-l border-inverse-strong",
+  secondary: "border-l border-text-inverse-body",
+  inverse: "border-l border-strong",
 };
 
 export interface SplitButtonProps extends Omit<ButtonProps, "appearance" | "asChild" | "suffixIcon"> {

@@ -16,18 +16,18 @@ import { Button } from "../Button/Button";
  *
  * Figma property → prop:  Size → SidePanelContent `size` · Type (Details / Form / Task) → SidePanelBody `type` ·
  * Footer → render a SidePanelFooter or not.
- * Scrim Static/Scrim/Base with an 8px inset (Space/200 → gap-5); panel Static/Fill/Container,
+ * Scrim bg/scrim with an 8px inset (Space/200 → gap-5); panel bg/surface,
  * Corner Radius/Container/lg, Elevation/High; widths Small 560 / Medium 704 / Large 960 (no container-width token,
  * recorded exception).
- * Header: padding Space/600 (gap-12), avatar → text gap Gap/9, title Subtitle/Medium in Static/Text/Strong,
- * description Body/Large in Static/Text/Subtle, header actions Secondary Border Small icon buttons, bottom divider
- * Static/Stroke/Base. Body: padding Space/600, gap Gap/7; Details Static/Fill/Alpha/Subtle, Form Static/Fill/Container,
- * Task Static/Fill/Foreground. Footer (Form): padding Space/600, Static/Fill/Container, top divider Static/Stroke/Base,
+ * Header: padding Space/600 (gap-12), avatar → text gap Gap/9, title Subtitle/Medium in text/primary,
+ * description Body/Large in text/secondary, header actions Secondary Border Small icon buttons, bottom divider
+ * border/default. Body: padding Space/600, gap Gap/7; Details bg/surface-muted, Form bg/surface,
+ * Task bg/surface-section. Footer (Form): padding Space/600, bg/surface, top divider border/default,
  * buttons gap Gap/5, start-aligned as in Figma.
  * Task header action bar (Figma Action Bar): SidePanelActionBar, 64px, padding Gap/9 × Gap/12, gap Gap/7,
- * Static/Fill/Foreground with a bottom divider; put it first inside SidePanelContent, before SidePanelHeader.
+ * bg/surface-section with a bottom divider; put it first inside SidePanelContent, before SidePanelHeader.
  * Keyboard-hint footer (Figma Footer, Details/Task): SidePanelKeyboardFooter, padding Gap/9 × Gap/12,
- * Static/Fill/Alpha/Subtle, hints in Body/Medium Static/Text/Subtle next to XSmall Secondary Border buttons. Each hint
+ * bg/surface-muted, hints in Body/Medium text/secondary next to XSmall Secondary Border buttons. Each hint
  * is also a working button and its key works anywhere in the panel (not while typing in a field).
  *
  *   <SidePanel>
@@ -56,13 +56,13 @@ export interface SidePanelContentProps extends React.ComponentPropsWithoutRef<ty
 const SidePanelContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, SidePanelContentProps>(
   ({ className, size = "small", children, ...props }, ref) => (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-static-scrim-base" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
           // token-lint-ignore: viewport-relative width, the panel keeps the 8px Figma inset on each side of small screens
           "fixed bottom-gap-5 right-gap-5 top-gap-5 z-50 flex w-[calc(100%-16px)] flex-col overflow-hidden",
-          "rounded-container-lg bg-static-fill-container text-static-text-strong shadow-elevation-high focus:outline-none",
+          "rounded-container-lg bg-surface text-primary shadow-elevation-high focus:outline-none",
           widths[size],
           className
         )}
@@ -105,12 +105,12 @@ const SidePanelHeader = ({
   children,
   ...props
 }: SidePanelHeaderProps) => (
-  <div className={cn("flex shrink-0 flex-col border-b border-static-stroke-base", className)} {...props}>
+  <div className={cn("flex shrink-0 flex-col border-b border-default", className)} {...props}>
     <div className="flex items-start gap-gap-9 p-gap-12">
       {avatar != null && <div className="shrink-0">{avatar}</div>}
       <div className="flex min-w-0 flex-1 flex-col gap-gap-3">
         <div className="flex items-start gap-gap-5">
-          <DialogPrimitive.Title className="m-0 min-w-0 flex-1 type-subtitle-medium text-static-text-strong">{title}</DialogPrimitive.Title>
+          <DialogPrimitive.Title className="m-0 min-w-0 flex-1 type-subtitle-medium text-primary">{title}</DialogPrimitive.Title>
           {actions}
           {closeButton && (
             <DialogPrimitive.Close asChild>
@@ -119,7 +119,7 @@ const SidePanelHeader = ({
           )}
         </div>
         {description != null && (
-          <DialogPrimitive.Description className="m-0 type-body-large text-static-text-subtle">{description}</DialogPrimitive.Description>
+          <DialogPrimitive.Description className="m-0 type-body-large text-secondary">{description}</DialogPrimitive.Description>
         )}
       </div>
     </div>
@@ -129,9 +129,9 @@ const SidePanelHeader = ({
 );
 
 const bodyType = {
-  details: "bg-static-fill-alpha-subtle",
-  form: "bg-static-fill-container",
-  task: "bg-static-fill-foreground",
+  details: "bg-surface-muted",
+  form: "bg-surface",
+  task: "bg-surface-section",
 } as const;
 
 export interface SidePanelBodyProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -142,7 +142,7 @@ export interface SidePanelBodyProps extends React.HTMLAttributes<HTMLDivElement>
 /** Scrolling content area of a Side Panel. In the details type put each group in a <Card>. */
 const SidePanelBody = ({ className, type = "details", ...props }: SidePanelBodyProps) => (
   <div
-    className={cn("flex min-h-0 flex-1 flex-col gap-gap-7 overflow-y-auto p-gap-12 type-body-medium text-static-text-base [&>*]:shrink-0", bodyType[type], className)}
+    className={cn("flex min-h-0 flex-1 flex-col gap-gap-7 overflow-y-auto p-gap-12 type-body-medium text-body [&>*]:shrink-0", bodyType[type], className)}
     {...props}
   />
 );
@@ -150,7 +150,7 @@ const SidePanelBody = ({ className, type = "details", ...props }: SidePanelBodyP
 /** Action row at the bottom of a Side Panel (Figma Footer, Form type): primary action first, then Cancel. */
 const SidePanelFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("flex shrink-0 flex-wrap items-center gap-gap-5 border-t border-static-stroke-base bg-static-fill-container p-gap-12", className)}
+    className={cn("flex shrink-0 flex-wrap items-center gap-gap-5 border-t border-default bg-surface p-gap-12", className)}
     {...props}
   />
 );
@@ -166,7 +166,7 @@ export interface SidePanelActionBarProps extends React.HTMLAttributes<HTMLDivEle
 const SidePanelActionBar = ({ className, start, end, children, ...props }: SidePanelActionBarProps) => (
   <div
     className={cn(
-      "flex h-size-20 shrink-0 items-center justify-between gap-gap-7 border-b border-static-stroke-base bg-static-fill-foreground px-gap-12 py-gap-9",
+      "flex h-size-20 shrink-0 items-center justify-between gap-gap-7 border-b border-default bg-surface-section px-gap-12 py-gap-9",
       className
     )}
     {...props}
@@ -231,11 +231,11 @@ const SidePanelKeyboardFooter = ({
     panel.addEventListener("keydown", onKey);
     return () => panel.removeEventListener("keydown", onKey);
   }, []);
-  const hint = "type-body-medium text-static-text-subtle";
+  const hint = "type-body-medium text-secondary";
   return (
     <div
       ref={ref}
-      className={cn("flex shrink-0 flex-wrap items-center justify-between gap-gap-5 bg-static-fill-alpha-subtle px-gap-12 py-gap-9", className)}
+      className={cn("flex shrink-0 flex-wrap items-center justify-between gap-gap-5 bg-surface-muted px-gap-12 py-gap-9", className)}
       {...props}
     >
       <div className="flex flex-wrap items-center gap-gap-12">

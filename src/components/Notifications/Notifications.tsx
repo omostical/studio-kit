@@ -15,14 +15,14 @@ import { cn } from "@/lib/utils";
  * Figma property → prop:  Template 1 / 2 → the TabsList you put in NotificationsToolbar (regular or pill) ·
  * Unread → NotificationItem `unread` · Type=Divider → NotificationGroupLabel · Content (Message / Mention / Shift /
  * Actions) → NotificationItem `content` and `actions`.
- * Panel: Static/Fill/Overlay, Static/Stroke/Base border, Corner Radius/Container/md, Elevation/High, width 420 (no
+ * Panel: bg/surface-overlay, border/default border, Corner Radius/Container/md, Elevation/High, width 420 (no
  * container-width token, recorded exception). Header: padding Gap/9 (Gap/5 bottom), Subtitle/XSmall title.
- * Toolbar: padding Gap/9 sides, bottom divider Static/Stroke/Base. Item: padding Gap/6 × Gap/9, gap Gap/7, Avatar
- * small; title Body/Medium in Static/Text/Base (Body/Strong/Medium when unread); time Body/Small in
- * Static/Text/Subtle; hover Dynamic/Fill/Secondary/Alpha/Hover; unread row Dynamic/Fill/Primary/Alpha/Strong/Default
- * with a 6px dot (Figma binds the dot to the primitive Colors/Light/Blue/600; code uses Dynamic/Fill/Primary/Default)
- * and a visually hidden "Unread" so the state is not colour-only. Content box: Static/Fill/Alpha/Subtle,
- * Corner Radius/Container/md, Body/Medium. Group label: Caption/Strong/Medium in Static/Text/Subtle.
+ * Toolbar: padding Gap/9 sides, bottom divider border/default. Item: padding Gap/6 × Gap/9, gap Gap/7, Avatar
+ * small; title Body/Medium in text/body (Body/Strong/Medium when unread); time Body/Small in
+ * text/secondary; hover bg/fill/ghost-hover; unread row bg/fill/brand-subtle
+ * with a 6px dot (Figma binds the dot to the primitive Colors/Light/Blue/600; code uses bg/fill/brand)
+ * and a visually hidden "Unread" so the state is not colour-only. Content box: bg/surface-muted,
+ * Corner Radius/Container/md, Body/Medium. Group label: Caption/Strong/Medium in text/secondary.
  * Footer: padding Gap/7 × Gap/9, centred.
  */
 const Notifications = PopoverPrimitive.Root;
@@ -48,7 +48,7 @@ const NotificationsContent = React.forwardRef<
         className={cn(
           // token-lint-ignore: Figma Notifications width 420 (no container-width token) and the Radix available-height variable
           "z-50 flex max-h-[var(--radix-popover-content-available-height)] w-[420px] max-w-[calc(100vw-16px)] flex-col overflow-hidden",
-          "rounded-container-md border border-static-stroke-base bg-static-fill-overlay text-static-text-strong shadow-elevation-high outline-none",
+          "rounded-container-md border border-default bg-surface-overlay text-primary shadow-elevation-high outline-none",
           className
         )}
         {...props}
@@ -72,7 +72,7 @@ const NotificationsHeader = ({ className, title = "Notifications", action, ...pr
   const titleId = React.useContext(TitleContext);
   return (
     <div className={cn("flex shrink-0 items-center gap-gap-5 px-gap-9 pb-gap-5 pt-gap-9", className)} {...props}>
-      <p id={titleId || undefined} className="m-0 min-w-0 flex-1 type-subtitle-xsmall text-static-text-strong">
+      <p id={titleId || undefined} className="m-0 min-w-0 flex-1 type-subtitle-xsmall text-primary">
         {title}
       </p>
       {action}
@@ -82,7 +82,7 @@ const NotificationsHeader = ({ className, title = "Notifications", action, ...pr
 
 /** Row under the header for a TabsList (All / Unread) and a settings IconButton (Figma Tabs row). Wrap the panel's content in <Tabs> to switch lists. */
 const NotificationsToolbar = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex shrink-0 items-center justify-between gap-gap-5 border-b border-static-stroke-base px-gap-9", className)} {...props} />
+  <div className={cn("flex shrink-0 items-center justify-between gap-gap-5 border-b border-default px-gap-9", className)} {...props} />
 );
 
 /** The scrolling list of notifications. New items added here are announced politely. */
@@ -125,8 +125,8 @@ const NotificationItem = ({ className, avatar, title, time, dateTime, unread = f
     <li
       className={cn(
         "relative flex gap-gap-7 px-gap-9 py-gap-6 transition-colors duration-150",
-        (href || onSelect) && "hover:bg-dynamic-fill-secondary-alpha-hover",
-        unread && "bg-dynamic-fill-primary-alpha-strong-default",
+        (href || onSelect) && "hover:bg-fill-ghost-hover",
+        unread && "bg-fill-brand-subtle",
         className
       )}
       {...props}
@@ -134,7 +134,7 @@ const NotificationItem = ({ className, avatar, title, time, dateTime, unread = f
       {avatar != null && <div className="shrink-0 pt-gap-2">{avatar}</div>}
       <div className="flex min-w-0 flex-1 flex-col gap-gap-3">
         <div className="flex items-start gap-gap-7 py-gap-2">
-          <p className={cn("m-0 min-w-0 flex-1 text-static-text-base", unread ? "type-body-strong-medium" : "type-body-medium")}>
+          <p className={cn("m-0 min-w-0 flex-1 text-body", unread ? "type-body-strong-medium" : "type-body-medium")}>
             {href ? (
               <a href={href} className={cn(stretched, "no-underline")}>{label}</a>
             ) : onSelect ? (
@@ -147,13 +147,13 @@ const NotificationItem = ({ className, avatar, title, time, dateTime, unread = f
           </p>
           {(time != null || unread) && (
             <span className="flex shrink-0 items-center gap-gap-4">
-              {time != null && <time dateTime={dateTime} className="type-body-small text-static-text-subtle">{time}</time>}
-              {unread && <span aria-hidden className="size-size-4 rounded-control-full bg-dynamic-fill-primary-default" />}
+              {time != null && <time dateTime={dateTime} className="type-body-small text-secondary">{time}</time>}
+              {unread && <span aria-hidden className="size-size-4 rounded-control-full bg-fill-brand" />}
             </span>
           )}
         </div>
         {content != null && (
-          <div className="rounded-container-md bg-static-fill-alpha-subtle px-gap-6 py-gap-3 type-body-medium text-static-text-base">{content}</div>
+          <div className="rounded-container-md bg-surface-muted px-gap-6 py-gap-3 type-body-medium text-body">{content}</div>
         )}
         {actions != null && <div className="relative z-10 flex flex-wrap gap-gap-5">{actions}</div>}
       </div>
@@ -163,7 +163,7 @@ const NotificationItem = ({ className, avatar, title, time, dateTime, unread = f
 
 /** A time group heading inside the list ("Today", "March") — Figma Type=Divider. */
 const NotificationGroupLabel = ({ className, ...props }: React.LiHTMLAttributes<HTMLLIElement>) => (
-  <li className={cn("px-gap-9 pb-gap-3 pt-gap-7 type-caption-strong-medium text-static-text-subtle", className)} {...props} />
+  <li className={cn("px-gap-9 pb-gap-3 pt-gap-7 type-caption-strong-medium text-secondary", className)} {...props} />
 );
 
 /** Bottom row of the panel, e.g. a "Show more" ghost Button (Figma Footer). */

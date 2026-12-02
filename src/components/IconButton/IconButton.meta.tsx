@@ -29,7 +29,7 @@ export const iconButtonMeta: ComponentMeta<Size> = {
       source: "custom",
       description: "The icon, from @/icons (Nucleo UI).",
       preview: ({ classes }) => (
-        <span className={`flex text-static-text-strong ${classes.iconSize}`}>
+        <span className={`flex text-primary ${classes.iconSize}`}>
           <Plus aria-hidden />
         </span>
       ),
@@ -60,8 +60,8 @@ export const iconButtonMeta: ComponentMeta<Size> = {
   ),
   states: ["disabled"],
   outline: {
-    container: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-dynamic-stroke-primary-default",
-    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-dynamic-stroke-primary-default",
+    container: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-border-brand",
+    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-border-brand",
   },
   colorClasses: (variant, appearance) => controlColors[variant as ControlVariant][appearance as ControlAppearance],
   partAt: (target) => (target.closest("svg") ? "icon" : "container"),

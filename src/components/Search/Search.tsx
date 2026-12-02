@@ -11,7 +11,7 @@ import { IconButton } from "../IconButton";
  * Built on Input: Figma Search has the same structure and tokens as Input (Variant, Style, Size, State, Filled,
  * Prefix and Suffix slots), so it reuses Input's field box and only fixes the slots.
  * Figma property → prop:  Variant → variant (or `error`) · Style → appearance · Size → size · Filled → value ·
- * Prefix 1 (search-line icon, Static/Text/Subtle) → always on · Suffix 1 → the clear button (`onClear`) ·
+ * Prefix 1 (search-line icon, text/secondary) → always on · Suffix 1 → the clear button (`onClear`) ·
  * Suffix 2 (text) → shortcut hint (`shortcut`).
  * Renders `role="search"` around an `<input type="search">`. The label is visually hidden by default ("Search"),
  * the clear button is labelled "Clear search", and Escape clears the field.
@@ -60,7 +60,7 @@ const Search = React.forwardRef<HTMLInputElement, SearchProps>(
       value !== "" && !disabled ? (
         <IconButton size="xsmall" icon={<X />} aria-label="Clear search" onClick={clear} />
       ) : shortcut != null ? (
-        <kbd className="type-label-small text-static-text-subtle">{shortcut}</kbd>
+        <kbd className="type-label-small text-secondary">{shortcut}</kbd>
       ) : undefined;
 
     return (

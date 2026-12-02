@@ -29,8 +29,8 @@ const animCSS = `
 
   .sk-page {
     font-family: var(--font-inter), system-ui, sans-serif;
-    color: var(--static-text-strong);
-    background: var(--static-fill-background);
+    color: var(--text-primary);
+    background: var(--bg-canvas);
     letter-spacing: -0.01em;
   }
   .sk-mono {
@@ -50,16 +50,16 @@ const animCSS = `
     line-height: 1.05;
   }
 
-  .sk-nav-link { color: var(--static-text-base); transition: color 0.15s; }
-  .sk-nav-link:hover { color: var(--static-text-strong); }
+  .sk-nav-link { color: var(--text-body); transition: color 0.15s; }
+  .sk-nav-link:hover { color: var(--text-primary); }
 
   .sk-card {
-    background: var(--static-fill-container);
-    border: 1px solid var(--static-stroke-base);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
     border-radius: 1rem;
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
-  .sk-card:hover { transform: translateY(-2px); border-color: var(--static-stroke-strong); }
+  .sk-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
   .sk-card:hover .sk-arrow { transform: translate(2px, -2px); }
 
   .sk-pill {
@@ -67,11 +67,11 @@ const animCSS = `
     align-items: center;
     gap: 0.5rem;
     padding: 0.4rem 0.75rem;
-    border: 1px solid var(--static-stroke-base);
+    border: 1px solid var(--border-default);
     border-radius: 999px;
-    background: var(--static-fill-highlight-subtle);
+    background: var(--bg-control);
     font-size: 12px;
-    color: var(--static-text-base);
+    color: var(--text-body);
   }
 `;
 
@@ -93,8 +93,8 @@ export default function Home() {
         <header
           className="sticky top-0 z-50 backdrop-blur-md"
           style={{
-            borderBottom: "1px solid var(--static-stroke-base)",
-            background: "color-mix(in srgb, var(--static-fill-background) 85%, transparent)",
+            borderBottom: "1px solid var(--border-default)",
+            background: "color-mix(in srgb, var(--bg-canvas) 85%, transparent)",
           }}
         >
           <div
@@ -103,14 +103,14 @@ export default function Home() {
           >
             <Link href="/" className="flex items-center gap-2.5">
               <div
-                className="size-7 flex items-center justify-center bg-static-fill-inverse-background text-static-text-inverse-strong text-xs font-bold shrink-0"
+                className="size-7 flex items-center justify-center bg-surface-inverse text-inverse text-xs font-bold shrink-0"
                 style={{ borderRadius: "0.5rem" }}
               >
                 SK
               </div>
               <span
                 className="text-sm font-medium"
-                style={{ color: "var(--static-text-strong)" }}
+                style={{ color: "var(--text-primary)" }}
               >
                 Studio Kit
               </span>
@@ -118,8 +118,8 @@ export default function Home() {
                 className="sk-mono ml-1 hidden sm:inline-flex items-center px-1.5 py-0.5"
                 style={{
                   fontSize: "10px",
-                  color: "var(--static-text-subtle)",
-                  border: "1px solid var(--static-stroke-base)",
+                  color: "var(--text-secondary)",
+                  border: "1px solid var(--border-default)",
                   borderRadius: "4px",
                 }}
               >
@@ -156,7 +156,7 @@ export default function Home() {
               <Link
                 href="/components"
                 className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium"
-                style={{ color: "var(--static-text-strong)" }}
+                style={{ color: "var(--text-primary)" }}
               >
                 Get started <ArrowRight className="size-3.5" />
               </Link>
@@ -174,7 +174,7 @@ export default function Home() {
               className="sk-anim sk-d1 sk-pill mb-8 sk-mono"
               style={{ width: "fit-content" }}
             >
-              <span className="size-1.5 rounded-full bg-dynamic-fill-primary-default" />
+              <span className="size-1.5 rounded-full bg-fill-brand" />
               <span>v0.1.0 — Figma → Production</span>
             </div>
 
@@ -182,14 +182,14 @@ export default function Home() {
               className="sk-anim sk-d2 sk-display mb-7"
               style={{
                 fontSize: "clamp(56px, 9vw, 112px)",
-                color: "var(--static-text-strong)",
+                color: "var(--text-primary)",
               }}
             >
               Stay creative
               <br />
               with one design
               <br />
-              <span className="text-dynamic-text-primary-default">system.</span>
+              <span className="text-brand">system.</span>
             </h1>
 
             <p
@@ -197,7 +197,7 @@ export default function Home() {
               style={{
                 fontSize: "18px",
                 lineHeight: "1.55",
-                color: "var(--static-text-base)",
+                color: "var(--text-body)",
                 letterSpacing: "-0.01em",
               }}
             >
@@ -219,10 +219,10 @@ export default function Home() {
 
             <div
               className="sk-anim sk-d5 sk-mono flex flex-wrap items-center gap-x-6 gap-y-2 mt-10"
-              style={{ color: "var(--static-text-subtle)", fontSize: "12px" }}
+              style={{ color: "var(--text-secondary)", fontSize: "12px" }}
             >
               <span className="inline-flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-dynamic-fill-primary-default" />
+                <span className="size-1.5 rounded-full bg-fill-brand" />
                 Open source
               </span>
               <span>MIT licensed</span>
@@ -244,7 +244,7 @@ export default function Home() {
                 className="sk-mono uppercase mb-4"
                 style={{
                   fontSize: "12px",
-                  color: "var(--static-text-subtle)",
+                  color: "var(--text-secondary)",
                   letterSpacing: "0.04em",
                 }}
               >
@@ -254,7 +254,7 @@ export default function Home() {
                 className="sk-h2"
                 style={{
                   fontSize: "clamp(36px, 5vw, 56px)",
-                  color: "var(--static-text-strong)",
+                  color: "var(--text-primary)",
                 }}
               >
                 Everything you need to ship
@@ -273,20 +273,20 @@ export default function Home() {
                 <div className="flex items-start justify-between mb-6">
                   <span
                     className="sk-mono"
-                    style={{ fontSize: "13px", color: "var(--static-text-subtle)" }}
+                    style={{ fontSize: "13px", color: "var(--text-secondary)" }}
                   >
                     01 — Tokens
                   </span>
                   <ArrowUpRight
                     className="sk-arrow size-4 transition-transform"
-                    style={{ color: "var(--static-text-subtle)" }}
+                    style={{ color: "var(--text-secondary)" }}
                   />
                 </div>
                 <h3
                   className="font-medium mb-3"
                   style={{
                     fontSize: "24px",
-                    color: "var(--static-text-strong)",
+                    color: "var(--text-primary)",
                     letterSpacing: "-0.02em",
                   }}
                 >
@@ -296,7 +296,7 @@ export default function Home() {
                   className="mb-6 max-w-md"
                   style={{
                     fontSize: "15px",
-                    color: "var(--static-text-base)",
+                    color: "var(--text-body)",
                     lineHeight: 1.5,
                   }}
                 >
@@ -306,11 +306,11 @@ export default function Home() {
                 </p>
                 <div className="flex gap-1.5">
                   {[
-                    "static-fill-background",
-                    "static-fill-inverse-background",
-                    "dynamic-fill-primary-default",
-                    "dynamic-fill-success-default",
-                    "dynamic-fill-danger-default",
+                    "bg-canvas",
+                    "bg-surface-inverse",
+                    "bg-fill-brand",
+                    "bg-fill-success",
+                    "bg-fill-danger",
                   ].map((token) => (
                     <div
                       key={token}
@@ -319,7 +319,7 @@ export default function Home() {
                       style={{
                         background: `var(--${token})`,
                         borderRadius: "6px",
-                        border: "1px solid var(--static-stroke-base)",
+                        border: "1px solid var(--border-default)",
                       }}
                     />
                   ))}
@@ -335,20 +335,20 @@ export default function Home() {
                 <div className="flex items-start justify-between mb-6">
                   <span
                     className="sk-mono"
-                    style={{ fontSize: "13px", color: "var(--static-text-subtle)" }}
+                    style={{ fontSize: "13px", color: "var(--text-secondary)" }}
                   >
                     02 — Components
                   </span>
                   <ArrowUpRight
                     className="sk-arrow size-4 transition-transform"
-                    style={{ color: "var(--static-text-subtle)" }}
+                    style={{ color: "var(--text-secondary)" }}
                   />
                 </div>
                 <h3
                   className="font-medium mb-3"
                   style={{
                     fontSize: "24px",
-                    color: "var(--static-text-strong)",
+                    color: "var(--text-primary)",
                     letterSpacing: "-0.02em",
                   }}
                 >
@@ -357,7 +357,7 @@ export default function Home() {
                 <p
                   style={{
                     fontSize: "15px",
-                    color: "var(--static-text-base)",
+                    color: "var(--text-body)",
                     lineHeight: 1.5,
                   }}
                 >
@@ -375,20 +375,20 @@ export default function Home() {
                 <div className="flex items-start justify-between mb-6">
                   <span
                     className="sk-mono"
-                    style={{ fontSize: "13px", color: "var(--static-text-subtle)" }}
+                    style={{ fontSize: "13px", color: "var(--text-secondary)" }}
                   >
                     03 — Playground
                   </span>
                   <ArrowUpRight
                     className="sk-arrow size-4 transition-transform"
-                    style={{ color: "var(--static-text-subtle)" }}
+                    style={{ color: "var(--text-secondary)" }}
                   />
                 </div>
                 <h3
                   className="font-medium mb-3"
                   style={{
                     fontSize: "24px",
-                    color: "var(--static-text-strong)",
+                    color: "var(--text-primary)",
                     letterSpacing: "-0.02em",
                   }}
                 >
@@ -397,7 +397,7 @@ export default function Home() {
                 <p
                   style={{
                     fontSize: "15px",
-                    color: "var(--static-text-base)",
+                    color: "var(--text-body)",
                     lineHeight: 1.5,
                   }}
                 >
@@ -417,20 +417,20 @@ export default function Home() {
                 <div className="flex items-start justify-between mb-6">
                   <span
                     className="sk-mono"
-                    style={{ fontSize: "13px", color: "var(--static-text-subtle)" }}
+                    style={{ fontSize: "13px", color: "var(--text-secondary)" }}
                   >
                     04 — Storybook
                   </span>
                   <ArrowUpRight
                     className="sk-arrow size-4 transition-transform"
-                    style={{ color: "var(--static-text-subtle)" }}
+                    style={{ color: "var(--text-secondary)" }}
                   />
                 </div>
                 <h3
                   className="font-medium mb-3"
                   style={{
                     fontSize: "24px",
-                    color: "var(--static-text-strong)",
+                    color: "var(--text-primary)",
                     letterSpacing: "-0.02em",
                   }}
                 >
@@ -440,7 +440,7 @@ export default function Home() {
                   className="max-w-md"
                   style={{
                     fontSize: "15px",
-                    color: "var(--static-text-base)",
+                    color: "var(--text-body)",
                     lineHeight: 1.5,
                   }}
                 >
@@ -455,9 +455,9 @@ export default function Home() {
         {/* ── Component browse ─────────────────────────────────────────────── */}
         <section
           style={{
-            background: "var(--static-fill-foreground)",
-            borderTop: "1px solid var(--static-stroke-base)",
-            borderBottom: "1px solid var(--static-stroke-base)",
+            background: "var(--bg-surface-section)",
+            borderTop: "1px solid var(--border-default)",
+            borderBottom: "1px solid var(--border-default)",
           }}
         >
           <div
@@ -470,7 +470,7 @@ export default function Home() {
                   className="sk-mono uppercase mb-4"
                   style={{
                     fontSize: "12px",
-                    color: "var(--static-text-subtle)",
+                    color: "var(--text-secondary)",
                     letterSpacing: "0.04em",
                   }}
                 >
@@ -480,7 +480,7 @@ export default function Home() {
                   className="sk-h2"
                   style={{
                     fontSize: "clamp(36px, 5vw, 56px)",
-                    color: "var(--static-text-strong)",
+                    color: "var(--text-primary)",
                   }}
                 >
                   Browse components.
@@ -489,7 +489,7 @@ export default function Home() {
               <Link
                 href="/components"
                 className="inline-flex items-center gap-1.5 text-sm font-medium"
-                style={{ color: "var(--static-text-strong)" }}
+                style={{ color: "var(--text-primary)" }}
               >
                 See all <ArrowRight className="size-3.5" />
               </Link>
@@ -577,23 +577,23 @@ export default function Home() {
                 >
                   <div
                     className="flex items-center justify-center p-6"
-                    style={{ background: "var(--static-fill-alpha-subtle)", minHeight: 120 }}
+                    style={{ background: "var(--bg-surface-muted)", minHeight: 120 }}
                   >
                     {item.preview}
                   </div>
                   <div
                     className="px-4 py-3"
-                    style={{ borderTop: "1px solid var(--static-stroke-base)" }}
+                    style={{ borderTop: "1px solid var(--border-default)" }}
                   >
                     <p
                       className="text-sm font-medium"
-                      style={{ color: "var(--static-text-strong)", letterSpacing: "-0.01em" }}
+                      style={{ color: "var(--text-primary)", letterSpacing: "-0.01em" }}
                     >
                       {item.title}
                     </p>
                     <p
                       className="sk-mono"
-                      style={{ fontSize: "11px", color: "var(--static-text-subtle)" }}
+                      style={{ fontSize: "11px", color: "var(--text-secondary)" }}
                     >
                       {item.meta}
                     </p>
@@ -606,7 +606,7 @@ export default function Home() {
                 href="/components"
                 className="sk-card flex items-center justify-center text-center p-8"
                 style={{
-                  background: "var(--static-fill-alpha-subtle)",
+                  background: "var(--bg-surface-muted)",
                   borderStyle: "dashed",
                   textDecoration: "none",
                   minHeight: 120,
@@ -614,7 +614,7 @@ export default function Home() {
               >
                 <span
                   className="inline-flex items-center gap-1.5 text-sm font-medium"
-                  style={{ color: "var(--static-text-strong)" }}
+                  style={{ color: "var(--text-primary)" }}
                 >
                   See all <ArrowRight className="size-3.5" />
                 </span>
@@ -627,7 +627,7 @@ export default function Home() {
         {/* Always dark: data-theme="dark" scopes the dark token values to this band in both themes. */}
         <section
           data-theme="dark"
-          style={{ background: "var(--static-fill-foreground)", color: "var(--static-text-strong)" }}
+          style={{ background: "var(--bg-surface-section)", color: "var(--text-primary)" }}
         >
           <div
             className="mx-auto px-6 py-24"
@@ -637,7 +637,7 @@ export default function Home() {
               className="sk-mono uppercase mb-12"
               style={{
                 fontSize: "12px",
-                color: "var(--static-text-subtle)",
+                color: "var(--text-secondary)",
                 letterSpacing: "0.04em",
               }}
             >
@@ -655,14 +655,14 @@ export default function Home() {
                     className="sk-display mb-2"
                     style={{
                       fontSize: "clamp(48px, 6vw, 72px)",
-                      color: "var(--static-text-strong)",
+                      color: "var(--text-primary)",
                     }}
                   >
                     {value}
                   </p>
                   <p
                     className="sk-mono"
-                    style={{ fontSize: "13px", color: "var(--static-text-subtle)" }}
+                    style={{ fontSize: "13px", color: "var(--text-secondary)" }}
                   >
                     {label}
                   </p>
@@ -675,8 +675,8 @@ export default function Home() {
         {/* ── CTA band ─────────────────────────────────────────────────────── */}
         <section
           style={{
-            background: "var(--static-fill-background)",
-            borderBottom: "1px solid var(--static-stroke-base)",
+            background: "var(--bg-canvas)",
+            borderBottom: "1px solid var(--border-default)",
           }}
         >
           <div
@@ -687,7 +687,7 @@ export default function Home() {
               className="sk-h2 mb-5"
               style={{
                 fontSize: "clamp(32px, 4vw, 48px)",
-                color: "var(--static-text-strong)",
+                color: "var(--text-primary)",
               }}
             >
               Start building.
@@ -696,7 +696,7 @@ export default function Home() {
               className="mb-9 mx-auto max-w-md"
               style={{
                 fontSize: "16px",
-                color: "var(--static-text-base)",
+                color: "var(--text-body)",
                 lineHeight: 1.5,
               }}
             >
@@ -723,7 +723,7 @@ export default function Home() {
         </section>
 
         {/* ── Footer — wideset-style multi-col ─────────────────────────────── */}
-        <footer data-theme="dark" style={{ background: "var(--static-fill-foreground)" }}>
+        <footer data-theme="dark" style={{ background: "var(--bg-surface-section)" }}>
           <div
             className="mx-auto px-6 py-16"
             style={{ maxWidth: "61.5rem" }}
@@ -734,8 +734,8 @@ export default function Home() {
                   <div
                     className="size-8 flex items-center justify-center text-xs font-bold shrink-0"
                     style={{
-                      background: "var(--static-fill-inverse-background)",
-                      color: "var(--static-text-inverse-strong)",
+                      background: "var(--bg-surface-inverse)",
+                      color: "var(--text-inverse)",
                       borderRadius: "0.5rem",
                     }}
                   >
@@ -743,14 +743,14 @@ export default function Home() {
                   </div>
                   <span
                     className="text-sm font-medium"
-                    style={{ color: "var(--static-text-strong)" }}
+                    style={{ color: "var(--text-primary)" }}
                   >
                     Studio Kit
                   </span>
                 </Link>
                 <p
                   className="text-sm max-w-xs mb-6"
-                  style={{ color: "var(--static-text-subtle)", lineHeight: 1.5 }}
+                  style={{ color: "var(--text-secondary)", lineHeight: 1.5 }}
                 >
                   A complete design system bridging Figma and production. Open
                   source, MIT licensed.
@@ -762,8 +762,8 @@ export default function Home() {
                   aria-label="GitHub"
                   className="inline-flex items-center justify-center size-8"
                   style={{
-                    color: "var(--static-text-base)",
-                    border: "1px solid var(--static-stroke-base)",
+                    color: "var(--text-body)",
+                    border: "1px solid var(--border-default)",
                     borderRadius: "8px",
                   }}
                 >
@@ -776,7 +776,7 @@ export default function Home() {
                   className="sk-mono uppercase mb-4"
                   style={{
                     fontSize: "11px",
-                    color: "var(--static-text-subtle)",
+                    color: "var(--text-secondary)",
                     letterSpacing: "0.05em",
                   }}
                 >
@@ -792,7 +792,7 @@ export default function Home() {
                       <Link
                         href={l.href}
                         className="text-sm transition-opacity hover:opacity-70"
-                        style={{ color: "var(--static-text-base)" }}
+                        style={{ color: "var(--text-body)" }}
                       >
                         {l.label}
                       </Link>
@@ -806,7 +806,7 @@ export default function Home() {
                   className="sk-mono uppercase mb-4"
                   style={{
                     fontSize: "11px",
-                    color: "var(--static-text-subtle)",
+                    color: "var(--text-secondary)",
                     letterSpacing: "0.05em",
                   }}
                 >
@@ -819,7 +819,7 @@ export default function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm transition-opacity hover:opacity-70"
-                      style={{ color: "var(--static-text-base)" }}
+                      style={{ color: "var(--text-body)" }}
                     >
                       Storybook
                     </a>
@@ -830,7 +830,7 @@ export default function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm transition-opacity hover:opacity-70"
-                      style={{ color: "var(--static-text-base)" }}
+                      style={{ color: "var(--text-body)" }}
                     >
                       GitHub
                     </a>
@@ -841,7 +841,7 @@ export default function Home() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm transition-opacity hover:opacity-70"
-                      style={{ color: "var(--static-text-base)" }}
+                      style={{ color: "var(--text-body)" }}
                     >
                       Figma
                     </a>
@@ -854,7 +854,7 @@ export default function Home() {
                   className="sk-mono uppercase mb-4"
                   style={{
                     fontSize: "11px",
-                    color: "var(--static-text-subtle)",
+                    color: "var(--text-secondary)",
                     letterSpacing: "0.05em",
                   }}
                 >
@@ -864,7 +864,7 @@ export default function Home() {
                   <li>
                     <span
                       className="text-sm"
-                      style={{ color: "var(--static-text-base)" }}
+                      style={{ color: "var(--text-body)" }}
                     >
                       MIT License
                     </span>
@@ -872,7 +872,7 @@ export default function Home() {
                   <li>
                     <span
                       className="text-sm"
-                      style={{ color: "var(--static-text-base)" }}
+                      style={{ color: "var(--text-body)" }}
                     >
                       v0.1.0
                     </span>
@@ -883,11 +883,11 @@ export default function Home() {
 
             <div
               className="pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-              style={{ borderTop: "1px solid var(--static-stroke-base)" }}
+              style={{ borderTop: "1px solid var(--border-default)" }}
             >
               <p
                 className="sk-mono"
-                style={{ fontSize: "11px", color: "var(--static-text-subtle)" }}
+                style={{ fontSize: "11px", color: "var(--text-secondary)" }}
               >
                 © {new Date().getFullYear()} Studio Kit. Built with care.
               </p>
@@ -896,7 +896,7 @@ export default function Home() {
                   <span
                     key={tech}
                     className="sk-mono"
-                    style={{ fontSize: "11px", color: "var(--static-text-subtle)" }}
+                    style={{ fontSize: "11px", color: "var(--text-secondary)" }}
                   >
                     {tech}
                   </span>

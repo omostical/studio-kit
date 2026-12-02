@@ -57,13 +57,13 @@ export function CanvasFrame({
   return (
     <div
       data-theme={theme}
-      className="relative flex min-h-[40rem] flex-1 flex-col overflow-hidden rounded-container-xl bg-static-fill-background lg:m-gap-5 lg:min-h-0"
-      style={dots ? { backgroundImage: "radial-gradient(var(--static-stroke-base) 1px, transparent 1px)", backgroundSize: "16px 16px" } : undefined}
+      className="relative flex min-h-[40rem] flex-1 flex-col overflow-hidden rounded-container-xl bg-canvas lg:m-gap-5 lg:min-h-0"
+      style={dots ? { backgroundImage: "radial-gradient(var(--border-default) 1px, transparent 1px)", backgroundSize: "16px 16px" } : undefined}
     >
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-gap-5 p-gap-7">
         {toolbarStart ?? <span />}
-        <div role="toolbar" aria-label="Canvas" className="flex items-center gap-gap-1 rounded-control-xl border border-static-stroke-subtle bg-static-fill-foreground p-gap-2 shadow-elevation-low">
+        <div role="toolbar" aria-label="Canvas" className="flex items-center gap-gap-1 rounded-control-xl border border-subtle bg-surface-section p-gap-2 shadow-elevation-low">
           <ToolButton
             label={theme === "light" ? "Preview in dark" : "Preview in light"}
             icon={theme === "light" ? <Moon /> : <Sun />}
@@ -93,9 +93,9 @@ export function CanvasFrame({
 
           {/* Zoom bar */}
           <div className="pointer-events-none absolute inset-x-0 bottom-gap-3 hidden justify-center lg:flex">
-            <div role="toolbar" aria-label="Zoom" className="pointer-events-auto flex items-center gap-gap-1 rounded-control-xl border border-static-stroke-subtle bg-static-fill-foreground p-gap-2 shadow-elevation-low">
+            <div role="toolbar" aria-label="Zoom" className="pointer-events-auto flex items-center gap-gap-1 rounded-control-xl border border-subtle bg-surface-section p-gap-2 shadow-elevation-low">
               <ToolButton label="Zoom out" icon={<Minus />} onClick={() => setZoom(ZOOMS[Math.max(0, zi - 1)])} />
-              <output aria-live="polite" className="w-16 text-center font-mono type-caption-medium text-static-text-base">
+              <output aria-live="polite" className="w-16 text-center font-mono type-caption-medium text-body">
                 {Math.round(zoom * 100)}%
               </output>
               <ToolButton label="Zoom in" icon={<Plus />} onClick={() => setZoom(ZOOMS[Math.min(ZOOMS.length - 1, zi + 1)])} />
@@ -185,23 +185,23 @@ export function Canvas({
             <div onClickCapture={pick} className={cn("cursor-pointer [&_*]:cursor-pointer", meta.outline?.[part])}>
               {meta.render({ size, variant: meta.matrix.variants[0], appearance: meta.matrix.appearances[0], className })}
             </div>
-            <figcaption className="type-caption-medium text-static-text-subtle">Click a part to edit it</figcaption>
+            <figcaption className="type-caption-medium text-secondary">Click a part to edit it</figcaption>
           </figure>
 
-          <div role="group" aria-label={`${meta.name} variants`} className="grid gap-gap-9 rounded-container-lg border border-static-stroke-subtle bg-static-fill-foreground p-gap-11 shadow-default">
+          <div role="group" aria-label={`${meta.name} variants`} className="grid gap-gap-9 rounded-container-lg border border-subtle bg-surface-section p-gap-11 shadow-default">
             <div
               className="grid items-center gap-x-gap-11 gap-y-gap-7"
               style={{ gridTemplateColumns: `5rem repeat(${meta.matrix.appearances.length}, auto)` }}
             >
               <span />
               {meta.matrix.appearances.map((a) => (
-                <span key={a} className="type-caption-strong-medium capitalize text-static-text-subtle">
+                <span key={a} className="type-caption-strong-medium capitalize text-secondary">
                   {a}
                 </span>
               ))}
               {meta.matrix.variants.map((v) => (
                 <React.Fragment key={v}>
-                  <span className="type-caption-strong-medium capitalize text-static-text-subtle">{v}</span>
+                  <span className="type-caption-strong-medium capitalize text-secondary">{v}</span>
                   {meta.matrix.appearances.map((a) => (
                     // Inverse is made for dark surfaces, so show it on one. Clicking a cell edits its colours.
                     <div
@@ -212,10 +212,10 @@ export function Canvas({
                       }}
                       className={cn(
                         "flex cursor-pointer rounded-control-lg [&_button]:cursor-pointer",
-                        v === "inverse" && "bg-static-fill-inverse-background p-gap-3",
+                        v === "inverse" && "bg-surface-inverse p-gap-3",
                         colorTarget?.variant === v &&
                           colorTarget.appearance === a &&
-                          "outline-2 outline-offset-4 outline-dashed outline-dynamic-stroke-primary-default"
+                          "outline-2 outline-offset-4 outline-dashed outline-border-brand"
                       )}
                     >
                       {meta.render({ size, variant: v, appearance: a, className })}
@@ -226,7 +226,7 @@ export function Canvas({
               {/* States row, unless the component has none (Badge, Tag, Avatar). */}
               {(meta.states ?? ["disabled", "loading"]).length > 0 && (
                 <>
-                  <span className="type-caption-strong-medium text-static-text-subtle">States</span>
+                  <span className="type-caption-strong-medium text-secondary">States</span>
                   {meta.matrix.appearances.map((a, i) => {
                     const state = (meta.states ?? ["disabled", "loading"])[i];
                     return (
@@ -238,7 +238,7 @@ export function Canvas({
                 </>
               )}
             </div>
-            {meta.colorClasses && <p className="type-caption-medium text-static-text-subtle">Click an item to edit its colours</p>}
+            {meta.colorClasses && <p className="type-caption-medium text-secondary">Click an item to edit its colours</p>}
           </div>
         </>
       )}

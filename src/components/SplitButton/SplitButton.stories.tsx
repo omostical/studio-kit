@@ -33,7 +33,7 @@ export const Variants: Story = {
         <div key={a} className="flex flex-wrap gap-gap-5">
           {variants.map((v) => (
             // Inverse is meant for dark or image backgrounds, as on the Button page.
-            <span key={v} className={v === "inverse" ? "rounded-control-lg bg-static-fill-inverse-background p-gap-3" : ""}>
+            <span key={v} className={v === "inverse" ? "rounded-control-lg bg-surface-inverse p-gap-3" : ""}>
               <SplitButton {...args} variant={v} appearance={a} />
             </span>
           ))}

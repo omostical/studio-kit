@@ -13,7 +13,7 @@ and when to use each one: `DESIGN.md`.
 
 ## Layout recipes
 
-- **Page shell:** `<main className="min-h-screen bg-static-fill-background">` with content in
+- **Page shell:** `<main className="min-h-screen bg-canvas">` with content in
   `mx-auto max-w-5xl px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16` (16px gutter on phones, 24px from `sm`, as in
   `DESIGN.md`); page title `Typography as="h1" variant="title-small"`; description
   `body-large` + `tone="subtle"`; space sections with `gap-gap-14`.
@@ -21,7 +21,7 @@ and when to use each one: `DESIGN.md`.
   `CardFooter` (secondary-border Cancel, then Primary; the same order in Modal, Popup and StatusModal footers).
   Exception: `SidePanelFooter` follows its Figma footer, Primary first, then Cancel. Two-column fields: `grid gap-gap-11 sm:grid-cols-2`.
 - **Settings:** sections as Cards with a `CardHeader` title/description; rows `flex items-start justify-between
-  gap-gap-9` with a `Switch` or control on the right; separate rows with `border-b border-static-stroke-base`.
+  gap-gap-9` with a `Switch` or control on the right; separate rows with `border-b border-default`.
 - **Lists / data:** toolbar row (`Input` with search prefix + filter/primary Buttons, `gap-gap-5`) above a `Table`
   in a Card; statuses as `Badge`; one or two row actions as `IconButton` + `Tooltip`, three or more as a `DropdownMenu` behind a "More" `IconButton` (`aria-label` names the row); numbers `numeric`.
 - **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of Cards; key number
@@ -31,7 +31,7 @@ and when to use each one: `DESIGN.md`.
   `min-w-0`, or it grows to its content and the whole page scrolls sideways.
 - **Empty / loading / error states:** every screen that has one shows it — empty: one sentence + one Primary
   action; error: `Alert status="error"` with a retry; loading: `Button loading` or skeleton blocks in
-  `bg-static-fill-alpha-subtle`.
+  `bg-surface-muted`.
 
 ## Headings
 

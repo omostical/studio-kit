@@ -18,7 +18,7 @@ export const checkboxMeta: ComponentMeta<Size> = {
       file: "src/components/Checkbox/Checkbox.tsx",
       source: "custom",
       description: "Box, label and description in a row. A button with role=checkbox, not a native input.",
-      preview: () => <span className="type-label-small text-static-text-strong">Email me</span>,
+      preview: () => <span className="type-label-small text-primary">Email me</span>,
     },
     {
       id: "box",
@@ -60,9 +60,9 @@ export const checkboxMeta: ComponentMeta<Size> = {
   ),
   states: ["disabled"],
   outline: {
-    field: "[&>div]:outline-2 [&>div]:outline-offset-4 [&>div]:outline-dashed [&>div]:outline-dynamic-stroke-primary-default",
-    box: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-dynamic-stroke-primary-default",
-    check: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-dynamic-stroke-primary-default",
+    field: "[&>div]:outline-2 [&>div]:outline-offset-4 [&>div]:outline-dashed [&>div]:outline-border-brand",
+    box: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-border-brand",
+    check: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-border-brand",
   },
   partAt: (target) => (target.closest("svg") ? "check" : target.closest("button") ? "box" : "field"),
 };

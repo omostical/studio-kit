@@ -27,7 +27,7 @@ export const avatarMeta: ComponentMeta<AvatarSize> = {
       file: "src/components/Avatar/Avatar.tsx",
       source: "custom",
       description: "One or two letters from the name, in a Figma text style.",
-      preview: ({ classes }) => <span className={`${classes.textStyle} text-static-text-strong`}>AL</span>,
+      preview: ({ classes }) => <span className={`${classes.textStyle} text-primary`}>AL</span>,
     },
     {
       id: "icon",
@@ -58,8 +58,8 @@ export const avatarMeta: ComponentMeta<AvatarSize> = {
   ),
   states: [],
   outline: {
-    container: "[&>span]:outline-2 [&>span]:outline-offset-4 [&>span]:outline-dashed [&>span]:outline-dynamic-stroke-primary-default",
-    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-dynamic-stroke-primary-default",
+    container: "[&>span]:outline-2 [&>span]:outline-offset-4 [&>span]:outline-dashed [&>span]:outline-border-brand",
+    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-border-brand",
   },
   partAt: (target) => (target.closest("svg") ? "icon" : "container"),
 };

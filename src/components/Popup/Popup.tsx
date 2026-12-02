@@ -15,11 +15,11 @@ import { IconButton } from "../IconButton/IconButton";
  *
  * Figma property → prop:  Type (Action / Information) → PopupContent `type` · Header → render a PopupHeader or
  * not · Close Button → PopupHeader `closeButton` · Footer → render a PopupFooter or not.
- * Panel: Static/Fill/Overlay, Corner Radius/Container/lg, Elevation/High, width 492 (no container-width token,
- * recorded exception). Header: padding Gap/9 × Gap/11, gap Gap/5, title Subtitle/Small in Static/Text/Strong,
- * Secondary Border Small close button; Information adds a bottom divider Static/Stroke/Base. Body: Action
- * Gap/5 top + Gap/11 sides and bottom; Information Gap/11 all round, Body/Medium in Static/Text/Subtle.
- * Footer: padding Gap/9 × Gap/11, Static/Fill/Alpha/Subtle, top divider Static/Stroke/Base, a start slot
+ * Panel: bg/surface-overlay, Corner Radius/Container/lg, Elevation/High, width 492 (no container-width token,
+ * recorded exception). Header: padding Gap/9 × Gap/11, gap Gap/5, title Subtitle/Small in text/primary,
+ * Secondary Border Small close button; Information adds a bottom divider border/default. Body: Action
+ * Gap/5 top + Gap/11 sides and bottom; Information Gap/11 all round, Body/Medium in text/secondary.
+ * Footer: padding Gap/9 × Gap/11, bg/surface-muted, top divider border/default, a start slot
  * (Switch, help link) and the actions on the end, gap Gap/5.
  *
  *   <Popup>
@@ -60,7 +60,7 @@ const PopupContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive.C
           className={cn(
             // token-lint-ignore: Figma Pop-up width 492 (no container-width token), capped to the screen minus 8px each side
             "z-50 flex w-[492px] max-w-[calc(100vw-16px)] flex-col overflow-hidden",
-            "rounded-container-lg bg-static-fill-overlay text-static-text-strong shadow-elevation-high outline-none",
+            "rounded-container-lg bg-surface-overlay text-primary shadow-elevation-high outline-none",
             className
           )}
           {...props}
@@ -89,12 +89,12 @@ const PopupHeader = ({ className, title, closeButton = true, closeLabel = "Close
     <div
       className={cn(
         "flex items-center gap-gap-5 px-gap-11 py-gap-9",
-        type === "information" && "border-b border-static-stroke-base",
+        type === "information" && "border-b border-default",
         className
       )}
       {...props}
     >
-      <p id={titleId} className="m-0 min-w-0 flex-1 type-subtitle-small text-static-text-strong">
+      <p id={titleId} className="m-0 min-w-0 flex-1 type-subtitle-small text-primary">
         {title}
       </p>
       {closeButton && (
@@ -113,7 +113,7 @@ const PopupBody = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>
     <div
       className={cn(
         "flex flex-col gap-gap-9",
-        type === "action" ? "px-gap-11 pb-gap-11 pt-gap-5 text-static-text-base" : "p-gap-11 text-static-text-subtle",
+        type === "action" ? "px-gap-11 pb-gap-11 pt-gap-5 text-body" : "p-gap-11 text-secondary",
         "type-body-medium",
         className
       )}
@@ -131,7 +131,7 @@ export interface PopupFooterProps extends React.HTMLAttributes<HTMLDivElement> {
 const PopupFooter = ({ className, start, children, ...props }: PopupFooterProps) => (
   <div
     className={cn(
-      "flex flex-wrap items-center gap-gap-5 border-t border-static-stroke-base bg-static-fill-alpha-subtle px-gap-11 py-gap-9",
+      "flex flex-wrap items-center gap-gap-5 border-t border-default bg-surface-muted px-gap-11 py-gap-9",
       className
     )}
     {...props}

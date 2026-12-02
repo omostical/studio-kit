@@ -225,8 +225,8 @@ export function Panel({
       return (
         <div className="grid gap-gap-2">
           <div className="flex items-center justify-between gap-gap-5">
-            <span className="flex items-center gap-gap-4 pl-gap-2 type-label-small text-static-text-strong">
-              <span aria-hidden className="flex text-static-text-subtle [&_svg]:size-size-9">
+            <span className="flex items-center gap-gap-4 pl-gap-2 type-label-small text-primary">
+              <span aria-hidden className="flex text-secondary [&_svg]:size-size-9">
                 <Palette />
               </span>
               Fill, border, text
@@ -235,7 +235,7 @@ export function Panel({
               Edit as tokens
             </Button>
           </div>
-          <p className="pl-gap-2 type-caption-small text-static-text-subtle">Shared tokens: a change reaches every component that uses them.</p>
+          <p className="pl-gap-2 type-caption-small text-secondary">Shared tokens: a change reaches every component that uses them.</p>
         </div>
       );
     }
@@ -267,13 +267,13 @@ export function Panel({
           onChange={setColorState}
           options={(["default", "hover", "pressed", "disabled"] as const).map((s) => ({ value: s, label: cap(s) }))}
         />
-        {roles.length === 0 && <p className="pl-gap-2 type-caption-medium text-static-text-subtle">No colour tokens for this state.</p>}
+        {roles.length === 0 && <p className="pl-gap-2 type-caption-medium text-secondary">No colour tokens for this state.</p>}
         {roles.map((r) => {
           const token = index.tokens[r.cssVar];
           const defaultVar = token?.modes[colourMode]?.ref;
           if (!token || !defaultVar) {
             return (
-              <p key={r.cssVar} className="type-caption-medium text-static-text-subtle">
+              <p key={r.cssVar} className="type-caption-medium text-secondary">
                 {r.role}: {token?.path ?? r.cssVar} has a raw value in {colourMode}; edit it in Figma.
               </p>
             );
@@ -336,7 +336,7 @@ export function Panel({
               aria-expanded={showVersions}
               aria-controls={versionsId}
               icon={<Bookmark />}
-              className={showVersions ? "bg-static-fill-alpha-base" : undefined}
+              className={showVersions ? "bg-surface-hover" : undefined}
               onClick={() => setShowVersions((v) => !v)}
             />
           </Tooltip>
@@ -359,12 +359,12 @@ export function Panel({
           ]}
         />
         {!tokenMode && meta.file.includes("/_shared/") && (
-          <p className="pl-gap-2 type-caption-small text-static-text-subtle">
+          <p className="pl-gap-2 type-caption-small text-secondary">
             Sizes live in <span className="font-mono">{meta.file.split("/").pop()}</span>, shared with other components.
           </p>
         )}
         {tokenMode && (
-          <p className="pl-gap-2 type-caption-small text-static-text-subtle">
+          <p className="pl-gap-2 type-caption-small text-secondary">
             Edits shared tokens: every component using them changes. Colours edit {colourMode}; sizes edit Desktop.
           </p>
         )}
@@ -388,7 +388,7 @@ export function Panel({
               onAction={onRetryIndex}
             />
           ) : (
-            <p className="type-body-small text-static-text-subtle">Loading tokens…</p>
+            <p className="type-body-small text-secondary">Loading tokens…</p>
           )}
         </div>
       )}
@@ -402,7 +402,7 @@ export function Panel({
           ))}
           {showColour && <Folder title="Colour">{renderColour()}</Folder>}
           {folders.length === 0 && !showColour && current && (
-            <p className="pl-gap-2 type-caption-medium text-static-text-subtle">
+            <p className="pl-gap-2 type-caption-medium text-secondary">
               {current.label} has no controls of its own; it takes its size and colours from the Container. Pick Container
               or the whole {meta.name} to edit them.
             </p>

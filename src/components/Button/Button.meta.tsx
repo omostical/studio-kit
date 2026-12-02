@@ -47,7 +47,7 @@ export const buttonMeta: ComponentMeta<Size> = {
       file: "src/components/Button/Button.tsx",
       source: "custom",
       description: "The text, in a Figma text style.",
-      preview: ({ classes }) => <span className={`${classes.textStyle} text-static-text-strong`}>Button</span>,
+      preview: ({ classes }) => <span className={`${classes.textStyle} text-primary`}>Button</span>,
     },
     {
       id: "icon",
@@ -57,7 +57,7 @@ export const buttonMeta: ComponentMeta<Size> = {
       source: "custom",
       description: "Prefix and suffix icons, from @/icons (Nucleo UI).",
       preview: ({ classes }) => (
-        <span className={`flex gap-gap-3 text-static-text-strong ${classes.iconSize}`}>
+        <span className={`flex gap-gap-3 text-primary ${classes.iconSize}`}>
           <Plus aria-hidden />
           <ArrowRight aria-hidden />
         </span>
@@ -107,9 +107,9 @@ export const buttonMeta: ComponentMeta<Size> = {
     </Button>
   ),
   outline: {
-    container: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-dynamic-stroke-primary-default",
-    label: "[&_button>span]:outline-2 [&_button>span]:outline-offset-2 [&_button>span]:outline-dashed [&_button>span]:outline-dynamic-stroke-primary-default",
-    icon: "[&_button_svg]:outline-2 [&_button_svg]:outline-offset-2 [&_button_svg]:outline-dashed [&_button_svg]:outline-dynamic-stroke-primary-default",
+    container: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-border-brand",
+    label: "[&_button>span]:outline-2 [&_button>span]:outline-offset-2 [&_button>span]:outline-dashed [&_button>span]:outline-border-brand",
+    icon: "[&_button_svg]:outline-2 [&_button_svg]:outline-offset-2 [&_button_svg]:outline-dashed [&_button_svg]:outline-border-brand",
   },
   colorClasses: (variant, appearance) => controlColors[variant as ButtonVariant][appearance as ButtonAppearance],
   partAt: (target, root) => {

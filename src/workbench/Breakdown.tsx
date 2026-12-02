@@ -36,12 +36,12 @@ function NodeCard({ node, selected, onSelect }: { node: TreeNode; selected: bool
       </Tag>
       <div
         className={cn(
-          "relative grid w-52 gap-gap-5 rounded-container-lg border bg-static-fill-foreground p-gap-3 pb-gap-7 shadow-default transition-colors duration-150",
-          selected ? "border-dynamic-stroke-primary-default shadow-focus-base" : "border-static-stroke-subtle hover:border-static-stroke-strong"
+          "relative grid w-52 gap-gap-5 rounded-container-lg border bg-surface-section p-gap-3 pb-gap-7 shadow-default transition-colors duration-150",
+          selected ? "border-brand shadow-focus-base" : "border-subtle hover:border-strong"
         )}
       >
         {/* Live preview. inert: it's a picture of the part, not something to click or tab into. */}
-        <div inert className="flex h-24 items-center justify-center overflow-hidden rounded-container-md bg-static-fill-background">
+        <div inert className="flex h-24 items-center justify-center overflow-hidden rounded-container-md bg-canvas">
           {node.preview}
         </div>
         <div className="grid gap-gap-2 px-gap-4">
@@ -50,11 +50,11 @@ function NodeCard({ node, selected, onSelect }: { node: TreeNode; selected: bool
             type="button"
             aria-pressed={selected}
             onClick={() => onSelect(node.id)}
-            className="text-left type-label-strong-small text-static-text-strong outline-none after:absolute after:inset-0 after:rounded-container-lg focus-visible:after:shadow-focus-base"
+            className="text-left type-label-strong-small text-primary outline-none after:absolute after:inset-0 after:rounded-container-lg focus-visible:after:shadow-focus-base"
           >
             {node.label}
           </button>
-          <span className="truncate font-mono type-caption-small text-static-text-subtle" title={node.file}>
+          <span className="truncate font-mono type-caption-small text-secondary" title={node.file}>
             {node.file}
           </span>
         </div>
@@ -70,7 +70,7 @@ function Branch({ node, part, onSelect }: { node: TreeNode; part: string; onSele
       <NodeCard node={node} selected={node.id === part} onSelect={onSelect} />
       {node.children.length > 0 && (
         <>
-          <span aria-hidden className="h-gap-9 w-px bg-static-stroke-strong" />
+          <span aria-hidden className="h-gap-9 w-px bg-border-strong" />
           <ul className="flex">
             {node.children.map((child) => (
               <li
@@ -78,9 +78,9 @@ function Branch({ node, part, onSelect }: { node: TreeNode; part: string; onSele
                 className={cn(
                   "relative flex flex-col items-center px-gap-5 pt-gap-9",
                   // stem down to the child
-                  "before:absolute before:left-1/2 before:top-0 before:h-gap-9 before:w-px before:bg-static-stroke-strong",
+                  "before:absolute before:left-1/2 before:top-0 before:h-gap-9 before:w-px before:bg-border-strong",
                   // rail across siblings (trimmed at the ends, hidden for an only child)
-                  "after:absolute after:inset-x-0 after:top-0 after:h-px after:bg-static-stroke-strong first:after:left-1/2 last:after:right-1/2 only:after:hidden"
+                  "after:absolute after:inset-x-0 after:top-0 after:h-px after:bg-border-strong first:after:left-1/2 last:after:right-1/2 only:after:hidden"
                 )}
               >
                 <Branch node={child} part={part} onSelect={onSelect} />

@@ -32,7 +32,7 @@ export const tagMeta: ComponentMeta<Size> = {
       file: "src/components/Tag/Tag.tsx",
       source: "custom",
       description: "The category text, in a Figma text style.",
-      preview: ({ classes }) => <span className={`${classes.textStyle} text-static-text-strong`}>Design</span>,
+      preview: ({ classes }) => <span className={`${classes.textStyle} text-primary`}>Design</span>,
     },
     {
       id: "icon",
@@ -42,7 +42,7 @@ export const tagMeta: ComponentMeta<Size> = {
       source: "custom",
       description: "Optional leading icon (Figma Swap Icon).",
       preview: ({ classes }) => (
-        <span className={`flex text-static-text-strong ${classes.iconSize}`}>
+        <span className={`flex text-primary ${classes.iconSize}`}>
           <Hash aria-hidden />
         </span>
       ),
@@ -65,8 +65,8 @@ export const tagMeta: ComponentMeta<Size> = {
   ),
   states: [],
   outline: {
-    container: "[&>span]:outline-2 [&>span]:outline-offset-4 [&>span]:outline-dashed [&>span]:outline-dynamic-stroke-primary-default",
-    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-dynamic-stroke-primary-default",
+    container: "[&>span]:outline-2 [&>span]:outline-offset-4 [&>span]:outline-dashed [&>span]:outline-border-brand",
+    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-border-brand",
   },
   colorClasses: (variant, appearance) => tagColorClasses[variant as TagColor][appearance as "filled" | "border"],
   partAt: (target) => (target.closest("svg") ? "icon" : "container"),

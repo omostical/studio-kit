@@ -15,9 +15,9 @@ import { IconButton } from "../IconButton/IconButton";
  * Dismissible → `dismissible`.
  * Bar: padding Gap/3 × Gap/9, gap Gap/9, content centred. Message: 20px icon in a 32px box (padding Gap/4) and
  * Label/Strong/Small, gap Gap/3. Actions: XSmall Border Button and XSmall Ghost close, gap Gap/3.
- * High: Semantic/Fill/Inverse/<Status>, text and icon Semantic/Text/OnInverse/<Status>, Inverse controls (Warning
- * keeps Secondary controls on its light fill, as in Figma). Low: Semantic/Fill/<Status>, icon
- * Semantic/Text/<Status>, text Semantic/Text/OnSubtle/<Status> (Neutral: Semantic/Text/Neutral), Secondary controls.
+ * High: bg/status/<status>, text and icon text/on-status-<status>, Inverse controls (Warning
+ * keeps Secondary controls on its light fill, as in Figma). Low: bg/status/<status>-subtle, icon
+ * text/status-<status>, text text/on-status-<status>-subtle (Neutral: text/status-neutral), Secondary controls.
  * Neutral has no icon. Icons follow Alert (one shape per status).
  */
 export type SystemAlertStatus = "danger" | "warning" | "success" | "info" | "neutral";
@@ -27,32 +27,32 @@ const statusStyle: Record<
   { high: string; low: string; lowIcon: string; Icon?: React.ComponentType }
 > = {
   danger: {
-    high: "bg-semantic-fill-inverse-negative text-semantic-text-oninverse-negative",
-    low: "bg-semantic-fill-negative text-semantic-text-onsubtle-negative",
-    lowIcon: "text-semantic-text-negative",
+    high: "bg-status-danger text-on-status-danger",
+    low: "bg-status-danger-subtle text-on-status-danger-subtle",
+    lowIcon: "text-status-danger",
     Icon: XCircle,
   },
   warning: {
-    high: "bg-semantic-fill-inverse-notice text-semantic-text-oninverse-notice",
-    low: "bg-semantic-fill-notice text-semantic-text-onsubtle-notice",
-    lowIcon: "text-semantic-text-notice",
+    high: "bg-status-warning text-on-status-warning",
+    low: "bg-status-warning-subtle text-on-status-warning-subtle",
+    lowIcon: "text-status-warning",
     Icon: AlertTriangle,
   },
   success: {
-    high: "bg-semantic-fill-inverse-positive text-semantic-text-oninverse-positive",
-    low: "bg-semantic-fill-positive text-semantic-text-onsubtle-positive",
-    lowIcon: "text-semantic-text-positive",
+    high: "bg-status-success text-on-status-success",
+    low: "bg-status-success-subtle text-on-status-success-subtle",
+    lowIcon: "text-status-success",
     Icon: CheckCircle2,
   },
   info: {
-    high: "bg-semantic-fill-inverse-info text-semantic-text-oninverse-info",
-    low: "bg-semantic-fill-info text-semantic-text-onsubtle-info",
-    lowIcon: "text-semantic-text-info",
+    high: "bg-status-info text-on-status-info",
+    low: "bg-status-info-subtle text-on-status-info-subtle",
+    lowIcon: "text-status-info",
     Icon: Info,
   },
   neutral: {
-    high: "bg-semantic-fill-inverse-neutral text-semantic-text-oninverse-neutral",
-    low: "bg-semantic-fill-neutral text-semantic-text-neutral",
+    high: "bg-status-neutral text-on-status-neutral",
+    low: "bg-status-neutral-subtle text-status-neutral",
     lowIcon: "",
   },
 };

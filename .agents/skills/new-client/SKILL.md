@@ -22,8 +22,8 @@ at least). Everything else is shared: components, semantic tokens, docs.
    - `fonts`: body and mono families (they must be installed in Figma; check first).
    - `radius`: re-point `Corner Radius/*` to `Radius/*` primitives (never write raw numbers).
    - Dry run first, show the report, then apply. Keep each Figma call short — long loops drop the bridge.
-4. **Contrast check** (must pass before going on): white text on `Dynamic/Fill/Primary/Default` ≥ 4.5:1,
-   `Dynamic/Text/Primary/Default` on white ≥ 4.5:1, focus ring visible. If the brand colour is too light, move
+4. **Contrast check** (must pass before going on): white text on `bg/fill/brand` ≥ 4.5:1,
+   `text/brand` on white ≥ 4.5:1, focus ring visible. If the brand colour is too light, move
    the primary tokens one ramp step darker (as was done for Success/Danger) and tell the user.
 5. Note plan limits: on Figma Starter only the first mode (Light, Desktop) is editable.
 

@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 import type { SaveResult } from "./source";
 
 const LINE: Record<string, string> = {
-  add: "bg-semantic-fill-positive text-semantic-text-onsubtle-positive",
-  remove: "bg-semantic-fill-negative text-semantic-text-onsubtle-negative",
-  context: "text-static-text-subtle",
-  gap: "text-static-text-subtle",
+  add: "bg-status-success-subtle text-on-status-success-subtle",
+  remove: "bg-status-danger-subtle text-on-status-danger-subtle",
+  context: "text-secondary",
+  gap: "text-secondary",
 };
 const SIGN: Record<string, string> = { add: "+", remove: "−", context: " ", gap: " " };
 
@@ -45,22 +45,22 @@ export function ReviewModal({
           {error && <Alert status="error" title="Couldn't save" description={`${error} Nothing was written. Fix it and try again.`} />}
 
           {preview && files.length === 0 && !error && (
-            <p className="type-body-medium text-static-text-subtle">These edits match the code already, so there&apos;s nothing to write.</p>
+            <p className="type-body-medium text-secondary">These edits match the code already, so there&apos;s nothing to write.</p>
           )}
 
           {files.map((f) => (
             <section key={f.path} className="grid gap-gap-5">
-              <h3 className="font-mono type-label-strong-small text-static-text-strong">{f.path}</h3>
+              <h3 className="font-mono type-label-strong-small text-primary">{f.path}</h3>
               <ul className="grid gap-gap-2">
                 {f.summary.map((s) => (
-                  <li key={s} className="type-body-small text-static-text-base">
+                  <li key={s} className="type-body-small text-body">
                     {s}
                   </li>
                 ))}
               </ul>
               <pre
                 aria-label={`Diff of ${f.path}`}
-                className="overflow-x-auto rounded-container-sm border border-static-stroke-subtle bg-static-fill-alpha-subtle py-gap-4 font-mono type-caption-medium"
+                className="overflow-x-auto rounded-container-sm border border-subtle bg-surface-muted py-gap-4 font-mono type-caption-medium"
               >
                 {f.diff.map((l, i) => (
                   <div key={i} className={cn("flex gap-gap-5 whitespace-pre px-gap-5", LINE[l.kind])}>

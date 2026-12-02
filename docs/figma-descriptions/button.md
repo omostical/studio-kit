@@ -35,7 +35,7 @@ Label (required) · Prefix icon (optional) · Suffix icon (optional). Icons are 
 - Always show a text label, and use a verb that says what happens ("Save changes", not "OK").
 - In a button group, put the Primary action last in reading order (on the right in left-to-right layouts).
 - Don't put more than one Primary button in a section.
-- Colours come from `Dynamic/Fill/<Variant>/<State>` and `Dynamic/Text/On<Variant>/<State>`. Don't override them.
+- Colours come from `bg/fill/<variant>[-<state>]` and `text/on-<variant>[-<state>]`. Don't override them.
 - Target size: at least 24×24px including spacing (WCAG 2.5.8, AA). On touch screens aim for 44×44px; give Small and XSmall surrounding space or a larger hit area.
 
 ---

@@ -64,7 +64,7 @@ export default function DashboardTemplate() {
   const [state, setState] = React.useState<ViewState>("ready");
 
   return (
-    <main className="min-h-screen bg-static-fill-background">
+    <main className="min-h-screen bg-canvas">
       <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
         <header className="flex flex-col gap-gap-9 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -115,7 +115,7 @@ export default function DashboardTemplate() {
                           {m.label}
                         </Typography>
                         {state === "loading" ? (
-                          <span aria-hidden className="h-size-14 w-3/4 rounded-control-sm bg-static-fill-alpha-subtle" />
+                          <span aria-hidden className="h-size-14 w-3/4 rounded-control-sm bg-surface-muted" />
                         ) : (
                           <Typography as="p" variant="subtitle-large">
                             {m.value}
@@ -149,7 +149,7 @@ export default function DashboardTemplate() {
                 {state === "loading" ? (
                   <CardContent className="flex flex-col gap-gap-7" aria-busy="true" aria-label="Loading orders">
                     {orders.map((o) => (
-                      <span key={o.id} aria-hidden className="h-size-12 rounded-control-sm bg-static-fill-alpha-subtle" />
+                      <span key={o.id} aria-hidden className="h-size-12 rounded-control-sm bg-surface-muted" />
                     ))}
                   </CardContent>
                 ) : (

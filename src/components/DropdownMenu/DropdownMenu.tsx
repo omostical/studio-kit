@@ -20,17 +20,17 @@ import { Search, type SearchProps } from "@/components/Search/Search";
  * Destructive → DropdownMenuItem variant="danger" · Group → DropdownMenuLabel · Divider → DropdownMenuSeparator.
  * Show/hide Prefix → icon · Description → description · Shortcut → shortcut · Suffix → submenu chevron.
  *
- * Panel: Static/Fill/Overlay, Elevation/Medium, Corner Radius/Container/sm, padding Gap/3, min width 320 (no
+ * Panel: bg/surface-overlay, Elevation/Medium, Corner Radius/Container/sm, padding Gap/3, min width 320 (no
  * container-width token yet, recorded exception). Item: 32px, padding Gap/3 × Gap/5, gap Gap/5, Control/md, Label/Small
- * in Dynamic/Text/Secondary; hover and keyboard focus Dynamic/Fill/Secondary/Alpha/Hover; selected
- * Dynamic/Fill/Primary/Alpha/Strong; keyboard focus adds the Focus/Base ring (Figma's item ring is bound to
- * Static/Background/* variables that aren't in the token export).
+ * in text/control; hover and keyboard focus bg/fill/ghost-hover; selected
+ * bg/fill/brand-subtle; keyboard focus adds the Focus/Base ring (Figma's item ring is bound to
+ * bg/surface* variables that aren't in the token export).
  *
  * Dropdown Menu Type=Selection slots: Search → DropdownMenuSearch (Search small, padding Gap/5, then a Divider) ·
  * Select All → a DropdownMenuCheckboxItem with `checked="indeterminate"` when only some are on · Create → a
  * DropdownMenuItem with a plus `icon` at the end. Menu Item Type=Progress → DropdownMenuProgress (padding Gap/7,
- * gap Gap/5, Label/Small title and value in Dynamic/Text/Secondary, a 4px bar Static/Fill/Alpha/Base with
- * Dynamic/Fill/Primary, Body/Medium description in Static/Text/Subtle).
+ * gap Gap/5, Label/Small title and value in text/control, a 4px bar bg/surface-hover with
+ * bg/fill/brand, Body/Medium description in text/secondary).
  */
 const DropdownMenu = MenuPrimitive.Root;
 const DropdownMenuTrigger = MenuPrimitive.Trigger;
@@ -41,7 +41,7 @@ const DropdownMenuRadioGroup = MenuPrimitive.RadioGroup;
 
 const panel =
   // token-lint-ignore: Figma menu width 320 (no container-width token, GAPS.md) and the Radix available-height variable
-  "z-50 min-w-[320px] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-container-sm bg-static-fill-overlay p-gap-3 text-static-text-strong shadow-elevation-medium outline-none";
+  "z-50 min-w-[320px] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-container-sm bg-surface-overlay p-gap-3 text-primary shadow-elevation-medium outline-none";
 
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof MenuPrimitive.Content>,
@@ -87,13 +87,13 @@ DropdownMenuContent.displayName = "DropdownMenuContent";
 
 const row =
   "relative flex min-h-forms-small w-full cursor-pointer select-none items-center gap-gap-5 rounded-control-md px-gap-5 py-gap-3 text-left outline-none transition-colors duration-150 focus-visible:shadow-focus-base " +
-  "data-[disabled]:pointer-events-none data-[disabled]:text-dynamic-text-secondary-disabled [&_svg]:shrink-0";
+  "data-[disabled]:pointer-events-none data-[disabled]:text-control-disabled [&_svg]:shrink-0";
 
 const tone = {
   default:
-    "text-dynamic-text-secondary-default data-[highlighted]:bg-dynamic-fill-secondary-alpha-hover active:bg-dynamic-fill-secondary-alpha-pressed",
+    "text-control data-[highlighted]:bg-fill-ghost-hover active:bg-fill-ghost-pressed",
   danger:
-    "text-dynamic-text-danger-default data-[highlighted]:bg-dynamic-fill-danger-alpha-hover active:bg-dynamic-fill-danger-alpha-pressed",
+    "text-danger data-[highlighted]:bg-fill-danger-ghost-hover active:bg-fill-danger-ghost-pressed",
 };
 
 interface ItemContentProps {
@@ -109,13 +109,13 @@ function ItemContent({ icon, description, shortcut, children, iconTone }: ItemCo
   return (
     <>
       {icon && (
-        <span aria-hidden="true" className={cn("flex size-size-9 items-center justify-center [&_svg]:size-size-9", iconTone ?? "text-static-text-subtle")}>
+        <span aria-hidden="true" className={cn("flex size-size-9 items-center justify-center [&_svg]:size-size-9", iconTone ?? "text-secondary")}>
           {icon}
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="type-label-small">{children}</span>
-        {description && <span className="type-body-small text-static-text-subtle">{description}</span>}
+        {description && <span className="type-body-small text-secondary">{description}</span>}
       </span>
       {shortcut && <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut>}
     </>
@@ -133,7 +133,7 @@ export interface DropdownMenuItemProps
 const DropdownMenuItem = React.forwardRef<React.ElementRef<typeof MenuPrimitive.Item>, DropdownMenuItemProps>(
   ({ className, variant = "default", icon, description, shortcut, children, ...props }, ref) => (
     <MenuPrimitive.Item ref={ref} className={cn(row, tone[variant], className)} {...props}>
-      <ItemContent icon={icon} description={description} shortcut={shortcut} iconTone={variant === "danger" ? "text-dynamic-text-danger-default" : undefined}>
+      <ItemContent icon={icon} description={description} shortcut={shortcut} iconTone={variant === "danger" ? "text-danger" : undefined}>
         {children}
       </ItemContent>
     </MenuPrimitive.Item>
@@ -179,14 +179,14 @@ const DropdownMenuRadioItem = React.forwardRef<React.ElementRef<typeof MenuPrimi
   ({ className, icon, description, shortcut, children, ...props }, ref) => (
     <MenuPrimitive.RadioItem
       ref={ref}
-      className={cn(row, tone.default, "data-[state=checked]:bg-dynamic-fill-primary-alpha-strong-default", className)}
+      className={cn(row, tone.default, "data-[state=checked]:bg-fill-brand-subtle", className)}
       {...props}
     >
       <ItemContent icon={icon} description={description} shortcut={shortcut}>
         {children}
       </ItemContent>
       <MenuPrimitive.ItemIndicator>
-        <Check aria-hidden="true" className="size-size-11 text-dynamic-text-primary-default" />
+        <Check aria-hidden="true" className="size-size-11 text-brand" />
       </MenuPrimitive.ItemIndicator>
     </MenuPrimitive.RadioItem>
   )
@@ -200,7 +200,7 @@ const DropdownMenuLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <MenuPrimitive.Label
     ref={ref}
-    className={cn("px-gap-5 pb-gap-5 pt-gap-7 type-caption-strong-medium text-static-text-subtle", className)}
+    className={cn("px-gap-5 pb-gap-5 pt-gap-7 type-caption-strong-medium text-secondary", className)}
     {...props}
   />
 ));
@@ -213,7 +213,7 @@ const DropdownMenuSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <MenuPrimitive.Separator
     ref={ref}
-    className={cn("-mx-gap-3 my-gap-4 h-px bg-static-stroke-base", className)}
+    className={cn("-mx-gap-3 my-gap-4 h-px bg-border-default", className)}
     {...props}
   />
 ));
@@ -224,7 +224,7 @@ function DropdownMenuShortcut({ className, ...props }: React.HTMLAttributes<HTML
   return (
     <kbd
       className={cn(
-        "ml-auto inline-flex h-size-12 shrink-0 items-center rounded-control-md border border-static-stroke-base px-gap-4 font-sans type-caption-medium text-static-text-subtle",
+        "ml-auto inline-flex h-size-12 shrink-0 items-center rounded-control-md border border-default px-gap-4 font-sans type-caption-medium text-secondary",
         className
       )}
       {...props}
@@ -241,7 +241,7 @@ const DropdownMenuSubTrigger = React.forwardRef<React.ElementRef<typeof MenuPrim
   ({ className, icon, description, children, ...props }, ref) => (
     <MenuPrimitive.SubTrigger
       ref={ref}
-      className={cn(row, tone.default, "data-[state=open]:bg-dynamic-fill-secondary-alpha-hover", className)}
+      className={cn(row, tone.default, "data-[state=open]:bg-fill-ghost-hover", className)}
       {...props}
     >
       <ItemContent icon={icon} description={description}>
@@ -344,15 +344,15 @@ const DropdownMenuProgress = React.forwardRef<React.ElementRef<typeof MenuPrimit
         className={cn("flex cursor-default flex-col gap-gap-5 p-gap-7 outline-none", className)}
         {...props}
       >
-        <div aria-hidden="true" className="flex items-center justify-between gap-gap-5 type-label-small text-dynamic-text-secondary-default">
+        <div aria-hidden="true" className="flex items-center justify-between gap-gap-5 type-label-small text-control">
           <span>{label}</span>
           {valueText && <span>{valueText}</span>}
         </div>
-        <div aria-hidden="true" className="h-gap-3 overflow-hidden rounded-control-full bg-static-fill-alpha-base">
-          <div className="h-full rounded-control-full bg-dynamic-fill-primary-default" style={{ width: `${pct}%` }} />
+        <div aria-hidden="true" className="h-gap-3 overflow-hidden rounded-control-full bg-surface-hover">
+          <div className="h-full rounded-control-full bg-fill-brand" style={{ width: `${pct}%` }} />
         </div>
         {description != null && (
-          <p id={id} className="m-0 type-body-medium text-static-text-subtle">
+          <p id={id} className="m-0 type-body-medium text-secondary">
             {description}
           </p>
         )}

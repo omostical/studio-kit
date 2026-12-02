@@ -90,7 +90,7 @@ export function Versions({
   return (
     <div className="grid gap-gap-4">
       <div className="flex items-center gap-gap-3">
-        <label htmlFor={selectId} className="w-14 shrink-0 type-label-small text-static-text-base">
+        <label htmlFor={selectId} className="w-14 shrink-0 type-label-small text-body">
           Version
         </label>
         <div className="relative min-w-0 flex-1">
@@ -102,7 +102,7 @@ export function Versions({
               setSelected(e.target.value);
               if (v) onLoad(v);
             }}
-            className="h-forms-xsmall w-full cursor-pointer appearance-none truncate rounded-control-md bg-static-fill-alpha-subtle pl-gap-5 pr-gap-12 type-label-small text-static-text-strong outline-none focus-visible:shadow-focus-base"
+            className="h-forms-xsmall w-full cursor-pointer appearance-none truncate rounded-control-md bg-surface-muted pl-gap-5 pr-gap-12 type-label-small text-primary outline-none focus-visible:shadow-focus-base"
           >
             <option value="">{versions.length ? "Working copy" : "No saved versions"}</option>
             {versions.map((v) => (
@@ -111,7 +111,7 @@ export function Versions({
               </option>
             ))}
           </select>
-          <ChevronDown aria-hidden className="pointer-events-none absolute right-gap-4 top-1/2 size-size-9 -translate-y-1/2 text-static-text-subtle" />
+          <ChevronDown aria-hidden className="pointer-events-none absolute right-gap-4 top-1/2 size-size-9 -translate-y-1/2 text-secondary" />
         </div>
         <Tooltip content="Save as a version" size="small">
           <IconButton size="small" aria-label="Save as a version" aria-expanded={naming} icon={<BookmarkPlus />} onClick={() => setNaming((n) => !n)} />
@@ -145,7 +145,7 @@ export function Versions({
       )}
 
       {error && (
-        <p role="alert" className="type-caption-medium text-semantic-text-negative">
+        <p role="alert" className="type-caption-medium text-status-danger">
           {error}
         </p>
       )}

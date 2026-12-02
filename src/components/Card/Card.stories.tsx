@@ -10,7 +10,7 @@ const meta: Meta<typeof Card> = {
   tags: ["autodocs"],
   args: { container: true },
   argTypes: { container: { control: "boolean", description: "Figma: Container" } },
-  decorators: [(Story) => <div className="max-w-[400px] bg-static-fill-background p-gap-12"><Story /></div>],
+  decorators: [(Story) => <div className="max-w-[400px] bg-canvas p-gap-12"><Story /></div>],
 };
 export default meta;
 type Story = StoryObj<typeof Card>;

@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
  *
  * Figma property → prop:  Variant (Regular / Full width / Pill) → variant + fullWidth · Size → size ·
  * Show Divider → divider.
- * Regular: 40 / 48 tall, 24 between tabs, Label/Strong/Small|Medium in Static/Text/Base; the selected tab gets a
- * 2px Dynamic/Stroke/Secondary/Strong underline (neutral, as in Figma), hover a Dynamic/Stroke/Secondary/Hover one.
- * Pill: 32 / 36 tall, Corner Radius/Control/full, 1px Dynamic/Stroke/Secondary border; selected =
- * Dynamic/Fill/Primary/Alpha/Strong fill with Dynamic/Text/Primary text.
+ * Regular: 40 / 48 tall, 24 between tabs, Label/Strong/Small|Medium in text/body; the selected tab gets a
+ * 2px border/control-strong underline (neutral, as in Figma), hover a border/control-hover one.
+ * Pill: 32 / 36 tall, Corner Radius/Control/full, 1px border/control border; selected =
+ * bg/fill/brand-subtle fill with text/brand text.
  *
  * The selected underline (Regular) and fill (Pill) are one indicator that slides between tabs (TabsIndicator).
  * Until it has measured the selected tab (server render, hidden list) the tab draws its own selected style.
@@ -31,12 +31,12 @@ const useIsomorphicLayoutEffect = typeof window === "undefined" ? React.useEffec
  * variant with `data-[variant=…]:` because Regular and Pill tabs have different heights at the same size.
  */
 export const tabsTriggerVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap transition-[border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:shadow-focus-base disabled:pointer-events-none disabled:text-static-text-subtle",
+  "inline-flex items-center justify-center whitespace-nowrap transition-[border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:shadow-focus-base disabled:pointer-events-none disabled:text-secondary",
   {
     variants: {
       variant: {
-        regular: "-mb-px rounded-t-control-sm border-b-2 border-transparent text-static-text-base hover:border-dynamic-stroke-secondary-hover",
-        pill: "relative rounded-control-full border border-dynamic-stroke-secondary-default px-gap-9 text-static-text-base hover:border-dynamic-stroke-secondary-hover data-[state=active]:border-transparent data-[state=active]:text-dynamic-text-primary-default",
+        regular: "-mb-px rounded-t-control-sm border-b-2 border-transparent text-body hover:border-control-hover",
+        pill: "relative rounded-control-full border border-control px-gap-9 text-body hover:border-control-hover data-[state=active]:border-transparent data-[state=active]:text-brand",
       },
       size: {
         small: "gap-gap-5 type-label-strong-small data-[variant=regular]:h-size-16 data-[variant=pill]:h-size-14",
@@ -52,8 +52,8 @@ export const tabsTriggerVariants = cva(
  * trigger's transition, so the Pill fill doesn't fade out under the indicator (a darker flash) when it takes over.
  */
 const triggerSelected: Record<TabsVariant, string> = {
-  regular: "data-[state=active]:border-dynamic-stroke-secondary-strong-default",
-  pill: "data-[state=active]:bg-dynamic-fill-primary-alpha-strong-default",
+  regular: "data-[state=active]:border-control-strong",
+  pill: "data-[state=active]:bg-fill-brand-subtle",
 };
 
 const indicatorVariants = cva(
@@ -61,8 +61,8 @@ const indicatorVariants = cva(
   {
     variants: {
       variant: {
-        regular: "-bottom-px h-0 border-b-2 border-dynamic-stroke-secondary-strong-default",
-        pill: "top-0 rounded-control-full bg-dynamic-fill-primary-alpha-strong-default",
+        regular: "-bottom-px h-0 border-b-2 border-control-strong",
+        pill: "top-0 rounded-control-full bg-fill-brand-subtle",
       },
     },
   }
@@ -157,7 +157,7 @@ const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, T
       className={cn(
         "relative flex items-center",
         variant === "regular" ? "gap-gap-12" : "gap-gap-5",
-        variant === "regular" && divider && "border-b border-static-stroke-base",
+        variant === "regular" && divider && "border-b border-default",
         fullWidth && "w-full [&>*]:flex-1",
         className
       )}

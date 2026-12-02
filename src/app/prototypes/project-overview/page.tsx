@@ -172,7 +172,7 @@ function ProjectOverview() {
   };
 
   return (
-    <main className="min-h-screen bg-static-fill-background">
+    <main className="min-h-screen bg-canvas">
       {storageAlert && (
         <SystemAlert
           status="warning"
@@ -369,7 +369,7 @@ function RenderQueue({ renders, onRetry }: { renders: Render[]; onRetry: (id: st
           {renders.map((r) => (
             <li
               key={r.id}
-              className="flex flex-col gap-gap-5 border-b border-static-stroke-subtle py-gap-9 first:pt-gap-0 last:border-b-0 last:pb-gap-0 sm:flex-row sm:items-center sm:gap-gap-9"
+              className="flex flex-col gap-gap-5 border-b border-subtle py-gap-9 first:pt-gap-0 last:border-b-0 last:pb-gap-0 sm:flex-row sm:items-center sm:gap-gap-9"
             >
               <ProgressBar
                 className="min-w-0 flex-1"
@@ -456,7 +456,7 @@ function Clips() {
                       <Thumbnail type="video" size="large" />
                       <span className="flex min-w-0 flex-col">
                         <span className="truncate">{c.name}</span>
-                        <span className="truncate type-body-small text-static-text-subtle sm:hidden">{c.tags.join(", ")}</span>
+                        <span className="truncate type-body-small text-secondary sm:hidden">{c.tags.join(", ")}</span>
                       </span>
                     </span>
                   </TableCell>
@@ -475,7 +475,7 @@ function Clips() {
             <li key={c.id}>
               {/* stand-in: Media Card */}
               <Card className="h-full">
-                <div className="flex aspect-video items-center justify-center border-b border-static-stroke-base bg-static-fill-alpha-subtle">
+                <div className="flex aspect-video items-center justify-center border-b border-default bg-surface-muted">
                   <Thumbnail type="video" size="xlarge" />
                 </div>
                 <CardContent className="flex flex-col gap-gap-5">
@@ -582,7 +582,7 @@ function Notes() {
       <CardContent>
         <ul className="m-0 flex list-none flex-col p-gap-0">
           {sorted.map((n) => (
-            <li key={n.id} className="flex flex-col gap-gap-3 border-b border-static-stroke-subtle py-gap-9 first:pt-gap-0 last:border-b-0 last:pb-gap-0">
+            <li key={n.id} className="flex flex-col gap-gap-3 border-b border-subtle py-gap-9 first:pt-gap-0 last:border-b-0 last:pb-gap-0">
               <div className="flex flex-wrap items-center gap-gap-5">
                 <Typography variant="label-strong-small" tone="strong">
                   {n.author}

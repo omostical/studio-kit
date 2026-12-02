@@ -18,12 +18,12 @@ import { cn } from "@/lib/utils";
  * focus-visible / `disabled`. Accordion Group Contained → `contained`; several items may be open (`type="multiple"`)
  * unless you pass `type="single"`.
  *
- * Contained: Corner Radius/Container/md, 1px Static/Stroke/Strong, Dynamic/Fill/Secondary/Alpha/Default → Hover →
- * Pressed on the whole item; focus adds Dynamic/Stroke/Secondary/Default and Focus/Base; disabled stroke
- * Dynamic/Stroke/Secondary/Disabled. Header padding Gap/8 × Gap/9, panel Gap/9 at the sides and bottom.
- * Not contained: a 1px Static/Stroke/Strong bottom divider, no side padding, the title underlines on hover and press,
+ * Contained: Corner Radius/Container/md, 1px border/strong, bg/fill/ghost → Hover →
+ * Pressed on the whole item; focus adds border/control and Focus/Base; disabled stroke
+ * border/control-disabled. Header padding Gap/8 × Gap/9, panel Gap/9 at the sides and bottom.
+ * Not contained: a 1px border/strong bottom divider, no side padding, the title underlines on hover and press,
  * panel bottom padding Gap/7. Header: gap Gap/7, 20px (Size/11) icon and chevron, title Label/Strong/Small in
- * Static/Text/Strong (Static/Text/Subtle when disabled). Panel: Body/Medium in Static/Text/Subtle, gap Gap/9.
+ * text/primary (text/secondary when disabled). Panel: Body/Medium in text/secondary, gap Gap/9.
  * Group: Gap/5 between contained items, none between dividers.
  */
 const GroupContext = React.createContext<{ contained: boolean } | null>(null);
@@ -89,8 +89,8 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
           "transition-[background-color,border-color,box-shadow] duration-150",
           "has-[.accordion-trigger:focus-visible]:shadow-focus-base",
           contained
-            ? "rounded-container-md border border-static-stroke-strong bg-dynamic-fill-secondary-alpha-default has-[.accordion-trigger:enabled:hover]:bg-dynamic-fill-secondary-alpha-hover has-[.accordion-trigger:enabled:active]:bg-dynamic-fill-secondary-alpha-pressed has-[.accordion-trigger:focus-visible]:border-dynamic-stroke-secondary-default data-[disabled]:border-dynamic-stroke-secondary-disabled"
-            : "border-b border-static-stroke-strong",
+            ? "rounded-container-md border border-strong bg-fill-ghost has-[.accordion-trigger:enabled:hover]:bg-fill-ghost-hover has-[.accordion-trigger:enabled:active]:bg-fill-ghost-pressed has-[.accordion-trigger:focus-visible]:border-control data-[disabled]:border-control-disabled"
+            : "border-b border-strong",
           className
         )}
         {...props}
@@ -104,14 +104,14 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
               )}
             >
               {icon && (
-                <span aria-hidden="true" className="flex size-size-11 shrink-0 items-center justify-center text-static-text-strong [&_svg]:size-size-11">
+                <span aria-hidden="true" className="flex size-size-11 shrink-0 items-center justify-center text-primary [&_svg]:size-size-11">
                   {icon}
                 </span>
               )}
-              <span className={cn("flex-1 type-label-strong-small", disabled ? "text-static-text-subtle" : "text-static-text-strong")}>{title}</span>
+              <span className={cn("flex-1 type-label-strong-small", disabled ? "text-secondary" : "text-primary")}>{title}</span>
               <ChevronDown
                 aria-hidden="true"
-                className="size-size-11 shrink-0 text-static-text-strong transition-transform duration-150 group-data-[state=open]/trigger:rotate-180"
+                className="size-size-11 shrink-0 text-primary transition-transform duration-150 group-data-[state=open]/trigger:rotate-180"
               />
             </AccordionPrimitive.Trigger>
           </Heading>
@@ -119,7 +119,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
         <AccordionPrimitive.Content>
           <div
             className={cn(
-              "flex flex-col items-start gap-gap-9 type-body-medium text-static-text-subtle",
+              "flex flex-col items-start gap-gap-9 type-body-medium text-secondary",
               contained ? "px-gap-9 pb-gap-9" : "pb-gap-7"
             )}
           >

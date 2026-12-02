@@ -30,9 +30,9 @@ export const Matrix: Story = {
     <div className="grid gap-gap-7">
       {appearances.map((appearance) => (
         <div key={appearance} className="flex flex-wrap items-center gap-gap-7">
-          <span className="w-20 type-caption-medium text-static-text-subtle">{appearance}</span>
+          <span className="w-20 type-caption-medium text-secondary">{appearance}</span>
           {variants.map((variant) => (
-            <span key={variant} className={variant === "inverse" ? "rounded-control-lg bg-static-fill-inverse-background p-gap-3" : ""}>
+            <span key={variant} className={variant === "inverse" ? "rounded-control-lg bg-surface-inverse p-gap-3" : ""}>
               <Button {...args} variant={variant} appearance={appearance}>
                 {variant}
               </Button>

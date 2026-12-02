@@ -130,7 +130,7 @@ The sidebar's Foundations open a page instead of a component (`src/workbench/fou
 |---|---|
 | **Radius** | Re-point each Corner Radius step (Control none…full, Container none…xl) along the Radius scale. Specimen boxes and an "In use" strip of every editable component show the result live. |
 | **Spacing** | Pick a group (Gap, Size, Form heights, Control sizes) and re-point its steps along the Space scale. Edits apply to Desktop. |
-| **Colour** | Pick a group (Static/Text, Dynamic/Fill/Primary …) and point each colour at a palette colour, in the canvas theme's mode. Text colours show their WCAG contrast against the fill they sit on (`backgroundFor`); disabled text gets a neutral badge, since WCAG exempts it. |
+| **Colour** | Pick a group (text, bg/fill …) and point each colour at a palette colour, in the canvas theme's mode. Text colours show their WCAG contrast against the fill they sit on (`backgroundFor`); disabled text gets a neutral badge, since WCAG exempts it. |
 | **Type**, **Elevation** | Read-only specimens of every Figma text and effect style (`tokens/figma/styles.json`). Styles aren't variables, so they're changed in Figma and re-exported. |
 | **Motion** | An empty state: StudioKIT 2.0 has no motion variables yet. |
 

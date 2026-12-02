@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
  * Shows the status of an item. For categories use Tag; for interactive filters use a Chip.
  * Figma property → prop:  Status → status · Emphasis → emphasis · Shape → shape · Size → size ·
  * Type (Label / Icon / Label + Icon) → children / icon.
- * Low emphasis: Semantic/Fill/<Status> + Semantic/Text/OnSubtle/<Status>;
- * high emphasis: Semantic/Fill/Inverse/<Status> + Semantic/Text/OnInverse/<Status>.
+ * Low emphasis: bg/status/<status>-subtle + text/on-status-<status>-subtle;
+ * high emphasis: bg/status/<status> + text/on-status-<status>.
  */
 export type BadgeStatus = "negative" | "notice" | "positive" | "info" | "neutral";
 
@@ -22,16 +22,16 @@ const badgeVariants = cva("inline-flex w-fit shrink-0 items-center whitespace-no
     },
     shape: { round: "rounded-control-full", square: "rounded-control-md" },
     tone: {
-      "negative-low": "bg-semantic-fill-negative text-semantic-text-onsubtle-negative",
-      "notice-low": "bg-semantic-fill-notice text-semantic-text-onsubtle-notice",
-      "positive-low": "bg-semantic-fill-positive text-semantic-text-onsubtle-positive",
-      "info-low": "bg-semantic-fill-info text-semantic-text-onsubtle-info",
-      "neutral-low": "bg-semantic-fill-neutral text-semantic-text-onsubtle-neutral",
-      "negative-high": "bg-semantic-fill-inverse-negative text-semantic-text-oninverse-negative",
-      "notice-high": "bg-semantic-fill-inverse-notice text-semantic-text-oninverse-notice",
-      "positive-high": "bg-semantic-fill-inverse-positive text-semantic-text-oninverse-positive",
-      "info-high": "bg-semantic-fill-inverse-info text-semantic-text-oninverse-info",
-      "neutral-high": "bg-semantic-fill-inverse-neutral text-semantic-text-oninverse-neutral",
+      "negative-low": "bg-status-danger-subtle text-on-status-danger-subtle",
+      "notice-low": "bg-status-warning-subtle text-on-status-warning-subtle",
+      "positive-low": "bg-status-success-subtle text-on-status-success-subtle",
+      "info-low": "bg-status-info-subtle text-on-status-info-subtle",
+      "neutral-low": "bg-status-neutral-subtle text-on-status-neutral-subtle",
+      "negative-high": "bg-status-danger text-on-status-danger",
+      "notice-high": "bg-status-warning text-on-status-warning",
+      "positive-high": "bg-status-success text-on-status-success",
+      "info-high": "bg-status-info text-on-status-info",
+      "neutral-high": "bg-status-neutral text-on-status-neutral",
     },
   },
   defaultVariants: { size: "medium", shape: "round", tone: "neutral-low" },

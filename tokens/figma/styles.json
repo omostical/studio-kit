@@ -259,7 +259,7 @@
           0,
           0,
           1,
-          "Static/Shadow/Outline"
+          "shadow/outline"
         ],
         [
           0,
@@ -278,7 +278,7 @@
           0,
           0,
           1,
-          "Static/Shadow/Outline"
+          "shadow/outline"
         ],
         [
           0,
@@ -297,7 +297,7 @@
           0,
           0,
           1,
-          "Static/Shadow/Outline"
+          "shadow/outline"
         ],
         [
           0,
@@ -502,14 +502,14 @@
           0,
           0,
           2,
-          "Static/Fill/Foreground"
+          "bg/surface-section"
         ],
         [
           0,
           0,
           0,
           4,
-          "Dynamic/Fill/Primary/Default"
+          "bg/fill/brand"
         ]
       ]
     },
@@ -521,14 +521,14 @@
           0,
           0,
           2,
-          "Dynamic/Fill/Primary/Default"
+          "bg/fill/brand"
         ],
         [
           0,
           0,
           0,
           4,
-          "Dynamic/Fill/Inverse/Default"
+          "bg/fill/inverse"
         ]
       ]
     },
@@ -540,14 +540,14 @@
           0,
           0,
           2,
-          "Static/Fill/Foreground"
+          "bg/surface-section"
         ],
         [
           0,
           0,
           0,
           4,
-          "Dynamic/Fill/Danger/Default"
+          "bg/fill/danger"
         ]
       ]
     },
@@ -559,14 +559,14 @@
           0,
           0,
           2,
-          "Static/Fill/Foreground"
+          "bg/surface-section"
         ],
         [
           0,
           0,
           0,
           4,
-          "Dynamic/Fill/Success/Default"
+          "bg/fill/success"
         ]
       ]
     }

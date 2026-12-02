@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
  *
  * Figma property → prop:  Variant (Default / Inverse) → variant · Size → size · Alignment → side ·
  * Label / Description → content / description · Arrow → arrow.
- * Default: Static/Fill/Inverse/Background, label Body/Strong/Medium in Static/Text/Inverse/Strong,
- * description Static/Text/Inverse/Subtle, Controls/Tooltip shadow. Inverse: Static/Fill/Overlay + Elevation/Medium.
+ * Default: bg/surface-inverse, label Body/Strong/Medium in text/inverse,
+ * description text/inverse-secondary, Controls/Tooltip shadow. Inverse: bg/surface-overlay + Elevation/Medium.
  * Radix shows it on hover and keyboard focus, links it with aria-describedby, and Escape dismisses it.
  * Keep it to a few words; never put essential information or interactive content in a tooltip.
  */
@@ -47,19 +47,19 @@ const Tooltip = ({ content, description, variant = "default", size = "medium", s
             className={cn(
               "z-50 flex max-w-64 flex-col rounded-control-md",
               size === "medium" ? "px-gap-5 py-gap-4" : "px-gap-4 py-gap-3",
-              isDefault ? "bg-static-fill-inverse-background shadow-controls-tooltip" : "bg-static-fill-overlay shadow-elevation-medium"
+              isDefault ? "bg-surface-inverse shadow-controls-tooltip" : "bg-surface-overlay shadow-elevation-medium"
             )}
           >
-            <span className={cn(size === "medium" ? "type-body-strong-medium" : "type-body-strong-small", isDefault ? "text-static-text-inverse-strong" : "text-static-text-strong")}>
+            <span className={cn(size === "medium" ? "type-body-strong-medium" : "type-body-strong-small", isDefault ? "text-inverse" : "text-primary")}>
               {content}
             </span>
             {description != null && (
-              <span className={cn(size === "medium" ? "type-body-medium" : "type-body-small", isDefault ? "text-static-text-inverse-subtle" : "text-static-text-subtle")}>
+              <span className={cn(size === "medium" ? "type-body-medium" : "type-body-small", isDefault ? "text-inverse-secondary" : "text-secondary")}>
                 {description}
               </span>
             )}
             {arrow && (
-              <TooltipPrimitive.Arrow width={8} height={4} className={isDefault ? "fill-static-fill-inverse-background" : "fill-static-fill-overlay"} />
+              <TooltipPrimitive.Arrow width={8} height={4} className={isDefault ? "fill-bg-surface-inverse" : "fill-bg-surface-overlay"} />
             )}
           </TooltipPrimitive.Content>
         </TooltipPrimitive.Portal>

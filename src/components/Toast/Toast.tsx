@@ -11,9 +11,9 @@ import { IconButton } from "../IconButton/IconButton";
  * A short, temporary message after an action ("Saved"), optionally with one action (Undo).
  * Figma property → prop:  Status → status · Emphasis → emphasis · Message → title · Description → description ·
  * Action → action / actionLabel · Dismiss → dismissible.
- * High emphasis (default): Semantic/Fill/Inverse/<Status>, Corner Radius/Container/md, Elevation/Medium,
- *   Label/Strong/Small in Semantic/Text/OnInverse/<Status>, Inverse Border action + Inverse Ghost close.
- * Low emphasis: Static/Fill/Overlay card, Corner Radius/Container/lg, Elevation/High, icon in Semantic/Text/<Status>.
+ * High emphasis (default): bg/status/<status>, Corner Radius/Container/md, Elevation/Medium,
+ *   Label/Strong/Small in text/on-status-<status>, Inverse Border action + Inverse Ghost close.
+ * Low emphasis: bg/surface-overlay card, Corner Radius/Container/lg, Elevation/High, icon in text/status-<status>.
  *
  * Use <ToastProvider> once near the root and call `useToast().show({ … })`. Toasts sit in a polite live region,
  * stay at least 5 s, pause while hovered or focused, and can be dismissed by keyboard.
@@ -21,16 +21,16 @@ import { IconButton } from "../IconButton/IconButton";
 export type ToastStatus = "neutral" | "info" | "positive" | "error";
 
 const high: Record<ToastStatus, string> = {
-  neutral: "bg-semantic-fill-inverse-neutral text-semantic-text-oninverse-neutral",
-  info: "bg-semantic-fill-inverse-info text-semantic-text-oninverse-info",
-  positive: "bg-semantic-fill-inverse-positive text-semantic-text-oninverse-positive",
-  error: "bg-semantic-fill-inverse-negative text-semantic-text-oninverse-negative",
+  neutral: "bg-status-neutral text-on-status-neutral",
+  info: "bg-status-info text-on-status-info",
+  positive: "bg-status-success text-on-status-success",
+  error: "bg-status-danger text-on-status-danger",
 };
 const lowIcon: Record<ToastStatus, string> = {
-  neutral: "text-static-text-base",
-  info: "text-semantic-text-info",
-  positive: "text-semantic-text-positive",
-  error: "text-semantic-text-negative",
+  neutral: "text-body",
+  info: "text-status-info",
+  positive: "text-status-success",
+  error: "text-status-danger",
 };
 const icons: Record<ToastStatus, React.ComponentType> = { neutral: Bell, info: Info, positive: CheckCircle2, error: XCircle };
 
@@ -91,7 +91,7 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
             // token-lint-ignore: Figma Toast max width, high emphasis 400px; no container-width token exists
             ? cn("max-w-[400px] rounded-container-md py-gap-5 pl-gap-9 pr-gap-5 shadow-elevation-medium", high[status])
             // token-lint-ignore: Figma Toast max width, low emphasis 460px; no container-width token exists
-            : "max-w-[460px] rounded-container-lg bg-static-fill-overlay py-gap-9 pl-gap-9 pr-gap-5 text-static-text-strong shadow-elevation-high",
+            : "max-w-[460px] rounded-container-lg bg-surface-overlay py-gap-9 pl-gap-9 pr-gap-5 text-primary shadow-elevation-high",
           className
         )}
         {...props}
@@ -100,7 +100,7 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
           {iconNode}
           <div className="flex min-w-0 flex-col gap-gap-3">
             <p className="m-0 type-label-strong-small">{title}</p>
-            {description != null && <p className={cn("m-0 type-body-medium", !isHigh && "text-static-text-subtle")}>{description}</p>}
+            {description != null && <p className={cn("m-0 type-body-medium", !isHigh && "text-secondary")}>{description}</p>}
           </div>
         </div>
         {(actionNode || dismissible) && (

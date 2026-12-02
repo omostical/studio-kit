@@ -18,10 +18,10 @@ import { cn } from "@/lib/utils";
  * the first) · State → hover / pressed / focus-visible.
  *
  * Item: li with gap Gap/3 and right padding Gap/3. Content: Components/Forms/Small (32) high, padding Gap/5, gap
- * Gap/3, Corner Radius/Control/lg, Dynamic/Fill/Secondary/Alpha/Default → Hover → Pressed, Focus/Base ring. Label
- * Caption/Medium (inset Gap/2) in Static/Text/Subtle; current page Static/Text/Base. Icon 16px (Size/9) in
- * Dynamic/Text/Secondary/Disabled; current page Dynamic/Text/Secondary/Default. Slash separator: "/" in
- * Label/Strong/Small, Static/Stroke/Strong. Arrow separator: 12px chevron (Size/7) in Static/Text/Subtle.
+ * Gap/3, Corner Radius/Control/lg, bg/fill/ghost → Hover → Pressed, Focus/Base ring. Label
+ * Caption/Medium (inset Gap/2) in text/secondary; current page text/body. Icon 16px (Size/9) in
+ * text/control-disabled; current page text/control. Slash separator: "/" in
+ * Label/Strong/Small, border/strong. Arrow separator: 12px chevron (Size/7) in text/secondary.
  */
 export type BreadcrumbsSeparator = "arrow" | "slash";
 
@@ -34,11 +34,11 @@ const ItemContext = React.createContext<ItemContextValue>({ separator: "arrow", 
 
 function Separator({ separator }: { separator: BreadcrumbsSeparator }) {
   return separator === "slash" ? (
-    <span aria-hidden="true" className="type-label-strong-small text-static-stroke-strong">
+    <span aria-hidden="true" className="type-label-strong-small text-border-strong">
       /
     </span>
   ) : (
-    <ChevronRight aria-hidden="true" className="size-size-7 shrink-0 text-static-text-subtle" />
+    <ChevronRight aria-hidden="true" className="size-size-7 shrink-0 text-secondary" />
   );
 }
 
@@ -71,7 +71,7 @@ const BreadcrumbItem = React.forwardRef<HTMLElement, BreadcrumbItemProps>(
         {icon && (
           <span
             aria-hidden="true"
-            className={cn("flex", current ? "text-dynamic-text-secondary-default" : "text-dynamic-text-secondary-disabled")}
+            className={cn("flex", current ? "text-control" : "text-control-disabled")}
           >
             {icon}
           </span>
@@ -86,7 +86,7 @@ const BreadcrumbItem = React.forwardRef<HTMLElement, BreadcrumbItemProps>(
         <span
           ref={ref as React.Ref<HTMLSpanElement>}
           aria-current="page"
-          className={cn(content, "text-static-text-base", className)}
+          className={cn(content, "text-body", className)}
           {...props}
         >
           {inner}
@@ -95,13 +95,13 @@ const BreadcrumbItem = React.forwardRef<HTMLElement, BreadcrumbItemProps>(
     } else {
       const linkClasses = cn(
         content,
-        "text-static-text-subtle bg-dynamic-fill-secondary-alpha-default hover:bg-dynamic-fill-secondary-alpha-hover active:bg-dynamic-fill-secondary-alpha-pressed focus-visible:shadow-focus-base",
+        "text-secondary bg-fill-ghost hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base",
         className
       );
       node = asChild ? (
         <Slot ref={ref} className={linkClasses} {...props}>
           {icon && (
-            <span aria-hidden="true" className="flex text-dynamic-text-secondary-disabled">
+            <span aria-hidden="true" className="flex text-control-disabled">
               {icon}
             </span>
           )}
@@ -163,7 +163,7 @@ const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(
                     onClick={() => setExpanded(true)}
                     className={cn(
                       content,
-                      "type-caption-medium text-static-text-subtle bg-dynamic-fill-secondary-alpha-default hover:bg-dynamic-fill-secondary-alpha-hover active:bg-dynamic-fill-secondary-alpha-pressed focus-visible:shadow-focus-base"
+                      "type-caption-medium text-secondary bg-fill-ghost hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base"
                     )}
                   >
                     …

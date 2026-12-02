@@ -2,7 +2,7 @@
 
 /* ─── Design tokens ───────────────────────────────────────────────────────
  * Source of truth: Figma "StudioKIT 2.0" → tokens/figma/ → `npm run tokens:build` → src/styles/generated/.
- * theme.css: Tailwind utilities (bg-dynamic-fill-primary-default, rounded-control-lg, p-gap-9, h-forms-medium,
+ * theme.css: Tailwind utilities (bg-fill-brand, rounded-control-lg, p-gap-9, h-forms-medium,
  * type-label-strong-small, shadow-focus-base …). Never edit the generated files; see tokens/README.md.
  *
  * tokens.css (the CSS custom properties: light/dark, desktop/mobile) is imported from JS instead — layout.tsx and
@@ -49,8 +49,8 @@
 
 /* ─── Base ────────────────────────────────────────────────────────────────── */
 body {
-  background: var(--static-fill-foreground);
-  color: var(--static-text-strong);
+  background: var(--bg-surface-section);
+  color: var(--text-primary);
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

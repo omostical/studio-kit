@@ -66,17 +66,31 @@ const byNumber = (a, b) => Number(a.match(/\d+$/)?.[0] ?? 0) - Number(b.match(/\
 const themeNames = (prefix) => Object.keys(themeBlock).filter((k) => k.startsWith(prefix)).map((k) => k.slice(prefix.length));
 
 // ─── Colour ──────────────────────────────────────────────────────────────────
-const colourNames = themeNames("color-").filter((n) => /^(static|dynamic|semantic|non-semantic)-/.test(n)).sort();
+const colourNames = themeNames("color-").filter((n) => /^(bg|text|border|shadow)-/.test(n)).sort();
+// StudioKIT v1 naming: the token name is the class (bg-canvas, text-primary, border-default).
 const FAMILY_TITLES = {
-  "static-fill": "Static fills — surfaces", "static-text": "Static text", "static-stroke": "Static strokes — borders and dividers",
-  "static-scrim": "Static scrim", "static-shadow": "Static shadow colours",
-  "dynamic-fill": "Dynamic fills — interactive controls", "dynamic-stroke": "Dynamic strokes — control borders", "dynamic-text": "Dynamic text — control labels",
-  "semantic-fill": "Semantic fills — status", "semantic-stroke": "Semantic strokes — status", "semantic-text": "Semantic text — status",
-  "non-semantic-fill": "Category fills — Tag colours", "non-semantic-stroke": "Category strokes", "non-semantic-text": "Category text",
+  "bg": "Surfaces — bg-*", "text": "Text — text-*", "border": "Borders and dividers — border-*",
+  "bg-fill": "Buttons and controls — bg-fill-*", "text-control": "Control text — bordered and ghost buttons, links",
+  "text-on": "Text on filled controls — text-on-*", "border-control": "Control borders — bordered buttons and fields",
+  "bg-status": "Status fills — Alert, Toast, Badge", "text-status": "Status text", "border-status": "Status borders",
+  "bg-category": "Category fills — Tag and Avatar colours", "text-category": "Category text", "border-category": "Category borders",
+  "shadow": "Effect colours — used inside shadows only",
+};
+const CONTROL = /^(brand|control|danger|success|inverse-control)(-|$)/;
+const familyOf = (n) => {
+  const [prop, ...rest] = n.split("-");
+  const r = rest.join("-");
+  if (prop === "shadow") return "shadow";
+  if (/^(status|on-status)-/.test(r)) return `${prop}-status`;
+  if (r.startsWith("category-")) return `${prop}-category`;
+  if (prop === "bg" && r.startsWith("fill-")) return "bg-fill";
+  if (prop === "text" && r.startsWith("on-")) return "text-on";
+  if ((prop === "text" || prop === "border") && CONTROL.test(r)) return `${prop}-control`;
+  return prop;
 };
 const families = new Map();
 for (const n of colourNames) {
-  const fam = n.startsWith("non-semantic-") ? n.split("-").slice(0, 3).join("-") : n.split("-").slice(0, 2).join("-");
+  const fam = familyOf(n);
   if (!families.has(fam)) families.set(fam, []);
   families.get(fam).push(n);
 }
@@ -129,12 +143,13 @@ each theme and when to use it. A value without a usage is a palette; a value wit
   Use a token from the tables below. \`npm run lint:tokens\` fails on both.
 - **Match on usage, never on the nearest value.** A design colour of \`#F5F5F5\` maps to the token whose usage fits,
   even when another token has that exact value.
-- Colour tokens become classes with a prefix: \`bg-<token>\` for fills, \`text-<token>\` for text, \`border-<token>\`
-  for strokes, \`fill-<token>\` for SVG. Example: \`static-text-subtle\` → \`text-static-text-subtle\`.
-- \`Typography\` \`tone="strong" | "base" | "subtle"\` applies \`static-text-strong\` / \`-base\` / \`-subtle\`; prefer the
-  component over the raw text class.
-- Status uses \`semantic-*\` tokens; categories use \`non-semantic-*\` (Tag colours). Never use a category colour
-  for a status, or the reverse.
+- Colour names follow StudioKIT v1: the token name is the class. \`bg-*\` tokens are backgrounds (\`bg-canvas\`,
+  \`bg-fill-brand-hover\`), \`text-*\` are text and icons (\`text-primary\`, \`text-on-brand\`), \`border-*\` are borders
+  (\`border-default\`). Any other colour utility takes the full name: \`outline-border-brand\`, \`fill-bg-surface-overlay\`.
+- \`Typography\` \`tone="strong" | "base" | "subtle"\` applies \`text-primary\` / \`text-body\` / \`text-secondary\`;
+  prefer the component over the raw text class.
+- Status uses \`*-status-*\` tokens; categories use \`*-category-*\` (Tag colours). Never use a category colour for a
+  status, or the reverse. Buttons and controls use \`bg-fill-*\`, \`text-on-*\` and the control text and borders.
 - When no token fits the usage, don't write a literal and don't fall back to the nearest value: stop and name the
   usage that has no token in your output.
 ${DRAFT_NOTE}

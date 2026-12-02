@@ -37,7 +37,7 @@ export const segmentedControlMeta: ComponentMeta<Size> = {
       file: "src/components/SegmentedControl/SegmentedControl.tsx",
       source: "radix",
       description: "One option (Radix RadioGroup.Item). Its radius, padding and text style come from itemVariants.",
-      preview: () => <span className="type-label-strong-small text-static-text-strong">List</span>,
+      preview: () => <span className="type-label-strong-small text-primary">List</span>,
     },
   ],
   controls: [
@@ -73,8 +73,8 @@ export const segmentedControlMeta: ComponentMeta<Size> = {
   ),
   states: ["disabled"],
   outline: {
-    track: "[&>div]:outline-2 [&>div]:outline-offset-4 [&>div]:outline-dashed [&>div]:outline-dynamic-stroke-primary-default",
-    item: "[&_button]:outline-2 [&_button]:outline-offset-2 [&_button]:outline-dashed [&_button]:outline-dynamic-stroke-primary-default",
+    track: "[&>div]:outline-2 [&>div]:outline-offset-4 [&>div]:outline-dashed [&>div]:outline-border-brand",
+    item: "[&_button]:outline-2 [&_button]:outline-offset-2 [&_button]:outline-dashed [&_button]:outline-border-brand",
   },
   partAt: (target) => (target.closest("button") ? "item" : "track"),
 };

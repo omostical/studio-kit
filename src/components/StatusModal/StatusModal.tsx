@@ -16,13 +16,13 @@ import { Modal, ModalTrigger, ModalClose, ModalContent } from "../Modal/Modal";
  * Figma property → prop:  Type (Negative / Positive / Information / Warning / Neutral) → `type` danger · success ·
  * info · warning · neutral · Orientation → `orientation` · Close Button → `closeButton` · Footer → `actions` /
  * `footerStart` (horizontal).
- * Box: Modal Medium (600), Static/Fill/Overlay, Corner Radius/Container/lg, Elevation/High. Content: a top-down
- * gradient from Semantic/Fill/<Status> to transparent (Neutral: none).
+ * Box: Modal Medium (600), bg/surface-overlay, Corner Radius/Container/lg, Elevation/High. Content: a top-down
+ * gradient from bg/status/<status>-subtle to transparent (Neutral: none).
  * Vertical: padding Gap/16 × Gap/22 (Gap/11 sides on small screens), centred; icon badge Size/18,
- * Corner Radius/Control/xl, Semantic/Fill/<Status> with a 24px icon in Semantic/Text/OnSubtle/<Status>; title
- * Subtitle/Small in Static/Text/Strong, message Body/Medium in Static/Text/Base; actions gap Gap/5.
- * Horizontal: padding Gap/11; badge Size/13, Corner Radius/Control/md, Semantic/Fill/Inverse/<Status> with the
- * icon in Semantic/Text/OnInverse/<Status>; footer padding Gap/9 × Gap/11, top divider Static/Stroke/Base, gap Gap/7.
+ * Corner Radius/Control/xl, bg/status/<status>-subtle with a 24px icon in text/on-status-<status>-subtle; title
+ * Subtitle/Small in text/primary, message Body/Medium in text/body; actions gap Gap/5.
+ * Horizontal: padding Gap/11; badge Size/13, Corner Radius/Control/md, bg/status/<status> with the
+ * icon in text/on-status-<status>; footer padding Gap/9 × Gap/11, top divider border/default, gap Gap/7.
  * Icons follow Alert (one shape per status); Figma uses the same warning icon for Negative and Warning.
  *
  *   <StatusModal>
@@ -39,27 +39,27 @@ export type StatusModalType = "danger" | "success" | "info" | "warning" | "neutr
 
 const tone: Record<Exclude<StatusModalType, "neutral">, { wash: string; badge: string; badgeHigh: string; Icon: React.ComponentType }> = {
   danger: {
-    wash: "from-semantic-fill-negative",
-    badge: "bg-semantic-fill-negative text-semantic-text-onsubtle-negative",
-    badgeHigh: "bg-semantic-fill-inverse-negative text-semantic-text-oninverse-negative",
+    wash: "from-bg-status-danger-subtle",
+    badge: "bg-status-danger-subtle text-on-status-danger-subtle",
+    badgeHigh: "bg-status-danger text-on-status-danger",
     Icon: XCircle,
   },
   success: {
-    wash: "from-semantic-fill-positive",
-    badge: "bg-semantic-fill-positive text-semantic-text-onsubtle-positive",
-    badgeHigh: "bg-semantic-fill-inverse-positive text-semantic-text-oninverse-positive",
+    wash: "from-bg-status-success-subtle",
+    badge: "bg-status-success-subtle text-on-status-success-subtle",
+    badgeHigh: "bg-status-success text-on-status-success",
     Icon: CheckCircle2,
   },
   info: {
-    wash: "from-semantic-fill-info",
-    badge: "bg-semantic-fill-info text-semantic-text-onsubtle-info",
-    badgeHigh: "bg-semantic-fill-inverse-info text-semantic-text-oninverse-info",
+    wash: "from-bg-status-info-subtle",
+    badge: "bg-status-info-subtle text-on-status-info-subtle",
+    badgeHigh: "bg-status-info text-on-status-info",
     Icon: Info,
   },
   warning: {
-    wash: "from-semantic-fill-notice",
-    badge: "bg-semantic-fill-notice text-semantic-text-onsubtle-notice",
-    badgeHigh: "bg-semantic-fill-inverse-notice text-semantic-text-onsubtle-notice",
+    wash: "from-bg-status-warning-subtle",
+    badge: "bg-status-warning-subtle text-on-status-warning-subtle",
+    badgeHigh: "bg-status-warning text-on-status-warning-subtle",
     Icon: AlertTriangle,
   },
 };
@@ -124,10 +124,10 @@ const StatusModalContent = React.forwardRef<React.ElementRef<typeof DialogPrimit
         {icon ?? (Icon && <Icon />)}
       </span>
     ) : null;
-    const titleNode = <DialogPrimitive.Title className="m-0 type-subtitle-small text-static-text-strong">{title}</DialogPrimitive.Title>;
+    const titleNode = <DialogPrimitive.Title className="m-0 type-subtitle-small text-primary">{title}</DialogPrimitive.Title>;
     const descNode =
       description != null ? (
-        <DialogPrimitive.Description className="m-0 type-body-medium text-static-text-base">{description}</DialogPrimitive.Description>
+        <DialogPrimitive.Description className="m-0 type-body-medium text-body">{description}</DialogPrimitive.Description>
       ) : null;
 
     return (
@@ -158,7 +158,7 @@ const StatusModalContent = React.forwardRef<React.ElementRef<typeof DialogPrimit
           )}
         </div>
         {!vertical && (actions != null || footerStart != null) && (
-          <div className="flex flex-wrap items-center gap-gap-7 border-t border-static-stroke-base px-gap-11 py-gap-9">
+          <div className="flex flex-wrap items-center gap-gap-7 border-t border-default px-gap-11 py-gap-9">
             {footerStart != null && <div className="flex min-w-0 flex-1 items-center gap-gap-5">{footerStart}</div>}
             {actions != null && <div className="ml-auto flex flex-wrap items-center gap-gap-5">{actions}</div>}
           </div>

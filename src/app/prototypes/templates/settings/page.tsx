@@ -149,7 +149,7 @@ function NotificationSettings() {
       <CardContent className="py-gap-0">
         <ul className="m-0 list-none p-0">
           {notificationRows.map((row) => (
-            <li key={row.id} className="border-b border-static-stroke-base py-gap-9 last:border-b-0">
+            <li key={row.id} className="border-b border-default py-gap-9 last:border-b-0">
               <Switch
                 label={row.label}
                 description={row.description}
@@ -185,7 +185,7 @@ function SecuritySettings() {
           </div>
         </CardHeader>
         <CardContent className="py-gap-0">
-          <div className="flex items-start justify-between gap-gap-9 border-b border-static-stroke-base py-gap-9">
+          <div className="flex items-start justify-between gap-gap-9 border-b border-default py-gap-9">
             <div>
               <Typography as="p" variant="label-strong-medium" tone="strong">
                 Password
@@ -258,7 +258,7 @@ function SecuritySettings() {
 export default function SettingsTemplate() {
   return (
     <ToastProvider>
-      <main className="min-h-screen bg-static-fill-background">
+      <main className="min-h-screen bg-canvas">
         <div className="mx-auto flex max-w-3xl flex-col gap-gap-12 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
           <header>
             <Typography as="h1" variant="title-small">
