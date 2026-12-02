@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(tokens): Studio foundation — neutral greys tinted toward the brand blue (light and dark, same lightness), secondary text #6E6E6E → #5F6269 (passes 4.5:1 on hovered and selected rows), Geist's own weights 400/500/600 (were 480/520/545), titles 56/40/32 semibold (were 72/56/48), container radius 8/10/12/16 (were 8/12/16/20), border-first depth with one soft shadow per elevation, a focus ring of page colour then brand (was black then brand), Forms/Danger bound to a token — the kit no longer reads as Wideset's defaults
 - refactor(icons): every icon now comes from `@/icons`, the team's Nucleo UI outline 18px set (76 icons plus the Nucleo GitHub logo), instead of `lucide-react`, which is removed and blocked by lint; same component APIs, icons look slightly different — the team chose its own licensed icon library
 - refine(RadioButton, RadioGroup, CheckboxGroup, Slider, Divider, Thumbnail, LinkButton, Chip, AvatarGroup, SplitButton, Breadcrumbs, ProgressStepper, Accordion, Popup, StatusModal, Notifications): promoted from beta to stable — they pass the stable checklist; props signed off by the team
 - refine(SystemAlert): on a coloured high-emphasis banner the action label and close icon take the banner's OnInverse text colour; Figma rebound to match — in dark mode they were near-black on red, green and indigo

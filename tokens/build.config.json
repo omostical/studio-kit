@@ -28,6 +28,6 @@
     "VariableID:157:313": "wds-primitives.Colors.Light.Neutral.1000"
   },
 
-  "_ignoreMobile": "Mobile-mode values that are only Wideset leftovers (blocked by the Starter plan). They fall back to Desktop.",
-  "ignoreMobile": ["Font/Family/*", "Corner Radius/Control/xl"]
+  "_ignoreMobile": "Mobile-mode values that are only Wideset leftovers (blocked by the Starter plan). They fall back to Desktop. Font/Weight/* and Corner Radius/Container/* are the Studio foundation (Dec 2026), set in Desktop only.",
+  "ignoreMobile": ["Font/Family/*", "Font/Weight/*", "Corner Radius/Control/xl", "Corner Radius/Container/*"]
 }

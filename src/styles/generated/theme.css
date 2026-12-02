@@ -398,50 +398,50 @@
   --tracking-wide-50: var(--font-spacing-wide-50);
 
   /* Effect styles: shadow-focus-base, shadow-forms-active, shadow-elevation-low, shadow-default … */
-  --shadow-elevation-high: 0 1px 2px 0 #00000008, 0 2px 3px 0 #0000000B, 0 5px 7px 0 #0000000F, 0 20px 26px 0 #00000017, 0 0 0 1px #00000014, 0 1px 0 0 #00000014;
-  --shadow-elevation-medium: 0 1px 0 0 #00000014, 0 8px 24px 0 #00000012, 0 4px 4px 0 #0000000D, 0 2px 2px 0 #0000000A, 0 1px 1px 0 #00000008, 0 0 0 1px var(--static-shadow-outline);
-  --shadow-elevation-low: 0 2px 6px 0 #0000000A, 0 2px 2px 0 #0000000D, 0 1px 1px 0 #0000001A, 0 0 0 1px #00000014;
+  --shadow-elevation-high: 0 0 0 1px var(--static-shadow-outline), 0 16px 40px -8px #1018303D;
+  --shadow-elevation-medium: 0 0 0 1px var(--static-shadow-outline), 0 8px 20px -6px #1018302E;
+  --shadow-elevation-low: 0 0 0 1px var(--static-shadow-outline), 0 1px 2px 0 #1018300F;
   --shadow-sm: 0 1px 1px 0 #0000001A;
-  --shadow-default: 0 1px 2px -1px #0000001A, 0 1px 3px 0 #0000001A;
+  --shadow-default: 0 1px 2px 0 #1018300A;
   --shadow-md: 0 2px 4px -2px #0000000D, 0 4px 6px -1px #0000001A;
   --shadow-lg: 0 4px 6px 0 #0000000D, 0 10px 15px -3px #0000001A;
   --shadow-xl: 0 10px 10px 0 #0000000A, 0 20px 25px -5px #0000001A;
   --shadow-2xl: 0 25px 50px -12px #00000040;
   --shadow-md-strong: 0 1px 4px 0 #00000014, 0 2px 4px 0 #00000012, 0 2px 2px 0 #0000000D, 0 1px 1px 0 #0000001A;
   --shadow-controls-control: 0 1px 1px 0 #14151A08;
-  --shadow-controls-tooltip: 0 3px 10px -2px #14151A0A, 0 2px 4px -3px #14151A1F;
+  --shadow-controls-tooltip: 0 4px 12px -2px #10183029;
   --shadow-forms-base: 0 1px 1px 0 #1A1A1A08;
   --shadow-forms-active: 0 0 0 2px var(--colors-light-brand-opacity-600-16pct);
-  --shadow-forms-danger: 0 0 0 2px #DA252D33;
-  --shadow-focus-base: 0 0 0 2px var(--dynamic-fill-inverse-default), 0 0 0 4px var(--dynamic-fill-primary-default);
+  --shadow-forms-danger: 0 0 0 2px var(--colors-light-red-opacity-600-16pct);
+  --shadow-focus-base: 0 0 0 2px var(--static-fill-foreground), 0 0 0 4px var(--dynamic-fill-primary-default);
   --shadow-focus-inversed: 0 0 0 2px var(--dynamic-fill-primary-default), 0 0 0 4px var(--dynamic-fill-inverse-default);
-  --shadow-focus-danger: 0 0 0 2px var(--dynamic-fill-inverse-default), 0 0 0 4px var(--dynamic-fill-danger-default);
-  --shadow-focus-success: 0 0 0 2px var(--dynamic-fill-inverse-default), 0 0 0 4px var(--dynamic-fill-success-default);
+  --shadow-focus-danger: 0 0 0 2px var(--static-fill-foreground), 0 0 0 4px var(--dynamic-fill-danger-default);
+  --shadow-focus-success: 0 0 0 2px var(--static-fill-foreground), 0 0 0 4px var(--dynamic-fill-success-default);
 }
 
 /* Text styles: one utility per Figma text style, e.g. type-label-strong-small, type-body-medium, type-title-large */
 @utility type-title-large {
   font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-1800);
-  line-height: var(--font-lineheight-1800);
-  letter-spacing: var(--font-spacing-tight-300);
-}
-
-@utility type-title-medium {
-  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-1400);
   line-height: var(--font-lineheight-1400);
   letter-spacing: var(--font-spacing-tight-200);
 }
 
-@utility type-title-small {
+@utility type-title-medium {
   font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-1200);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-1000);
   line-height: var(--font-lineheight-1200);
   letter-spacing: var(--font-spacing-tight-200);
+}
+
+@utility type-title-small {
+  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-800);
+  line-height: var(--font-lineheight-1000);
+  letter-spacing: var(--font-spacing-tight-100);
 }
 
 @utility type-subtitle-large {
@@ -614,7 +614,7 @@
 
 @utility type-number-strong-medium {
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
-  font-weight: var(--font-weight-normal);
+  font-weight: var(--font-weight-medium);
   font-size: var(--font-size-400);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
