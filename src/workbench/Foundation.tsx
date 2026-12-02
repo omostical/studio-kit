@@ -58,10 +58,10 @@ function shownGroups(foundation: Foundation, group: string) {
 // ── Canvas content ───────────────────────────────────────────────────────────
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="grid w-full max-w-3xl gap-gap-7 rounded-container-lg border border-static-stroke-subtle bg-static-fill-foreground p-gap-11 shadow-default">
+    <section className="grid w-full max-w-3xl gap-gap-7 rounded-container-lg border border-subtle bg-surface-section p-gap-11 shadow-default">
       <header className="grid gap-gap-2">
-        <h2 className="type-label-strong-medium text-static-text-strong">{title}</h2>
-        {description && <p className="type-body-small text-static-text-subtle">{description}</p>}
+        <h2 className="type-label-strong-medium text-primary">{title}</h2>
+        {description && <p className="type-body-small text-secondary">{description}</p>}
       </header>
       {children}
     </section>
@@ -75,7 +75,7 @@ function InUse() {
       <div className="flex flex-wrap items-start gap-gap-11" inert>
         {editable.map((m) => (
           <div key={m.id} className="grid gap-gap-4">
-            <span className="type-caption-medium text-static-text-subtle">{m.name}</span>
+            <span className="type-caption-medium text-secondary">{m.name}</span>
             {m.render({ size: m.defaultSize, variant: m.matrix.variants[0], appearance: m.matrix.appearances[0], className: "" })}
           </div>
         ))}
@@ -104,11 +104,11 @@ export function FoundationStage({
           <Section key={g.title} title={g.title}>
             <ul className="grid gap-gap-9">
               {g.items.map((t) => (
-                <li key={t.name} className="grid gap-gap-2 border-b border-static-stroke-subtle pb-gap-7 last:border-0 last:pb-0">
-                  <span className={`${t.className} text-static-text-strong`}>
+                <li key={t.name} className="grid gap-gap-2 border-b border-subtle pb-gap-7 last:border-0 last:pb-0">
+                  <span className={`${t.className} text-primary`}>
                     {g.title === "Number" ? "1,234,567.89" : "The quick brown fox jumps over the lazy dog"}
                   </span>
-                  <span className="font-mono type-caption-small text-static-text-subtle">
+                  <span className="font-mono type-caption-small text-secondary">
                     {t.name} · {t.className} · {t.details.join(" / ")}
                   </span>
                 </li>
@@ -128,8 +128,8 @@ export function FoundationStage({
             <ul className="flex flex-wrap gap-gap-12 p-gap-5">
               {g.items.map((e) => (
                 <li key={e.name} className="grid justify-items-center gap-gap-5">
-                  <div className={`size-size-20 rounded-container-md bg-static-fill-container ${e.className}`} />
-                  <span className="font-mono type-caption-small text-static-text-subtle">{e.className.replace("shadow-", "")}</span>
+                  <div className={`size-size-20 rounded-container-md bg-surface ${e.className}`} />
+                  <span className="font-mono type-caption-small text-secondary">{e.className.replace("shadow-", "")}</span>
                 </li>
               ))}
             </ul>
@@ -142,7 +142,7 @@ export function FoundationStage({
   if (foundation.kind === "none") {
     return (
       <Section title="No motion tokens yet" description={foundation.description}>
-        <p className="type-body-medium text-static-text-base">
+        <p className="type-body-medium text-body">
           Add a <span className="font-mono">Motion</span> collection to StudioKIT 2.0 in Figma (for example Duration/Fast,
           Duration/Base, Duration/Slow and Easing/Standard, Easing/Enter, Easing/Exit), export the tokens, and this page
           will list them for editing like Radius and Spacing.
@@ -151,7 +151,7 @@ export function FoundationStage({
     );
   }
 
-  if (!index) return <p className="type-body-medium text-static-text-subtle">Loading tokens…</p>;
+  if (!index) return <p className="type-body-medium text-secondary">Loading tokens…</p>;
 
   if (foundation.kind === "dimension") {
     const radius = foundation.id === "radius";
@@ -167,14 +167,14 @@ export function FoundationStage({
                   const { prim } = currentDimension(index, t, tokenEdits);
                   const value = prim ? (Number(prim.value) >= 999 ? "full" : `${prim.value}px`) : "";
                   const label = (
-                    <span className="font-mono type-caption-small text-static-text-subtle">
+                    <span className="font-mono type-caption-small text-secondary">
                       {lastSegment(t.path)} · {value}
                     </span>
                   );
                   return radius ? (
                     <li key={t.cssVar} className="grid justify-items-center gap-gap-4">
                       <div
-                        className="size-size-20 border-2 border-dynamic-stroke-primary-default bg-semantic-fill-info"
+                        className="size-size-20 border-2 border-brand bg-status-info-subtle"
                         style={{ borderRadius: `var(${t.cssVar})` }}
                       />
                       {label}
@@ -182,13 +182,13 @@ export function FoundationStage({
                   ) : heights ? (
                     // Form heights and control sizes are heights, so draw them standing up.
                     <li key={t.cssVar} className="grid justify-items-center gap-gap-4">
-                      <div className="w-size-16 rounded-control-md bg-dynamic-fill-primary-default" style={{ height: `var(${t.cssVar})` }} />
+                      <div className="w-size-16 rounded-control-md bg-fill-brand" style={{ height: `var(${t.cssVar})` }} />
                       {label}
                     </li>
                   ) : (
                     <li key={t.cssVar} className="grid grid-cols-[6rem_1fr] items-center gap-gap-5">
                       {label}
-                      <div className="h-size-5 rounded-control-sm bg-dynamic-fill-primary-default" style={{ width: `var(${t.cssVar})` }} />
+                      <div className="h-size-5 rounded-control-sm bg-fill-brand" style={{ width: `var(${t.cssVar})` }} />
                     </li>
                   );
                 })}
@@ -216,19 +216,19 @@ export function FoundationStage({
               <li key={t.cssVar} className="grid gap-gap-3">
                 {bg ? (
                   <div
-                    className="flex h-size-20 items-center justify-center rounded-container-sm border border-static-stroke-subtle type-label-strong-large"
+                    className="flex h-size-20 items-center justify-center rounded-container-sm border border-subtle type-label-strong-large"
                     style={{ background: `var(${bg.cssVar})`, color: `var(${t.cssVar})` }}
                   >
                     Aa
                   </div>
                 ) : (
-                  <div className="h-size-20 rounded-container-sm border border-static-stroke-subtle" style={{ background: `var(${t.cssVar})` }} />
+                  <div className="h-size-20 rounded-container-sm border border-subtle" style={{ background: `var(${t.cssVar})` }} />
                 )}
-                <span className="flex flex-wrap items-center gap-gap-3 type-label-small text-static-text-strong">
+                <span className="flex flex-wrap items-center gap-gap-3 type-label-small text-primary">
                   {lastSegment(t.path)}
                   {contrastBadge(ratio, t.path)}
                 </span>
-                <span className="truncate font-mono type-caption-small text-static-text-subtle">
+                <span className="truncate font-mono type-caption-small text-secondary">
                   {(currentColour(t, tokenEdits, colourMode) ?? "").replace(/^--colors-/, "")}
                 </span>
               </li>
@@ -265,7 +265,7 @@ export function FoundationPanel({
   tokenEdits: TokenEdits;
   onTokenEdit: (cssVar: string, mode: string, primitive: string, defaultVar: string) => void;
   colourMode: Mode;
-  /** The group on show: a colour path ("Static/Text") or, for Spacing, a token prefix ("Gap/"). */
+  /** The group on show: a colour path ("text") or, for Spacing, a token prefix ("Gap/"). */
   colourGroup: string;
   onColourGroupChange: (g: string) => void;
   changes: number;
@@ -279,7 +279,7 @@ export function FoundationPanel({
   const body = () => {
     if (!editableKind) {
       return (
-        <p className="pl-gap-2 type-body-small text-static-text-base">
+        <p className="pl-gap-2 type-body-small text-body">
           {foundation.kind === "none"
             ? "Nothing to edit until motion variables exist in Figma."
             : "These are Figma styles, not variables, so the workbench shows them but can't edit them. Change them in StudioKIT 2.0, then re-export (see tokens/README.md)."}
@@ -296,7 +296,7 @@ export function FoundationPanel({
           onAction={onRetryIndex}
         />
       ) : (
-        <p className="pl-gap-2 type-caption-medium text-static-text-subtle">Loading tokens…</p>
+        <p className="pl-gap-2 type-caption-medium text-secondary">Loading tokens…</p>
       );
     }
 
@@ -360,7 +360,7 @@ export function FoundationPanel({
               const defaultVar = t.modes[colourMode]?.ref;
               if (!defaultVar) {
                 return (
-                  <p key={t.cssVar} className="pl-gap-2 type-caption-medium text-static-text-subtle">
+                  <p key={t.cssVar} className="pl-gap-2 type-caption-medium text-secondary">
                     {lastSegment(t.path)} has a raw value in {colourMode}; edit it in Figma.
                   </p>
                 );
@@ -389,16 +389,16 @@ export function FoundationPanel({
   return (
     <PanelCard aria-label={`${foundation.name} controls`} className="w-full shrink-0 lg:max-h-full lg:w-80 lg:self-start lg:overflow-y-auto">
       <div className="-mx-gap-2 -mt-gap-2 flex items-center gap-gap-2 pl-gap-4">
-        <span aria-hidden className="flex text-static-text-subtle [&_svg]:size-size-9">
+        <span aria-hidden className="flex text-secondary [&_svg]:size-size-9">
           {ICON[foundation.id]}
         </span>
-        <h2 className="mr-auto type-label-strong-medium text-static-text-strong">{foundation.name}</h2>
+        <h2 className="mr-auto type-label-strong-medium text-primary">{foundation.name}</h2>
         <Tooltip content={foundation.description} size="small">
           <IconButton size="small" aria-label={`About ${foundation.name}`} icon={<Info />} />
         </Tooltip>
       </div>
       {editableKind && (
-        <p className="-mt-gap-5 pl-gap-2 type-caption-small text-static-text-subtle">
+        <p className="-mt-gap-5 pl-gap-2 type-caption-small text-secondary">
           Edits shared tokens: every component using them changes.
         </p>
       )}

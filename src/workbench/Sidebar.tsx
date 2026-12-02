@@ -15,8 +15,8 @@ function Group({ title, count, children }: { title: string; count: number; child
   return (
     <section className="grid gap-gap-2">
       <h2 className="flex items-center justify-between px-gap-5 py-gap-3">
-        <span className="type-label-strong-small text-static-text-strong">{title}</span>
-        <span className="rounded-control-md bg-static-fill-alpha-subtle px-gap-4 type-caption-medium text-static-text-subtle">{count}</span>
+        <span className="type-label-strong-small text-primary">{title}</span>
+        <span className="rounded-control-md bg-surface-muted px-gap-4 type-caption-medium text-secondary">{count}</span>
       </h2>
       <ul className="grid gap-gap-1">{children}</ul>
     </section>
@@ -25,7 +25,7 @@ function Group({ title, count, children }: { title: string; count: number; child
 
 function SoonItem({ name }: { name: string }) {
   return (
-    <li className="flex h-forms-small items-center justify-between px-gap-5 type-label-small text-static-text-subtle">
+    <li className="flex h-forms-small items-center justify-between px-gap-5 type-label-small text-secondary">
       {name}
       <span className="type-caption-small">Soon</span>
     </li>
@@ -41,11 +41,11 @@ function NavItem({ name, active, onClick, note }: { name: string; active: boolea
         onClick={onClick}
         className={cn(
           "flex h-forms-small w-full items-center justify-between rounded-control-lg px-gap-5 text-left type-label-small outline-none transition-colors duration-150 focus-visible:shadow-focus-base",
-          active ? "bg-static-fill-alpha-subtle type-label-strong-small text-static-text-strong" : "text-static-text-base hover:bg-static-fill-alpha-subtle"
+          active ? "bg-surface-muted type-label-strong-small text-primary" : "text-body hover:bg-surface-muted"
         )}
       >
         {name}
-        {note && <span className="type-caption-small text-static-text-subtle">{note}</span>}
+        {note && <span className="type-caption-small text-secondary">{note}</span>}
       </button>
     </li>
   );
@@ -84,12 +84,12 @@ export function Sidebar({
   const shownComponents = allComponents.filter(match);
 
   return (
-    <nav aria-label="Workbench" className="flex flex-col gap-gap-9 bg-static-fill-foreground p-gap-7 lg:h-full lg:w-64 lg:shrink-0 lg:overflow-y-auto">
+    <nav aria-label="Workbench" className="flex flex-col gap-gap-9 bg-surface-section p-gap-7 lg:h-full lg:w-64 lg:shrink-0 lg:overflow-y-auto">
       <div className="flex items-center justify-between px-gap-3">
-        <Link href="/" className="rounded-control-md type-label-strong-medium text-static-text-strong outline-none focus-visible:shadow-focus-base">
+        <Link href="/" className="rounded-control-md type-label-strong-medium text-primary outline-none focus-visible:shadow-focus-base">
           Studio Kit
         </Link>
-        <span className="type-caption-medium text-static-text-subtle">Workbench</span>
+        <span className="type-caption-medium text-secondary">Workbench</span>
       </div>
 
       <Input
@@ -98,7 +98,7 @@ export function Sidebar({
         aria-label="Search components and foundations"
         placeholder="Search"
         prefix={<Search aria-hidden />}
-        suffix={<kbd className="rounded-control-sm border border-static-stroke-base px-gap-3 font-mono type-caption-small text-static-text-subtle">/</kbd>}
+        suffix={<kbd className="rounded-control-sm border border-default px-gap-3 font-mono type-caption-small text-secondary">/</kbd>}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
@@ -128,10 +128,10 @@ export function Sidebar({
       )}
 
       {shownFoundations.length + shownComponents.length === 0 && (
-        <p className="px-gap-5 type-body-small text-static-text-subtle">Nothing matches “{query}”. Try a component name such as Button.</p>
+        <p className="px-gap-5 type-body-small text-secondary">Nothing matches “{query}”. Try a component name such as Button.</p>
       )}
 
-      <div className="mt-auto grid gap-gap-5 border-t border-static-stroke-subtle pt-gap-7">
+      <div className="mt-auto grid gap-gap-5 border-t border-subtle pt-gap-7">
         <Segmented
           label="Theme"
           value={theme}
@@ -141,7 +141,7 @@ export function Sidebar({
             { value: "dark", label: "Dark", icon: <Moon /> },
           ]}
         />
-        <p className="px-gap-3 type-caption-medium text-static-text-subtle">
+        <p className="px-gap-3 type-caption-medium text-secondary">
           {allComponents.length} components · {foundationList.length} foundations · {editable.length} editable
         </p>
       </div>

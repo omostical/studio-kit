@@ -20,7 +20,7 @@ export const inputMeta: ComponentMeta<FieldSize> = {
       file: "src/components/_shared/field.tsx",
       source: "custom",
       description: "Label, helper text and error around the box (FieldShell).",
-      preview: () => <span className="type-label-strong-small text-static-text-strong">Name</span>,
+      preview: () => <span className="type-label-strong-small text-primary">Name</span>,
     },
     {
       id: "container",
@@ -42,7 +42,7 @@ export const inputMeta: ComponentMeta<FieldSize> = {
       file: "src/components/Input/Input.tsx",
       source: "custom",
       description: "The typed value and placeholder, in a Figma text style.",
-      preview: ({ classes }) => <span className={`${classes.textStyle} text-static-text-strong`}>Ada Lovelace</span>,
+      preview: ({ classes }) => <span className={`${classes.textStyle} text-primary`}>Ada Lovelace</span>,
     },
     {
       id: "icon",
@@ -52,7 +52,7 @@ export const inputMeta: ComponentMeta<FieldSize> = {
       source: "custom",
       description: "Optional icon or short text before or after the value (FieldAffix).",
       preview: ({ classes }) => (
-        <span className={`flex text-static-text-subtle ${classes.iconSize}`}>
+        <span className={`flex text-secondary ${classes.iconSize}`}>
           <User aria-hidden />
         </span>
       ),
@@ -87,11 +87,11 @@ export const inputMeta: ComponentMeta<FieldSize> = {
   ),
   states: ["disabled"],
   outline: {
-    field: "[&_label]:outline-2 [&_label]:outline-offset-2 [&_label]:outline-dashed [&_label]:outline-dynamic-stroke-primary-default",
+    field: "[&_label]:outline-2 [&_label]:outline-offset-2 [&_label]:outline-dashed [&_label]:outline-border-brand",
     container:
-      "[&_div:has(>input)]:outline-2 [&_div:has(>input)]:outline-offset-4 [&_div:has(>input)]:outline-dashed [&_div:has(>input)]:outline-dynamic-stroke-primary-default",
-    text: "[&_input]:outline-2 [&_input]:outline-offset-2 [&_input]:outline-dashed [&_input]:outline-dynamic-stroke-primary-default",
-    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-dynamic-stroke-primary-default",
+      "[&_div:has(>input)]:outline-2 [&_div:has(>input)]:outline-offset-4 [&_div:has(>input)]:outline-dashed [&_div:has(>input)]:outline-border-brand",
+    text: "[&_input]:outline-2 [&_input]:outline-offset-2 [&_input]:outline-dashed [&_input]:outline-border-brand",
+    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-border-brand",
   },
   colorClasses: (variant, appearance) =>
     fieldBoxVariants({ appearance: appearance as FieldAppearance, variant: variant as "primary" | "danger", disabled: false }),

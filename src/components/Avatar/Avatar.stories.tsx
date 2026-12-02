@@ -59,7 +59,7 @@ export const WithName: Story = {
   render: (args) => (
     <div className="flex items-center gap-gap-5">
       <Avatar {...args} alt="" status />
-      <span className="type-label-strong-small text-static-text-strong">Ada Lovelace</span>
+      <span className="type-label-strong-small text-primary">Ada Lovelace</span>
     </div>
   ),
 };

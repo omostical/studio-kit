@@ -11,9 +11,9 @@ import { cn } from "@/lib/utils";
  * (xsmall · small · medium · large · xlarge) · Swap Icon → icon.
  * Radius (the answer to "which radius frames an image thumbnail"): Corner Radius/Control/sm at 16px,
  * Control/md at 20 and 24px, Control/lg at 32 and 40px — the same steps as a square Avatar.
- * File types: Non-Semantic/Fill/<Colour>/Strong with the icon in Non-Semantic/Text/<Colour>/OnStrong — icon and
+ * File types: bg/category/<colour>-strong with the icon in text/category/<colour>-on-strong — icon and
  * text purple, PDF red, spreadsheet green, document cyan, video indigo, picture yellow. (Figma binds every icon to
- * Purple/OnStrong; code uses each colour's own OnStrong.) Logo: Static/Fill/Highlight/Base, 1px Static/Stroke/Subtle.
+ * Purple/OnStrong; code uses each colour's own OnStrong.) Logo: bg/field, 1px border/subtle.
  * Icons 12 · 12 · 16 · 20 · 24px. Text letter: Caption/Strong/Small up to 24px, Caption/Strong/Medium at 32,
  * Label/Strong/Small at 40.
  */
@@ -37,14 +37,14 @@ const imgRadius: Record<ThumbnailSize, string> = {
 };
 
 const typeClass: Record<Exclude<ThumbnailType, "image">, string> = {
-  icon: "bg-non-semantic-fill-purple-strong text-non-semantic-text-purple-onstrong",
-  text: "bg-non-semantic-fill-purple-strong text-non-semantic-text-purple-onstrong",
-  pdf: "bg-non-semantic-fill-red-strong text-non-semantic-text-red-onstrong",
-  spreadsheet: "bg-non-semantic-fill-green-strong text-non-semantic-text-green-onstrong",
-  document: "bg-non-semantic-fill-cyan-strong text-non-semantic-text-cyan-onstrong",
-  video: "bg-non-semantic-fill-indigo-strong text-non-semantic-text-indigo-onstrong",
-  picture: "bg-non-semantic-fill-yellow-strong text-non-semantic-text-yellow-onstrong",
-  logo: "border border-static-stroke-subtle bg-static-fill-highlight-base",
+  icon: "bg-category-purple-strong text-category-purple-on-strong",
+  text: "bg-category-purple-strong text-category-purple-on-strong",
+  pdf: "bg-category-red-strong text-category-red-on-strong",
+  spreadsheet: "bg-category-green-strong text-category-green-on-strong",
+  document: "bg-category-cyan-strong text-category-cyan-on-strong",
+  video: "bg-category-indigo-strong text-category-indigo-on-strong",
+  picture: "bg-category-yellow-strong text-category-yellow-on-strong",
+  logo: "border border-subtle bg-field",
 };
 
 const typeIcon: Partial<Record<ThumbnailType, React.ReactNode>> = {
@@ -91,7 +91,7 @@ const Thumbnail = React.forwardRef<HTMLSpanElement, ThumbnailProps>(
         className={cn(
           "inline-flex shrink-0 select-none items-center justify-center overflow-hidden [&>svg]:shrink-0",
           sizeClass[size],
-          shown === "image" ? "bg-static-fill-alpha-base" : typeClass[shown],
+          shown === "image" ? "bg-surface-hover" : typeClass[shown],
           className
         )}
         {...a11y}

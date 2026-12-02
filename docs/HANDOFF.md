@@ -44,7 +44,7 @@ tokens generated into code → components → a prototyping playground, re-brand
     variable-bound (colour, radius, height, gap, type, focus). Collections: WDS Primitives (611),
     WDS Color Tokens (268, Light/Dark), WDS Measurements (82, Desktop/Mobile), WDS Typography (51,
     Desktop/Mobile). Brand ramps: `Colors/Light/Brand/*`, `Colors/Dark/Brand/*`
-    (`Dynamic/Fill/Primary/Default` → Light Brand/600, Dark Brand/500).
+    (`bg/fill/brand` → Light Brand/600, Dark Brand/500).
 - **Decision:** Wideset Core is the foundation. StudioKIT contributes the brand values (blue ramp
   `#4763CF`, Geist / Geist Mono, radius feel) and the component-description style.
 
@@ -60,7 +60,7 @@ The working copy `4Rian5XWvky57QI46fqqRd` is named **StudioKIT 2.0**. Applied vi
   XSmall 6 (`Control/md`) · Small/Medium 8 (`Control/lg`) · Large 12 (`Control/xl`), matching the plan.
   `Control/xl` is also used by the large sizes of Icon/Split Button, Selects, Input, Search, Segmented Control.
 - **Renames:** 75 Button variants `Size=Xsmall` → `XSmall`; `Mutli Select` → `Multi Select`.
-  The CSS-named danger variable was already `Dynamic/Fill/Danger/Default`.
+  The CSS-named danger variable was already `bg/fill/danger`.
 
 - **Button colour states, Light mode (2026-11-21, after comparing with StudioKIT_v1):**
   Danger Default/Hover/Pressed → Red 700/800/900 (was 600/700/800; white text 4.29 → 5.8:1),
@@ -87,7 +87,7 @@ oversized), the focus ring (StudioKIT's 24% halo is too faint).
   changes were copied. Fixed two rebrand leftovers: the `Forms/Active` focus-glow effect style (142 layers)
   was hard-coded Wideset purple `#4734F7` → now bound to `Colors/Light/Brand/Opacity/600-16%`; 8 Danger
   Input variants used a remote library variable (`Dynamic/Border/Danger/Elevated/*`) → now local
-  `Dynamic/Stroke/Danger/Strong/*`. Description written from
+  `border/danger-strong/*`. Description written from
   [figma-descriptions/input.md](./figma-descriptions/input.md). Restore point: "Before input fixes".
 - **Library re-link (2026-11-21):** a scan of all component pages (65,339 layers) found ~4,800 bindings to
   variables from the original Wideset library (26 variables: `space/*`, `Radius/Control/100%`,
@@ -95,7 +95,7 @@ oversized), the focus ring (StudioKIT's 24% halo is too faint).
   Visualization blues, an unresolvable 0px Calendar spacing) plus 96 Avatar circles hard-coded in old purple
   `#4A3AE0`. All re-linked to local tokens with matching values (e.g. `space/4`→`Gap/9`,
   `Radius/Control/100%`→`Corner Radius/Control/full`, Turquoise→Teal, Scarlet→Red, Gold→Yellow); circles →
-  `Non-Semantic/Fill/Brand/Strong`. Restore point: "Before library re-link".
+  `bg/category/brand-strong`. Restore point: "Before library re-link".
   **Left on purpose:** 26 effect bindings on Dropdown Menu items (`Static/Background/Base` and
   `…/Inverse/Base` used as shadow/ring colours; mode behaviour unconfirmed). 8 mixed-colour Mention Text
   instances still *report* a remote node-level fill, but every character range is local (stale Figma record).
@@ -110,14 +110,14 @@ oversized), the focus ring (StudioKIT's 24% halo is too faint).
   - **Compared the other 13 StudioKIT_v1 components** (Icon Button, Alert, Checkbox, Toggle, Tag, Menu,
     Radio, Divider, Breadcrumbs, Table cell, Avatar, Tabs, Toast): Wideset matches or beats v1 on every
     point, so no visual changes copied. (v1 itself has stray purple `#5C37EB` on tabs/table text.)
-  - **Info colour:** `Semantic/Text/Info` and `Semantic/Fill/Inverse/Info` were Indigo (clashing with the
+  - **Info colour:** `text/status-info` and `bg/status/info` were Indigo (clashing with the
     blue brand and with Inline Alert's blue info fill) → `Colors/Light/Blue/700` (white text 6.1:1).
-  - **Contrast audit** (5,040 text layers, Light): fixed `Dynamic/Text/Success/*` → Green 800/900/1000,
-    `Semantic/Fill/Inverse/Positive` → Green/800, `Semantic/Text/Notice` → Yellow/900, Notification
+  - **Contrast audit** (5,040 text layers, Light): fixed `text/success/*` → Green 800/900/1000,
+    `bg/status/success` → Green/800, `text/status-warning` → Yellow/900, Notification
     timestamps' 75% layer opacity → 100%. **Left:** 85 exempt (63 out-of-month calendar days, 22
-    decorative "/" separators) and 39 near-misses (3.9–4.45:1, `Static/Text/Subtle` `#6E6E6E` on
+    decorative "/" separators) and 39 near-misses (3.9–4.45:1, `text/secondary` `#6E6E6E` on
     hover/selected tints) — the neutral ramp has no step between `#6E6E6E` and `#3B3B3B`, so this needs a
-    component-level decision (e.g. use `Static/Text/Base` on tinted rows).
+    component-level decision (e.g. use `text/body` on tinted rows).
   - **Naming:** `Progres Tracker` → `Progress Tracker`; Breadcrumbs `Level=4rd` → `4th`; Switch
     `Press/Focus` → `Pressed/Focused`; Radio `Enabled` → `Default`; Suffix text property and sample text
     `Sufix` → `Suffix`.
@@ -207,7 +207,7 @@ Every component uses only Figma tokens. Each file's header comment links its Fig
 - **Checked in the browser:** sizes, colours and type against Figma. Also the Modal focus trap, Escape and
   return of focus; the Tooltip on keyboard focus (`aria-describedby`); Tabs arrow keys; Toast announced and
   auto-dismissed.
-- **Followed Figma:** Wideset's selected tab underline is neutral (`Dynamic/Stroke/Secondary/Strong`), not
+- **Followed Figma:** Wideset's selected tab underline is neutral (`border/control-strong`), not
   brand, and the code matches. Wideset's green Toast binds its text to `OnInverse/Negative` by mistake; code
   uses `OnInverse/Positive`, which is also white.
 - **New guardrail:** `npm run lint:tokens` now fails on token classes that don't exist (Tailwind drops them

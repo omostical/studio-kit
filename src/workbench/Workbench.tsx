@@ -56,8 +56,8 @@ function WorkbenchInner() {
   /** A foundation page (Colour, Radius …) replaces the component view while one is selected. */
   const [foundationId, setFoundationId] = React.useState<FoundationId | null>(null);
   const foundation = foundationId ? foundationById(foundationId) ?? null : null;
-  /** The group on show in each foundation (Colour: "Static/Text"; Spacing: "Gap/"), remembered per foundation. */
-  const [groups, setGroups] = React.useState<Record<string, string>>({ colour: "Static/Text" });
+  /** The group on show in each foundation (Colour: "text"; Spacing: "Gap/"), remembered per foundation. */
+  const [groups, setGroups] = React.useState<Record<string, string>>({ colour: "text" });
   const group = foundationId ? groups[foundationId] ?? "" : "";
   const setGroup = (g: string) => foundationId && setGroups((all) => ({ ...all, [foundationId]: g }));
 
@@ -192,7 +192,7 @@ function WorkbenchInner() {
 
   const panel = !ready ? (
     <div data-theme={theme} className="contents">
-      <div className="w-full shrink-0 rounded-container-lg border border-static-stroke-subtle bg-static-fill-foreground p-gap-9 shadow-elevation-medium lg:w-96 lg:self-start">
+      <div className="w-full shrink-0 rounded-container-lg border border-subtle bg-surface-section p-gap-9 shadow-elevation-medium lg:w-96 lg:self-start">
         {source.error ? (
           <Alert
             status="error"
@@ -202,7 +202,7 @@ function WorkbenchInner() {
             onAction={source.reload}
           />
         ) : (
-          <p className="type-body-small text-static-text-subtle">Reading {meta.file}…</p>
+          <p className="type-body-small text-secondary">Reading {meta.file}…</p>
         )}
       </div>
     </div>
@@ -254,7 +254,7 @@ function WorkbenchInner() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-static-fill-foreground text-static-text-strong lg:h-screen lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-surface-section text-primary lg:h-screen lg:flex-row">
       <Sidebar selected={foundation ? `foundation:${foundation.id}` : meta.id} onSelect={selectItem} theme={theme} onThemeChange={changeTheme} />
       <main className="flex min-w-0 flex-1 flex-col">
         <h1 className="sr-only">{foundation ? foundation.name : meta.name} workbench</h1>

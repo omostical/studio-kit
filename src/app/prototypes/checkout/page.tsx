@@ -296,7 +296,7 @@ export default function CheckoutPage() {
   ));
 
   return (
-    <main className="min-h-screen bg-static-fill-background">
+    <main className="min-h-screen bg-canvas">
       {bannerOpen && (
         <SystemAlert
           status="warning"
@@ -731,7 +731,7 @@ function ReviewStep({
                     <Thumbnail type={line.fileType} size="large" />
                     <div className="min-w-0">
                       <div className="truncate">{line.name}</div>
-                      <div className="truncate type-body-small text-static-text-subtle">
+                      <div className="truncate type-body-small text-secondary">
                         <span className="sm:hidden">Qty {line.qty} · </span>
                         {line.file}
                       </div>

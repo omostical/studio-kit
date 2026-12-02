@@ -41,7 +41,7 @@ export function Sidebar() {
           style={{
             fontFamily: "var(--font-plex-mono), monospace",
             fontSize: "11px",
-            color: "var(--static-text-subtle)",
+            color: "var(--text-secondary)",
             letterSpacing: "0.05em",
           }}
         >
@@ -53,9 +53,9 @@ export function Sidebar() {
               href="/components#intro"
               className="block py-1.5 px-2 rounded-md transition-colors"
               style={{
-                color: "var(--static-text-base)",
+                color: "var(--text-body)",
                 background:
-                  active === "intro" ? "var(--static-fill-alpha-strong)" : "transparent",
+                  active === "intro" ? "var(--bg-surface-selected)" : "transparent",
               }}
             >
               Introduction
@@ -71,7 +71,7 @@ export function Sidebar() {
             style={{
               fontFamily: "var(--font-plex-mono), monospace",
               fontSize: "11px",
-              color: "var(--static-text-subtle)",
+              color: "var(--text-secondary)",
               letterSpacing: "0.05em",
             }}
           >
@@ -86,8 +86,8 @@ export function Sidebar() {
                     href={`#${item.slug}`}
                     className="block py-1.5 px-2 rounded-md transition-colors"
                     style={{
-                      color: isActive ? "var(--static-text-strong)" : "var(--static-text-base)",
-                      background: isActive ? "var(--static-fill-alpha-strong)" : "transparent",
+                      color: isActive ? "var(--text-primary)" : "var(--text-body)",
+                      background: isActive ? "var(--bg-surface-selected)" : "transparent",
                       fontWeight: isActive ? 500 : 400,
                     }}
                   >

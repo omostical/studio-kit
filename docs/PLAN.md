@@ -93,7 +93,7 @@ client brief / logo / Figma ──▶  brand primitives  (palette, fonts, radius
   WDS Measurements (82, Desktop/Mobile) · WDS Typography (51, Desktop/Mobile).
 - **Colour token families:** Static (non-interactive) · Dynamic (interactive, with states) · Semantic ·
   Non-semantic. Separate Light and Dark primitive palettes.
-- **Brand wiring:** `Dynamic/Fill/Primary/Default` → Light `Brand/600`, Dark `Brand/500`;
+- **Brand wiring:** `bg/fill/brand` → Light `Brand/600`, Dark `Brand/500`;
   `.../Hover` → Light `Brand/800`, Dark `Brand/600`.
 - **Button model:** Variant (Primary/Secondary/Danger/Success/Inverse) × Style (Filled/Border/Ghost) ×
   Size × State = 300 variants. Plus Icon, Split and Link Button.
@@ -154,7 +154,7 @@ Original plan:
    variables REST API on Enterprise, or an export plugin).
 2. Token build (Style Dictionary v5 or Terrazzo) → `tokens.css` (light/dark), Tailwind `@theme`, `tokens.ts`.
 3. Generated files are never hand-edited; CI fails if they drift.
-4. Rename code tokens to Wideset's names (`Static/…`, `Dynamic/Fill/Primary/Hover` → CSS variables).
+4. Rename code tokens to Wideset's names (`Static/…`, `bg/fill/brand-hover` → CSS variables).
 - **Done when:** changing one Figma variable and re-exporting updates the site and Storybook.
 
 ### ✅ Phase 2 (part 1): components on Wideset's API — done 2026-11-21
@@ -265,7 +265,7 @@ Figma desktop → Plugins → Development → **Import plugin from manifest** �
 | Brand ramp | `Colors/Light/Brand/*`, `Colors/Dark/Brand/*`: light steps 100–1000 get the exact StudioKIT hex; all other steps keep Wideset's OKLCH lightness and alpha, and take the StudioKIT hue and chroma |
 | Typeface | Font-family variables → Geist / Geist Mono (text styles follow). Check weight 520 still looks right |
 | Radius | Re-points `Corner Radius/*` tokens to `Radius/*` primitives listed in `CONFIG.radius` (keeps the alias; never writes raw numbers) |
-| Bug fixes | Button `Size=Xsmall` → `XSmall` · CSS-named variable → `Dynamic/Fill/Danger/Default` · `Mutli Select` → `Multi Select` |
+| Bug fixes | Button `Size=Xsmall` → `XSmall` · CSS-named variable → `bg/fill/danger` · `Mutli Select` → `Multi Select` |
 
 ### After applying, check
 Button page (all variants), Color Variables page, and a Screens page in **light and dark**.
@@ -285,16 +285,16 @@ of answers stays in [design-system-audit.md](../design-system-audit.md) ("Team d
 3. **Figma plan:** Starter lets the API edit only the first mode, so the Dark colour values and the Mobile
    fonts/radius can't be set. Move StudioKIT 2.0 to a Professional team, then re-run them.
 4. **Dark Brand/500** (`#465FB6`): pin it closer to StudioKIT 500 (`#5B79E3`)?
-5. **Info in Dark:** `semantic-fill-inverse-info` and `semantic-text-info` alias indigo, every other info token
+5. **Info in Dark:** `bg-status-info` and `text-status-info` alias indigo, every other info token
    aliases blue. Move them to blue in Figma, or keep indigo? (audit question 13)
 6. **Images in screens:** may prototypes use a plain `<img>` or `next/image`? (audit question 14; thumbnails
    use the `Thumbnail` component)
-7. **Dark tertiary fill:** `dynamic-fill-tertiary-default` equals the dark page canvas, so it's invisible there.
+7. **Dark tertiary fill:** `bg-fill-tertiary` equals the dark page canvas, so it's invisible there.
    Intended? (audit question 12)
 8. **Client repositories** (Phase 6): install Studio Kit as a package, or copy the whole repository? (audit
    question 1)
-9. **Subtle text on tints:** 39 near-miss contrast cases (3.9–4.45:1, `Static/Text/Subtle` on hover/selected
-   tints); use `Static/Text/Base` on tinted rows?
+9. **Subtle text on tints:** 39 near-miss contrast cases (3.9–4.45:1, `text/secondary` on hover/selected
+   tints); use `text/body` on tinted rows?
 
 **Answered**
 - When a beta component becomes stable → the five-point stable checklist in `.agents/rules/components.md`

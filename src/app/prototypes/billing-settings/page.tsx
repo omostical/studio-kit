@@ -105,7 +105,7 @@ function BillingSettings() {
   };
 
   return (
-    <main className="min-h-screen bg-static-fill-background">
+    <main className="min-h-screen bg-canvas">
       <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
         <header className="flex flex-col gap-gap-5">
           <Typography as="h1" variant="title-small" tone="strong">
@@ -178,20 +178,20 @@ function CurrentPlanCard({ planKey, onUpgraded }: { planKey: "team" | "business"
             {plan.name}
           </Typography>
           <Typography variant="body-medium" tone="subtle">
-            <span className="type-number-strong-medium text-static-text-strong">{usd(plan.price)}</span> per month, billed
+            <span className="type-number-strong-medium text-primary">{usd(plan.price)}</span> per month, billed
             monthly
           </Typography>
         </div>
         <dl className="grid grid-cols-2 gap-gap-9">
           <div className="flex flex-col gap-gap-3">
-            <dt className="type-caption-medium text-static-text-subtle">Seats</dt>
-            <dd className="m-0 type-label-strong-medium text-static-text-strong">
+            <dt className="type-caption-medium text-secondary">Seats</dt>
+            <dd className="m-0 type-label-strong-medium text-primary">
               {seatsUsed} of {plan.seats} used
             </dd>
           </div>
           <div className="flex flex-col gap-gap-3">
-            <dt className="type-caption-medium text-static-text-subtle">Storage</dt>
-            <dd className="m-0 type-label-strong-medium text-static-text-strong">{planKey === "team" ? "100 GB" : "1 TB"}</dd>
+            <dt className="type-caption-medium text-secondary">Storage</dt>
+            <dd className="m-0 type-label-strong-medium text-primary">{planKey === "team" ? "100 GB" : "1 TB"}</dd>
           </div>
         </dl>
       </CardContent>
@@ -245,8 +245,8 @@ function CurrentPlanCard({ planKey, onUpgraded }: { planKey: "team" | "business"
 function SummaryRow({ term, value, strong }: { term: string; value: string; strong?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-gap-9">
-      <dt className="type-body-medium text-static-text-subtle">{term}</dt>
-      <dd className={`m-0 ${strong ? "type-number-strong-medium text-static-text-strong" : "type-number-medium text-static-text-base"}`}>
+      <dt className="type-body-medium text-secondary">{term}</dt>
+      <dd className={`m-0 ${strong ? "type-number-strong-medium text-primary" : "type-number-medium text-body"}`}>
         {value}
       </dd>
     </div>
@@ -285,7 +285,7 @@ function PaymentMethodCard({
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-gap-11">
         <div className="flex items-center gap-gap-7">
-          <span className="flex size-size-16 shrink-0 items-center justify-center rounded-container-sm bg-static-fill-alpha-subtle text-static-text-base [&_svg]:size-size-11">
+          <span className="flex size-size-16 shrink-0 items-center justify-center rounded-container-sm bg-surface-muted text-body [&_svg]:size-size-11">
             <CreditCard aria-hidden />
           </span>
           <div className="flex min-w-0 flex-col gap-gap-2">
@@ -299,12 +299,12 @@ function PaymentMethodCard({
         </div>
         <dl className="grid grid-cols-2 gap-gap-9">
           <div className="flex min-w-0 flex-col gap-gap-3">
-            <dt className="type-caption-medium text-static-text-subtle">Cardholder</dt>
-            <dd className="m-0 truncate type-label-strong-medium text-static-text-strong">{card.name}</dd>
+            <dt className="type-caption-medium text-secondary">Cardholder</dt>
+            <dd className="m-0 truncate type-label-strong-medium text-primary">{card.name}</dd>
           </div>
           <div className="flex min-w-0 flex-col gap-gap-3">
-            <dt className="type-caption-medium text-static-text-subtle">Billing country</dt>
-            <dd className="m-0 truncate type-label-strong-medium text-static-text-strong">{country}</dd>
+            <dt className="type-caption-medium text-secondary">Billing country</dt>
+            <dd className="m-0 truncate type-label-strong-medium text-primary">{country}</dd>
           </div>
         </dl>
       </CardContent>

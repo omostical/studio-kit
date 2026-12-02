@@ -183,7 +183,7 @@ async function bugfixes(apply) {
 
   // 4a. Variable whose name is a pasted CSS declaration.
   const bad = vars.find((v) => v.name.includes("--dynamic-background-danger-default"));
-  const goodName = "Dynamic/Fill/Danger/Default";
+  const goodName = "bg/fill/danger";
   if (!bad) log("  4a. CSS-named danger variable: not found (already fixed?)");
   else if (vars.some((v) => v.name === goodName && v.variableCollectionId === bad.variableCollectionId)) {
     log(`  4a. ✗ "${goodName}" already exists in the same collection — rename by hand and merge usages.`);

@@ -86,7 +86,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             disabled={disabled}
-            className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-static-text-subtle disabled:cursor-not-allowed"
+            className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-secondary disabled:cursor-not-allowed"
             {...fieldAriaProps(inputId, { error, helperText })}
             {...props}
           />

@@ -11,11 +11,11 @@ import { Input } from "../Input";
  *
  * Figma property → prop:  Progress → value · Range → two values (`defaultValue={[20, 80]}`) · Progress=Disabled →
  * disabled · Label (Side / Bottom / Inputs) → labelPosition · Labels → showLabels · Left / Right Label → minLabel / maxLabel.
- * Track: Size/3 (4px), Static/Stroke/Base, Control/full; range Dynamic/Fill/Primary/Default (Disabled: Primary/Disabled,
+ * Track: Size/3 (4px), border/default, Control/full; range bg/fill/brand (Disabled: Primary/Disabled,
  * where Figma hides the range — kept so the value still shows).
- * Thumb: Control/XSmall (12) tall pill, Control/md, Static/Fill/Foreground, 2px Dynamic/Stroke/Primary (hover: Hover;
+ * Thumb: Control/XSmall (12) tall pill, Control/md, bg/surface-section, 2px border/brand (hover: Hover;
  * pressed and focused: Primary/Strong), Controls/Control shadow, three grip lines; 48px (Forms/Large) touch area.
- * Focused → Focus/Base. Min/max labels: Number/Small in Static/Text/Subtle. Inputs: small Inputs, one per thumb.
+ * Focused → Focus/Base. Min/max labels: Number/Small in text/secondary. Inputs: small Inputs, one per thumb.
  * Built on Radix Slider: `role="slider"` thumbs with value attributes, arrows step, Page Up/Down and Home/End jump.
  */
 export interface SliderProps
@@ -48,13 +48,13 @@ export interface SliderProps
 
 const thumbClass = cn(
   "group relative flex h-control-xsmall items-center gap-gap-2 rounded-control-md border-2 px-gap-3 transition-[border-color,box-shadow] duration-150",
-  "border-dynamic-stroke-primary-default bg-static-fill-foreground shadow-controls-control",
-  "hover:border-dynamic-stroke-primary-hover active:border-dynamic-stroke-primary-strong-default",
-  "focus-visible:outline-none focus-visible:border-dynamic-stroke-primary-strong-default focus-visible:shadow-focus-base",
-  "data-[disabled]:cursor-not-allowed data-[disabled]:border-dynamic-stroke-secondary-default data-[disabled]:hover:border-dynamic-stroke-secondary-default",
+  "border-brand bg-surface-section shadow-controls-control",
+  "hover:border-brand-hover active:border-brand-strong",
+  "focus-visible:outline-none focus-visible:border-brand-strong focus-visible:shadow-focus-base",
+  "data-[disabled]:cursor-not-allowed data-[disabled]:border-control data-[disabled]:hover:border-control",
   "before:absolute before:left-1/2 before:top-1/2 before:size-forms-large before:-translate-x-1/2 before:-translate-y-1/2"
 );
-const gripClass = "block h-size-3 w-px bg-dynamic-stroke-primary-default group-data-[disabled]:bg-dynamic-stroke-secondary-default";
+const gripClass = "block h-size-3 w-px bg-border-brand group-data-[disabled]:bg-border-control";
 
 /** Picks a value or range by dragging along a track (Figma Slider). Use an Input when people need an exact value, or `labelPosition="inputs"`. */
 const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, SliderProps>(
@@ -110,8 +110,8 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
               className="relative flex h-control-xsmall w-full min-w-0 grow touch-none select-none items-center data-[disabled]:cursor-not-allowed"
               {...props}
             >
-              <SliderPrimitive.Track className="relative h-size-3 grow overflow-hidden rounded-control-full bg-static-stroke-base">
-                <SliderPrimitive.Range className="absolute h-full rounded-control-full bg-dynamic-fill-primary-default data-[disabled]:bg-dynamic-fill-primary-disabled" />
+              <SliderPrimitive.Track className="relative h-size-3 grow overflow-hidden rounded-control-full bg-border-default">
+                <SliderPrimitive.Range className="absolute h-full rounded-control-full bg-fill-brand data-[disabled]:bg-fill-brand-disabled" />
               </SliderPrimitive.Track>
               {value.map((_, i) => (
                 <SliderPrimitive.Thumb
@@ -128,8 +128,8 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
               ))}
             </SliderPrimitive.Root>
           );
-          const minText = <span className="shrink-0 type-number-small text-static-text-subtle">{minLabel ?? min}</span>;
-          const maxText = <span className="shrink-0 type-number-small text-static-text-subtle">{maxLabel ?? max}</span>;
+          const minText = <span className="shrink-0 type-number-small text-secondary">{minLabel ?? min}</span>;
+          const maxText = <span className="shrink-0 type-number-small text-secondary">{maxLabel ?? max}</span>;
 
           if (labelPosition === "inputs") {
             const update = (i: number, raw: string) => {
@@ -147,7 +147,7 @@ const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, S
                 <div className="flex items-center gap-gap-3">
                   {value.map((v, i) => (
                     <React.Fragment key={i}>
-                      {i === 1 && <span aria-hidden="true" className="h-px w-size-5 shrink-0 bg-static-stroke-base" />}
+                      {i === 1 && <span aria-hidden="true" className="h-px w-size-5 shrink-0 bg-border-default" />}
                       <Input
                         size="small"
                         type="number"

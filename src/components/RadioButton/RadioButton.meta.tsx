@@ -21,7 +21,7 @@ export const radioButtonMeta: ComponentMeta<Size> = {
       file: "src/components/RadioButton/RadioButton.tsx",
       source: "custom",
       description: "Control, label and description in a row.",
-      preview: () => <span className="type-label-small text-static-text-strong">Monthly</span>,
+      preview: () => <span className="type-label-small text-primary">Monthly</span>,
     },
     {
       id: "control",
@@ -43,7 +43,7 @@ export const radioButtonMeta: ComponentMeta<Size> = {
       file: "src/components/RadioButton/RadioButton.tsx",
       source: "radix",
       description: "The filled dot when selected (Radix RadioGroup.Indicator). Sized by dotVariants; not editable here yet.",
-      preview: () => <span className="block size-size-6 rounded-control-full bg-dynamic-fill-primary-default" />,
+      preview: () => <span className="block size-size-6 rounded-control-full bg-fill-brand" />,
     },
   ],
   controls: [{ id: "size", label: "Size", part: "control", folder: "Layout", scale: "controlSize" }],
@@ -65,8 +65,8 @@ export const radioButtonMeta: ComponentMeta<Size> = {
   ),
   states: ["disabled"],
   outline: {
-    option: "[&_label]:outline-2 [&_label]:outline-offset-2 [&_label]:outline-dashed [&_label]:outline-dynamic-stroke-primary-default",
-    control: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-dynamic-stroke-primary-default",
+    option: "[&_label]:outline-2 [&_label]:outline-offset-2 [&_label]:outline-dashed [&_label]:outline-border-brand",
+    control: "[&_button]:outline-2 [&_button]:outline-offset-4 [&_button]:outline-dashed [&_button]:outline-border-brand",
   },
   partAt: (target) => (target.closest("button") ? "control" : "option"),
 };

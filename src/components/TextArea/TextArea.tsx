@@ -15,8 +15,8 @@ import {
  *
  * Figma property → prop:  Variant → variant (or set `error`) · Size → size · Filled → value/placeholder ·
  * State → interaction / disabled · Label → label. Same field shell as Input (label, Optional, helper text, error)
- * and the same box colours (`fieldBoxVariants`): Static/Fill/Highlight/Base, Dynamic/Stroke/Secondary,
- * Active → Dynamic/Stroke/Primary/Strong + Forms/Active, Danger → Dynamic/Stroke/Danger/Strong.
+ * and the same box colours (`fieldBoxVariants`): bg/field, border/control,
+ * Active → border/brand-strong + Forms/Active, Danger → border/danger-strong.
  * Box: Corner Radius/Container/sm. Padding: small Gap/7 × Gap/4, medium Gap/9 × Gap/6, large Gap/9 × Gap/8.
  * Text: Body/Medium (small, medium) or Body/Large (large, 16px so iOS doesn't zoom).
  * Height comes from `rows` (default 3 ≈ the Figma 76px area); people can drag it taller.
@@ -95,7 +95,7 @@ const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
           disabled={disabled}
           className={cn(
             fieldBoxVariants({ size: null, appearance, variant: resolvedVariant, disabled: !!disabled }),
-            "block rounded-container-sm outline-none placeholder:text-static-text-subtle",
+            "block rounded-container-sm outline-none placeholder:text-secondary",
             sizeClasses[size],
             resizable ? "resize-y" : "resize-none",
             className

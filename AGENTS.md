@@ -147,10 +147,11 @@ never invent it, and never build a lookalike of a component that exists.
 
 
 `DESIGN.md` is the reference: every colour, spacing, size, radius, shadow and type token, its value in Light and
-Dark, and its usage. Token names are the Figma variable path in kebab case (`Dynamic/Fill/Primary/Default` →
-`dynamic-fill-primary-default`), used with a class prefix (`bg-`, `text-`, `border-`, `p-`, `gap-`, `rounded-`,
-`shadow-`, `h-`). Pick a token by its usage, never by the nearest value. Interactive browser view: the `/tokens`
-page.
+Dark, and its usage. Colour names follow StudioKIT v1: `<property>/<role>` in Figma, and the class is the same name
+in kebab case (`bg/fill/brand` → `bg-fill-brand`, `text/secondary` → `text-secondary`, `border/default` →
+`border-default`). Any other colour utility takes the full name (`outline-border-brand`, `fill-bg-surface`). Other
+tokens take a class prefix (`p-gap-9`, `rounded-control-lg`, `h-forms-medium`, `shadow-focus-base`). Pick a token
+by its usage, never by the nearest value. Interactive browser view: the `/tokens` page.
 
 ## Workflows
 

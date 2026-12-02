@@ -10,7 +10,7 @@ import { IconButton } from "../IconButton/IconButton";
  * Description: docs/figma-descriptions/modal.md
  *
  * Built on Radix Dialog: focus moves in and is trapped, Escape and the close button close it, focus returns
- * to the trigger. Box: Static/Fill/Overlay, Corner Radius/Container/lg, Elevation/High, over Static/Scrim/Base.
+ * to the trigger. Box: bg/surface-overlay, Corner Radius/Container/lg, Elevation/High, over bg/scrim.
  * Header 16 × 20 (+ bottom divider), Body 20, Footer 16 × 20 (+ top divider) — as in Figma.
  *
  *   <Modal>
@@ -38,13 +38,13 @@ export interface ModalContentProps extends React.ComponentPropsWithoutRef<typeof
 const ModalContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, ModalContentProps>(
   ({ className, size = "medium", children, ...props }, ref) => (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-static-scrim-base" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
           // token-lint-ignore: viewport-relative limits (90% of the screen height, 16px gutter each side at 375px)
           "fixed left-1/2 top-1/2 z-50 flex max-h-[90vh] w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden",
-          "rounded-container-lg bg-static-fill-overlay text-static-text-strong shadow-elevation-high focus:outline-none",
+          "rounded-container-lg bg-surface-overlay text-primary shadow-elevation-high focus:outline-none",
           widths[size],
           className
         )}
@@ -66,11 +66,11 @@ export interface ModalHeaderProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 }
 
 const ModalHeader = ({ className, title, description, closeButton = true, closeLabel = "Close", children, ...props }: ModalHeaderProps) => (
-  <div className={cn("flex items-start justify-between gap-gap-5 border-b border-static-stroke-base px-gap-11 pb-gap-8 pt-gap-9", className)} {...props}>
+  <div className={cn("flex items-start justify-between gap-gap-5 border-b border-default px-gap-11 pb-gap-8 pt-gap-9", className)} {...props}>
     <div className="flex min-w-0 flex-col gap-gap-5 py-gap-2">
-      <DialogPrimitive.Title className="m-0 type-subtitle-small text-static-text-strong">{title}</DialogPrimitive.Title>
+      <DialogPrimitive.Title className="m-0 type-subtitle-small text-primary">{title}</DialogPrimitive.Title>
       {description != null && (
-        <DialogPrimitive.Description className="m-0 type-body-medium text-static-text-subtle">{description}</DialogPrimitive.Description>
+        <DialogPrimitive.Description className="m-0 type-body-medium text-secondary">{description}</DialogPrimitive.Description>
       )}
       {children}
     </div>
@@ -83,11 +83,11 @@ const ModalHeader = ({ className, title, description, closeButton = true, closeL
 );
 
 const ModalBody = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("min-h-0 flex-1 overflow-y-auto p-gap-11 type-body-medium text-static-text-base", className)} {...props} />
+  <div className={cn("min-h-0 flex-1 overflow-y-auto p-gap-11 type-body-medium text-body", className)} {...props} />
 );
 
 const ModalFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex items-center justify-end gap-gap-5 border-t border-static-stroke-base px-gap-11 py-gap-9", className)} {...props} />
+  <div className={cn("flex items-center justify-end gap-gap-5 border-t border-default px-gap-11 py-gap-9", className)} {...props} />
 );
 
 export { Modal, ModalTrigger, ModalClose, ModalContent, ModalHeader, ModalBody, ModalFooter };

@@ -3,7 +3,7 @@
  * Token guardrail — `npm run lint:tokens`
  *
  * Rule: design-system code may only use colours through semantic tokens
- * (bg-static-fill-foreground, text-static-text-strong, border-dynamic-stroke-primary-default, var(--dynamic-fill-danger-default) …).
+ * (bg-surface-section, text-primary, border-brand, var(--bg-fill-danger) …).
  * Raw palette classes (bg-blue-500, text-neutral-700) and hex codes (#4763CF)
  * are "detached fills": they ignore the theme, so they break dark mode and
  * won't change when the kit is re-skinned for a new brand.
@@ -49,9 +49,9 @@ const RAW_CLASS = new RegExp(
 const HEX = /(?<![\w&-])#[0-9A-Fa-f]{3,8}\b/g;
 
 const HINTS = {
-  bg: "bg-static-fill-{background|foreground|container} · bg-dynamic-fill-{primary|secondary|danger|success}-{default|hover} · bg-semantic-fill-{positive|negative|notice|info}",
-  text: "text-static-text-{strong|base|subtle} · text-dynamic-text-{primary|danger|success}-default · text-semantic-text-{positive|negative|notice|info}",
-  border: "border-static-stroke-{base|subtle|strong} · border-dynamic-stroke-{primary|secondary|danger}-default",
+  bg: "bg-{canvas|surface|surface-section} · bg-fill-{brand|neutral|danger|success}[-hover|-pressed] · bg-status-{danger|success|warning|info|neutral}[-subtle]",
+  text: "text-{primary|body|secondary} · text-on-{brand|neutral|danger|success} · text-on-status-{danger|success|warning|info|neutral}[-subtle]",
+  border: "border-{default|subtle|strong} · border-{brand|control|danger}[-hover] · border-status-{danger|success|warning|info}",
   ring: "use shadow-focus-base / shadow-focus-danger (the Figma Focus/* effect styles)",
 };
 
@@ -70,9 +70,18 @@ function* walk(dir) {
 const theme = readFileSync(join(ROOT, "src/styles/generated/theme.css"), "utf8");
 const themeVars = new Set([...theme.matchAll(/--([a-z0-9-]+):/g)].map((m) => m[1]));
 const typeUtils = new Set([...theme.matchAll(/@utility (type-[a-z0-9-]+)/g)].map((m) => m[1]));
+const ownUtils = new Set(
+  [...theme.matchAll(/@utility ((?:bg|text|border)-[a-z0-9-]+)/g)].map((m) => m[1])
+);
+// First word after bg-/text-/border- of every colour token, so a misspelt one is caught (bg-fil-brand) while
+// Tailwind's own utilities (bg-transparent, text-sm, border-2) are left alone.
+const OWN_FAMILIES = [...new Set([...ownUtils].map((u) => u.split("-")[1]))].join("|");
 const TOKEN_CLASS = new RegExp(
   "(?<![\\w-])(?:[a-z0-9-]+:|\\[[^\\]]+\\]:)*" +
-    "(?:(?<color>(?:bg|text|border(?:-[trblxy])?|fill|stroke|outline|ring|divide|placeholder|decoration|caret|accent)-(?:static|dynamic|semantic|non-semantic|colors)-[a-z0-9-]+)" +
+    // bg-/text-/border- colour tokens are @utility classes named after the token (bg-canvas, text-on-brand,
+    // border-control); every other colour utility takes the full token name (outline-border-brand).
+    "(?:(?<own>(?:bg|text|border)-(?:" + OWN_FAMILIES + ")(?:-[a-z0-9-]+)?)" +
+    "|(?<color>(?:border-[trblxy]|fill|stroke|outline|ring|divide|placeholder|decoration|caret|accent|from|via|to)-(?:bg|text|border|shadow)-[a-z0-9-]+)" +
     "|(?<radius>rounded(?:-[trbl]{1,2})?-(?:control|container)-[a-z]+)" +
     "|(?<space>-?(?:p[xytrbl]?|m[xytrbl]?|gap(?:-[xy])?|space-[xy]|h|w|size|min-[hw]|max-[hw]|top|bottom|left|right|inset(?:-[xy])?|translate-[xy])-(?:gap|size|forms|control)-[a-z0-9]+)" +
     "|(?<type>type-[a-z0-9-]+)" +
@@ -81,7 +90,8 @@ const TOKEN_CLASS = new RegExp(
 );
 function unknownToken(m) {
   const g = m.groups;
-  if (g.color) return !themeVars.has("color-" + g.color.replace(/^(?:bg|text|border(?:-[trblxy])?|fill|stroke|outline|ring|divide|placeholder|decoration|caret|accent)-/, ""));
+  if (g.own) return !ownUtils.has(g.own);
+  if (g.color) return !themeVars.has("color-" + g.color.replace(/^(?:border-[trblxy]|fill|stroke|outline|ring|divide|placeholder|decoration|caret|accent|from|via|to)-/, ""));
   if (g.radius) return !themeVars.has("radius-" + g.radius.replace(/^rounded(?:-[trbl]{1,2})?-/, ""));
   if (g.space) return !themeVars.has("spacing-" + g.space.replace(/^-?(?:p[xytrbl]?|m[xytrbl]?|gap(?:-[xy])?|space-[xy]|h|w|size|min-[hw]|max-[hw]|top|bottom|left|right|inset(?:-[xy])?|translate-[xy])-/, ""));
   if (g.type) return !typeUtils.has(g.type);
@@ -89,11 +99,17 @@ function unknownToken(m) {
   return false;
 }
 
+// Colour names from before the v1 rename (Dynamic/Fill/Primary/Default → bg/fill/brand) no longer exist.
+const OLD_COLOR = /(?<![\w-])(?:[a-z0-9-]+:)*(?:bg|text|border(?:-[trblxy])?|fill|stroke|outline|ring|divide|from|via|to)-(?:static|dynamic|semantic|non-semantic)-[a-z0-9-]+/g;
 let unknownProblems = 0;
 // src/app covers the playground and prototypes, so only add the folders outside it.
 for (const scope of ["src/components", "src/app", "src/site"]) {
   for (const file of walk(join(ROOT, scope))) {
     readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+      for (const m of line.matchAll(OLD_COLOR)) {
+        unknownProblems++;
+        console.log(`${relative(ROOT, file)}:${i + 1}  old colour name "${m[0]}" — renamed to the v1 names (bg-canvas, text-primary, border-default…); see DESIGN.md`);
+      }
       for (const m of line.matchAll(TOKEN_CLASS)) {
         if (/(?:id=["']|#)$/.test(line.slice(0, m.index))) continue; // anchor ids, not classes
         if (!unknownToken(m)) continue;

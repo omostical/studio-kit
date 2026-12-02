@@ -27,8 +27,8 @@ Figma variables ──(1) export──▶ tokens/figma/*.tokens.json ──(2) n
 
 | Figma variable | CSS custom property | Tailwind |
 |---|---|---|
-| `Dynamic/Fill/Primary/Default` | `var(--dynamic-fill-primary-default)` | `bg-dynamic-fill-primary-default` |
-| `Static/Text/Subtle` | `var(--static-text-subtle)` | `text-static-text-subtle` |
+| `bg/fill/brand` | `var(--bg-fill-brand)` | `bg-fill-brand` |
+| `text/secondary` | `var(--text-secondary)` | `text-secondary` |
 | `Corner Radius/Control/lg` | `var(--corner-radius-control-lg)` | `rounded-control-lg` |
 | `Gap/9` (16px) | `var(--gap-9)` | `p-gap-9`, `gap-gap-9` |
 | `Components/Forms/Medium` (40px) | `var(--components-forms-medium)` | `h-forms-medium` |
@@ -37,14 +37,15 @@ Figma variables ──(1) export──▶ tokens/figma/*.tokens.json ──(2) n
 | Text style `Label/Strong/Small` | — | `type-label-strong-small` |
 | Effect style `Focus/Base`, `Shadow/default` | — | `shadow-focus-base`, `shadow-default` |
 
+- **Colour classes** are the token name itself (`bg-canvas`, `text-on-brand`, `border-control`); other colour utilities take the full name (`outline-border-brand`, `from-bg-status-info-subtle`).
 - **Light/Dark:** colour tokens switch under `[data-theme="dark"]`.
 - **Desktop/Mobile:** measurement and type values switch at `max-width: 767px`.
 - **TypeScript:** `import { color, measurements, typography, cssVar } from "@/tokens/generated"`.
 
 ## Known gaps (`tokens/build.config.json`)
 
-- **Deleted variables:** five Dark-mode text tokens in Figma (`Dynamic/Text/Inverse/Default|Hover`,
-  `Dynamic/Text/OnDanger/*`) point at variables that were deleted. `libraryFallbacks` maps them to
+- **Deleted variables:** five Dark-mode text tokens in Figma (`text/inverse-control|Hover`,
+  `text/on-danger/*`) point at variables that were deleted. `libraryFallbacks` maps them to
   `Neutral/1100` / `Neutral/1000` until the links are fixed in Figma. The Starter plan blocks editing Dark mode.
 - **Ignored Mobile values:** Mobile font families and `Corner Radius/Control/xl` are still Wideset's (same
   plan limit), so `ignoreMobile` keeps the Desktop values.

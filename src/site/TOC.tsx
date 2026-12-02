@@ -57,7 +57,7 @@ export function TOC() {
         style={{
           fontFamily: "var(--font-plex-mono), monospace",
           fontSize: "11px",
-          color: "var(--static-text-subtle)",
+          color: "var(--text-secondary)",
           letterSpacing: "0.05em",
         }}
       >
@@ -75,7 +75,7 @@ export function TOC() {
                 href={`#${h.id}`}
                 className="transition-colors"
                 style={{
-                  color: isActive ? "var(--static-text-strong)" : "var(--static-text-subtle)",
+                  color: isActive ? "var(--text-primary)" : "var(--text-secondary)",
                   fontSize: h.level === 3 ? "12.5px" : "13px",
                   fontWeight: isActive ? 500 : 400,
                 }}

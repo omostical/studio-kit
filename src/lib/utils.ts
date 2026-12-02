@@ -6,7 +6,12 @@ import { extendTailwindMerge } from "tailwind-merge";
 // The patterns follow the token namespaces in src/styles/generated/theme.css.
 const isSpacingToken = (v: string) => /^(gap|size|forms|control)-[a-z0-9]+$/.test(v);
 const isRadiusToken = (v: string) => /^(control|container)-[a-z]+$/.test(v);
-const isColorToken = (v: string) => /^(static|dynamic|semantic|non-semantic|colors)-[a-z0-9-]+$/.test(v);
+// Colour tokens: bg-/text-/border- classes are named after the token (bg-fill-brand → value "fill-brand"),
+// other utilities take the full name (outline-border-brand → value "border-brand").
+const isColorToken = (v: string) =>
+  /^((bg|text|border|shadow)-[a-z0-9-]+|canvas|scrim|body|primary|secondary|default|strong|subtle|(category|control|field|fill|status|surface|brand|danger|success|inverse|on)(-[a-z0-9-]+)?)$/.test(
+    v
+  );
 const isShadowToken = (v: string) => /^((elevation|focus|forms|controls)-[a-z]+|default|md-strong)$/.test(v);
 const isNumericScale = (v: string) => /^\d+$/.test(v); // text-250 … text-1800, leading-250 …
 const isTrackingToken = (v: string) => /^(tight|wide)-\d+$/.test(v);

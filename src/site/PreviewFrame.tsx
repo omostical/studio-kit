@@ -15,7 +15,7 @@ export function PreviewFrame({
     <div
       className={`overflow-hidden ${className}`}
       style={{
-        border: "1px solid var(--static-stroke-base)",
+        border: "1px solid var(--border-default)",
         borderRadius: "0.75rem",
       }}
     >
@@ -24,7 +24,7 @@ export function PreviewFrame({
           align === "center" ? "justify-center" : "justify-start"
         }`}
         style={{
-          background: "var(--static-fill-background)",
+          background: "var(--bg-canvas)",
           minHeight: 140,
         }}
         {...(dark ? { "data-theme": "dark" as const } : {})}
@@ -42,7 +42,7 @@ export function PreviewLabel({ children }: { children: React.ReactNode }) {
       style={{
         fontFamily: "var(--font-plex-mono), monospace",
         fontSize: "11px",
-        color: "var(--static-text-subtle)",
+        color: "var(--text-secondary)",
         letterSpacing: "0.05em",
       }}
     >

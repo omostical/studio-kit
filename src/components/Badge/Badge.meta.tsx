@@ -10,7 +10,7 @@ export const badgeMeta: ComponentMeta<Size> = {
   name: "Badge",
   file: "src/components/Badge/Badge.tsx",
   figma: "StudioKIT 2.0 › Status Badge",
-  description: "Small read-only label for an item's status. Colours come from the Semantic tokens.",
+  description: "Small read-only label for an item's status. Colours come from the status tokens (bg/status, text/on-status).",
   parts: [
     {
       id: "container",
@@ -31,7 +31,7 @@ export const badgeMeta: ComponentMeta<Size> = {
       file: "src/components/Badge/Badge.tsx",
       source: "custom",
       description: "The status text, in a Figma text style.",
-      preview: ({ classes }) => <span className={`${classes.textStyle} text-static-text-strong`}>Active</span>,
+      preview: ({ classes }) => <span className={`${classes.textStyle} text-primary`}>Active</span>,
     },
     {
       id: "icon",
@@ -41,7 +41,7 @@ export const badgeMeta: ComponentMeta<Size> = {
       source: "custom",
       description: "Optional leading icon. The status must still read as text.",
       preview: ({ classes }) => (
-        <span className={`flex text-static-text-strong ${classes.iconSize}`}>
+        <span className={`flex text-primary ${classes.iconSize}`}>
           <Circle aria-hidden />
         </span>
       ),
@@ -64,8 +64,8 @@ export const badgeMeta: ComponentMeta<Size> = {
   ),
   states: [],
   outline: {
-    container: "[&>span]:outline-2 [&>span]:outline-offset-4 [&>span]:outline-dashed [&>span]:outline-dynamic-stroke-primary-default",
-    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-dynamic-stroke-primary-default",
+    container: "[&>span]:outline-2 [&>span]:outline-offset-4 [&>span]:outline-dashed [&>span]:outline-border-brand",
+    icon: "[&_svg]:outline-2 [&_svg]:outline-offset-2 [&_svg]:outline-dashed [&_svg]:outline-border-brand",
   },
   colorClasses: (variant, appearance) => badgeVariants({ tone: `${variant}-${appearance}` as `${BadgeStatus}-${"low" | "high"}` }),
   partAt: (target) => (target.closest("svg") ? "icon" : "container"),

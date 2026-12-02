@@ -18,15 +18,15 @@ import { cn } from "@/lib/utils";
  * focus-visible / `disabled`.
  *
  * Horizontal: steps Gap/9 apart; circle 32 (Size/14), Control/full; label gap Gap/7; Stripe 64×1 (Size/20) in
- * Static/Stroke/Base. Completed Dynamic/Fill/Success + 20px check in Static/Text/Inverse/Strong · Active
- * Dynamic/Fill/Primary/Alpha/Strong + number in Dynamic/Text/Primary · Incompleted Dynamic/Fill/Secondary + number
- * in Dynamic/Text/OnSecondary · Error Dynamic/Fill/Danger. Focus/Base (Focus/Danger for Error) on the circle.
+ * border/default. Completed bg/fill/success + 20px check in text/inverse · Active
+ * bg/fill/brand-subtle + number in text/brand · Incompleted bg/fill/neutral + number
+ * in text/on-neutral · Error bg/fill/danger. Focus/Base (Focus/Danger for Error) on the circle.
  * Vertical: steps Gap/3 apart; each a Control/lg row with padding Gap/5 × Gap/7; circle 24 (Size/12). Completed
- * success fill + 16px check · Active row Dynamic/Fill/Tertiary/Alpha/Strong, circle ringed in
- * Dynamic/Stroke/Secondary with an 8px (Size/5) Dynamic/Fill/Primary dot · Incompleted row
- * Dynamic/Fill/Secondary/Alpha, ringed circle · Error danger fill. Focus/Base on the row.
- * Text: label Label/Strong/Small in Static/Text/Base (Static/Text/Subtle when disabled); description Body/Small in
- * Static/Text/Subtle. Figma's vertical Error item puts a 32px icon in the 24px circle; code uses a 16px icon.
+ * success fill + 16px check · Active row bg/fill/tertiary-subtle, circle ringed in
+ * border/control with an 8px (Size/5) bg/fill/brand dot · Incompleted row
+ * bg/fill/ghost, ringed circle · Error danger fill. Focus/Base on the row.
+ * Text: label Label/Strong/Small in text/body (text/secondary when disabled); description Body/Small in
+ * text/secondary. Figma's vertical Error item puts a 32px icon in the 24px circle; code uses a 16px icon.
  */
 export type ProgressStepperPosition = "horizontal" | "vertical";
 export type ProgressStepType = "completed" | "active" | "incomplete" | "danger";
@@ -73,27 +73,27 @@ const ProgressStep = React.forwardRef<HTMLLIElement, ProgressStepProps>(
       vertical ? "size-size-12 [&_svg]:size-size-9" : "size-size-14 [&_svg]:size-size-11",
       type === "completed" &&
         (disabled
-          ? "bg-dynamic-fill-success-disabled text-static-text-inverse-strong"
-          : "bg-dynamic-fill-success-default text-static-text-inverse-strong group-hover:bg-dynamic-fill-success-hover group-active:bg-dynamic-fill-success-pressed"),
+          ? "bg-fill-success-disabled text-inverse"
+          : "bg-fill-success text-inverse group-hover:bg-fill-success-hover group-active:bg-fill-success-pressed"),
       isDanger &&
         (disabled
-          ? "bg-dynamic-fill-danger-disabled text-static-text-inverse-strong"
-          : "bg-dynamic-fill-danger-default text-static-text-inverse-strong group-hover:bg-dynamic-fill-danger-hover group-active:bg-dynamic-fill-danger-pressed"),
+          ? "bg-fill-danger-disabled text-inverse"
+          : "bg-fill-danger text-inverse group-hover:bg-fill-danger-hover group-active:bg-fill-danger-pressed"),
       !vertical &&
         type === "active" &&
         (disabled
-          ? "border border-dynamic-stroke-secondary-disabled text-dynamic-text-onsecondary-disabled"
-          : "bg-dynamic-fill-primary-alpha-strong-default text-dynamic-text-primary-default group-hover:bg-dynamic-fill-primary-alpha-strong-hover group-active:bg-dynamic-fill-primary-alpha-strong-pressed"),
+          ? "border border-control-disabled text-on-neutral-disabled"
+          : "bg-fill-brand-subtle text-brand group-hover:bg-fill-brand-subtle-hover group-active:bg-fill-brand-subtle-pressed"),
       !vertical &&
         type === "incomplete" &&
         (disabled
-          ? "border border-dynamic-stroke-secondary-disabled text-dynamic-text-onsecondary-disabled"
-          : "bg-dynamic-fill-secondary-default text-dynamic-text-onsecondary-default group-hover:bg-dynamic-fill-secondary-hover group-active:bg-dynamic-fill-secondary-pressed"),
+          ? "border border-control-disabled text-on-neutral-disabled"
+          : "bg-fill-neutral text-on-neutral group-hover:bg-fill-neutral-hover group-active:bg-fill-neutral-pressed"),
       vertical &&
         (type === "active" || type === "incomplete") &&
         (disabled
-          ? "border border-dynamic-stroke-secondary-disabled"
-          : "border border-dynamic-stroke-secondary-default group-hover:border-dynamic-stroke-secondary-hover group-active:border-dynamic-stroke-secondary-pressed"),
+          ? "border border-control-disabled"
+          : "border border-control group-hover:border-control-hover group-active:border-control-pressed"),
       !vertical && (isDanger ? "group-focus-visible:shadow-focus-danger" : "group-focus-visible:shadow-focus-base")
     );
 
@@ -104,7 +104,7 @@ const ProgressStep = React.forwardRef<HTMLLIElement, ProgressStepProps>(
         <CircleAlert aria-hidden="true" />
       ) : vertical ? (
         type === "active" ? (
-          <span aria-hidden="true" className={cn("size-size-5 rounded-control-full", disabled ? "bg-dynamic-fill-primary-disabled" : "bg-dynamic-fill-primary-default")} />
+          <span aria-hidden="true" className={cn("size-size-5 rounded-control-full", disabled ? "bg-fill-brand-disabled" : "bg-fill-brand")} />
         ) : null
       ) : (
         <span aria-hidden="true">{number}</span>
@@ -113,11 +113,11 @@ const ProgressStep = React.forwardRef<HTMLLIElement, ProgressStepProps>(
     const row = vertical
       ? cn(
           "flex w-full items-center gap-gap-7 rounded-control-lg px-gap-7 py-gap-5 text-left no-underline outline-none transition-[background-color,box-shadow] duration-150",
-          type === "active" && "bg-dynamic-fill-tertiary-alpha-strong-default",
-          type === "active" && interactive && "hover:bg-dynamic-fill-tertiary-alpha-strong-hover active:bg-dynamic-fill-tertiary-alpha-strong-pressed",
-          type === "incomplete" && "bg-dynamic-fill-secondary-alpha-default",
-          type === "incomplete" && interactive && "hover:bg-dynamic-fill-secondary-alpha-hover active:bg-dynamic-fill-secondary-alpha-pressed",
-          isDanger ? "focus-visible:bg-dynamic-fill-danger-alpha-default focus-visible:shadow-focus-danger" : "focus-visible:shadow-focus-base"
+          type === "active" && "bg-fill-tertiary-subtle",
+          type === "active" && interactive && "hover:bg-fill-tertiary-subtle-hover active:bg-fill-tertiary-subtle-pressed",
+          type === "incomplete" && "bg-fill-ghost",
+          type === "incomplete" && interactive && "hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed",
+          isDanger ? "focus-visible:bg-fill-danger-ghost focus-visible:shadow-focus-danger" : "focus-visible:shadow-focus-base"
         )
       : "flex items-center gap-gap-7 rounded-control-full text-left no-underline outline-none";
 
@@ -125,8 +125,8 @@ const ProgressStep = React.forwardRef<HTMLLIElement, ProgressStepProps>(
       <>
         <span className={circle}>{marker}</span>
         <span className="flex min-w-0 flex-col">
-          <span className={cn("type-label-strong-small", disabled ? "text-static-text-subtle" : "text-static-text-base")}>{label}</span>
-          {description != null && <span className="type-body-small text-static-text-subtle">{description}</span>}
+          <span className={cn("type-label-strong-small", disabled ? "text-secondary" : "text-body")}>{label}</span>
+          {description != null && <span className="type-body-small text-secondary">{description}</span>}
           <span className="sr-only">, {stateText[type]}</span>
         </span>
       </>
@@ -151,7 +151,7 @@ const ProgressStep = React.forwardRef<HTMLLIElement, ProgressStepProps>(
     return (
       <li ref={ref} className={cn("flex items-center", vertical ? "w-full" : "shrink-0 gap-gap-9", className)} {...props}>
         {body}
-        {!vertical && !isLast && <span aria-hidden="true" className="h-px w-size-20 shrink-0 bg-static-stroke-base" />}
+        {!vertical && !isLast && <span aria-hidden="true" className="h-px w-size-20 shrink-0 bg-border-default" />}
       </li>
     );
   }

@@ -22,7 +22,7 @@ function PrototypeCard({ item }: { item: Prototype }) {
             <CardTitle as="h3">
               <Link
                 href={`/prototypes/${item.path}`}
-                className="rounded-control-sm text-static-text-strong underline-offset-4 hover:underline focus-visible:shadow-focus-base focus-visible:outline-none"
+                className="rounded-control-sm text-primary underline-offset-4 hover:underline focus-visible:shadow-focus-base focus-visible:outline-none"
               >
                 {item.title}
               </Link>
@@ -70,7 +70,7 @@ function Section({ id, title, description, items, empty }: { id: string; title: 
 /** /prototypes — every template and screen in `catalog.ts`, with its status. */
 export default function PrototypesIndex() {
   return (
-    <main className="min-h-screen bg-static-fill-background">
+    <main className="min-h-screen bg-canvas">
       <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
         <header>
           <Typography as="h1" variant="title-small">

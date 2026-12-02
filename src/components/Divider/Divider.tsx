@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
  * Divider — Figma: StudioKIT 2.0 › Divider (13101:22726). Description: docs/figma-descriptions/divider.md
  *
  * Figma property → prop:  Style → appearance (solid · dashed) · Weight → weight (thin 1 · default 2 · bold 4px) ·
- * Emphasis → emphasis (base · strong · subtle → Static/Stroke/Base · Strong · Subtle) · Text → label + labelPosition.
- * Label: Caption/Strong/Medium in Static/Text/Subtle, 12px from the line (Gap/7).
+ * Emphasis → emphasis (base · strong · subtle → border/default · Strong · Subtle) · Text → label + labelPosition.
+ * Label: Caption/Strong/Medium in text/secondary, 12px from the line (Gap/7).
  */
 export type DividerAppearance = "solid" | "dashed";
 export type DividerWeight = "thin" | "default" | "bold";
@@ -14,9 +14,9 @@ export type DividerEmphasis = "base" | "strong" | "subtle";
 
 const weightClass: Record<DividerWeight, string> = { thin: "border-t", default: "border-t-2", bold: "border-t-4" };
 const emphasisClass: Record<DividerEmphasis, string> = {
-  base: "border-static-stroke-base",
-  strong: "border-static-stroke-strong",
-  subtle: "border-static-stroke-subtle",
+  base: "border-default",
+  strong: "border-strong",
+  subtle: "border-subtle",
 };
 
 export interface DividerProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -46,7 +46,7 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
     return (
       <div ref={ref} className={cn("flex w-full items-center gap-gap-7", className)} {...a11y} {...props}>
         {labelPosition === "center" && <span aria-hidden="true" className={line} />}
-        <span className="shrink-0 type-caption-strong-medium text-static-text-subtle">{label}</span>
+        <span className="shrink-0 type-caption-strong-medium text-secondary">{label}</span>
         <span aria-hidden="true" className={line} />
       </div>
     );

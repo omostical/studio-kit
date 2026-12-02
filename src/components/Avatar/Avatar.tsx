@@ -13,11 +13,11 @@ import { cn } from "@/lib/utils";
  * Status (show/hide) → status · Initials (text) → initials.
  * Sizes: xsmall 20 · small 24 · medium 32 · large 40 · xlarge 48 · xxlarge 80 (Size/11…22).
  * Rounded: Corner Radius/Control/full. Square: Control/sm (xsmall), md (small), lg (medium and up).
- * Initials: Non-Semantic/Fill/Brand/Subtle + Non-Semantic/Text/Brand/OnSubtle. Icon: Static/Fill/Alpha/Base +
- * Static/Text/Base. Selected: the Focus/Base effect. Status dot: Semantic/Fill/Inverse/Positive, ringed in
- * Static/Fill/Overlay.
- * Orb (an AI assistant or bot): a Non-Semantic/Fill/Brand/Subtle ball with four blurred Non-Semantic/Fill/Brand/Strong
- * blobs that turn slowly (still under prefers-reduced-motion) and a Static/Fill/Highlight/Base glare. Figma adds two
+ * Initials: bg/category/brand-subtle + text/category/brand-on-subtle. Icon: bg/surface-hover +
+ * text/body. Selected: the Focus/Base effect. Status dot: bg/status/success, ringed in
+ * bg/surface-overlay.
+ * Orb (an AI assistant or bot): a bg/category/brand-subtle ball with four blurred bg/category/brand-strong
+ * blobs that turn slowly (still under prefers-reduced-motion) and a bg/field glare. Figma adds two
  * texture images on top; code leaves them out, so the orb needs no image files.
  */
 export type AvatarVariant = "image" | "initials" | "icon" | "orb";
@@ -38,10 +38,10 @@ const avatarVariants = cva(
       },
       type: { rounded: "", square: "" },
       variant: {
-        image: "bg-static-fill-alpha-base",
-        initials: "bg-non-semantic-fill-brand-subtle text-non-semantic-text-brand-onsubtle",
-        icon: "bg-static-fill-alpha-base text-static-text-base",
-        orb: "overflow-hidden bg-non-semantic-fill-brand-subtle",
+        image: "bg-surface-hover",
+        initials: "bg-category-brand-subtle text-category-brand-on-subtle",
+        icon: "bg-surface-hover text-body",
+        orb: "overflow-hidden bg-category-brand-subtle",
       },
       selected: { true: "shadow-focus-base", false: "" },
     },
@@ -71,7 +71,7 @@ const sizePx: Record<AvatarSize, number> = { xsmall: 20, small: 24, medium: 32, 
 /** Figma Avatar Variant=Orb: a glossy ball, brand blobs turning around a light glow, with a glare and a rim. */
 function Orb({ size }: { size: AvatarSize }) {
   const px = sizePx[size];
-  const blob = "absolute rounded-control-full bg-non-semantic-fill-brand-strong";
+  const blob = "absolute rounded-control-full bg-category-brand-strong";
   const blur = (f: number) => ({ filter: `blur(${Math.max(1, Math.round(px * f))}px)` });
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -82,10 +82,10 @@ function Orb({ size }: { size: AvatarSize }) {
         <span className={cn(blob, "-left-1/2 -top-1/2 size-full opacity-60")} style={blur(0.14)} />
       </span>
       {/* Glow low on the left, and a small glare at the top. */}
-      <span className="absolute bottom-1/4 left-gap-0 size-1/2 rounded-control-full bg-static-fill-highlight-base opacity-70" style={blur(0.1)} />
-      <span className="absolute left-1/4 top-gap-0 h-1/4 w-1/2 rounded-control-full bg-static-fill-highlight-base opacity-40" style={blur(0.05)} />
+      <span className="absolute bottom-1/4 left-gap-0 size-1/2 rounded-control-full bg-field opacity-70" style={blur(0.1)} />
+      <span className="absolute left-1/4 top-gap-0 h-1/4 w-1/2 rounded-control-full bg-field opacity-40" style={blur(0.05)} />
       {/* Rim. */}
-      <span className="absolute inset-0 rounded-control-full border border-non-semantic-fill-brand-strong opacity-50" />
+      <span className="absolute inset-0 rounded-control-full border border-bg-category-brand-strong opacity-50" />
     </span>
   );
 }
@@ -189,7 +189,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
             <span
               aria-hidden="true"
               className={cn(
-                "absolute bottom-0 right-0 rounded-control-full border-static-fill-overlay bg-semantic-fill-inverse-positive",
+                "absolute bottom-0 right-0 rounded-control-full border-bg-surface-overlay bg-status-success",
                 statusDot[size]
               )}
             />

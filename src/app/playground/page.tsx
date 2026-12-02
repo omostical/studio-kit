@@ -18,9 +18,9 @@ function CodeBlock({ code }: { code: string }) {
     setTimeout(() => setCopied(false), 1800);
   };
   return (
-    <div className="overflow-hidden bg-static-fill-inverse-background text-static-text-inverse-strong">
-      <div className="flex items-center justify-between border-b border-static-stroke-inverse-base px-gap-9 py-gap-6">
-        <span className="font-code type-caption-medium text-static-text-inverse-subtle">JSX</span>
+    <div className="overflow-hidden bg-surface-inverse text-inverse">
+      <div className="flex items-center justify-between border-b border-inverse px-gap-9 py-gap-6">
+        <span className="font-code type-caption-medium text-inverse-secondary">JSX</span>
         <Button variant="inverse" appearance="ghost" size="xsmall" onClick={copy}>
           {copied ? "Copied!" : "Copy"}
         </Button>
@@ -35,8 +35,8 @@ function CodeBlock({ code }: { code: string }) {
 // ── Controls ─────────────────────────────────────────────────────────────────
 function ControlRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-gap-7 border-b border-static-stroke-subtle py-gap-6 last:border-0">
-      <span className="type-caption-strong-medium text-static-text-base">{label}</span>
+    <div className="flex items-center justify-between gap-gap-7 border-b border-subtle py-gap-6 last:border-0">
+      <span className="type-caption-strong-medium text-body">{label}</span>
       <div className="flex flex-wrap items-center justify-end gap-gap-3">{children}</div>
     </div>
   );
@@ -67,13 +67,13 @@ function TextControl({ value, onChange, placeholder }: { value: string; onChange
 
 function PlaygroundFrame({ preview, controls, code }: { preview: React.ReactNode; controls: React.ReactNode; code: string }) {
   return (
-    <div className="grid grid-cols-1 overflow-hidden rounded-container-lg border border-static-stroke-base lg:grid-cols-3">
-      <div className="flex min-h-48 items-center justify-center bg-static-fill-background p-gap-18 lg:col-span-2">{preview}</div>
-      <div className="border-static-stroke-base bg-static-fill-foreground p-gap-11 lg:border-l">
-        <p className="mb-gap-7 type-caption-strong-medium uppercase text-static-text-subtle">Controls</p>
+    <div className="grid grid-cols-1 overflow-hidden rounded-container-lg border border-default lg:grid-cols-3">
+      <div className="flex min-h-48 items-center justify-center bg-canvas p-gap-18 lg:col-span-2">{preview}</div>
+      <div className="border-default bg-surface-section p-gap-11 lg:border-l">
+        <p className="mb-gap-7 type-caption-strong-medium uppercase text-secondary">Controls</p>
         {controls}
       </div>
-      <div className="border-t border-static-stroke-base lg:col-span-3">
+      <div className="border-t border-default lg:col-span-3">
         <CodeBlock code={code} />
       </div>
     </div>
@@ -103,7 +103,7 @@ function ButtonPlayground() {
     <PlaygroundFrame
       code={code}
       preview={
-        <div className={variant === "inverse" ? "rounded-container-md bg-static-fill-inverse-background p-gap-12" : ""}>
+        <div className={variant === "inverse" ? "rounded-container-md bg-surface-inverse p-gap-12" : ""}>
           <Button
             variant={variant}
             appearance={appearance}
@@ -221,23 +221,23 @@ const tabs = ["Button", "Badge", "Input"] as const;
 export default function PlaygroundPage() {
 
   return (
-    <div className="min-h-screen bg-static-fill-foreground text-static-text-strong">
-      <header className="sticky top-0 z-50 border-b border-static-stroke-subtle bg-static-fill-foreground/80 backdrop-blur-sm">
+    <div className="min-h-screen bg-surface-section text-primary">
+      <header className="sticky top-0 z-50 border-b border-subtle bg-surface-section/80 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-gap-12">
           <div className="flex items-center gap-gap-9">
             <Link href="/" className="flex items-center gap-gap-5">
-              <div className="flex size-7 items-center justify-center rounded-control-lg bg-dynamic-fill-primary-default">
-                <span className="type-caption-strong-medium text-dynamic-text-onprimary-default">SK</span>
+              <div className="flex size-7 items-center justify-center rounded-control-lg bg-fill-brand">
+                <span className="type-caption-strong-medium text-on-brand">SK</span>
               </div>
               <span className="type-label-strong-small">Studio Kit</span>
             </Link>
-            <span className="text-static-text-subtle">/</span>
-            <span className="type-label-small text-static-text-subtle">Playground</span>
+            <span className="text-secondary">/</span>
+            <span className="type-label-small text-secondary">Playground</span>
           </div>
           <nav className="hidden items-center gap-gap-12 md:flex">
-            <Link href="/tokens" className="type-label-small text-static-text-subtle transition-colors hover:text-static-text-strong">Tokens</Link>
-            <Link href="/components" className="type-label-small text-static-text-subtle transition-colors hover:text-static-text-strong">Components</Link>
-            <Link href="/playground" aria-current="page" className="type-label-strong-small text-static-text-strong">Playground</Link>
+            <Link href="/tokens" className="type-label-small text-secondary transition-colors hover:text-primary">Tokens</Link>
+            <Link href="/components" className="type-label-small text-secondary transition-colors hover:text-primary">Components</Link>
+            <Link href="/playground" aria-current="page" className="type-label-strong-small text-primary">Playground</Link>
           </nav>
         </div>
       </header>
@@ -245,7 +245,7 @@ export default function PlaygroundPage() {
       <div className="mx-auto max-w-6xl px-gap-12 py-gap-18">
         <div className="mb-gap-16">
           <h1 className="mb-gap-7 type-title-small">Playground</h1>
-          <p className="type-body-large text-static-text-subtle">Try the components live. Change props and copy the generated code.</p>
+          <p className="type-body-large text-secondary">Try the components live. Change props and copy the generated code.</p>
         </div>
 
         <Tabs defaultValue="Button">

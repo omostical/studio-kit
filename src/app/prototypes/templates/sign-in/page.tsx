@@ -55,7 +55,7 @@ export default function SignInTemplate() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-static-fill-background px-gap-9 py-gap-14 sm:px-gap-12">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-gap-9 py-gap-14 sm:px-gap-12">
       <div className="flex w-full max-w-md flex-col gap-gap-12">
         <header className="text-center">
           <Typography as="h1" variant="title-small">

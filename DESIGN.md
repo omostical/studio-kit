@@ -12,12 +12,13 @@ each theme and when to use it. A value without a usage is a palette; a value wit
   Use a token from the tables below. `npm run lint:tokens` fails on both.
 - **Match on usage, never on the nearest value.** A design colour of `#F5F5F5` maps to the token whose usage fits,
   even when another token has that exact value.
-- Colour tokens become classes with a prefix: `bg-<token>` for fills, `text-<token>` for text, `border-<token>`
-  for strokes, `fill-<token>` for SVG. Example: `static-text-subtle` → `text-static-text-subtle`.
-- `Typography` `tone="strong" | "base" | "subtle"` applies `static-text-strong` / `-base` / `-subtle`; prefer the
-  component over the raw text class.
-- Status uses `semantic-*` tokens; categories use `non-semantic-*` (Tag colours). Never use a category colour
-  for a status, or the reverse.
+- Colour names follow StudioKIT v1: the token name is the class. `bg-*` tokens are backgrounds (`bg-canvas`,
+  `bg-fill-brand-hover`), `text-*` are text and icons (`text-primary`, `text-on-brand`), `border-*` are borders
+  (`border-default`). Any other colour utility takes the full name: `outline-border-brand`, `fill-bg-surface-overlay`.
+- `Typography` `tone="strong" | "base" | "subtle"` applies `text-primary` / `text-body` / `text-secondary`;
+  prefer the component over the raw text class.
+- Status uses `*-status-*` tokens; categories use `*-category-*` (Tag colours). Never use a category colour for a
+  status, or the reverse. Buttons and controls use `bg-fill-*`, `text-on-*` and the control text and borders.
 - When no token fits the usage, don't write a literal and don't fall back to the nearest value: stop and name the
   usage that has no token in your output.
 
@@ -26,342 +27,342 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 
 ## Colour
 
-### Static fills — surfaces
+### Surfaces — bg-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `static-fill-alpha-base` | `#00000014` | `#FFFFFF1F` | Neutral tint one step stronger than `static-fill-alpha-subtle`: hover on neutral rows and list items. |
-| `static-fill-alpha-strong` | `#0000001F` | `#FFFFFF29` | Strongest neutral tint: pressed or selected neutral rows and list items. |
-| `static-fill-alpha-subtle` | `#0000000A` | `#FFFFFF14` | Quiet neutral fill on any surface: icon tiles, skeleton blocks, the unchecked Switch track. |
-| `static-fill-background` | `#F4F5F8` | `#090A0C` | Page canvas behind all content (grey in light). Never for cards or panels: use `static-fill-container`. |
-| `static-fill-container` | `#FFFFFF` | `#27292E` | Cards and boxed panels (`Card`). Never for the page canvas. |
-| `static-fill-foreground` | `#FFFFFF` | `#131417` | Full-width content sections placed directly on the page canvas. Cards use `static-fill-container`. |
-| `static-fill-highlight-base` | `#FFFFFF` | `#FFFFFF1F` | Background of form fields and checkboxes (`Input`, `Select`, `Checkbox`). |
-| `static-fill-highlight-inverse` | `#FFFFFF1F` | `#FFFFFF14` | Field or bordered-control background on an inverse surface. |
-| `static-fill-highlight-subtle` | `#FFFFFF` | `#FFFFFF00` | Background of bordered buttons and bordered tags. |
-| `static-fill-inverse-alpha-base` | `#FFFFFF14` | `#00000014` | The `static-fill-alpha-base` role inside an inverse surface. |
-| `static-fill-inverse-alpha-strong` | `#FFFFFF1F` | `#0000001F` | The `static-fill-alpha-strong` role inside an inverse surface. |
-| `static-fill-inverse-alpha-subtle` | `#FFFFFF0A` | `#0000000A` | The `static-fill-alpha-subtle` role inside an inverse surface. |
-| `static-fill-inverse-background` | `#0E0F11` | `#FFFFFF` | Inverse surface (dark in the light theme): tooltips, code blocks. |
-| `static-fill-inverse-container` | `#2C2E32` | `#FFFFFF` | The `static-fill-container` role inside an inverse surface. |
-| `static-fill-inverse-foreground` | `#191A1D` | `#D9DBE0` | The `static-fill-foreground` role inside an inverse surface. |
-| `static-fill-inverse-overlay` | `#393B40` | `#FFFFFF` | The `static-fill-overlay` role inside an inverse surface. |
-| `static-fill-overlay` | `#FFFFFF` | `#313338` | Floating layers: modals, menus, select lists, popovers. Never for in-page cards. |
+| `bg-canvas` | `#F4F5F8` | `#090A0C` | Page canvas behind all content (grey in light). Never for cards or panels: use `bg-surface`. |
+| `bg-control` | `#FFFFFF` | `#FFFFFF00` | Background of bordered buttons and bordered tags. |
+| `bg-field` | `#FFFFFF` | `#FFFFFF1F` | Background of form fields and checkboxes (`Input`, `Select`, `Checkbox`). |
+| `bg-field-inverse` | `#FFFFFF1F` | `#FFFFFF14` | Field or bordered-control background on an inverse surface. |
+| `bg-scrim` | `#0000007A` | `#0000008F` | Dimmed backdrop behind modals. |
+| `bg-surface` | `#FFFFFF` | `#27292E` | Cards and boxed panels (`Card`). Never for the page canvas. |
+| `bg-surface-hover` | `#00000014` | `#FFFFFF1F` | Neutral tint one step stronger than `bg-surface-muted`: hover on neutral rows and list items. |
+| `bg-surface-inverse` | `#0E0F11` | `#FFFFFF` | Inverse surface (dark in the light theme): tooltips, code blocks. |
+| `bg-surface-inverse-hover` | `#FFFFFF14` | `#00000014` | The `bg-surface-hover` tint inside an inverse surface. |
+| `bg-surface-inverse-muted` | `#FFFFFF0A` | `#0000000A` | The `bg-surface-muted` tint inside an inverse surface. |
+| `bg-surface-inverse-overlay` | `#393B40` | `#FFFFFF` | Surface roles inside an inverse surface: full-width section, raised card or overlay (overlay). |
+| `bg-surface-inverse-raised` | `#2C2E32` | `#FFFFFF` | Surface roles inside an inverse surface: full-width section, raised card or overlay (raised). |
+| `bg-surface-inverse-section` | `#191A1D` | `#D9DBE0` | Surface roles inside an inverse surface: full-width section, raised card or overlay (section). |
+| `bg-surface-inverse-selected` | `#FFFFFF1F` | `#0000001F` | The `bg-surface-selected` tint inside an inverse surface. |
+| `bg-surface-muted` | `#0000000A` | `#FFFFFF14` | Quiet neutral fill on any surface: icon tiles, skeleton blocks, the unchecked Switch track. |
+| `bg-surface-overlay` | `#FFFFFF` | `#313338` | Floating layers: modals, menus, select lists, popovers. Never for in-page cards. |
+| `bg-surface-section` | `#FFFFFF` | `#131417` | Full-width content sections placed directly on the page canvas. Cards use `bg-surface`. |
+| `bg-surface-selected` | `#0000001F` | `#FFFFFF29` | Strongest neutral tint: pressed or selected neutral rows and list items. |
 
-### Static text
-
-| Token | Light | Dark | Usage |
-| --- | --- | --- | --- |
-| `static-text-base` | `#2C2E32` | `#C0C2C8` | Body text and default labels. |
-| `static-text-inverse-base` | `#D9DBDF` | `#27292E` | The `static-text-base` role on an inverse surface (e.g. `Tooltip`). |
-| `static-text-inverse-strong` | `#FFFFFF` | `#090A0C` | The `static-text-strong` role on an inverse surface (e.g. `Tooltip`). |
-| `static-text-inverse-subtle` | `#ABADB3` | `#4F525A` | The `static-text-subtle` role on an inverse surface (e.g. `Tooltip`). |
-| `static-text-strong` | `#0E0F11` | `#FFFFFF` | Headings, key values, emphasised labels. |
-| `static-text-subtle` | `#5F6269` | `#AAADB4` | Secondary text: descriptions, helper text, captions, table metadata. Never for disabled states: use the `*-disabled` text token of the control. |
-
-### Static strokes — borders and dividers
+### Text — text-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `static-stroke-base` | `#0000001F` | `#FFFFFF1F` | Default border and divider: cards, table rows, section separators. |
-| `static-stroke-inverse-base` | `#FFFFFF1F` | `#0000001F` | The `static-stroke-base` role on an inverse surface. |
-| `static-stroke-inverse-strong` | `#FFFFFF3D` | `#00000029` | The `static-stroke-strong` role on an inverse surface. |
-| `static-stroke-inverse-subtle` | `#FFFFFF14` | `#00000014` | The `static-stroke-subtle` role on an inverse surface. |
-| `static-stroke-strong` | `#00000029` | `#FFFFFF1F` | Emphasised neutral border, stronger than `static-stroke-base`. |
-| `static-stroke-subtle` | `#00000014` | `#FFFFFF14` | Lighter divider inside a section, between items that already share a container. |
+| `text-body` | `#2C2E32` | `#C0C2C8` | Body text and default labels. |
+| `text-inverse` | `#FFFFFF` | `#090A0C` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-inverse-body` | `#D9DBDF` | `#27292E` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-inverse-secondary` | `#ABADB3` | `#4F525A` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-primary` | `#0E0F11` | `#FFFFFF` | Headings, key values, emphasised labels. |
+| `text-secondary` | `#5F6269` | `#AAADB4` | Secondary text: descriptions, helper text, captions, table metadata. Never for disabled states: use the `*-disabled` text token of the control. |
 
-### Static scrim
-
-| Token | Light | Dark | Usage |
-| --- | --- | --- | --- |
-| `static-scrim-base` | `#0000007A` | `#0000008F` | Dimmed backdrop behind modals. |
-
-### Static shadow colours
+### Borders and dividers — border-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `static-shadow-focus` | `#0E0F11` | `#FFFFFF` | Colour of the focus ring. Use it through `shadow-focus-base`, not as a class. |
-| `static-shadow-outline` | `#00000014` | `#0000001F` | Hairline outline inside `shadow-elevation-medium`. Not used as a class on its own. |
+| `border-default` | `#0000001F` | `#FFFFFF1F` | Default border and divider: cards, table rows, section separators. |
+| `border-inverse` | `#FFFFFF1F` | `#0000001F` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
+| `border-inverse-strong` | `#FFFFFF3D` | `#00000029` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
+| `border-inverse-subtle` | `#FFFFFF14` | `#00000014` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
+| `border-strong` | `#00000029` | `#FFFFFF1F` | Emphasised neutral border, stronger than `border-default`. |
+| `border-subtle` | `#00000014` | `#FFFFFF14` | Lighter divider inside a section, between items that already share a container. |
 
-### Dynamic fills — interactive controls
-
-| Token | Light | Dark | Usage |
-| --- | --- | --- | --- |
-| `dynamic-fill-danger-alpha-default` | `#DD404500` | `#EB9C9E00` | Background of a ghost danger (destructive or failure actions) button or control, at rest (transparent at rest). Text: `dynamic-text-danger-*`. |
-| `dynamic-fill-danger-alpha-hover` | `#DD40450A` | `#EB9C9E0A` | Background of a ghost danger (destructive or failure actions) button or control, on hover (transparent at rest). Text: `dynamic-text-danger-*`. |
-| `dynamic-fill-danger-alpha-pressed` | `#DD404514` | `#EB9C9E14` | Background of a ghost danger (destructive or failure actions) button or control, while pressed (transparent at rest). Text: `dynamic-text-danger-*`. |
-| `dynamic-fill-danger-alpha-strong-default` | `#DD40450A` | `#EB9C9E0A` | Selected or toggled-on state of a ghost danger (destructive or failure actions) control, at rest. Today it has the same value as `dynamic-fill-danger-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-danger-alpha-strong-hover` | `#DD404514` | `#EB9C9E14` | Selected or toggled-on state of a ghost danger (destructive or failure actions) control, on hover. Today it has the same value as `dynamic-fill-danger-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-danger-alpha-strong-pressed` | `#DD40451F` | `#EB9C9E1F` | Selected or toggled-on state of a ghost danger (destructive or failure actions) control, while pressed. Today it has the same value as `dynamic-fill-danger-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-danger-default` | `#C81829` | `#EB9C9E` | Background of a filled danger (destructive or failure actions) button or control, at rest. Text on it: `dynamic-text-ondanger-default`. |
-| `dynamic-fill-danger-disabled` | `#D9DBDF` | `#0E0F11` | Background of a filled danger (destructive or failure actions) button or control, when disabled. Text on it: `dynamic-text-ondanger-disabled`. |
-| `dynamic-fill-danger-hover` | `#A11C2A` | `#F5CBCD` | Background of a filled danger (destructive or failure actions) button or control, on hover. Text on it: `dynamic-text-ondanger-hover`. |
-| `dynamic-fill-danger-pressed` | `#7D1C25` | `#FCE5E6` | Background of a filled danger (destructive or failure actions) button or control, while pressed. Text on it: `dynamic-text-ondanger-pressed`. |
-| `dynamic-fill-inverse-alpha-default` | `#FFFFFF00` | `#00000000` | Background of a ghost inverse (actions on an inverse surface) button or control, at rest (transparent at rest). Text: `dynamic-text-inverse-*`. |
-| `dynamic-fill-inverse-alpha-hover` | `#FFFFFF0A` | `#0000000A` | Background of a ghost inverse (actions on an inverse surface) button or control, on hover (transparent at rest). Text: `dynamic-text-inverse-*`. |
-| `dynamic-fill-inverse-alpha-pressed` | `#FFFFFF14` | `#00000014` | Background of a ghost inverse (actions on an inverse surface) button or control, while pressed (transparent at rest). Text: `dynamic-text-inverse-*`. |
-| `dynamic-fill-inverse-alpha-strong-default` | `#FFFFFF0A` | `#0000000A` | Selected or toggled-on state of a ghost inverse (actions on an inverse surface) control, at rest. Today it has the same value as `dynamic-fill-inverse-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-inverse-alpha-strong-hover` | `#FFFFFF14` | `#00000014` | Selected or toggled-on state of a ghost inverse (actions on an inverse surface) control, on hover. Today it has the same value as `dynamic-fill-inverse-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-inverse-alpha-strong-pressed` | `#FFFFFF1F` | `#0000001F` | Selected or toggled-on state of a ghost inverse (actions on an inverse surface) control, while pressed. Today it has the same value as `dynamic-fill-inverse-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-inverse-default` | `#FFFFFF` | `#0E0F11` | Background of a filled inverse (actions on an inverse surface) button or control, at rest. Text on it: `dynamic-text-oninverse-default`. |
-| `dynamic-fill-inverse-disabled` | `#393B40` | `#D9DBDF` | Background of a filled inverse (actions on an inverse surface) button or control, when disabled. Text on it: `dynamic-text-oninverse-disabled`. |
-| `dynamic-fill-inverse-hover` | `#ECEDF0` | `#191A1D` | Background of a filled inverse (actions on an inverse surface) button or control, on hover. Text on it: `dynamic-text-oninverse-hover`. |
-| `dynamic-fill-inverse-pressed` | `#D9DBDF` | `#2C2E32` | Background of a filled inverse (actions on an inverse surface) button or control, while pressed. Text on it: `dynamic-text-oninverse-pressed`. |
-| `dynamic-fill-primary-alpha-default` | `#3953D100` | `#465FB600` | Background of a ghost primary (the main action, brand colour) button or control, at rest (transparent at rest). Text: `dynamic-text-primary-*`. |
-| `dynamic-fill-primary-alpha-hover` | `#3953D10A` | `#465FB61F` | Background of a ghost primary (the main action, brand colour) button or control, on hover (transparent at rest). Text: `dynamic-text-primary-*`. |
-| `dynamic-fill-primary-alpha-pressed` | `#3953D114` | `#465FB63D` | Background of a ghost primary (the main action, brand colour) button or control, while pressed (transparent at rest). Text: `dynamic-text-primary-*`. |
-| `dynamic-fill-primary-alpha-strong-default` | `#3953D114` | `#465FB629` | Tinted background of a selected or checked primary (the main action, brand colour) control at rest (e.g. the `Switch` track). |
-| `dynamic-fill-primary-alpha-strong-hover` | `#3953D11F` | `#465FB63D` | Tinted background of a selected or checked primary (the main action, brand colour) control on hover (e.g. the `Switch` track). |
-| `dynamic-fill-primary-alpha-strong-pressed` | `#3953D129` | `#465FB652` | Tinted background of a selected or checked primary (the main action, brand colour) control while pressed (e.g. the `Switch` track). |
-| `dynamic-fill-primary-default` | `#4763CF` | `#465FB6` | Background of a filled primary (the main action, brand colour) button or control, at rest. Text on it: `dynamic-text-onprimary-default`. |
-| `dynamic-fill-primary-disabled` | `#D9DBDF` | `#FFFFFF1F` | Background of a filled primary (the main action, brand colour) button or control, when disabled. Text on it: `dynamic-text-onprimary-disabled`. |
-| `dynamic-fill-primary-hover` | `#3750AD` | `#374DA2` | Background of a filled primary (the main action, brand colour) button or control, on hover. Text on it: `dynamic-text-onprimary-hover`. |
-| `dynamic-fill-primary-pressed` | `#293D87` | `#263880` | Background of a filled primary (the main action, brand colour) button or control, while pressed. Text on it: `dynamic-text-onprimary-pressed`. |
-| `dynamic-fill-secondary-alpha-default` | `#00000000` | `#FFFFFF00` | Background of a ghost secondary (neutral actions) button or control, at rest (transparent at rest). Text: `dynamic-text-secondary-*`. |
-| `dynamic-fill-secondary-alpha-hover` | `#0000000A` | `#FFFFFF14` | Background of a ghost secondary (neutral actions) button or control, on hover (transparent at rest). Text: `dynamic-text-secondary-*`. |
-| `dynamic-fill-secondary-alpha-pressed` | `#00000014` | `#FFFFFF1F` | Background of a ghost secondary (neutral actions) button or control, while pressed (transparent at rest). Text: `dynamic-text-secondary-*`. |
-| `dynamic-fill-secondary-alpha-strong-default` | `#00000014` | `#FFFFFF1F` | Tinted background of a selected or checked secondary (neutral actions) control at rest (e.g. the `Switch` track). |
-| `dynamic-fill-secondary-alpha-strong-hover` | `#0000001F` | `#FFFFFF29` | Tinted background of a selected or checked secondary (neutral actions) control on hover (e.g. the `Switch` track). |
-| `dynamic-fill-secondary-alpha-strong-pressed` | `#00000029` | `#FFFFFF33` | Tinted background of a selected or checked secondary (neutral actions) control while pressed (e.g. the `Switch` track). |
-| `dynamic-fill-secondary-default` | `#00000014` | `#FFFFFF29` | Background of a filled secondary (neutral actions) button or control, at rest. Text on it: `dynamic-text-onsecondary-default`. |
-| `dynamic-fill-secondary-disabled` | `#0000000A` | `#FFFFFF14` | Background of a filled secondary (neutral actions) button or control, when disabled. Text on it: `dynamic-text-onsecondary-disabled`. |
-| `dynamic-fill-secondary-hover` | `#0000001F` | `#FFFFFF3D` | Background of a filled secondary (neutral actions) button or control, on hover. Text on it: `dynamic-text-onsecondary-hover`. |
-| `dynamic-fill-secondary-pressed` | `#00000029` | `#FFFFFF52` | Background of a filled secondary (neutral actions) button or control, while pressed. Text on it: `dynamic-text-onsecondary-pressed`. |
-| `dynamic-fill-success-alpha-default` | `#1EB86100` | `#9BDEB700` | Background of a ghost success (confirming actions) button or control, at rest (transparent at rest). Text: `dynamic-text-success-*`. |
-| `dynamic-fill-success-alpha-hover` | `#1EB8610A` | `#9BDEB70A` | Background of a ghost success (confirming actions) button or control, on hover (transparent at rest). Text: `dynamic-text-success-*`. |
-| `dynamic-fill-success-alpha-pressed` | `#1EB86114` | `#9BDEB714` | Background of a ghost success (confirming actions) button or control, while pressed (transparent at rest). Text: `dynamic-text-success-*`. |
-| `dynamic-fill-success-alpha-strong-default` | `#1EB8610A` | `#9BDEB70A` | Selected or toggled-on state of a ghost success (confirming actions) control, at rest. Today it has the same value as `dynamic-fill-success-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-success-alpha-strong-hover` | `#1EB86114` | `#9BDEB714` | Selected or toggled-on state of a ghost success (confirming actions) control, on hover. Today it has the same value as `dynamic-fill-success-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-success-alpha-strong-pressed` | `#1EB8611F` | `#9BDEB71F` | Selected or toggled-on state of a ghost success (confirming actions) control, while pressed. Today it has the same value as `dynamic-fill-success-alpha-hover`, so selected and hover look identical: always pair it with a non-colour signal (a check icon, `aria-pressed`, `aria-selected`). |
-| `dynamic-fill-success-default` | `#087B3D` | `#7BD5A1` | Background of a filled success (confirming actions) button or control, at rest. Text on it: `dynamic-text-onsuccess-default`. |
-| `dynamic-fill-success-disabled` | `#D9DBDF` | `#0E0F11` | Background of a filled success (confirming actions) button or control, when disabled. Text on it: `dynamic-text-onsuccess-disabled`. |
-| `dynamic-fill-success-hover` | `#086734` | `#9BDEB7` | Background of a filled success (confirming actions) button or control, on hover. Text on it: `dynamic-text-onsuccess-hover`. |
-| `dynamic-fill-success-pressed` | `#074F29` | `#C3EBD4` | Background of a filled success (confirming actions) button or control, while pressed. Text on it: `dynamic-text-onsuccess-pressed`. |
-| `dynamic-fill-tertiary-alpha-default` | `#00000000` | `#FFFFFF00` | Ghost or selected background of a tertiary control at rest; same values as the secondary alpha tints. No component has a tertiary variant, so don't use it in screens. |
-| `dynamic-fill-tertiary-alpha-hover` | `#0000000A` | `#FFFFFF14` | Ghost or selected background of a tertiary control on hover; same values as the secondary alpha tints. No component has a tertiary variant, so don't use it in screens. |
-| `dynamic-fill-tertiary-alpha-pressed` | `#00000014` | `#FFFFFF1F` | Ghost or selected background of a tertiary control while pressed; same values as the secondary alpha tints. No component has a tertiary variant, so don't use it in screens. |
-| `dynamic-fill-tertiary-alpha-strong-default` | `#0000000A` | `#FFFFFF1F` | Ghost or selected background of a tertiary control at rest; same values as the secondary alpha tints. No component has a tertiary variant, so don't use it in screens. |
-| `dynamic-fill-tertiary-alpha-strong-hover` | `#00000014` | `#FFFFFF29` | Ghost or selected background of a tertiary control on hover; same values as the secondary alpha tints. No component has a tertiary variant, so don't use it in screens. |
-| `dynamic-fill-tertiary-alpha-strong-pressed` | `#0000001F` | `#FFFFFF3D` | Ghost or selected background of a tertiary control while pressed; same values as the secondary alpha tints. No component has a tertiary variant, so don't use it in screens. |
-| `dynamic-fill-tertiary-default` | `#C0C2C7` | `#090A0C` | Solid neutral grey fill for a tertiary control at rest, one step stronger than secondary (light `#C2C2C2`). No component has a tertiary variant (Button: primary · secondary · danger · success · inverse), so don't use it in screens. Open question: its dark value equals the dark page canvas (`static-fill-background`), so it is invisible on the page in dark mode. |
-| `dynamic-fill-tertiary-disabled` | `#D9DBDF` | `#313338` | Solid neutral grey fill for a tertiary control when disabled, one step stronger than secondary (light `#C2C2C2`). No component has a tertiary variant (Button: primary · secondary · danger · success · inverse), so don't use it in screens. Open question: its dark value equals the dark page canvas (`static-fill-background`), so it is invisible on the page in dark mode. |
-| `dynamic-fill-tertiary-hover` | `#ABADB3` | `#131417` | Solid neutral grey fill for a tertiary control on hover, one step stronger than secondary (light `#C2C2C2`). No component has a tertiary variant (Button: primary · secondary · danger · success · inverse), so don't use it in screens. Open question: its dark value equals the dark page canvas (`static-fill-background`), so it is invisible on the page in dark mode. |
-| `dynamic-fill-tertiary-pressed` | `#9699A0` | `#27292E` | Solid neutral grey fill for a tertiary control while pressed, one step stronger than secondary (light `#C2C2C2`). No component has a tertiary variant (Button: primary · secondary · danger · success · inverse), so don't use it in screens. Open question: its dark value equals the dark page canvas (`static-fill-background`), so it is invisible on the page in dark mode. |
-
-### Dynamic strokes — control borders
+### Buttons and controls — bg-fill-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `dynamic-stroke-danger-default` | `#F5CBCD` | `#EB9C9E` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button at rest. |
-| `dynamic-stroke-danger-disabled` | `#D9DBDF` | `#0E0F11` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button when disabled. |
-| `dynamic-stroke-danger-hover` | `#EB9C9E` | `#F5CBCD` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button on hover. |
-| `dynamic-stroke-danger-pressed` | `#E57C7F` | `#FCE5E6` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button while pressed. |
-| `dynamic-stroke-danger-strong-default` | `#DD4045` | `#E57C7F` | Emphasised danger (destructive or failure actions) border of form fields and checkboxes at rest: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-danger-strong-disabled` | `#D9DBDF` | `#0E0F11` | Emphasised danger (destructive or failure actions) border of form fields and checkboxes when disabled: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-danger-strong-hover` | `#A11C2A` | `#EB9C9E` | Emphasised danger (destructive or failure actions) border of form fields and checkboxes on hover: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-danger-strong-pressed` | `#4F070E` | `#F5CBCD` | Emphasised danger (destructive or failure actions) border of form fields and checkboxes while pressed: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-inverse-default` | `#FFFFFF3D` | `#C0C2C7` | Border of a bordered (`appearance="border"`) inverse (actions on an inverse surface) button at rest. |
-| `dynamic-stroke-inverse-disabled` | `#FFFFFF14` | `#D9DBDF` | Border of a bordered (`appearance="border"`) inverse (actions on an inverse surface) button when disabled. |
-| `dynamic-stroke-inverse-hover` | `#FFFFFF66` | `#ABADB3` | Border of a bordered (`appearance="border"`) inverse (actions on an inverse surface) button on hover. |
-| `dynamic-stroke-inverse-pressed` | `#FFFFFF8F` | `#9699A0` | Border of a bordered (`appearance="border"`) inverse (actions on an inverse surface) button while pressed. |
-| `dynamic-stroke-inverse-strong-default` | `#ABADB3` | `#ABADB3` | Emphasised inverse (actions on an inverse surface) border of a form field at rest: a validated field (success) or a field on an inverse surface (inverse). Input and Select only have `variant` primary · danger today, so no component uses it yet. |
-| `dynamic-stroke-inverse-strong-disabled` | `#FFFFFF14` | `#D9DBDF` | Emphasised inverse (actions on an inverse surface) border of a form field when disabled: a validated field (success) or a field on an inverse surface (inverse). Input and Select only have `variant` primary · danger today, so no component uses it yet. |
-| `dynamic-stroke-inverse-strong-hover` | `#C0C2C7` | `#9699A0` | Emphasised inverse (actions on an inverse surface) border of a form field on hover: a validated field (success) or a field on an inverse surface (inverse). Input and Select only have `variant` primary · danger today, so no component uses it yet. |
-| `dynamic-stroke-inverse-strong-pressed` | `#D9DBDF` | `#6B6E76` | Emphasised inverse (actions on an inverse surface) border of a form field while pressed: a validated field (success) or a field on an inverse surface (inverse). Input and Select only have `variant` primary · danger today, so no component uses it yet. |
-| `dynamic-stroke-primary-default` | `#7E97EC` | `#5B79E3` | Border of a bordered (`appearance="border"`) primary (the main action, brand colour) button at rest. |
-| `dynamic-stroke-primary-disabled` | `#00000014` | `#0E0F11` | Border of a bordered (`appearance="border"`) primary (the main action, brand colour) button when disabled. |
-| `dynamic-stroke-primary-hover` | `#5B79E3` | `#7E97EC` | Border of a bordered (`appearance="border"`) primary (the main action, brand colour) button on hover. |
-| `dynamic-stroke-primary-pressed` | `#4763CF` | `#ABBAF4` | Border of a bordered (`appearance="border"`) primary (the main action, brand colour) button while pressed. |
-| `dynamic-stroke-primary-strong-default` | `#4763CF` | `#7E97EC` | Emphasised primary (the main action, brand colour) border of form fields and checkboxes at rest: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-primary-strong-disabled` | `#00000014` | `#0E0F11` | Emphasised primary (the main action, brand colour) border of form fields and checkboxes when disabled: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-primary-strong-hover` | `#293D87` | `#ABBAF4` | Emphasised primary (the main action, brand colour) border of form fields and checkboxes on hover: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-primary-strong-pressed` | `#1C2B61` | `#D3DAFA` | Emphasised primary (the main action, brand colour) border of form fields and checkboxes while pressed: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-secondary-default` | `#00000029` | `#FFFFFF29` | Border of a bordered (`appearance="border"`) secondary (neutral actions) button at rest. |
-| `dynamic-stroke-secondary-disabled` | `#00000014` | `#FFFFFF1F` | Border of a bordered (`appearance="border"`) secondary (neutral actions) button when disabled. |
-| `dynamic-stroke-secondary-hover` | `#0000003D` | `#FFFFFF33` | Border of a bordered (`appearance="border"`) secondary (neutral actions) button on hover. |
-| `dynamic-stroke-secondary-pressed` | `#00000052` | `#FFFFFF52` | Border of a bordered (`appearance="border"`) secondary (neutral actions) button while pressed. |
-| `dynamic-stroke-secondary-strong-default` | `#0E0F11` | `#FFFFFF` | Emphasised secondary (neutral actions) border of form fields and checkboxes at rest: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-secondary-strong-disabled` | `#00000014` | `#FFFFFF14` | Emphasised secondary (neutral actions) border of form fields and checkboxes when disabled: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-secondary-strong-hover` | `#2C2E32` | `#ECEDF1` | Emphasised secondary (neutral actions) border of form fields and checkboxes on hover: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-secondary-strong-pressed` | `#393B40` | `#D9DBE0` | Emphasised secondary (neutral actions) border of form fields and checkboxes while pressed: focus and checked (primary), error (danger), resting field border (secondary). |
-| `dynamic-stroke-success-default` | `#C3EBD4` | `#9BDEB7` | Border of a bordered (`appearance="border"`) success (confirming actions) button at rest. |
-| `dynamic-stroke-success-disabled` | `#D9DBDF` | `#0E0F11` | Border of a bordered (`appearance="border"`) success (confirming actions) button when disabled. |
-| `dynamic-stroke-success-hover` | `#9BDEB7` | `#C3EBD4` | Border of a bordered (`appearance="border"`) success (confirming actions) button on hover. |
-| `dynamic-stroke-success-pressed` | `#7BD5A1` | `#DCF2E5` | Border of a bordered (`appearance="border"`) success (confirming actions) button while pressed. |
-| `dynamic-stroke-success-strong-default` | `#1EB861` | `#7BD5A1` | Emphasised success (confirming actions) border of a form field at rest: a validated field (success) or a field on an inverse surface (inverse). Input and Select only have `variant` primary · danger today, so no component uses it yet. |
-| `dynamic-stroke-success-strong-disabled` | `#D9DBDF` | `#0E0F11` | Emphasised success (confirming actions) border of a form field when disabled: a validated field (success) or a field on an inverse surface (inverse). Input and Select only have `variant` primary · danger today, so no component uses it yet. |
-| `dynamic-stroke-success-strong-hover` | `#087B3D` | `#9BDEB7` | Emphasised success (confirming actions) border of a form field on hover: a validated field (success) or a field on an inverse surface (inverse). Input and Select only have `variant` primary · danger today, so no component uses it yet. |
-| `dynamic-stroke-success-strong-pressed` | `#074F29` | `#C3EBD4` | Emphasised success (confirming actions) border of a form field while pressed: a validated field (success) or a field on an inverse surface (inverse). Input and Select only have `variant` primary · danger today, so no component uses it yet. |
+| `bg-fill-brand` | `#4763CF` | `#465FB6` | Background of a filled brand (the main action, primary) button or control, at rest. Text on it: `text-on-brand`. |
+| `bg-fill-brand-disabled` | `#D9DBDF` | `#FFFFFF1F` | Background of a filled brand (the main action, primary) button or control, when disabled. Text on it: `text-on-brand`. |
+| `bg-fill-brand-ghost` | `#3953D100` | `#465FB600` | Background of a ghost brand (the main action, primary) button or control, at rest (transparent at rest). Text: `text-brand-*`. |
+| `bg-fill-brand-ghost-hover` | `#3953D10A` | `#465FB61F` | Background of a ghost brand (the main action, primary) button or control, on hover (transparent at rest). Text: `text-brand-*`. |
+| `bg-fill-brand-ghost-pressed` | `#3953D114` | `#465FB63D` | Background of a ghost brand (the main action, primary) button or control, while pressed (transparent at rest). Text: `text-brand-*`. |
+| `bg-fill-brand-hover` | `#3750AD` | `#374DA2` | Background of a filled brand (the main action, primary) button or control, on hover. Text on it: `text-on-brand`. |
+| `bg-fill-brand-pressed` | `#293D87` | `#263880` | Background of a filled brand (the main action, primary) button or control, while pressed. Text on it: `text-on-brand`. |
+| `bg-fill-brand-subtle` | `#3953D114` | `#465FB629` | Tinted background of a selected or checked brand control, at rest (e.g. the selected pill tab, the checked Switch track). |
+| `bg-fill-brand-subtle-hover` | `#3953D11F` | `#465FB63D` | Tinted background of a selected or checked brand control, on hover (e.g. the selected pill tab, the checked Switch track). |
+| `bg-fill-brand-subtle-pressed` | `#3953D129` | `#465FB652` | Tinted background of a selected or checked brand control, while pressed (e.g. the selected pill tab, the checked Switch track). |
+| `bg-fill-danger` | `#C81829` | `#EB9C9E` | Background of a filled danger (destructive or failure actions) button or control, at rest. Text on it: `text-on-danger`. |
+| `bg-fill-danger-disabled` | `#D9DBDF` | `#0E0F11` | Background of a filled danger (destructive or failure actions) button or control, when disabled. Text on it: `text-on-danger`. |
+| `bg-fill-danger-ghost` | `#DD404500` | `#EB9C9E00` | Background of a ghost danger (destructive or failure actions) button or control, at rest (transparent at rest). Text: `text-danger-*`. |
+| `bg-fill-danger-ghost-hover` | `#DD40450A` | `#EB9C9E0A` | Background of a ghost danger (destructive or failure actions) button or control, on hover (transparent at rest). Text: `text-danger-*`. |
+| `bg-fill-danger-ghost-pressed` | `#DD404514` | `#EB9C9E14` | Background of a ghost danger (destructive or failure actions) button or control, while pressed (transparent at rest). Text: `text-danger-*`. |
+| `bg-fill-danger-hover` | `#A11C2A` | `#F5CBCD` | Background of a filled danger (destructive or failure actions) button or control, on hover. Text on it: `text-on-danger`. |
+| `bg-fill-danger-pressed` | `#7D1C25` | `#FCE5E6` | Background of a filled danger (destructive or failure actions) button or control, while pressed. Text on it: `text-on-danger`. |
+| `bg-fill-danger-subtle` | `#DD40450A` | `#EB9C9E0A` | Selected or toggled-on state of a ghost danger (destructive or failure actions) control, at rest. |
+| `bg-fill-danger-subtle-hover` | `#DD404514` | `#EB9C9E14` | Selected or toggled-on state of a ghost danger (destructive or failure actions) control, on hover. |
+| `bg-fill-danger-subtle-pressed` | `#DD40451F` | `#EB9C9E1F` | Selected or toggled-on state of a ghost danger (destructive or failure actions) control, while pressed. |
+| `bg-fill-ghost` | `#00000000` | `#FFFFFF00` | Background of a ghost neutral (secondary) button or control, at rest (transparent at rest). Text: `text-control-*`. |
+| `bg-fill-ghost-hover` | `#0000000A` | `#FFFFFF14` | Background of a ghost neutral (secondary) button or control, on hover (transparent at rest). Text: `text-control-*`. |
+| `bg-fill-ghost-pressed` | `#00000014` | `#FFFFFF1F` | Background of a ghost neutral (secondary) button or control, while pressed (transparent at rest). Text: `text-control-*`. |
+| `bg-fill-inverse` | `#FFFFFF` | `#0E0F11` | Background of a filled inverse (actions on an inverse surface) button or control, at rest. Text on it: `text-on-inverse`. |
+| `bg-fill-inverse-disabled` | `#393B40` | `#D9DBDF` | Background of a filled inverse (actions on an inverse surface) button or control, when disabled. Text on it: `text-on-inverse`. |
+| `bg-fill-inverse-ghost` | `#FFFFFF00` | `#00000000` | Background of a ghost inverse (actions on an inverse surface) button or control, at rest (transparent at rest). Text: `text-inverse-*`. |
+| `bg-fill-inverse-ghost-hover` | `#FFFFFF0A` | `#0000000A` | Background of a ghost inverse (actions on an inverse surface) button or control, on hover (transparent at rest). Text: `text-inverse-*`. |
+| `bg-fill-inverse-ghost-pressed` | `#FFFFFF14` | `#00000014` | Background of a ghost inverse (actions on an inverse surface) button or control, while pressed (transparent at rest). Text: `text-inverse-*`. |
+| `bg-fill-inverse-hover` | `#ECEDF0` | `#191A1D` | Background of a filled inverse (actions on an inverse surface) button or control, on hover. Text on it: `text-on-inverse`. |
+| `bg-fill-inverse-pressed` | `#D9DBDF` | `#2C2E32` | Background of a filled inverse (actions on an inverse surface) button or control, while pressed. Text on it: `text-on-inverse`. |
+| `bg-fill-inverse-subtle` | `#FFFFFF0A` | `#0000000A` | Selected or toggled-on state of a ghost inverse (actions on an inverse surface) control, at rest. |
+| `bg-fill-inverse-subtle-hover` | `#FFFFFF14` | `#00000014` | Selected or toggled-on state of a ghost inverse (actions on an inverse surface) control, on hover. |
+| `bg-fill-inverse-subtle-pressed` | `#FFFFFF1F` | `#0000001F` | Selected or toggled-on state of a ghost inverse (actions on an inverse surface) control, while pressed. |
+| `bg-fill-neutral` | `#00000014` | `#FFFFFF29` | Background of a filled neutral (secondary actions) button or control, at rest. Text on it: `text-on-neutral`. |
+| `bg-fill-neutral-disabled` | `#0000000A` | `#FFFFFF14` | Background of a filled neutral (secondary actions) button or control, when disabled. Text on it: `text-on-neutral`. |
+| `bg-fill-neutral-hover` | `#0000001F` | `#FFFFFF3D` | Background of a filled neutral (secondary actions) button or control, on hover. Text on it: `text-on-neutral`. |
+| `bg-fill-neutral-pressed` | `#00000029` | `#FFFFFF52` | Background of a filled neutral (secondary actions) button or control, while pressed. Text on it: `text-on-neutral`. |
+| `bg-fill-subtle` | `#00000014` | `#FFFFFF1F` | Tinted background of a selected or checked neutral control, at rest. |
+| `bg-fill-subtle-hover` | `#0000001F` | `#FFFFFF29` | Tinted background of a selected or checked neutral control, on hover. |
+| `bg-fill-subtle-pressed` | `#00000029` | `#FFFFFF33` | Tinted background of a selected or checked neutral control, while pressed. |
+| `bg-fill-success` | `#087B3D` | `#7BD5A1` | Background of a filled success (confirming actions) button or control, at rest. Text on it: `text-on-success`. |
+| `bg-fill-success-disabled` | `#D9DBDF` | `#0E0F11` | Background of a filled success (confirming actions) button or control, when disabled. Text on it: `text-on-success`. |
+| `bg-fill-success-ghost` | `#1EB86100` | `#9BDEB700` | Background of a ghost success (confirming actions) button or control, at rest (transparent at rest). Text: `text-success-*`. |
+| `bg-fill-success-ghost-hover` | `#1EB8610A` | `#9BDEB70A` | Background of a ghost success (confirming actions) button or control, on hover (transparent at rest). Text: `text-success-*`. |
+| `bg-fill-success-ghost-pressed` | `#1EB86114` | `#9BDEB714` | Background of a ghost success (confirming actions) button or control, while pressed (transparent at rest). Text: `text-success-*`. |
+| `bg-fill-success-hover` | `#086734` | `#9BDEB7` | Background of a filled success (confirming actions) button or control, on hover. Text on it: `text-on-success`. |
+| `bg-fill-success-pressed` | `#074F29` | `#C3EBD4` | Background of a filled success (confirming actions) button or control, while pressed. Text on it: `text-on-success`. |
+| `bg-fill-success-subtle` | `#1EB8610A` | `#9BDEB70A` | Selected or toggled-on state of a ghost success (confirming actions) control, at rest. |
+| `bg-fill-success-subtle-hover` | `#1EB86114` | `#9BDEB714` | Selected or toggled-on state of a ghost success (confirming actions) control, on hover. |
+| `bg-fill-success-subtle-pressed` | `#1EB8611F` | `#9BDEB71F` | Selected or toggled-on state of a ghost success (confirming actions) control, while pressed. |
+| `bg-fill-tertiary` | `#C0C2C7` | `#090A0C` | Solid neutral grey fill for a tertiary control at rest, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-disabled` | `#D9DBDF` | `#313338` | Solid neutral grey fill for a tertiary control when disabled, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-ghost` | `#00000000` | `#FFFFFF00` | Ghost (ghost) background of a tertiary control at rest. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-ghost-hover` | `#0000000A` | `#FFFFFF14` | Ghost (ghost) background of a tertiary control on hover. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-ghost-pressed` | `#00000014` | `#FFFFFF1F` | Ghost (ghost) background of a tertiary control while pressed. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-hover` | `#ABADB3` | `#131417` | Solid neutral grey fill for a tertiary control on hover, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-pressed` | `#9699A0` | `#27292E` | Solid neutral grey fill for a tertiary control while pressed, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-subtle` | `#0000000A` | `#FFFFFF1F` | Ghost (subtle) background of a tertiary control at rest. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-subtle-hover` | `#00000014` | `#FFFFFF29` | Ghost (subtle) background of a tertiary control on hover. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-subtle-pressed` | `#0000001F` | `#FFFFFF3D` | Ghost (subtle) background of a tertiary control while pressed. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 
-### Dynamic text — control labels
-
-| Token | Light | Dark | Usage |
-| --- | --- | --- | --- |
-| `dynamic-text-danger-default` | `#C81829` | `#E57C7F` | Text and icons of bordered and ghost danger (destructive or failure actions) buttons, at rest. |
-| `dynamic-text-danger-disabled` | `#6B6E76` | `#9699A0` | Text and icons of bordered and ghost danger (destructive or failure actions) buttons, when disabled. |
-| `dynamic-text-danger-hover` | `#A11C2A` | `#EB9C9E` | Text and icons of bordered and ghost danger (destructive or failure actions) buttons, on hover. |
-| `dynamic-text-danger-pressed` | `#7D1C25` | `#F5CBCD` | Text and icons of bordered and ghost danger (destructive or failure actions) buttons, while pressed. |
-| `dynamic-text-inverse-default` | `#FFFFFF` | `#0E0F11` | Text and icons of bordered and ghost inverse (actions on an inverse surface) buttons, at rest. |
-| `dynamic-text-inverse-disabled` | `#ABADB3` | `#6B6E76` | Text and icons of bordered and ghost inverse (actions on an inverse surface) buttons, when disabled. |
-| `dynamic-text-inverse-hover` | `#ECEDF0` | `#191A1D` | Text and icons of bordered and ghost inverse (actions on an inverse surface) buttons, on hover. |
-| `dynamic-text-inverse-pressed` | `#D9DBDF` | `#0E0F11` | Text and icons of bordered and ghost inverse (actions on an inverse surface) buttons, while pressed. |
-| `dynamic-text-ondanger-default` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `dynamic-fill-danger-*` background, at rest. |
-| `dynamic-text-ondanger-disabled` | `#6B6E76` | `#9699A0` | Text and icons on a filled `dynamic-fill-danger-*` background, when disabled. |
-| `dynamic-text-ondanger-hover` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `dynamic-fill-danger-*` background, on hover. |
-| `dynamic-text-ondanger-pressed` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `dynamic-fill-danger-*` background, while pressed. |
-| `dynamic-text-oninverse-default` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `dynamic-fill-inverse-*` background, at rest. |
-| `dynamic-text-oninverse-disabled` | `#C0C2C7` | `#6B6E76` | Text and icons on a filled `dynamic-fill-inverse-*` background, when disabled. |
-| `dynamic-text-oninverse-hover` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `dynamic-fill-inverse-*` background, on hover. |
-| `dynamic-text-oninverse-pressed` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `dynamic-fill-inverse-*` background, while pressed. |
-| `dynamic-text-onprimary-default` | `#FFFFFF` | `#FFFFFF` | Text and icons on a filled `dynamic-fill-primary-*` background, at rest. |
-| `dynamic-text-onprimary-disabled` | `#6B6E76` | `#FFFFFF8F` | Text and icons on a filled `dynamic-fill-primary-*` background, when disabled. |
-| `dynamic-text-onprimary-hover` | `#FFFFFF` | `#FFFFFF` | Text and icons on a filled `dynamic-fill-primary-*` background, on hover. |
-| `dynamic-text-onprimary-pressed` | `#FFFFFF` | `#FFFFFF` | Text and icons on a filled `dynamic-fill-primary-*` background, while pressed. |
-| `dynamic-text-onsecondary-default` | `#2C2E32` | `#ECEDF1` | Text and icons on a filled `dynamic-fill-secondary-*` background, at rest. |
-| `dynamic-text-onsecondary-disabled` | `#9699A0` | `#9699A0` | Text and icons on a filled `dynamic-fill-secondary-*` background, when disabled. |
-| `dynamic-text-onsecondary-hover` | `#191A1D` | `#ECEDF1` | Text and icons on a filled `dynamic-fill-secondary-*` background, on hover. |
-| `dynamic-text-onsecondary-pressed` | `#0E0F11` | `#ECEDF1` | Text and icons on a filled `dynamic-fill-secondary-*` background, while pressed. |
-| `dynamic-text-onsuccess-default` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `dynamic-fill-success-*` background, at rest. |
-| `dynamic-text-onsuccess-disabled` | `#6B6E76` | `#9699A0` | Text and icons on a filled `dynamic-fill-success-*` background, when disabled. |
-| `dynamic-text-onsuccess-hover` | `#FFFFFF` | `#191A1D` | Text and icons on a filled `dynamic-fill-success-*` background, on hover. |
-| `dynamic-text-onsuccess-pressed` | `#FFFFFF` | `#2C2E32` | Text and icons on a filled `dynamic-fill-success-*` background, while pressed. |
-| `dynamic-text-primary-default` | `#4763CF` | `#ABBAF4` | Text and icons of bordered and ghost primary (the main action, brand colour) buttons, at rest. |
-| `dynamic-text-primary-disabled` | `#6B6E76` | `#9699A0` | Text and icons of bordered and ghost primary (the main action, brand colour) buttons, when disabled. |
-| `dynamic-text-primary-hover` | `#3750AD` | `#5B79E3` | Text and icons of bordered and ghost primary (the main action, brand colour) buttons, on hover. |
-| `dynamic-text-primary-pressed` | `#293D87` | `#4763CF` | Text and icons of bordered and ghost primary (the main action, brand colour) buttons, while pressed. |
-| `dynamic-text-secondary-default` | `#0E0F11` | `#F4F5F8` | Text and icons of bordered and ghost secondary (neutral actions) buttons, at rest. |
-| `dynamic-text-secondary-disabled` | `#6B6E76` | `#9699A0` | Text and icons of bordered and ghost secondary (neutral actions) buttons, when disabled. |
-| `dynamic-text-secondary-hover` | `#0E0F11` | `#ECEDF0` | Text and icons of bordered and ghost secondary (neutral actions) buttons, on hover. |
-| `dynamic-text-secondary-pressed` | `#0E0F11` | `#ECEDF0` | Text and icons of bordered and ghost secondary (neutral actions) buttons, while pressed. |
-| `dynamic-text-success-default` | `#087B3D` | `#7BD5A1` | Text and icons of bordered and ghost success (confirming actions) buttons, at rest. |
-| `dynamic-text-success-disabled` | `#6B6E76` | `#9699A0` | Text and icons of bordered and ghost success (confirming actions) buttons, when disabled. |
-| `dynamic-text-success-hover` | `#086734` | `#9BDEB7` | Text and icons of bordered and ghost success (confirming actions) buttons, on hover. |
-| `dynamic-text-success-pressed` | `#074F29` | `#C3EBD4` | Text and icons of bordered and ghost success (confirming actions) buttons, while pressed. |
-
-### Semantic fills — status
+### Control text — bordered and ghost buttons, links
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `semantic-fill-info` | `#2567EA29` | `#11A0FE29` | Tinted background for information: low-emphasis `Badge`, `Alert`. Text on it: `semantic-text-onsubtle-info`. |
-| `semantic-fill-inverse-info` | `#1B56E0` | `#6056BC` | Solid background for information: high-emphasis `Toast` and `Badge`. Text on it: `semantic-text-oninverse-info`. |
-| `semantic-fill-inverse-negative` | `#C81829` | `#8E1F2A` | Solid background for failure or danger (props: Badge `negative`, Alert/Toast `error`): high-emphasis `Toast` and `Badge`. Text on it: `semantic-text-oninverse-negative`. |
-| `semantic-fill-inverse-neutral` | `#0E0F11` | `#FFFFFF` | Solid background for neutral status: high-emphasis `Toast` and `Badge`. Text on it: `semantic-text-oninverse-neutral`. |
-| `semantic-fill-inverse-notice` | `#F4C427` | `#AFA31E` | Solid background for warning or attention (props: Badge `notice`, Alert `warning`): high-emphasis `Toast` and `Badge`. Text on it: `semantic-text-oninverse-notice`. |
-| `semantic-fill-inverse-positive` | `#087B3D` | `#299138` | Solid background for success (props: Badge/Toast `positive`, Alert `success`): high-emphasis `Toast` and `Badge`. Text on it: `semantic-text-oninverse-positive`. |
-| `semantic-fill-negative` | `#DD404529` | `#D9636D3D` | Tinted background for failure or danger (props: Badge `negative`, Alert/Toast `error`): low-emphasis `Badge`, `Alert`. Text on it: `semantic-text-onsubtle-negative`. |
-| `semantic-fill-neutral` | `#0000001F` | `#FFFFFF1F` | Tinted background for neutral status: low-emphasis `Badge`, `Alert`. Text on it: `semantic-text-onsubtle-neutral`. |
-| `semantic-fill-notice` | `#DEA20029` | `#DEA20029` | Tinted background for warning or attention (props: Badge `notice`, Alert `warning`): low-emphasis `Badge`, `Alert`. Text on it: `semantic-text-onsubtle-notice`. |
-| `semantic-fill-positive` | `#1EB86129` | `#2B993B3D` | Tinted background for success (props: Badge/Toast `positive`, Alert `success`): low-emphasis `Badge`, `Alert`. Text on it: `semantic-text-onsubtle-positive`. |
+| `text-brand` | `#4763CF` | `#ABBAF4` | Text and icons of bordered and ghost brand (the main action, primary) buttons and links, at rest. |
+| `text-brand-disabled` | `#6B6E76` | `#9699A0` | Text and icons of bordered and ghost brand (the main action, primary) buttons and links, when disabled. |
+| `text-brand-hover` | `#3750AD` | `#5B79E3` | Text and icons of bordered and ghost brand (the main action, primary) buttons and links, on hover. |
+| `text-brand-pressed` | `#293D87` | `#4763CF` | Text and icons of bordered and ghost brand (the main action, primary) buttons and links, while pressed. |
+| `text-control` | `#0E0F11` | `#F4F5F8` | Text and icons of bordered and ghost neutral (secondary actions and form fields) buttons and links, at rest. |
+| `text-control-disabled` | `#6B6E76` | `#9699A0` | Text and icons of bordered and ghost neutral (secondary actions and form fields) buttons and links, when disabled. |
+| `text-control-hover` | `#0E0F11` | `#ECEDF0` | Text and icons of bordered and ghost neutral (secondary actions and form fields) buttons and links, on hover. |
+| `text-control-pressed` | `#0E0F11` | `#ECEDF0` | Text and icons of bordered and ghost neutral (secondary actions and form fields) buttons and links, while pressed. |
+| `text-danger` | `#C81829` | `#E57C7F` | Text and icons of bordered and ghost danger (destructive or failure actions) buttons and links, at rest. |
+| `text-danger-disabled` | `#6B6E76` | `#9699A0` | Text and icons of bordered and ghost danger (destructive or failure actions) buttons and links, when disabled. |
+| `text-danger-hover` | `#A11C2A` | `#EB9C9E` | Text and icons of bordered and ghost danger (destructive or failure actions) buttons and links, on hover. |
+| `text-danger-pressed` | `#7D1C25` | `#F5CBCD` | Text and icons of bordered and ghost danger (destructive or failure actions) buttons and links, while pressed. |
+| `text-inverse-control` | `#FFFFFF` | `#0E0F11` | Text and icons of bordered and ghost inverse (actions on an inverse surface) buttons and links, at rest. |
+| `text-inverse-control-disabled` | `#ABADB3` | `#6B6E76` | Text and icons of bordered and ghost inverse (actions on an inverse surface) buttons and links, when disabled. |
+| `text-inverse-control-hover` | `#ECEDF0` | `#191A1D` | Text and icons of bordered and ghost inverse (actions on an inverse surface) buttons and links, on hover. |
+| `text-inverse-control-pressed` | `#D9DBDF` | `#0E0F11` | Text and icons of bordered and ghost inverse (actions on an inverse surface) buttons and links, while pressed. |
+| `text-success` | `#087B3D` | `#7BD5A1` | Text and icons of bordered and ghost success (confirming actions) buttons and links, at rest. |
+| `text-success-disabled` | `#6B6E76` | `#9699A0` | Text and icons of bordered and ghost success (confirming actions) buttons and links, when disabled. |
+| `text-success-hover` | `#086734` | `#9BDEB7` | Text and icons of bordered and ghost success (confirming actions) buttons and links, on hover. |
+| `text-success-pressed` | `#074F29` | `#C3EBD4` | Text and icons of bordered and ghost success (confirming actions) buttons and links, while pressed. |
 
-### Semantic strokes — status
-
-| Token | Light | Dark | Usage |
-| --- | --- | --- | --- |
-| `semantic-stroke-info` | `#4178FA` | `#2E4E80` | Border of an element tinted for information (bordered `Tag`). |
-| `semantic-stroke-negative` | `#DD4045` | `#712229` | Border of an element tinted for failure or danger (props: Badge `negative`, Alert/Toast `error`) (bordered `Tag`). |
-| `semantic-stroke-neutral` | `#9699A0` | `#82858E` | Border of an element tinted for neutral status (bordered `Tag`). |
-| `semantic-stroke-notice` | `#F4C427` | `#7A721F` | Border of an element tinted for warning or attention (props: Badge `notice`, Alert `warning`) (bordered `Tag`). |
-| `semantic-stroke-positive` | `#1EB861` | `#157843` | Border of an element tinted for success (props: Badge/Toast `positive`, Alert `success`) (bordered `Tag`). |
-
-### Semantic text — status
-
-| Token | Light | Dark | Usage |
-| --- | --- | --- | --- |
-| `semantic-text-info` | `#1B56E0` | `#ABABF5` | Text and icons that state information on a regular surface: the Alert icon and a field's helper text in that state. |
-| `semantic-text-negative` | `#A11C2A` | `#EB9C9E` | Text and icons that state failure or danger (props: Badge `negative`, Alert/Toast `error`) on a regular surface: the Alert icon and a field's helper text in that state. |
-| `semantic-text-neutral` | `#191A1D` | `#0E0F11` | Text and icons that state neutral status on a regular surface: the Alert icon and a field's helper text in that state. |
-| `semantic-text-notice` | `#855F14` | `#F7E199` | Text and icons that state warning or attention (props: Badge `notice`, Alert `warning`) on a regular surface: the Alert icon and a field's helper text in that state. |
-| `semantic-text-oninverse-info` | `#FFFFFF` | `#FFFFFF` | Text on `semantic-fill-inverse-info` (high-emphasis Toast and Badge). |
-| `semantic-text-oninverse-negative` | `#FFFFFF` | `#FFFFFF` | Text on `semantic-fill-inverse-negative` (high-emphasis Toast and Badge). |
-| `semantic-text-oninverse-neutral` | `#FFFFFF` | `#090A0C` | Text on `semantic-fill-inverse-neutral` (high-emphasis Toast and Badge). |
-| `semantic-text-oninverse-notice` | `#0E0F11` | `#090A0C` | Text on `semantic-fill-inverse-notice` (high-emphasis Toast and Badge). |
-| `semantic-text-oninverse-positive` | `#FFFFFF` | `#FFFFFF` | Text on `semantic-fill-inverse-positive` (high-emphasis Toast and Badge). |
-| `semantic-text-onsubtle-info` | `#071C4E` | `#8CB6FA` | Text on `semantic-fill-info` (low-emphasis Badge, Alert text). |
-| `semantic-text-onsubtle-negative` | `#38070C` | `#F8848C` | Text on `semantic-fill-negative` (low-emphasis Badge, Alert text). |
-| `semantic-text-onsubtle-neutral` | `#090A0C` | `#ECEDF1` | Text on `semantic-fill-neutral` (low-emphasis Badge, Alert text). |
-| `semantic-text-onsubtle-notice` | `#382607` | `#EFE46E` | Text on `semantic-fill-notice` (low-emphasis Badge, Alert text). |
-| `semantic-text-onsubtle-positive` | `#073821` | `#86E093` | Text on `semantic-fill-positive` (low-emphasis Badge, Alert text). |
-| `semantic-text-positive` | `#087B3D` | `#9BDEB7` | Text and icons that state success (props: Badge/Toast `positive`, Alert `success`) on a regular surface: the Alert icon and a field's helper text in that state. |
-
-### Category fills — Tag colours
+### Text on filled controls — text-on-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `non-semantic-fill-blue-strong` | `#4178FA` | `#3564AF` | `Tag` category colour blue, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-blue-subtle` | `#CBDBF7` | `#2E4E80` | `Tag` category colour blue, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-brand-strong` | `#4763CF` | `#6681D8` | `Tag` category colour brand, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-brand-subtle` | `#ABBAF4` | `#374DA2` | `Tag` category colour brand, subtle emphasis, and the background of `Avatar` initials. Categories and avatars only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-cyan-strong` | `#05B9E1` | `#048FBA` | `Tag` category colour cyan, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-cyan-subtle` | `#C6ECF5` | `#156078` | `Tag` category colour cyan, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-green-strong` | `#1EB861` | `#2B993B` | `Tag` category colour green, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-green-subtle` | `#C3EBD4` | `#157843` | `Tag` category colour green, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-indigo-strong` | `#524DF0` | `#6056BC` | `Tag` category colour indigo, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-indigo-subtle` | `#D2D2F7` | `#372E82` | `Tag` category colour indigo, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-lime-strong` | `#74B434` | `#7FAF1E` | `Tag` category colour lime, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-lime-subtle` | `#D7EBC3` | `#5C7A1F` | `Tag` category colour lime, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-orange-strong` | `#F48D27` | `#AF5F1E` | `Tag` category colour orange, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-orange-subtle` | `#FADEBE` | `#7A491F` | `Tag` category colour orange, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-pink-strong` | `#DD406A` | `#BA0483` | `Tag` category colour pink, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-pink-subtle` | `#F5CBD9` | `#78155A` | `Tag` category colour pink, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-purple-strong` | `#8142F5` | `#A052E7` | `Tag` category colour purple, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-purple-subtle` | `#DACBF5` | `#4F1396` | `Tag` category colour purple, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-red-strong` | `#DD4045` | `#AD1A29` | `Tag` category colour red, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-red-subtle` | `#F5CBCD` | `#712229` | `Tag` category colour red, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-teal-strong` | `#1EC3BE` | `#04BAB7` | `Tag` category colour teal, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-teal-subtle` | `#BEEBE9` | `#157876` | `Tag` category colour teal, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-violet-strong` | `#C040DD` | `#8C04BA` | `Tag` category colour violet, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-violet-subtle` | `#EBC9F2` | `#4F1396` | `Tag` category colour violet, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-yellow-strong` | `#F4C427` | `#AFA31E` | `Tag` category colour yellow, strong emphasis. Categories only, never status: status uses `semantic-*`. |
-| `non-semantic-fill-yellow-subtle` | `#FAEEBE` | `#7A721F` | `Tag` category colour yellow, subtle emphasis. Categories only, never status: status uses `semantic-*`. |
+| `text-on-brand` | `#FFFFFF` | `#FFFFFF` | Text and icons on a filled `bg-fill-brand` background, at rest. |
+| `text-on-brand-disabled` | `#6B6E76` | `#FFFFFF8F` | Text and icons on a filled `bg-fill-brand` background, when disabled. |
+| `text-on-brand-hover` | `#FFFFFF` | `#FFFFFF` | Text and icons on a filled `bg-fill-brand` background, on hover. |
+| `text-on-brand-pressed` | `#FFFFFF` | `#FFFFFF` | Text and icons on a filled `bg-fill-brand` background, while pressed. |
+| `text-on-danger` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `bg-fill-danger` background, at rest. |
+| `text-on-danger-disabled` | `#6B6E76` | `#9699A0` | Text and icons on a filled `bg-fill-danger` background, when disabled. |
+| `text-on-danger-hover` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `bg-fill-danger` background, on hover. |
+| `text-on-danger-pressed` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `bg-fill-danger` background, while pressed. |
+| `text-on-inverse` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `bg-fill-inverse` background, at rest. |
+| `text-on-inverse-disabled` | `#C0C2C7` | `#6B6E76` | Text and icons on a filled `bg-fill-inverse` background, when disabled. |
+| `text-on-inverse-hover` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `bg-fill-inverse` background, on hover. |
+| `text-on-inverse-pressed` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `bg-fill-inverse` background, while pressed. |
+| `text-on-neutral` | `#2C2E32` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, at rest. |
+| `text-on-neutral-disabled` | `#9699A0` | `#9699A0` | Text and icons on a filled `bg-fill-neutral` background, when disabled. |
+| `text-on-neutral-hover` | `#191A1D` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, on hover. |
+| `text-on-neutral-pressed` | `#0E0F11` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, while pressed. |
+| `text-on-success` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `bg-fill-success` background, at rest. |
+| `text-on-success-disabled` | `#6B6E76` | `#9699A0` | Text and icons on a filled `bg-fill-success` background, when disabled. |
+| `text-on-success-hover` | `#FFFFFF` | `#191A1D` | Text and icons on a filled `bg-fill-success` background, on hover. |
+| `text-on-success-pressed` | `#FFFFFF` | `#2C2E32` | Text and icons on a filled `bg-fill-success` background, while pressed. |
 
-### Category strokes
+### Control borders — bordered buttons and fields
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `non-semantic-stroke-blue-default` | `#CBDBF7` | `#2E4E80` | Border of a bordered `Tag` in category colour blue. |
-| `non-semantic-stroke-brand-default` | `#ABBAF4` | `#374DA2` | Border of a bordered `Tag` in category colour brand. |
-| `non-semantic-stroke-cyan-default` | `#C6ECF5` | `#156078` | Border of a bordered `Tag` in category colour cyan. |
-| `non-semantic-stroke-green-default` | `#C3EBD4` | `#157843` | Border of a bordered `Tag` in category colour green. |
-| `non-semantic-stroke-indigo-default` | `#D2D2F7` | `#463BA4` | Border of a bordered `Tag` in category colour indigo. |
-| `non-semantic-stroke-lime-default` | `#D7EBC3` | `#5C7A1F` | Border of a bordered `Tag` in category colour lime. |
-| `non-semantic-stroke-orange-default` | `#FADEBE` | `#7A491F` | Border of a bordered `Tag` in category colour orange. |
-| `non-semantic-stroke-pink-default` | `#F5CBD9` | `#78155A` | Border of a bordered `Tag` in category colour pink. |
-| `non-semantic-stroke-purple-default` | `#DACBF5` | `#4F1396` | Border of a bordered `Tag` in category colour purple. |
-| `non-semantic-stroke-red-default` | `#F5CBCD` | `#712229` | Border of a bordered `Tag` in category colour red. |
-| `non-semantic-stroke-teal-default` | `#BEEBE9` | `#157876` | Border of a bordered `Tag` in category colour teal. |
-| `non-semantic-stroke-violet-default` | `#EBC9F2` | `#5F1578` | Border of a bordered `Tag` in category colour violet. |
-| `non-semantic-stroke-yellow-default` | `#FAEEBE` | `#7A721F` | Border of a bordered `Tag` in category colour yellow. |
+| `border-brand` | `#7E97EC` | `#5B79E3` | Border of a bordered (`appearance="border"`) brand (the main action, primary) button or field at rest. |
+| `border-brand-disabled` | `#00000014` | `#0E0F11` | Border of a bordered (`appearance="border"`) brand (the main action, primary) button or field when disabled. |
+| `border-brand-hover` | `#5B79E3` | `#7E97EC` | Border of a bordered (`appearance="border"`) brand (the main action, primary) button or field on hover. |
+| `border-brand-pressed` | `#4763CF` | `#ABBAF4` | Border of a bordered (`appearance="border"`) brand (the main action, primary) button or field while pressed. |
+| `border-brand-strong` | `#4763CF` | `#7E97EC` | Emphasised brand (the main action, primary) border of form fields and checkboxes at rest: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-brand-strong-disabled` | `#00000014` | `#0E0F11` | Emphasised brand (the main action, primary) border of form fields and checkboxes when disabled: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-brand-strong-hover` | `#293D87` | `#ABBAF4` | Emphasised brand (the main action, primary) border of form fields and checkboxes on hover: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-brand-strong-pressed` | `#1C2B61` | `#D3DAFA` | Emphasised brand (the main action, primary) border of form fields and checkboxes while pressed: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-control` | `#00000029` | `#FFFFFF29` | Border of a bordered (`appearance="border"`) neutral (secondary actions and form fields) button or field at rest. |
+| `border-control-disabled` | `#00000014` | `#FFFFFF1F` | Border of a bordered (`appearance="border"`) neutral (secondary actions and form fields) button or field when disabled. |
+| `border-control-hover` | `#0000003D` | `#FFFFFF33` | Border of a bordered (`appearance="border"`) neutral (secondary actions and form fields) button or field on hover. |
+| `border-control-pressed` | `#00000052` | `#FFFFFF52` | Border of a bordered (`appearance="border"`) neutral (secondary actions and form fields) button or field while pressed. |
+| `border-control-strong` | `#0E0F11` | `#FFFFFF` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes at rest: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-control-strong-disabled` | `#00000014` | `#FFFFFF14` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes when disabled: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-control-strong-hover` | `#2C2E32` | `#ECEDF1` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes on hover: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-control-strong-pressed` | `#393B40` | `#D9DBE0` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes while pressed: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-danger` | `#F5CBCD` | `#EB9C9E` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field at rest. |
+| `border-danger-disabled` | `#D9DBDF` | `#0E0F11` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field when disabled. |
+| `border-danger-hover` | `#EB9C9E` | `#F5CBCD` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field on hover. |
+| `border-danger-pressed` | `#E57C7F` | `#FCE5E6` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field while pressed. |
+| `border-danger-strong` | `#DD4045` | `#E57C7F` | Emphasised danger (destructive or failure actions) border of form fields and checkboxes at rest: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-danger-strong-disabled` | `#D9DBDF` | `#0E0F11` | Emphasised danger (destructive or failure actions) border of form fields and checkboxes when disabled: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-danger-strong-hover` | `#A11C2A` | `#EB9C9E` | Emphasised danger (destructive or failure actions) border of form fields and checkboxes on hover: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-danger-strong-pressed` | `#4F070E` | `#F5CBCD` | Emphasised danger (destructive or failure actions) border of form fields and checkboxes while pressed: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-inverse-control` | `#FFFFFF3D` | `#C0C2C7` | Border of a bordered (`appearance="border"`) inverse (actions on an inverse surface) button or field at rest. |
+| `border-inverse-control-disabled` | `#FFFFFF14` | `#D9DBDF` | Border of a bordered (`appearance="border"`) inverse (actions on an inverse surface) button or field when disabled. |
+| `border-inverse-control-hover` | `#FFFFFF66` | `#ABADB3` | Border of a bordered (`appearance="border"`) inverse (actions on an inverse surface) button or field on hover. |
+| `border-inverse-control-pressed` | `#FFFFFF8F` | `#9699A0` | Border of a bordered (`appearance="border"`) inverse (actions on an inverse surface) button or field while pressed. |
+| `border-inverse-control-strong` | `#ABADB3` | `#ABADB3` | Emphasised inverse (actions on an inverse surface) border of a form field at rest: a validated field (success) or a field on an inverse surface. |
+| `border-inverse-control-strong-disabled` | `#FFFFFF14` | `#D9DBDF` | Emphasised inverse (actions on an inverse surface) border of a form field when disabled: a validated field (success) or a field on an inverse surface. |
+| `border-inverse-control-strong-hover` | `#C0C2C7` | `#9699A0` | Emphasised inverse (actions on an inverse surface) border of a form field on hover: a validated field (success) or a field on an inverse surface. |
+| `border-inverse-control-strong-pressed` | `#D9DBDF` | `#6B6E76` | Emphasised inverse (actions on an inverse surface) border of a form field while pressed: a validated field (success) or a field on an inverse surface. |
+| `border-success` | `#C3EBD4` | `#9BDEB7` | Border of a bordered (`appearance="border"`) success (confirming actions) button or field at rest. |
+| `border-success-disabled` | `#D9DBDF` | `#0E0F11` | Border of a bordered (`appearance="border"`) success (confirming actions) button or field when disabled. |
+| `border-success-hover` | `#9BDEB7` | `#C3EBD4` | Border of a bordered (`appearance="border"`) success (confirming actions) button or field on hover. |
+| `border-success-pressed` | `#7BD5A1` | `#DCF2E5` | Border of a bordered (`appearance="border"`) success (confirming actions) button or field while pressed. |
+| `border-success-strong` | `#1EB861` | `#7BD5A1` | Emphasised success (confirming actions) border of a form field at rest: a validated field (success) or a field on an inverse surface. |
+| `border-success-strong-disabled` | `#D9DBDF` | `#0E0F11` | Emphasised success (confirming actions) border of a form field when disabled: a validated field (success) or a field on an inverse surface. |
+| `border-success-strong-hover` | `#087B3D` | `#9BDEB7` | Emphasised success (confirming actions) border of a form field on hover: a validated field (success) or a field on an inverse surface. |
+| `border-success-strong-pressed` | `#074F29` | `#C3EBD4` | Emphasised success (confirming actions) border of a form field while pressed: a validated field (success) or a field on an inverse surface. |
+
+### Status fills — Alert, Toast, Badge
+
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `bg-status-danger` | `#C81829` | `#8E1F2A` | Solid background for failure or danger (props: Badge `negative`, Alert/Toast `error`): high-emphasis `Toast`, `Badge` and `SystemAlert`. Text on it: `text-on-status-danger`. |
+| `bg-status-danger-subtle` | `#DD404529` | `#D9636D3D` | Tinted background for failure or danger (props: Badge `negative`, Alert/Toast `error`): low-emphasis `Badge`, `Alert`. Text on it: `text-on-status-danger-subtle`. |
+| `bg-status-info` | `#1B56E0` | `#6056BC` | Solid background for information: high-emphasis `Toast`, `Badge` and `SystemAlert`. Text on it: `text-on-status-info`. |
+| `bg-status-info-subtle` | `#2567EA29` | `#11A0FE29` | Tinted background for information: low-emphasis `Badge`, `Alert`. Text on it: `text-on-status-info-subtle`. |
+| `bg-status-neutral` | `#0E0F11` | `#FFFFFF` | Solid background for neutral status: high-emphasis `Toast`, `Badge` and `SystemAlert`. Text on it: `text-on-status-neutral`. |
+| `bg-status-neutral-subtle` | `#0000001F` | `#FFFFFF1F` | Tinted background for neutral status: low-emphasis `Badge`, `Alert`. Text on it: `text-on-status-neutral-subtle`. |
+| `bg-status-success` | `#087B3D` | `#299138` | Solid background for success (props: Badge/Toast `positive`, Alert `success`): high-emphasis `Toast`, `Badge` and `SystemAlert`. Text on it: `text-on-status-success`. |
+| `bg-status-success-subtle` | `#1EB86129` | `#2B993B3D` | Tinted background for success (props: Badge/Toast `positive`, Alert `success`): low-emphasis `Badge`, `Alert`. Text on it: `text-on-status-success-subtle`. |
+| `bg-status-warning` | `#F4C427` | `#AFA31E` | Solid background for warning or attention (props: Badge `notice`, Alert `warning`): high-emphasis `Toast`, `Badge` and `SystemAlert`. Text on it: `text-on-status-warning`. |
+| `bg-status-warning-subtle` | `#DEA20029` | `#DEA20029` | Tinted background for warning or attention (props: Badge `notice`, Alert `warning`): low-emphasis `Badge`, `Alert`. Text on it: `text-on-status-warning-subtle`. |
+
+### Status text
+
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `text-on-status-danger` | `#FFFFFF` | `#FFFFFF` | Text on `bg-status-danger` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-danger-subtle` | `#38070C` | `#F8848C` | Text on `bg-status-danger-subtle` (low-emphasis Badge, Alert text). |
+| `text-on-status-info` | `#FFFFFF` | `#FFFFFF` | Text on `bg-status-info` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-info-subtle` | `#071C4E` | `#8CB6FA` | Text on `bg-status-info-subtle` (low-emphasis Badge, Alert text). |
+| `text-on-status-neutral` | `#FFFFFF` | `#090A0C` | Text on `bg-status-neutral` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-neutral-subtle` | `#090A0C` | `#ECEDF1` | Text on `bg-status-neutral-subtle` (low-emphasis Badge, Alert text). |
+| `text-on-status-success` | `#FFFFFF` | `#FFFFFF` | Text on `bg-status-success` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-success-subtle` | `#073821` | `#86E093` | Text on `bg-status-success-subtle` (low-emphasis Badge, Alert text). |
+| `text-on-status-warning` | `#0E0F11` | `#090A0C` | Text on `bg-status-warning` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-warning-subtle` | `#382607` | `#EFE46E` | Text on `bg-status-warning-subtle` (low-emphasis Badge, Alert text). |
+| `text-status-danger` | `#A11C2A` | `#EB9C9E` | Text and icons that state failure or danger (props: Badge `negative`, Alert/Toast `error`) on a regular surface: the Alert icon and a field's helper text in that state. |
+| `text-status-info` | `#1B56E0` | `#ABABF5` | Text and icons that state information on a regular surface: the Alert icon and a field's helper text in that state. |
+| `text-status-neutral` | `#191A1D` | `#0E0F11` | Text and icons that state neutral status on a regular surface: the Alert icon and a field's helper text in that state. |
+| `text-status-success` | `#087B3D` | `#9BDEB7` | Text and icons that state success (props: Badge/Toast `positive`, Alert `success`) on a regular surface: the Alert icon and a field's helper text in that state. |
+| `text-status-warning` | `#855F14` | `#F7E199` | Text and icons that state warning or attention (props: Badge `notice`, Alert `warning`) on a regular surface: the Alert icon and a field's helper text in that state. |
+
+### Status borders
+
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `border-status-danger` | `#DD4045` | `#712229` | Border of an element tinted for failure or danger (props: Badge `negative`, Alert/Toast `error`). |
+| `border-status-info` | `#4178FA` | `#2E4E80` | Border of an element tinted for information. |
+| `border-status-neutral` | `#9699A0` | `#82858E` | Border of an element tinted for neutral status. |
+| `border-status-success` | `#1EB861` | `#157843` | Border of an element tinted for success (props: Badge/Toast `positive`, Alert `success`). |
+| `border-status-warning` | `#F4C427` | `#7A721F` | Border of an element tinted for warning or attention (props: Badge `notice`, Alert `warning`). |
+
+### Category fills — Tag and Avatar colours
+
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `bg-category-blue-strong` | `#4178FA` | `#3564AF` | `Tag` category colour blue, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-blue-subtle` | `#CBDBF7` | `#2E4E80` | `Tag` category colour blue, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-brand-strong` | `#4763CF` | `#6681D8` | `Tag` category colour brand, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-brand-subtle` | `#ABBAF4` | `#374DA2` | `Tag` category colour brand, subtle emphasis, and the background of `Avatar` initials. Categories and avatars only, never status: status uses `semantic-*`. |
+| `bg-category-cyan-strong` | `#05B9E1` | `#048FBA` | `Tag` category colour cyan, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-cyan-subtle` | `#C6ECF5` | `#156078` | `Tag` category colour cyan, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-green-strong` | `#1EB861` | `#2B993B` | `Tag` category colour green, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-green-subtle` | `#C3EBD4` | `#157843` | `Tag` category colour green, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-indigo-strong` | `#524DF0` | `#6056BC` | `Tag` category colour indigo, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-indigo-subtle` | `#D2D2F7` | `#372E82` | `Tag` category colour indigo, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-lime-strong` | `#74B434` | `#7FAF1E` | `Tag` category colour lime, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-lime-subtle` | `#D7EBC3` | `#5C7A1F` | `Tag` category colour lime, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-orange-strong` | `#F48D27` | `#AF5F1E` | `Tag` category colour orange, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-orange-subtle` | `#FADEBE` | `#7A491F` | `Tag` category colour orange, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-pink-strong` | `#DD406A` | `#BA0483` | `Tag` category colour pink, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-pink-subtle` | `#F5CBD9` | `#78155A` | `Tag` category colour pink, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-purple-strong` | `#8142F5` | `#A052E7` | `Tag` category colour purple, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-purple-subtle` | `#DACBF5` | `#4F1396` | `Tag` category colour purple, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-red-strong` | `#DD4045` | `#AD1A29` | `Tag` category colour red, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-red-subtle` | `#F5CBCD` | `#712229` | `Tag` category colour red, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-teal-strong` | `#1EC3BE` | `#04BAB7` | `Tag` category colour teal, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-teal-subtle` | `#BEEBE9` | `#157876` | `Tag` category colour teal, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-violet-strong` | `#C040DD` | `#8C04BA` | `Tag` category colour violet, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-violet-subtle` | `#EBC9F2` | `#4F1396` | `Tag` category colour violet, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-yellow-strong` | `#F4C427` | `#AFA31E` | `Tag` category colour yellow, strong emphasis. Categories only, never status: status uses `bg-status-*`. |
+| `bg-category-yellow-subtle` | `#FAEEBE` | `#7A721F` | `Tag` category colour yellow, subtle emphasis. Categories only, never status: status uses `bg-status-*`. |
 
 ### Category text
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `non-semantic-text-blue-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-blue-strong`. |
-| `non-semantic-text-blue-onsubtle` | `#071638` | `#BFD8FF` | Text on `non-semantic-fill-blue-subtle`. |
-| `non-semantic-text-brand-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-brand-strong`. |
-| `non-semantic-text-brand-onsubtle` | `#0C1538` | `#DCE3F6` | Text on `non-semantic-fill-brand-subtle`. |
-| `non-semantic-text-cyan-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-cyan-strong`. |
-| `non-semantic-text-cyan-onsubtle` | `#072C38` | `#C1E8FD` | Text on `non-semantic-fill-cyan-subtle`. |
-| `non-semantic-text-green-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-green-strong`. |
-| `non-semantic-text-green-onsubtle` | `#073821` | `#BFF6C7` | Text on `non-semantic-fill-green-subtle`. |
-| `non-semantic-text-indigo-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-indigo-strong`. |
-| `non-semantic-text-indigo-onsubtle` | `#0C0738` | `#DEDAFF` | Text on `non-semantic-fill-indigo-subtle`. |
-| `non-semantic-text-lime-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-lime-strong`. |
-| `non-semantic-text-lime-onsubtle` | `#073821` | `#EEFCD3` | Text on `non-semantic-fill-lime-subtle`. |
-| `non-semantic-text-orange-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-orange-strong`. |
-| `non-semantic-text-orange-onsubtle` | `#381C07` | `#FDDECE` | Text on `non-semantic-fill-orange-subtle`. |
-| `non-semantic-text-pink-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-pink-strong`. |
-| `non-semantic-text-pink-onsubtle` | `#380718` | `#FCD3F0` | Text on `non-semantic-fill-pink-subtle`. |
-| `non-semantic-text-purple-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-purple-strong`. |
-| `non-semantic-text-purple-onsubtle` | `#0C0738` | `#F3E6FF` | Text on `non-semantic-fill-purple-subtle`. |
-| `non-semantic-text-red-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-red-strong`. |
-| `non-semantic-text-red-onsubtle` | `#38070C` | `#FFCCCE` | Text on `non-semantic-fill-red-subtle`. |
-| `non-semantic-text-teal-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-teal-strong`. |
-| `non-semantic-text-teal-onsubtle` | `#07382D` | `#C8FDFB` | Text on `non-semantic-fill-teal-subtle`. |
-| `non-semantic-text-violet-onstrong` | `#FFFFFF` | `#FFFFFF` | Text on `non-semantic-fill-violet-strong`. |
-| `non-semantic-text-violet-onsubtle` | `#2B0738` | `#FCD3F0` | Text on `non-semantic-fill-violet-subtle`. |
-| `non-semantic-text-yellow-onstrong` | `#382607` | `#382607` | Text on `non-semantic-fill-yellow-strong`. |
-| `non-semantic-text-yellow-onsubtle` | `#382607` | `#FCF6B6` | Text on `non-semantic-fill-yellow-subtle`. |
+| `text-category-blue-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-blue-strong`. |
+| `text-category-blue-on-subtle` | `#071638` | `#BFD8FF` | Text on `bg-category-blue-subtle`. |
+| `text-category-brand-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-brand-strong`. |
+| `text-category-brand-on-subtle` | `#0C1538` | `#DCE3F6` | Text on `bg-category-brand-subtle`. |
+| `text-category-cyan-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-cyan-strong`. |
+| `text-category-cyan-on-subtle` | `#072C38` | `#C1E8FD` | Text on `bg-category-cyan-subtle`. |
+| `text-category-green-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-green-strong`. |
+| `text-category-green-on-subtle` | `#073821` | `#BFF6C7` | Text on `bg-category-green-subtle`. |
+| `text-category-indigo-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-indigo-strong`. |
+| `text-category-indigo-on-subtle` | `#0C0738` | `#DEDAFF` | Text on `bg-category-indigo-subtle`. |
+| `text-category-lime-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-lime-strong`. |
+| `text-category-lime-on-subtle` | `#073821` | `#EEFCD3` | Text on `bg-category-lime-subtle`. |
+| `text-category-orange-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-orange-strong`. |
+| `text-category-orange-on-subtle` | `#381C07` | `#FDDECE` | Text on `bg-category-orange-subtle`. |
+| `text-category-pink-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-pink-strong`. |
+| `text-category-pink-on-subtle` | `#380718` | `#FCD3F0` | Text on `bg-category-pink-subtle`. |
+| `text-category-purple-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-purple-strong`. |
+| `text-category-purple-on-subtle` | `#0C0738` | `#F3E6FF` | Text on `bg-category-purple-subtle`. |
+| `text-category-red-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-red-strong`. |
+| `text-category-red-on-subtle` | `#38070C` | `#FFCCCE` | Text on `bg-category-red-subtle`. |
+| `text-category-teal-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-teal-strong`. |
+| `text-category-teal-on-subtle` | `#07382D` | `#C8FDFB` | Text on `bg-category-teal-subtle`. |
+| `text-category-violet-on-strong` | `#FFFFFF` | `#FFFFFF` | Text on `bg-category-violet-strong`. |
+| `text-category-violet-on-subtle` | `#2B0738` | `#FCD3F0` | Text on `bg-category-violet-subtle`. |
+| `text-category-yellow-on-strong` | `#382607` | `#382607` | Text on `bg-category-yellow-strong`. |
+| `text-category-yellow-on-subtle` | `#382607` | `#FCF6B6` | Text on `bg-category-yellow-subtle`. |
+
+### Category borders
+
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `border-category-blue` | `#CBDBF7` | `#2E4E80` | Border of a bordered `Tag` in category colour blue. |
+| `border-category-brand` | `#ABBAF4` | `#374DA2` | Border of a bordered `Tag` in category colour brand. |
+| `border-category-cyan` | `#C6ECF5` | `#156078` | Border of a bordered `Tag` in category colour cyan. |
+| `border-category-green` | `#C3EBD4` | `#157843` | Border of a bordered `Tag` in category colour green. |
+| `border-category-indigo` | `#D2D2F7` | `#463BA4` | Border of a bordered `Tag` in category colour indigo. |
+| `border-category-lime` | `#D7EBC3` | `#5C7A1F` | Border of a bordered `Tag` in category colour lime. |
+| `border-category-orange` | `#FADEBE` | `#7A491F` | Border of a bordered `Tag` in category colour orange. |
+| `border-category-pink` | `#F5CBD9` | `#78155A` | Border of a bordered `Tag` in category colour pink. |
+| `border-category-purple` | `#DACBF5` | `#4F1396` | Border of a bordered `Tag` in category colour purple. |
+| `border-category-red` | `#F5CBCD` | `#712229` | Border of a bordered `Tag` in category colour red. |
+| `border-category-teal` | `#BEEBE9` | `#157876` | Border of a bordered `Tag` in category colour teal. |
+| `border-category-violet` | `#EBC9F2` | `#5F1578` | Border of a bordered `Tag` in category colour violet. |
+| `border-category-yellow` | `#FAEEBE` | `#7A721F` | Border of a bordered `Tag` in category colour yellow. |
+
+### Effect colours — used inside shadows only
+
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `shadow-focus` | `#0E0F11` | `#FFFFFF` | Colour of the focus ring. Use it through `shadow-focus-base`, not as a class. |
+| `shadow-outline` | `#00000014` | `#0000001F` | Hairline outline inside `shadow-elevation-medium`. Not used as a class on its own. |
 
 ## Spacing — gap scale
 
@@ -464,7 +465,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 
 | Token | Class | Usage |
 | --- | --- | --- |
-| `2xl` | `shadow-2xl` | Generic shadow step 2xl from the primitives. Screens use `shadow-default` or `shadow-elevation-*` instead. |
+| `2xl` | `shadow-2xl` | Deprecated (Studio foundation): Tailwind-style shadow step 2xl. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `controls-control` | `shadow-controls-control` | Built into the `control` component styles. Not for screens. |
 | `controls-tooltip` | `shadow-controls-tooltip` | Built into the `tooltip` component styles. Not for screens. |
 | `default` | `shadow-default` | Cards (`Card`). |
@@ -478,11 +479,11 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `forms-active` | `shadow-forms-active` | Built into form fields (active state). Not for screens. |
 | `forms-base` | `shadow-forms-base` | Built into form fields (base state). Not for screens. |
 | `forms-danger` | `shadow-forms-danger` | Built into form fields (danger state). Not for screens. |
-| `lg` | `shadow-lg` | Generic shadow step lg from the primitives. Screens use `shadow-default` or `shadow-elevation-*` instead. |
-| `md` | `shadow-md` | Generic shadow step md from the primitives. Screens use `shadow-default` or `shadow-elevation-*` instead. |
-| `md-strong` | `shadow-md-strong` | Generic shadow step md-strong from the primitives. Screens use `shadow-default` or `shadow-elevation-*` instead. |
-| `sm` | `shadow-sm` | Generic shadow step sm from the primitives. Screens use `shadow-default` or `shadow-elevation-*` instead. |
-| `xl` | `shadow-xl` | Generic shadow step xl from the primitives. Screens use `shadow-default` or `shadow-elevation-*` instead. |
+| `lg` | `shadow-lg` | Deprecated (Studio foundation): Tailwind-style shadow step lg. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
+| `md` | `shadow-md` | Deprecated (Studio foundation): Tailwind-style shadow step md. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
+| `md-strong` | `shadow-md-strong` | Deprecated (Studio foundation): Tailwind-style shadow step md-strong. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
+| `sm` | `shadow-sm` | Deprecated (Studio foundation): Tailwind-style shadow step sm. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
+| `xl` | `shadow-xl` | Deprecated (Studio foundation): Tailwind-style shadow step xl. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 
 ## Typography
 
@@ -490,9 +491,9 @@ Prefer the `Typography` component (`variant="<name>"`) over the raw class.
 
 | Class | Size / line height, weight | Usage |
 | --- | --- | --- |
-| `type-title-large` | 56px / 56px, weight 600 | Marketing or hero titles only. |
-| `type-title-medium` | 40px / 48px, weight 600 | Page titles on marketing or overview pages. |
-| `type-title-small` | 32px / 40px, weight 600 | Page titles in app screens (with `as="h1"`); key numbers on dashboards (with `as="p"`). |
+| `type-title-large` | 56px / 56px, weight 600 | Marketing or hero titles only (56px). |
+| `type-title-medium` | 40px / 48px, weight 600 | Page titles on marketing or overview pages (40px). |
+| `type-title-small` | 32px / 40px, weight 600 | Page titles in app screens (32px, with `as="h1"`). |
 | `type-subtitle-large` | 32px / 40px, weight 500 | Section titles and prominent values (plan names). |
 | `type-subtitle-medium` | 24px / 32px, weight 500 | Section titles and prominent values (plan names). |
 | `type-subtitle-small` | 20px / 28px, weight 500 | Card and modal titles (`CardTitle`, `ModalHeader`). |

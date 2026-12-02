@@ -157,7 +157,7 @@ function ComponentSection({
         style={{
           fontFamily: "var(--font-plex-mono), monospace",
           fontSize: "11px",
-          color: "var(--static-text-subtle)",
+          color: "var(--text-secondary)",
           letterSpacing: "0.05em",
         }}
       >
@@ -170,7 +170,7 @@ function ComponentSection({
           fontSize: "32px",
           letterSpacing: "-0.03em",
           lineHeight: 1.1,
-          color: "var(--static-text-strong)",
+          color: "var(--text-primary)",
           fontFamily: "var(--font-inter), system-ui, sans-serif",
         }}
       >
@@ -181,7 +181,7 @@ function ComponentSection({
         style={{
           fontSize: "15px",
           lineHeight: 1.55,
-          color: "var(--static-text-base)",
+          color: "var(--text-body)",
         }}
       >
         {description}
@@ -208,7 +208,7 @@ function SubBlock({
         style={{
           fontSize: "16px",
           letterSpacing: "-0.01em",
-          color: "var(--static-text-strong)",
+          color: "var(--text-primary)",
           fontFamily: "var(--font-inter), system-ui, sans-serif",
         }}
       >
@@ -233,7 +233,7 @@ export default function ComponentsPage() {
           style={{
             fontFamily: "var(--font-plex-mono), monospace",
             fontSize: "11px",
-            color: "var(--static-text-subtle)",
+            color: "var(--text-secondary)",
             letterSpacing: "0.05em",
           }}
         >
@@ -245,7 +245,7 @@ export default function ComponentsPage() {
             fontSize: "clamp(40px, 5vw, 56px)",
             letterSpacing: "-0.04em",
             lineHeight: 0.96,
-            color: "var(--static-text-strong)",
+            color: "var(--text-primary)",
             fontFamily: "var(--font-inter), system-ui, sans-serif",
           }}
         >
@@ -256,7 +256,7 @@ export default function ComponentsPage() {
           style={{
             fontSize: "16px",
             lineHeight: 1.55,
-            color: "var(--static-text-base)",
+            color: "var(--text-body)",
           }}
         >
           Accessible React components built on Radix UI and Tailwind, with
@@ -298,7 +298,7 @@ export default function ComponentsPage() {
                   {controlVariants.map((variant) =>
                     variant === "inverse" ? (
                       // Inverse is for the opposite surface, so it sits on an inverse background.
-                      <span key={variant} className="rounded-control-lg bg-static-fill-inverse-background p-gap-3">
+                      <span key={variant} className="rounded-control-lg bg-surface-inverse p-gap-3">
                         <Button variant={variant} appearance={appearance}>{cap(variant)}</Button>
                       </span>
                     ) : (
@@ -770,9 +770,9 @@ export default function ComponentsPage() {
                     <TabsTrigger value="settings">Settings</TabsTrigger>
                     <TabsTrigger value="billing" disabled>Billing</TabsTrigger>
                   </TabsList>
-                  <TabsContent value="overview" className="type-body-medium text-static-text-subtle">Overview panel</TabsContent>
-                  <TabsContent value="activity" className="type-body-medium text-static-text-subtle">Activity panel</TabsContent>
-                  <TabsContent value="settings" className="type-body-medium text-static-text-subtle">Settings panel</TabsContent>
+                  <TabsContent value="overview" className="type-body-medium text-secondary">Overview panel</TabsContent>
+                  <TabsContent value="activity" className="type-body-medium text-secondary">Activity panel</TabsContent>
+                  <TabsContent value="settings" className="type-body-medium text-secondary">Settings panel</TabsContent>
                 </Tabs>
               ))}
             </div>

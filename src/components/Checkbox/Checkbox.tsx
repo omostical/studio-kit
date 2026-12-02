@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * Figma property → prop:  Variant → variant · Type (Unselected/Selected/Indeterminate) → checked ·
  * Size → size · State → interaction / disabled · Label / Description → label / description.
  * Box: Components/Control/Medium (20, large) or Small (16), radius Control/md / Control/sm.
- * Unselected: Static/Fill/Highlight/Base + Dynamic/Stroke/Secondary; Selected: Dynamic/Fill/Primary (or Danger).
+ * Unselected: bg/field + border/control; Selected: bg/fill/brand (or Danger).
  */
 type CheckedState = boolean | "indeterminate";
 
@@ -17,10 +17,10 @@ const boxVariants = cva(
   [
     "relative inline-flex shrink-0 items-center justify-center border transition-colors duration-150",
     "focus-visible:outline-none focus-visible:shadow-focus-base disabled:cursor-not-allowed",
-    "data-[state=unchecked]:bg-static-fill-highlight-base data-[state=unchecked]:border-dynamic-stroke-secondary-default data-[state=unchecked]:hover:border-dynamic-stroke-secondary-hover",
-    "data-[state=unchecked]:disabled:bg-static-fill-alpha-subtle data-[state=unchecked]:disabled:border-dynamic-stroke-secondary-disabled",
+    "data-[state=unchecked]:bg-field data-[state=unchecked]:border-control data-[state=unchecked]:hover:border-control-hover",
+    "data-[state=unchecked]:disabled:bg-surface-muted data-[state=unchecked]:disabled:border-control-disabled",
     "data-[state=checked]:border-transparent data-[state=indeterminate]:border-transparent",
-    "[&_svg]:text-dynamic-text-onprimary-default",
+    "[&_svg]:text-on-brand",
   ].join(" "),
   {
     variants: {
@@ -30,9 +30,9 @@ const boxVariants = cva(
       },
       variant: {
         primary:
-          "data-[state=checked]:bg-dynamic-fill-primary-default data-[state=indeterminate]:bg-dynamic-fill-primary-default hover:data-[state=checked]:bg-dynamic-fill-primary-hover hover:data-[state=indeterminate]:bg-dynamic-fill-primary-hover disabled:data-[state=checked]:bg-dynamic-fill-primary-disabled disabled:data-[state=indeterminate]:bg-dynamic-fill-primary-disabled",
+          "data-[state=checked]:bg-fill-brand data-[state=indeterminate]:bg-fill-brand hover:data-[state=checked]:bg-fill-brand-hover hover:data-[state=indeterminate]:bg-fill-brand-hover disabled:data-[state=checked]:bg-fill-brand-disabled disabled:data-[state=indeterminate]:bg-fill-brand-disabled",
         danger:
-          "data-[state=unchecked]:border-dynamic-stroke-danger-strong-default focus-visible:shadow-focus-danger data-[state=checked]:bg-dynamic-fill-danger-default data-[state=indeterminate]:bg-dynamic-fill-danger-default hover:data-[state=checked]:bg-dynamic-fill-danger-hover disabled:data-[state=checked]:bg-dynamic-fill-danger-disabled disabled:data-[state=indeterminate]:bg-dynamic-fill-danger-disabled",
+          "data-[state=unchecked]:border-danger-strong focus-visible:shadow-focus-danger data-[state=checked]:bg-fill-danger data-[state=indeterminate]:bg-fill-danger hover:data-[state=checked]:bg-fill-danger-hover disabled:data-[state=checked]:bg-fill-danger-disabled disabled:data-[state=indeterminate]:bg-fill-danger-disabled",
       },
     },
     defaultVariants: { size: "large", variant: "primary" },
@@ -111,14 +111,14 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
                 htmlFor={boxId}
                 className={cn(
                   size === "large" ? "type-label-small" : "type-body-small",
-                  disabled ? "cursor-not-allowed text-dynamic-text-secondary-disabled" : "cursor-pointer text-static-text-base"
+                  disabled ? "cursor-not-allowed text-control-disabled" : "cursor-pointer text-body"
                 )}
               >
                 {label}
               </label>
             )}
             {description != null && (
-              <span id={`${boxId}-description`} className="type-body-small text-static-text-subtle">
+              <span id={`${boxId}-description`} className="type-body-small text-secondary">
                 {description}
               </span>
             )}

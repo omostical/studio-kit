@@ -9,8 +9,8 @@ import { FieldShell, fieldAriaProps, fieldBoxVariants, type FieldAppearance, typ
  * Dropdown Menu / Menu Item rows. Description: docs/figma-descriptions/single-select.md
  *
  * Same field model as Input (size · variant · appearance · label · helperText · error).
- * Menu: Static/Fill/Overlay, Corner Radius/Container/md, Elevation/Medium; items 32px, Label/Small,
- * hover Dynamic/Fill/Secondary/Alpha/Hover, selected Dynamic/Fill/Primary/Alpha/Hover.
+ * Menu: bg/surface-overlay, Corner Radius/Container/md, Elevation/Medium; items 32px, Label/Small,
+ * hover bg/fill/ghost-hover, selected bg/fill/brand-ghost-hover.
  */
 export interface SelectProps {
   /** Figma Size: small · medium · large. */
@@ -56,9 +56,9 @@ const SelectItem = React.forwardRef<
     ref={ref}
     className={cn(
       "relative flex h-forms-small w-full cursor-pointer select-none items-center gap-gap-5 rounded-control-md pl-gap-5 pr-gap-12",
-      "type-label-small text-static-text-strong outline-none",
-      "data-[highlighted]:bg-dynamic-fill-secondary-alpha-hover data-[state=checked]:bg-dynamic-fill-primary-alpha-hover",
-      "data-[disabled]:pointer-events-none data-[disabled]:text-dynamic-text-secondary-disabled",
+      "type-label-small text-primary outline-none",
+      "data-[highlighted]:bg-fill-ghost-hover data-[state=checked]:bg-fill-brand-ghost-hover",
+      "data-[disabled]:pointer-events-none data-[disabled]:text-control-disabled",
       className
     )}
     {...props}
@@ -66,7 +66,7 @@ const SelectItem = React.forwardRef<
     <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
     <span className="absolute right-gap-5 flex items-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="size-size-9 text-dynamic-text-primary-default" aria-hidden />
+        <Check className="size-size-9 text-brand" aria-hidden />
       </SelectPrimitive.ItemIndicator>
     </span>
   </SelectPrimitive.Item>
@@ -117,14 +117,14 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
             {...fieldAriaProps(triggerId, { error, helperText })}
             className={cn(
               fieldBoxVariants({ size, appearance, variant: resolvedVariant, disabled: !!disabled }),
-              "justify-between text-left outline-none focus-visible:border-dynamic-stroke-primary-strong-default focus-visible:shadow-forms-active",
-              "data-[placeholder]:text-static-text-subtle [&>span]:truncate",
+              "justify-between text-left outline-none focus-visible:border-brand-strong focus-visible:shadow-forms-active",
+              "data-[placeholder]:text-secondary [&>span]:truncate",
               className
             )}
           >
             <SelectPrimitive.Value placeholder={placeholder} />
             <SelectPrimitive.Icon asChild>
-              <ChevronDown className="shrink-0 text-static-text-subtle" aria-hidden />
+              <ChevronDown className="shrink-0 text-secondary" aria-hidden />
             </SelectPrimitive.Icon>
           </SelectPrimitive.Trigger>
           <SelectPrimitive.Portal>
@@ -132,7 +132,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
               position="popper"
               sideOffset={4}
               // token-lint-ignore: Radix runtime variable, so the menu is at least as wide as its trigger
-              className="relative z-50 max-h-80 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-container-md bg-static-fill-overlay shadow-elevation-medium"
+              className="relative z-50 max-h-80 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-container-md bg-surface-overlay shadow-elevation-medium"
             >
               <SelectPrimitive.Viewport className="p-gap-3">{children}</SelectPrimitive.Viewport>
             </SelectPrimitive.Content>

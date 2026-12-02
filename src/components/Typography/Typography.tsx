@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * Typography — the StudioKIT 2.0 Figma text styles as a component.
  * `variant` is the text style name in kebab case ("Label/Strong/Small" → "label-strong-small");
  * each maps to the generated `type-*` utility, so sizes, weights and line heights come from Figma variables
- * (and switch to the Mobile values below 768px). `tone` picks the Static/Text colour.
+ * (and switch to the Mobile values below 768px). `tone` picks the text colour (text/primary · body · secondary).
  */
 const variants = {
   "title-large": "type-title-large",
@@ -48,9 +48,9 @@ const textVariants = cva("m-0", {
   variants: {
     variant: variants,
     tone: {
-      strong: "text-static-text-strong",
-      base: "text-static-text-base",
-      subtle: "text-static-text-subtle",
+      strong: "text-primary",
+      base: "text-body",
+      subtle: "text-secondary",
       inherit: "",
     },
     align: { left: "text-left", center: "text-center", right: "text-right" },

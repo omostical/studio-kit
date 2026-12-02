@@ -11,17 +11,17 @@ import { Tooltip } from "../Tooltip";
  *
  * Figma property → prop:  Variant (Regular / Full Width) → variant · Size → size · Type (Label / Icon) → an item with
  * `icon` and no children is an Icon item · item State → interaction / selected / disabled.
- * Track: Static/Fill/Alpha/Base, padding Gap/2; small Forms/Small + Control/lg, medium Forms/Medium + Control/lg,
+ * Track: bg/surface-hover, padding Gap/2; small Forms/Small + Control/lg, medium Forms/Medium + Control/lg,
  * large Forms/Large + Control/xl (item gap Gap/3, else Gap/2). The Figma 1px inner shadow has no token (GAPS.md).
- * Item: Dynamic/Fill/Secondary/Alpha (hover, pressed); Selected → Static/Fill/Highlight/Base + Elevation/Low;
- * Focus → Focus/Base; Disabled → Dynamic/Text/Secondary/Disabled. Label/Strong/Small (Label/Strong/Medium large).
+ * Item: bg/fill/ghost (hover, pressed); Selected → bg/field + Elevation/Low;
+ * Focus → Focus/Base; Disabled → text/control-disabled. Label/Strong/Small (Label/Strong/Medium large).
  * Built on Radix Radio Group: `role="radiogroup"`, arrow keys move and select, one item is always selected.
  * States are styled from aria-checked, not data-state: the Tooltip on Icon items sets its own data-state.
  */
 type SegmentedSize = "small" | "medium" | "large";
 const SizeContext = React.createContext<SegmentedSize>("medium");
 
-const trackVariants = cva("flex items-stretch bg-static-fill-alpha-base p-gap-2", {
+const trackVariants = cva("flex items-stretch bg-surface-hover p-gap-2", {
   variants: {
     size: {
       small: "h-forms-small rounded-control-lg gap-gap-2",
@@ -36,11 +36,11 @@ const trackVariants = cva("flex items-stretch bg-static-fill-alpha-base p-gap-2"
 const itemVariants = cva(
   [
     "inline-flex min-w-0 items-center justify-center gap-gap-5 whitespace-nowrap transition-[background-color,box-shadow] duration-150",
-    "text-dynamic-text-secondary-default [&_svg]:size-size-9 [&_svg]:shrink-0",
-    "not-aria-checked:bg-dynamic-fill-secondary-alpha-default not-aria-checked:hover:bg-dynamic-fill-secondary-alpha-hover not-aria-checked:active:bg-dynamic-fill-secondary-alpha-pressed not-aria-checked:[&_svg]:text-static-text-base",
-    "aria-checked:bg-static-fill-highlight-base aria-checked:shadow-elevation-low",
+    "text-control [&_svg]:size-size-9 [&_svg]:shrink-0",
+    "not-aria-checked:bg-fill-ghost not-aria-checked:hover:bg-fill-ghost-hover not-aria-checked:active:bg-fill-ghost-pressed not-aria-checked:[&_svg]:text-body",
+    "aria-checked:bg-field aria-checked:shadow-elevation-low",
     "focus-visible:outline-none focus-visible:shadow-focus-base",
-    "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-dynamic-text-secondary-disabled disabled:shadow-none disabled:[&_svg]:text-dynamic-text-secondary-disabled",
+    "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-control-disabled disabled:shadow-none disabled:[&_svg]:text-control-disabled",
   ].join(" "),
   {
     variants: {

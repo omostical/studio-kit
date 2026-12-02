@@ -93,7 +93,7 @@ export function tokensIn(index: TokenIndex, prefix: string): SemanticToken[] {
 export const lastSegment = (path: string) => path.split("/").pop() ?? path;
 const parent = (path: string) => path.split("/").slice(0, -1).join("/");
 
-/** Colour groups ("Static/Text", "Dynamic/Fill/Primary" …), in file order, with how many tokens each has. */
+/** Colour groups ("text", "bg/fill", "bg/status" …), in file order, with how many tokens each has. */
 export function colourGroups(index: TokenIndex) {
   const groups = new Map<string, number>();
   for (const t of Object.values(index.tokens)) {
@@ -105,25 +105,20 @@ export function colourGroups(index: TokenIndex) {
 
 /**
  * The fill a text colour is meant to sit on, for the contrast check:
- * Dynamic/Text/OnPrimary/Hover → Dynamic/Fill/Primary/Hover, Static/Text/* → Static/Fill/Foreground, and so on.
+ * text/on-brand-hover → bg/fill/brand-hover, text/on-status-info → bg/status/info, text/primary → bg/surface-section.
  */
 export function backgroundFor(path: string): string | null {
-  const seg = path.split("/");
-  const [scope, role] = seg;
-  if (role !== "Text") return null;
-  if (scope === "Static") return seg[2] === "Inverse" ? "Static/Fill/Inverse/Foreground" : "Static/Fill/Foreground";
-  if (scope === "Dynamic") {
-    const on = seg[2];
-    if (on.startsWith("On")) return `Dynamic/Fill/${on.slice(2)}/${seg[3]}`;
-    return "Static/Fill/Foreground";
-  }
-  if (scope === "Semantic") {
-    if (seg[2] === "OnInverse") return `Semantic/Fill/Inverse/${seg[3]}`;
-    if (seg[2] === "OnSubtle") return null; // sits on a translucent tint, so there is no single colour to check
-    return "Static/Fill/Foreground";
-  }
-  if (scope === "Non-Semantic") return seg[3] === "OnStrong" ? `Non-Semantic/Fill/${seg[2]}/Strong` : null;
-  return null;
+  const [prop, ...rest] = path.split("/");
+  if (prop !== "text") return null;
+  const name = rest.join("/");
+  let m = name.match(/^on-status-([a-z]+)(-subtle)?$/);
+  if (m) return m[2] ? null : `bg/status/${m[1]}`; // a subtle status tint is translucent: no single colour to check
+  m = name.match(/^on-([a-z]+)(-hover|-pressed|-disabled)?$/);
+  if (m) return `bg/fill/${m[1]}${m[2] ?? ""}`;
+  m = name.match(/^category\/([a-z]+)-on-(strong|subtle)$/);
+  if (m) return m[2] === "strong" ? `bg/category/${m[1]}-strong` : null;
+  if (name.startsWith("inverse")) return "bg/surface-inverse-section";
+  return "bg/surface-section";
 }
 
 // ── Styles (read-only) ───────────────────────────────────────────────────────

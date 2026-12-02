@@ -12,8 +12,8 @@ export default function ComponentsLayout({
     <div
       className="min-h-screen"
       style={{
-        background: "var(--static-fill-background)",
-        color: "var(--static-text-strong)",
+        background: "var(--bg-canvas)",
+        color: "var(--text-primary)",
         fontFamily: "var(--font-inter), system-ui, sans-serif",
         letterSpacing: "-0.01em",
       }}
@@ -22,19 +22,19 @@ export default function ComponentsLayout({
       <header
         className="sticky top-0 z-50 backdrop-blur-md"
         style={{
-          borderBottom: "1px solid var(--static-stroke-base)",
-          background: "color-mix(in srgb, var(--static-fill-background) 85%, transparent)",
+          borderBottom: "1px solid var(--border-default)",
+          background: "color-mix(in srgb, var(--bg-canvas) 85%, transparent)",
         }}
       >
         <div className="mx-auto px-6 h-14 flex items-center justify-between max-w-[1400px]">
           <Link href="/" className="flex items-center gap-2.5">
             <div
-              className="size-7 flex items-center justify-center bg-static-fill-inverse-background text-static-text-inverse-strong text-xs font-bold shrink-0"
+              className="size-7 flex items-center justify-center bg-surface-inverse text-inverse text-xs font-bold shrink-0"
               style={{ borderRadius: "0.5rem" }}
             >
               SK
             </div>
-            <span className="text-sm font-medium" style={{ color: "var(--static-text-strong)" }}>
+            <span className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>
               Studio Kit
             </span>
             <span
@@ -42,8 +42,8 @@ export default function ComponentsLayout({
               style={{
                 fontFamily: "var(--font-plex-mono), monospace",
                 fontSize: "10px",
-                color: "var(--static-text-subtle)",
-                border: "1px solid var(--static-stroke-base)",
+                color: "var(--text-secondary)",
+                border: "1px solid var(--border-default)",
                 borderRadius: "4px",
               }}
             >
@@ -62,7 +62,7 @@ export default function ComponentsLayout({
                 href={l.href}
                 className="text-sm transition-colors"
                 style={{
-                  color: l.active ? "var(--static-text-strong)" : "var(--static-text-base)",
+                  color: l.active ? "var(--text-primary)" : "var(--text-body)",
                   fontWeight: l.active ? 500 : 400,
                 }}
               >
@@ -78,14 +78,14 @@ export default function ComponentsLayout({
               rel="noopener noreferrer"
               aria-label="GitHub"
               className="hidden md:inline-flex items-center justify-center size-8"
-              style={{ color: "var(--static-text-base)" }}
+              style={{ color: "var(--text-body)" }}
             >
               <Github className="size-4" />
             </a>
             <Link
               href="/playground"
               className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium"
-              style={{ color: "var(--static-text-strong)" }}
+              style={{ color: "var(--text-primary)" }}
             >
               Playground <ArrowRight className="size-3.5" />
             </Link>

@@ -71,8 +71,8 @@ export const tabsMeta: ComponentMeta<Size> = {
         "The selected underline (Regular) or fill (Pill). It measures the selected tab and slides to it in 200 ms (none with reduced motion). Its motion isn't editable yet: there are no motion tokens.",
       preview: () => (
         <span className="flex items-center gap-gap-7">
-          <span className="block h-0 w-size-16 border-b-2 border-dynamic-stroke-secondary-strong-default" />
-          <span className="block h-size-14 w-size-18 rounded-control-full bg-dynamic-fill-primary-alpha-strong-default" />
+          <span className="block h-0 w-size-16 border-b-2 border-control-strong" />
+          <span className="block h-size-14 w-size-18 rounded-control-full bg-fill-brand-subtle" />
         </span>
       ),
     },
@@ -92,11 +92,11 @@ export const tabsMeta: ComponentMeta<Size> = {
   states: ["disabled"],
   outline: {
     list:
-      "[&_[role=tablist]]:outline-2 [&_[role=tablist]]:outline-offset-2 [&_[role=tablist]]:outline-dashed [&_[role=tablist]]:outline-dynamic-stroke-primary-default",
+      "[&_[role=tablist]]:outline-2 [&_[role=tablist]]:outline-offset-2 [&_[role=tablist]]:outline-dashed [&_[role=tablist]]:outline-border-brand",
     trigger:
-      "[&_[role=tab]]:outline-2 [&_[role=tab]]:outline-offset-2 [&_[role=tab]]:outline-dashed [&_[role=tab]]:outline-dynamic-stroke-primary-default",
+      "[&_[role=tab]]:outline-2 [&_[role=tab]]:outline-offset-2 [&_[role=tab]]:outline-dashed [&_[role=tab]]:outline-border-brand",
     indicator:
-      "[&_[data-part=indicator]]:outline-2 [&_[data-part=indicator]]:outline-offset-2 [&_[data-part=indicator]]:outline-dashed [&_[data-part=indicator]]:outline-dynamic-stroke-primary-default",
+      "[&_[data-part=indicator]]:outline-2 [&_[data-part=indicator]]:outline-offset-2 [&_[data-part=indicator]]:outline-dashed [&_[data-part=indicator]]:outline-border-brand",
   },
   partAt: (target) => (target.closest('[role="tab"]') ? "trigger" : "list"),
 };

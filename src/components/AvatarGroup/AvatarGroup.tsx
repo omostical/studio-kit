@@ -11,9 +11,9 @@ import type { AvatarProps } from "@/components/Avatar/Avatar";
  * Figma property → prop:  Layout → layout (row · grid) · Size → size (xsmall 20 · small 24 · medium 32 · large 40) ·
  * More People → shown automatically when there are more people than `max`.
  * Row: avatars overlap by 6px (Gap/4), each with a 2px ring (3px at large; Figma Border Width/md, lg) drawn outside the avatar, as an outline. Figma binds
- * the ring width but gives it no colour, so code draws it in Static/Fill/Container (the card surface).
+ * the ring width but gives it no colour, so code draws it in bg/surface (the card surface).
  * Grid: 2 × 2, Gap/3 apart, no ring.
- * Counter: Dynamic/Fill/Secondary/Alpha/Strong/Default, Static/Text/Base, Caption/Strong/Small (xsmall, small),
+ * Counter: bg/fill/subtle, text/body, Caption/Strong/Small (xsmall, small),
  * Caption/Strong/Medium (medium), Label/Strong/Small (large).
  */
 export type AvatarGroupSize = "xsmall" | "small" | "medium" | "large";
@@ -26,10 +26,10 @@ const circle: Record<AvatarGroupSize, string> = {
   large: "size-size-16 type-label-strong-small",
 };
 const ring: Record<AvatarGroupSize, string> = {
-  xsmall: "outline-2 outline-static-fill-container",
-  small: "outline-2 outline-static-fill-container",
-  medium: "outline-2 outline-static-fill-container",
-  large: "outline-3 outline-static-fill-container",
+  xsmall: "outline-2 outline-bg-surface",
+  small: "outline-2 outline-bg-surface",
+  medium: "outline-2 outline-bg-surface",
+  large: "outline-3 outline-bg-surface",
 };
 
 export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -69,7 +69,7 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
     const overlap = (i: number) => (isRow && i > 0 ? "-ml-gap-4" : "");
 
     const counterClass = cn(
-      "inline-flex shrink-0 items-center justify-center rounded-control-full bg-dynamic-fill-secondary-alpha-strong-default text-static-text-base",
+      "inline-flex shrink-0 items-center justify-center rounded-control-full bg-fill-subtle text-body",
       circle[size],
       isRow && ring[size],
       overlap(shown.length)
@@ -96,7 +96,7 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
               type="button"
               onClick={onMoreClick}
               aria-label={moreLabel ?? `Show all ${count} people`}
-              className={cn(counterClass, "cursor-pointer transition-[background-color,box-shadow] duration-150 hover:bg-dynamic-fill-secondary-alpha-strong-hover focus-visible:shadow-focus-base focus-visible:outline-none")}
+              className={cn(counterClass, "cursor-pointer transition-[background-color,box-shadow] duration-150 hover:bg-fill-subtle-hover focus-visible:shadow-focus-base focus-visible:outline-none")}
             >
               +{more}
             </button>
