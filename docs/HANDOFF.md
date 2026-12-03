@@ -55,7 +55,7 @@ The working copy `4Rian5XWvky57QI46fqqRd` is named **StudioKIT 2.0**. Applied vi
 - **Brand ramp (48 values):** light 100–1000 exact StudioKIT hex (600 = `#4763CF`); light 1100, the
   dark ramp and the opacity tints keep Wideset's OKLCH lightness/alpha with the StudioKIT hue
   (dark 500, the dark primary fill, = `#465FB6`).
-- **Fonts, Desktop mode:** Display + Body → Geist, Monospace → Geist Mono.
+- **Fonts, Desktop mode:** Display + Body → Inter (was Geist until 2026-12-02), Monospace → Geist Mono.
 - **Radius, Desktop mode:** `Corner Radius/Control/xl` → alias `Radius/300` (12). Button sizes are now
   XSmall 6 (`Control/md`) · Small/Medium 8 (`Control/lg`) · Large 12 (`Control/xl`), matching the plan.
   `Control/xl` is also used by the large sizes of Icon/Split Button, Selects, Input, Search, Segmented Control.

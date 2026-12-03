@@ -21,7 +21,7 @@ const CONFIG = {
   // tints) keeps Wideset's lightness + alpha and takes the StudioKIT hue/chroma.
   useExactLightSteps: true,
 
-  fonts: { body: "Geist", mono: "Geist Mono" },
+  fonts: { body: "Inter", mono: "Geist Mono" },
 
   // Corner radius: "Corner Radius/…" token → "Radius/…" primitive it should alias
   // (applies to every mode). Re-pointing the alias keeps tokens linked to the
@@ -148,7 +148,7 @@ async function fonts(apply) {
     }
   }
   if (!families.length) log("  ✗ No font-family variables found.");
-  log("  Note: Wideset uses weight 520 (Medium). Check the text styles look right in Geist after applying.");
+  log("  Note: the text styles use weights 400/500/600. Check they look right in Inter after applying.");
 }
 
 // ─── 3. Radius ───────────────────────────────────────────────────────────────
