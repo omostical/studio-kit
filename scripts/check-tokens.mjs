@@ -21,6 +21,7 @@ const SCOPES = [
   "src/components",
   "src/app/playground",
   "src/app/prototypes",
+  "src/app/showcase",
   "src/app/page.tsx",
   "src/app/components",
   "src/app/tokens",
@@ -33,7 +34,7 @@ const SCOPES = [
 // No arbitrary values either (`max-w-[400px]`) in screens and components. A component that needs a value the
 // token scale doesn't cover records it as an exception with a reason (see "Exceptions" below). Stories are
 // demo layout and stay out of this rule.
-const STRICT_SCOPES = ["src/app/prototypes", "src/components"];
+const STRICT_SCOPES = ["src/app/prototypes", "src/app/showcase", "src/components"];
 const STRICT_SKIP = /\.stories\.tsx$/;
 const ARBITRARY = new RegExp(
   "(?<![\\w-])(?:[a-z0-9-]+:)*-?(?:p[xytrbl]?|m[xytrbl]?|gap(?:-[xy])?|space-[xy]|w|h|size|min-[hw]|max-[hw]|top|bottom|left|right|inset(?:-[xy])?|translate-[xy]|rounded(?:-[trbl]{1,2})?|text|bg|border(?:-[trblxy])?|fill|stroke|leading|tracking|shadow|z)-\\[[^\\]]+\\]",

@@ -157,6 +157,9 @@ by its usage, never by the nearest value. Interactive browser view: the `/tokens
 
 - **Prototype a screen:** `/prototype "<screen>"` → `src/app/prototypes/<slug>/page.tsx`, started from a template in
   `src/app/prototypes/templates/` and listed in `src/app/prototypes/catalog.ts` (the index at `/prototypes`).
+- **Show off a component:** `/showcase "<component> in <product moment>"` → `src/app/showcase/<slug>/page.tsx`, one
+  component on an empty stage with theme and 375px controls and a clean recording mode, listed in
+  `src/app/showcase/catalog.ts` (the index at `/showcase`).
 - **New client / rebrand:** `/new-client <name>`.
 - **Push workbench token edits to Figma:** `/figma-push`; `npm run tokens:unsynced` lists them.
 - **Change a component:** `.agents/rules/components.md`.
