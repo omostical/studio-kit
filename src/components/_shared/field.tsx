@@ -20,7 +20,7 @@ export const fieldBoxVariants = cva(
     variants: {
       size: {
         small: "h-forms-small px-gap-7 gap-gap-5 rounded-control-lg type-label-small [&_svg]:size-size-9",
-        medium: "h-forms-medium px-gap-9 gap-gap-5 rounded-control-lg type-label-small [&_svg]:size-size-11",
+        medium: "h-forms-medium px-gap-7 gap-gap-5 rounded-control-lg type-label-small [&_svg]:size-size-9",
         large: "h-forms-large px-gap-9 gap-gap-5 rounded-control-xl type-label-medium [&_svg]:size-size-11",
       },
       appearance: {

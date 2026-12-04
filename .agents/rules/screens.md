@@ -20,8 +20,9 @@ and when to use each one: `DESIGN.md`.
 - **Forms:** a `Card` (or `container={false}` on a white page) with fields stacked `grid gap-gap-11`; actions in
   `CardFooter` (secondary-border Cancel, then Primary; the same order in Modal, Popup and StatusModal footers).
   Exception: `SidePanelFooter` follows its Figma footer, Primary first, then Cancel. Two-column fields: `grid gap-gap-11 sm:grid-cols-2`.
-- **Settings:** sections as Cards with a `CardHeader` title/description; rows `flex items-start justify-between
-  gap-gap-9` with a `Switch` or control on the right; separate rows with `border-b border-default`.
+- **Settings:** sections as Cards with a `CardHeader` title/description; rows hold a `Switch
+  labelPosition="left"` (it fills the row, switch on the right) or `flex items-start justify-between gap-gap-9`
+  with another control on the right; separate rows with `border-b border-default`.
 - **Lists / data:** toolbar row (`Input` with search prefix + filter/primary Buttons, `gap-gap-5`) above a `Table`
   in a Card; statuses as `Badge`; one or two row actions as `IconButton` + `Tooltip`, three or more as a `DropdownMenu` behind a "More" `IconButton` (`aria-label` names the row); numbers `numeric`.
 - **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of Cards; key number
@@ -32,6 +33,27 @@ and when to use each one: `DESIGN.md`.
 - **Empty / loading / error states:** every screen that has one shows it — empty: one sentence + one Primary
   action; error: `Alert status="error"` with a retry; loading: `Button loading` or skeleton blocks in
   `bg-surface-muted`.
+
+## Density and quiet (app screens)
+
+Learned from calm, dense product UIs (Dec 2026). The tokens already carry the values; these are the choices that
+keep a screen quiet.
+
+- **App shell:** `NavigationBar` and `Sidebar` (`divider={false}`) sit on `bg-canvas`; the page is one white
+  panel, `bg-surface sm:rounded-container-lg sm:shadow-default`, inset by `gap-4` on the right and bottom. No
+  rules between the bars and the page: the panel's edge does the separating.
+- **Two greys do the work:** names, titles and values the reader came for in `text-body`/`text-primary`;
+  everything that describes them (column headers, other columns, dates, counts, descriptions) in
+  `text-secondary`. `text-tertiary` is for icons and hints beside text that already carries the meaning, never
+  for text people must read (under 4.5:1).
+- **Weight marks the one thing:** regular weight by default; medium for the active nav item, a card or column
+  title and the row's name. Not for every label.
+- **Lines are hairlines:** `border-default` between sections and rows, `border-subtle` inside a group. A Card
+  has no border; `shadow-default` draws its edge.
+- **Sizes:** in toolbars, cards and tables use `size="small"` controls; medium (32px) is the form default.
+  Icons are 16px beside 13px text. Tables: `size="small"` for single-line rows, medium when cells have a
+  `description`.
+- **Spacing over lines:** before adding a divider, try more space; before adding a card, try a heading.
 
 ## Headings
 

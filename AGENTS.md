@@ -62,7 +62,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert; every other component in this table is `stable`.
+Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -107,12 +107,14 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert; every other com
 | `Pagination` | Pages of a long list or table | `type` less-numbers·more-numbers·overflow · `page` `pageCount` `onPageChange` · `getPageHref` + `linkAs` (pages as real links, e.g. `next/link`) · `rowsPerPage` `rowsPerPageOptions` `onRowsPerPageChange` (shows the page-size Select) |
 | `ProgressStepper` + `ProgressStep` | Steps of a multi-step flow (checkout, onboarding) and where people are | `position` horizontal·vertical · `ProgressStep type` completed·active·incomplete·danger · `label` `description` `disabled` · `onClick`/`href` to go back to a step |
 | `Accordion` + `AccordionGroup` | Sections people expand when they need them (FAQs, settings groups, filters) | `AccordionGroup contained type` (multiple by default) · `Accordion title icon value disabled headingLevel` · standalone `contained defaultExpanded` |
+| `Sidebar` + `SidebarHeader/Switcher/Content/Item/Group/Separator/Footer` | The app's main side navigation (many sections), collapsible to an icon rail | `Sidebar expanded defaultExpanded onExpandedChange divider` · `SidebarHeader logo title description` (has the collapse button) · `SidebarSwitcher title description` in a `DropdownMenuTrigger asChild` · `SidebarItem label icon href active shortcut badge level asChild` (around `next/link`) · `SidebarGroup label collapsible action` · rail with tooltips below 768px |
+| `NavigationBar` + `NavigationBarStart/End/Links/Link` | The app's top bar: menu button, logo, top-level links or Breadcrumbs, then search and icon buttons | `NavigationBar skipToContentId` · `NavigationBarLink href icon active asChild` (5–7 links; hidden below 768px, so pair with a Sidebar or menu) · `Breadcrumbs` in `NavigationBarStart` for Type=Breadcrumbs |
 
 **Choosing** (nothing fits? see "When the answer doesn't exist" below):
 
 - **Actions:** one action → Button; one main action plus related alternatives → SplitButton; three or more actions
   on one row or object → DropdownMenu behind a "More" IconButton.
-- **Navigation:** link → `LinkButton asChild` around `next/link`; a link that must look like a button →
+- **Navigation:** app shell → `Sidebar` for many sections, `NavigationBar` for a few (or both: bar on top, sidebar on the left); link → `LinkButton asChild` around `next/link`; a link that must look like a button →
   `Button asChild`; where a page sits → Breadcrumbs; pages of a list → Pagination; steps of a flow →
   ProgressStepper; collapsible sections → Accordion (Tabs when the sections are peers).
 - **Labels:** status → Badge; category → Tag; filter toggle or removable value → Chip.

@@ -45,10 +45,10 @@ export interface SaveResult {
 const GENERATED = ["src/styles/generated/tokens.css", "src/styles/generated/theme.css", "src/tokens/generated.ts"];
 
 const MODE_FILES: Record<string, string> = {
-  Light: "tokens/figma/wds-color-tokens.light.tokens.json",
-  Dark: "tokens/figma/wds-color-tokens.dark.tokens.json",
-  Desktop: "tokens/figma/wds-measurements.desktop.tokens.json",
-  Mobile: "tokens/figma/wds-measurements.mobile.tokens.json",
+  Light: "tokens/figma/color-tokens.light.tokens.json",
+  Dark: "tokens/figma/color-tokens.dark.tokens.json",
+  Desktop: "tokens/figma/measurements.desktop.tokens.json",
+  Mobile: "tokens/figma/measurements.mobile.tokens.json",
 };
 
 /** Only characters a Tailwind token class list needs (`=` for attribute variants such as `data-[variant=pill]:`). */
@@ -138,7 +138,7 @@ function tokenChanges(edits: NonNullable<SaveRequest["tokens"]>) {
     let node = doc[token.collection] as Record<string, unknown>;
     for (const seg of token.path.split("/")) node = node?.[seg] as Record<string, unknown>;
     if (!node || !("$value" in node)) throw new Error(`Couldn't find ${token.path} in ${file}`);
-    node.$value = `{wds-primitives.${prim.path.split("/").join(".")}}`;
+    node.$value = `{primitives.${prim.path.split("/").join(".")}}`;
   }
 
   return [...byFile.entries()].map(([path, { doc, before, summary }]) => ({

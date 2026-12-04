@@ -9,7 +9,7 @@ import type { TokenIndex } from "./tokens";
 
 const PROMPT = "/figma-push";
 
-/** "{wds-primitives.Radius.200}" → { name: "Radius/200", value: 8 }; plain values as they are. */
+/** "{primitives.Radius.200}" → { name: "Radius/200", value: 8 }; plain values as they are. */
 function describe(index: TokenIndex, raw: string) {
   if (!raw.startsWith("{")) return { name: raw, value: undefined };
   const name = raw.slice(1, -1).split(".").slice(1).join("/");

@@ -271,6 +271,7 @@
   --color-text-success-disabled: var(--text-success-disabled);
   --color-text-success-hover: var(--text-success-hover);
   --color-text-success-pressed: var(--text-success-pressed);
+  --color-text-tertiary: var(--text-tertiary);
 
   /* Corner radius: rounded-control-lg, rounded-container-md */
   --radius-container-lg: var(--corner-radius-container-lg);
@@ -360,6 +361,7 @@
   --font-code: var(--font-family-monospace), ui-sans-serif, system-ui, sans-serif;
   --text-250: var(--font-size-250);
   --text-300: var(--font-size-300);
+  --text-325: var(--font-size-325);
   --text-350: var(--font-size-350);
   --text-400: var(--font-size-400);
   --text-450: var(--font-size-450);
@@ -403,12 +405,12 @@
   --shadow-elevation-medium: 0 0 0 1px var(--shadow-outline), 0 8px 20px -6px #1018302E;
   --shadow-elevation-low: 0 0 0 1px var(--shadow-outline), 0 1px 2px 0 #1018300F;
   --shadow-sm: 0 1px 1px 0 #0000001A;
-  --shadow-default: 0 1px 2px 0 #1018300A;
+  --shadow-default: 0 0 0 1px var(--border-default), 0 1px 1px -1px #0000001A, 0 1px 2px 0 #0000000D;
   --shadow-md: 0 2px 4px -2px #0000000D, 0 4px 6px -1px #0000001A;
   --shadow-lg: 0 4px 6px 0 #0000000D, 0 10px 15px -3px #0000001A;
-  --shadow-xl: 0 10px 10px 0 #0000000A, 0 20px 25px -5px #0000001A;
   --shadow-2xl: 0 25px 50px -12px #00000040;
   --shadow-md-strong: 0 1px 4px 0 #00000014, 0 2px 4px 0 #00000012, 0 2px 2px 0 #0000000D, 0 1px 1px 0 #0000001A;
+  --shadow-xl: 0 10px 10px 0 #0000000A, 0 20px 25px -5px #0000001A;
   --shadow-controls-control: 0 1px 1px 0 #14151A08;
   --shadow-controls-tooltip: 0 4px 12px -2px #10183029;
   --shadow-forms-base: 0 1px 1px 0 #1A1A1A08;
@@ -1482,6 +1484,10 @@
   color: var(--text-success-pressed);
 }
 
+@utility text-tertiary {
+  color: var(--text-tertiary);
+}
+
 /* Text styles: one utility per Figma text style, e.g. type-label-strong-small, type-body-medium, type-title-large */
 @utility type-title-large {
   font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
@@ -1558,7 +1564,7 @@
 @utility type-label-small {
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: var(--font-weight-normal);
-  font-size: var(--font-size-350);
+  font-size: var(--font-size-325);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
 }
@@ -1582,7 +1588,7 @@
 @utility type-label-strong-small {
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-350);
+  font-size: var(--font-size-325);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
 }
@@ -1598,7 +1604,7 @@
 @utility type-body-medium {
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: var(--font-weight-normal);
-  font-size: var(--font-size-350);
+  font-size: var(--font-size-325);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
 }
@@ -1622,7 +1628,7 @@
 @utility type-body-strong-medium {
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-350);
+  font-size: var(--font-size-325);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
 }
@@ -1654,7 +1660,7 @@
 @utility type-number-small {
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: var(--font-weight-normal);
-  font-size: var(--font-size-350);
+  font-size: var(--font-size-325);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
 }
@@ -1686,7 +1692,7 @@
 @utility type-number-strong-small {
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-350);
+  font-size: var(--font-size-325);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
 }

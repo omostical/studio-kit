@@ -16,7 +16,7 @@ const iconButtonVariants = cva(
       size: {
         xsmall: "size-forms-xsmall rounded-control-md [&_svg]:size-size-9",
         small: "size-forms-small rounded-control-lg [&_svg]:size-size-9",
-        medium: "size-forms-medium rounded-control-lg [&_svg]:size-size-11",
+        medium: "size-forms-medium rounded-control-lg [&_svg]:size-size-9",
         large: "size-forms-large rounded-control-xl [&_svg]:size-size-11",
       },
     },

@@ -33,7 +33,7 @@ export interface ModeValue {
 export interface SemanticToken {
   path: string;
   cssVar: string;
-  collection: "wds-color-tokens" | "wds-measurements";
+  collection: "color-tokens" | "measurements";
   kind: "color" | "dimension";
   modes: Record<string, ModeValue>;
   /** Components whose code uses this token. */
@@ -45,7 +45,7 @@ export interface Unsynced {
   path: string;
   cssVar: string;
   mode: string;
-  /** Value in the file now and the one Figma has, as written ("{wds-primitives.Radius.300}", 40). */
+  /** Value in the file now and the one Figma has, as written ("{primitives.Radius.300}", 40). */
   current: string;
   figma: string;
 }
@@ -75,7 +75,7 @@ function* leaves(node: unknown, path: string[] = []): Generator<[string[], Leaf]
 
 const readJson = (file: string) => JSON.parse(readFileSync(join(ROOT, "tokens/figma", file), "utf8"));
 
-/** "{wds-primitives.Colors.Light.Brand.600}" → "--colors-light-brand-600" */
+/** "{primitives.Colors.Light.Brand.600}" → "--colors-light-brand-600" */
 function refToVar(ref: string) {
   const inner = ref.slice(1, -1).split(".");
   return "--" + slug(inner.slice(1));
@@ -125,7 +125,7 @@ function componentSources() {
 
 export function loadTokenIndex(): TokenIndex {
   const primitives: Primitive[] = [];
-  for (const [path, leaf] of leaves(readJson("wds-primitives.values.tokens.json"))) {
+  for (const [path, leaf] of leaves(readJson("primitives.values.tokens.json"))) {
     const p = path.slice(1);
     primitives.push({ path: p.join("/"), cssVar: "--" + slug(p), family: p.slice(0, -1).join("/"), value: leaf.$value as string | number });
   }
@@ -146,10 +146,10 @@ export function loadTokenIndex(): TokenIndex {
       }
     }
   };
-  add("wds-color-tokens", "color", "wds-color-tokens.light.tokens.json", "Light");
-  add("wds-color-tokens", "color", "wds-color-tokens.dark.tokens.json", "Dark");
-  add("wds-measurements", "dimension", "wds-measurements.desktop.tokens.json", "Desktop");
-  add("wds-measurements", "dimension", "wds-measurements.mobile.tokens.json", "Mobile");
+  add("color-tokens", "color", "color-tokens.light.tokens.json", "Light");
+  add("color-tokens", "color", "color-tokens.dark.tokens.json", "Dark");
+  add("measurements", "dimension", "measurements.desktop.tokens.json", "Desktop");
+  add("measurements", "dimension", "measurements.mobile.tokens.json", "Mobile");
 
   const mappings = themeMappings();
   const sources = componentSources();

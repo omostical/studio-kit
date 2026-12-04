@@ -52,6 +52,13 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "tidewater",
+    title: "Tidewater (app flow)",
+    description: "A documentary team's project space in the app shell: overview, clips with review, team and settings.",
+    status: "review",
+    updated: "2026-12-04",
+  },
+  {
     path: "billing-settings",
     title: "Billing settings",
     description: "Plan, payment method and invoices for a workspace.",

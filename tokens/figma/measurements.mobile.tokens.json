@@ -1,17 +1,17 @@
 {
   "$extensions": {
     "figma-console-mcp": {
-      "exportedAt": "2026-12-02T22:29:28.405Z",
+      "exportedAt": "2026-12-04T02:43:02.093Z",
       "figmaFileKey": "4Rian5XWvky57QI46fqqRd",
       "fileMode": "Mobile",
       "mcpVersion": "2.5.1"
     }
   },
-  "wds-measurements": {
+  "measurements": {
     "$extensions": {
       "figma-console-mcp": {
         "figmaCollectionId": "VariableCollectionId:548:64",
-        "originalName": "WDS Measurements"
+        "originalName": "Measurements"
       }
     },
     "Border Width": {
@@ -20,13 +20,13 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Border.75}"
+                "reference": "{primitives.Border.75}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Border.75}"
+                "reference": "{primitives.Border.75}"
               }
             },
             "scopes": [
@@ -36,20 +36,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Border.75}"
+        "$value": "{primitives.Border.75}"
       },
       "md": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Border.50}"
+                "reference": "{primitives.Border.50}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Border.50}"
+                "reference": "{primitives.Border.50}"
               }
             },
             "scopes": [
@@ -59,20 +59,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Border.50}"
+        "$value": "{primitives.Border.50}"
       },
       "none": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Border.0}"
+                "reference": "{primitives.Border.0}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Border.0}"
+                "reference": "{primitives.Border.0}"
               }
             },
             "scopes": [
@@ -82,20 +82,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Border.0}"
+        "$value": "{primitives.Border.0}"
       },
       "sm": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Border.25}"
+                "reference": "{primitives.Border.25}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Border.25}"
+                "reference": "{primitives.Border.25}"
               }
             },
             "scopes": [
@@ -105,20 +105,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Border.25}"
+        "$value": "{primitives.Border.25}"
       },
       "xs": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Border.12,5}"
+                "reference": "{primitives.Border.12,5}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Border.12,5}"
+                "reference": "{primitives.Border.12,5}"
               }
             },
             "scopes": [
@@ -128,7 +128,7 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Border.12,5}"
+        "$value": "{primitives.Border.12,5}"
       }
     },
     "Components": {
@@ -138,7 +138,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
                   "literal": 24
@@ -158,7 +158,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
                   "literal": 20
@@ -178,7 +178,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
                   "literal": 16
@@ -198,7 +198,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
                   "literal": 28
@@ -218,7 +218,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
                   "literal": 12
@@ -238,7 +238,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
                   "literal": 32
@@ -260,10 +260,10 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "literal": 48
+                  "literal": 40
                 },
                 "Mobile": {
                   "literal": 52
@@ -280,10 +280,10 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "literal": 40
+                  "literal": 32
                 },
                 "Mobile": {
                   "literal": 44
@@ -300,10 +300,10 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "literal": 32
+                  "literal": 28
                 },
                 "Mobile": {
                   "literal": 36
@@ -320,7 +320,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
                   "literal": 24
@@ -344,13 +344,13 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.300}"
+                  "reference": "{primitives.Radius.300}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.400}"
+                  "reference": "{primitives.Radius.400}"
                 }
               },
               "scopes": [
@@ -360,20 +360,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.400}"
+          "$value": "{primitives.Radius.400}"
         },
         "md": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.250}"
+                  "reference": "{primitives.Radius.250}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.300}"
+                  "reference": "{primitives.Radius.300}"
                 }
               },
               "scopes": [
@@ -383,20 +383,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.300}"
+          "$value": "{primitives.Radius.300}"
         },
         "none": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.0}"
+                  "reference": "{primitives.Radius.0}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.0}"
+                  "reference": "{primitives.Radius.0}"
                 }
               },
               "scopes": [
@@ -406,20 +406,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.0}"
+          "$value": "{primitives.Radius.0}"
         },
         "sm": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.200}"
+                  "reference": "{primitives.Radius.200}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.200}"
+                  "reference": "{primitives.Radius.200}"
                 }
               },
               "scopes": [
@@ -429,20 +429,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.200}"
+          "$value": "{primitives.Radius.200}"
         },
         "xl": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.400}"
+                  "reference": "{primitives.Radius.400}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.500}"
+                  "reference": "{primitives.Radius.500}"
                 }
               },
               "scopes": [
@@ -452,7 +452,7 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.500}"
+          "$value": "{primitives.Radius.500}"
         }
       },
       "Control": {
@@ -461,13 +461,13 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.Full}"
+                  "reference": "{primitives.Radius.Full}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.Full}"
+                  "reference": "{primitives.Radius.Full}"
                 }
               },
               "scopes": [
@@ -477,20 +477,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.Full}"
+          "$value": "{primitives.Radius.Full}"
         },
         "lg": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.200}"
+                  "reference": "{primitives.Radius.200}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.200}"
+                  "reference": "{primitives.Radius.200}"
                 }
               },
               "scopes": [
@@ -500,20 +500,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.200}"
+          "$value": "{primitives.Radius.200}"
         },
         "md": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.150}"
+                  "reference": "{primitives.Radius.150}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.150}"
+                  "reference": "{primitives.Radius.150}"
                 }
               },
               "scopes": [
@@ -523,20 +523,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.150}"
+          "$value": "{primitives.Radius.150}"
         },
         "none": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.0}"
+                  "reference": "{primitives.Radius.0}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.0}"
+                  "reference": "{primitives.Radius.0}"
                 }
               },
               "scopes": [
@@ -546,20 +546,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.0}"
+          "$value": "{primitives.Radius.0}"
         },
         "sm": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.092Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.100}"
+                  "reference": "{primitives.Radius.100}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.100}"
+                  "reference": "{primitives.Radius.100}"
                 }
               },
               "scopes": [
@@ -569,20 +569,20 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.100}"
+          "$value": "{primitives.Radius.100}"
         },
         "xl": {
           "$extensions": {
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:548:64",
               "figmaResolvedType": "FLOAT",
-              "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+              "lastSyncedAt": "2026-12-04T02:43:02.093Z",
               "lastSyncedValue": {
                 "Desktop": {
-                  "reference": "{wds-primitives.Radius.300}"
+                  "reference": "{primitives.Radius.300}"
                 },
                 "Mobile": {
-                  "reference": "{wds-primitives.Radius.250}"
+                  "reference": "{primitives.Radius.250}"
                 }
               },
               "scopes": [
@@ -592,7 +592,7 @@
             }
           },
           "$type": "dimension",
-          "$value": "{wds-primitives.Radius.250}"
+          "$value": "{primitives.Radius.250}"
         }
       }
     },
@@ -602,13 +602,13 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.0}"
+                "reference": "{primitives.Space.0}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.0}"
+                "reference": "{primitives.Space.0}"
               }
             },
             "scopes": [
@@ -618,20 +618,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.0}"
+        "$value": "{primitives.Space.0}"
       },
       "1": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.25}"
+                "reference": "{primitives.Space.25}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.25}"
+                "reference": "{primitives.Space.25}"
               }
             },
             "scopes": [
@@ -641,20 +641,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.25}"
+        "$value": "{primitives.Space.25}"
       },
       "2": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.50}"
+                "reference": "{primitives.Space.50}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.50}"
+                "reference": "{primitives.Space.50}"
               }
             },
             "scopes": [
@@ -664,20 +664,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.50}"
+        "$value": "{primitives.Space.50}"
       },
       "3": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.100}"
+                "reference": "{primitives.Space.100}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.100}"
+                "reference": "{primitives.Space.100}"
               }
             },
             "scopes": [
@@ -687,20 +687,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.100}"
+        "$value": "{primitives.Space.100}"
       },
       "4": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.150}"
+                "reference": "{primitives.Space.150}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.150}"
+                "reference": "{primitives.Space.150}"
               }
             },
             "scopes": [
@@ -710,20 +710,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.150}"
+        "$value": "{primitives.Space.150}"
       },
       "5": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.200}"
+                "reference": "{primitives.Space.200}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.200}"
+                "reference": "{primitives.Space.200}"
               }
             },
             "scopes": [
@@ -733,20 +733,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.200}"
+        "$value": "{primitives.Space.200}"
       },
       "6": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.250}"
+                "reference": "{primitives.Space.250}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.250}"
+                "reference": "{primitives.Space.250}"
               }
             },
             "scopes": [
@@ -756,20 +756,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.250}"
+        "$value": "{primitives.Space.250}"
       },
       "7": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.300}"
+                "reference": "{primitives.Space.300}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.300}"
+                "reference": "{primitives.Space.300}"
               }
             },
             "scopes": [
@@ -779,20 +779,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.300}"
+        "$value": "{primitives.Space.300}"
       },
       "8": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.350}"
+                "reference": "{primitives.Space.350}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.350}"
+                "reference": "{primitives.Space.350}"
               }
             },
             "scopes": [
@@ -802,20 +802,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.350}"
+        "$value": "{primitives.Space.350}"
       },
       "9": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.400}"
+                "reference": "{primitives.Space.400}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.400}"
+                "reference": "{primitives.Space.400}"
               }
             },
             "scopes": [
@@ -825,20 +825,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.400}"
+        "$value": "{primitives.Space.400}"
       },
       "10": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.450}"
+                "reference": "{primitives.Space.450}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.450}"
+                "reference": "{primitives.Space.450}"
               }
             },
             "scopes": [
@@ -848,20 +848,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.450}"
+        "$value": "{primitives.Space.450}"
       },
       "11": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.500}"
+                "reference": "{primitives.Space.500}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.500}"
+                "reference": "{primitives.Space.500}"
               }
             },
             "scopes": [
@@ -871,20 +871,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.500}"
+        "$value": "{primitives.Space.500}"
       },
       "12": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.600}"
+                "reference": "{primitives.Space.600}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.600}"
+                "reference": "{primitives.Space.600}"
               }
             },
             "scopes": [
@@ -894,20 +894,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.600}"
+        "$value": "{primitives.Space.600}"
       },
       "13": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.700}"
+                "reference": "{primitives.Space.700}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.700}"
+                "reference": "{primitives.Space.700}"
               }
             },
             "scopes": [
@@ -917,20 +917,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.700}"
+        "$value": "{primitives.Space.700}"
       },
       "14": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.800}"
+                "reference": "{primitives.Space.800}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.800}"
+                "reference": "{primitives.Space.800}"
               }
             },
             "scopes": [
@@ -940,20 +940,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.800}"
+        "$value": "{primitives.Space.800}"
       },
       "15": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.900}"
+                "reference": "{primitives.Space.900}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.900}"
+                "reference": "{primitives.Space.900}"
               }
             },
             "scopes": [
@@ -963,20 +963,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.900}"
+        "$value": "{primitives.Space.900}"
       },
       "16": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1000}"
+                "reference": "{primitives.Space.1000}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1000}"
+                "reference": "{primitives.Space.1000}"
               }
             },
             "scopes": [
@@ -986,20 +986,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1000}"
+        "$value": "{primitives.Space.1000}"
       },
       "17": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1100}"
+                "reference": "{primitives.Space.1100}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1100}"
+                "reference": "{primitives.Space.1100}"
               }
             },
             "scopes": [
@@ -1009,20 +1009,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1100}"
+        "$value": "{primitives.Space.1100}"
       },
       "18": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1200}"
+                "reference": "{primitives.Space.1200}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1200}"
+                "reference": "{primitives.Space.1200}"
               }
             },
             "scopes": [
@@ -1032,20 +1032,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1200}"
+        "$value": "{primitives.Space.1200}"
       },
       "19": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1400}"
+                "reference": "{primitives.Space.1400}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1400}"
+                "reference": "{primitives.Space.1400}"
               }
             },
             "scopes": [
@@ -1055,20 +1055,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1400}"
+        "$value": "{primitives.Space.1400}"
       },
       "20": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1600}"
+                "reference": "{primitives.Space.1600}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1600}"
+                "reference": "{primitives.Space.1600}"
               }
             },
             "scopes": [
@@ -1078,20 +1078,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1600}"
+        "$value": "{primitives.Space.1600}"
       },
       "21": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1800}"
+                "reference": "{primitives.Space.1800}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1800}"
+                "reference": "{primitives.Space.1800}"
               }
             },
             "scopes": [
@@ -1101,20 +1101,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1800}"
+        "$value": "{primitives.Space.1800}"
       },
       "22": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.2000}"
+                "reference": "{primitives.Space.2000}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.2000}"
+                "reference": "{primitives.Space.2000}"
               }
             },
             "scopes": [
@@ -1124,20 +1124,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.2000}"
+        "$value": "{primitives.Space.2000}"
       },
       "23": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.2200}"
+                "reference": "{primitives.Space.2200}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.2200}"
+                "reference": "{primitives.Space.2200}"
               }
             },
             "scopes": [
@@ -1147,20 +1147,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.2200}"
+        "$value": "{primitives.Space.2200}"
       },
       "24": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.2400}"
+                "reference": "{primitives.Space.2400}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.2400}"
+                "reference": "{primitives.Space.2400}"
               }
             },
             "scopes": [
@@ -1170,20 +1170,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.2400}"
+        "$value": "{primitives.Space.2400}"
       },
       "25": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.2800}"
+                "reference": "{primitives.Space.2800}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.2800}"
+                "reference": "{primitives.Space.2800}"
               }
             },
             "scopes": [
@@ -1193,20 +1193,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.2800}"
+        "$value": "{primitives.Space.2800}"
       },
       "26": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.3200}"
+                "reference": "{primitives.Space.3200}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.3200}"
+                "reference": "{primitives.Space.3200}"
               }
             },
             "scopes": [
@@ -1216,7 +1216,7 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.3200}"
+        "$value": "{primitives.Space.3200}"
       }
     },
     "Size": {
@@ -1225,13 +1225,13 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.0}"
+                "reference": "{primitives.Space.0}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.0}"
+                "reference": "{primitives.Space.0}"
               }
             },
             "scopes": [
@@ -1241,20 +1241,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.0}"
+        "$value": "{primitives.Space.0}"
       },
       "1": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.405Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.093Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.25}"
+                "reference": "{primitives.Space.25}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.25}"
+                "reference": "{primitives.Space.25}"
               }
             },
             "scopes": [
@@ -1264,20 +1264,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.25}"
+        "$value": "{primitives.Space.25}"
       },
       "2": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.50}"
+                "reference": "{primitives.Space.50}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.50}"
+                "reference": "{primitives.Space.50}"
               }
             },
             "scopes": [
@@ -1287,20 +1287,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.50}"
+        "$value": "{primitives.Space.50}"
       },
       "3": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.100}"
+                "reference": "{primitives.Space.100}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.100}"
+                "reference": "{primitives.Space.100}"
               }
             },
             "scopes": [
@@ -1310,20 +1310,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.100}"
+        "$value": "{primitives.Space.100}"
       },
       "4": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.150}"
+                "reference": "{primitives.Space.150}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.150}"
+                "reference": "{primitives.Space.150}"
               }
             },
             "scopes": [
@@ -1333,20 +1333,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.150}"
+        "$value": "{primitives.Space.150}"
       },
       "5": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.200}"
+                "reference": "{primitives.Space.200}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.200}"
+                "reference": "{primitives.Space.200}"
               }
             },
             "scopes": [
@@ -1356,20 +1356,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.200}"
+        "$value": "{primitives.Space.200}"
       },
       "6": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.250}"
+                "reference": "{primitives.Space.250}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.250}"
+                "reference": "{primitives.Space.250}"
               }
             },
             "scopes": [
@@ -1379,20 +1379,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.250}"
+        "$value": "{primitives.Space.250}"
       },
       "7": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.300}"
+                "reference": "{primitives.Space.300}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.300}"
+                "reference": "{primitives.Space.300}"
               }
             },
             "scopes": [
@@ -1402,20 +1402,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.300}"
+        "$value": "{primitives.Space.300}"
       },
       "8": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.350}"
+                "reference": "{primitives.Space.350}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.350}"
+                "reference": "{primitives.Space.350}"
               }
             },
             "scopes": [
@@ -1425,20 +1425,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.350}"
+        "$value": "{primitives.Space.350}"
       },
       "9": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.400}"
+                "reference": "{primitives.Space.400}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.400}"
+                "reference": "{primitives.Space.400}"
               }
             },
             "scopes": [
@@ -1448,20 +1448,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.400}"
+        "$value": "{primitives.Space.400}"
       },
       "10": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.450}"
+                "reference": "{primitives.Space.450}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.450}"
+                "reference": "{primitives.Space.450}"
               }
             },
             "scopes": [
@@ -1471,20 +1471,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.450}"
+        "$value": "{primitives.Space.450}"
       },
       "11": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.500}"
+                "reference": "{primitives.Space.500}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.500}"
+                "reference": "{primitives.Space.500}"
               }
             },
             "scopes": [
@@ -1494,20 +1494,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.500}"
+        "$value": "{primitives.Space.500}"
       },
       "12": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.600}"
+                "reference": "{primitives.Space.600}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.600}"
+                "reference": "{primitives.Space.600}"
               }
             },
             "scopes": [
@@ -1517,20 +1517,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.600}"
+        "$value": "{primitives.Space.600}"
       },
       "13": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.700}"
+                "reference": "{primitives.Space.700}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.700}"
+                "reference": "{primitives.Space.700}"
               }
             },
             "scopes": [
@@ -1540,20 +1540,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.700}"
+        "$value": "{primitives.Space.700}"
       },
       "14": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.800}"
+                "reference": "{primitives.Space.800}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.800}"
+                "reference": "{primitives.Space.800}"
               }
             },
             "scopes": [
@@ -1563,20 +1563,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.800}"
+        "$value": "{primitives.Space.800}"
       },
       "15": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.900}"
+                "reference": "{primitives.Space.900}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.900}"
+                "reference": "{primitives.Space.900}"
               }
             },
             "scopes": [
@@ -1586,20 +1586,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.900}"
+        "$value": "{primitives.Space.900}"
       },
       "16": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1000}"
+                "reference": "{primitives.Space.1000}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1000}"
+                "reference": "{primitives.Space.1000}"
               }
             },
             "scopes": [
@@ -1609,20 +1609,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1000}"
+        "$value": "{primitives.Space.1000}"
       },
       "17": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1100}"
+                "reference": "{primitives.Space.1100}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1100}"
+                "reference": "{primitives.Space.1100}"
               }
             },
             "scopes": [
@@ -1632,20 +1632,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1100}"
+        "$value": "{primitives.Space.1100}"
       },
       "18": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1200}"
+                "reference": "{primitives.Space.1200}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1200}"
+                "reference": "{primitives.Space.1200}"
               }
             },
             "scopes": [
@@ -1655,20 +1655,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1200}"
+        "$value": "{primitives.Space.1200}"
       },
       "19": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1400}"
+                "reference": "{primitives.Space.1400}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1400}"
+                "reference": "{primitives.Space.1400}"
               }
             },
             "scopes": [
@@ -1678,20 +1678,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1400}"
+        "$value": "{primitives.Space.1400}"
       },
       "20": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1600}"
+                "reference": "{primitives.Space.1600}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1600}"
+                "reference": "{primitives.Space.1600}"
               }
             },
             "scopes": [
@@ -1701,20 +1701,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1600}"
+        "$value": "{primitives.Space.1600}"
       },
       "21": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.1800}"
+                "reference": "{primitives.Space.1800}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.1800}"
+                "reference": "{primitives.Space.1800}"
               }
             },
             "scopes": [
@@ -1724,20 +1724,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.1800}"
+        "$value": "{primitives.Space.1800}"
       },
       "22": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.2000}"
+                "reference": "{primitives.Space.2000}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.2000}"
+                "reference": "{primitives.Space.2000}"
               }
             },
             "scopes": [
@@ -1747,20 +1747,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.2000}"
+        "$value": "{primitives.Space.2000}"
       },
       "23": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.2200}"
+                "reference": "{primitives.Space.2200}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.2200}"
+                "reference": "{primitives.Space.2200}"
               }
             },
             "scopes": [
@@ -1770,20 +1770,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.2200}"
+        "$value": "{primitives.Space.2200}"
       },
       "24": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.2400}"
+                "reference": "{primitives.Space.2400}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.2400}"
+                "reference": "{primitives.Space.2400}"
               }
             },
             "scopes": [
@@ -1793,20 +1793,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.2400}"
+        "$value": "{primitives.Space.2400}"
       },
       "25": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.2800}"
+                "reference": "{primitives.Space.2800}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.2800}"
+                "reference": "{primitives.Space.2800}"
               }
             },
             "scopes": [
@@ -1816,20 +1816,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.2800}"
+        "$value": "{primitives.Space.2800}"
       },
       "26": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.3200}"
+                "reference": "{primitives.Space.3200}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.3200}"
+                "reference": "{primitives.Space.3200}"
               }
             },
             "scopes": [
@@ -1839,20 +1839,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.3200}"
+        "$value": "{primitives.Space.3200}"
       },
       "27": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.3600}"
+                "reference": "{primitives.Space.3600}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.3600}"
+                "reference": "{primitives.Space.3600}"
               }
             },
             "scopes": [
@@ -1862,20 +1862,20 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.3600}"
+        "$value": "{primitives.Space.3600}"
       },
       "28": {
         "$extensions": {
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:548:64",
             "figmaResolvedType": "FLOAT",
-            "lastSyncedAt": "2026-12-02T22:29:28.404Z",
+            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
             "lastSyncedValue": {
               "Desktop": {
-                "reference": "{wds-primitives.Space.4000}"
+                "reference": "{primitives.Space.4000}"
               },
               "Mobile": {
-                "reference": "{wds-primitives.Space.4000}"
+                "reference": "{primitives.Space.4000}"
               }
             },
             "scopes": [
@@ -1885,7 +1885,7 @@
           }
         },
         "$type": "dimension",
-        "$value": "{wds-primitives.Space.4000}"
+        "$value": "{primitives.Space.4000}"
       }
     }
   }

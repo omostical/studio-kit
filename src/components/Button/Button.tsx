@@ -22,7 +22,7 @@ const buttonVariants = cva(
       size: {
         xsmall: "h-forms-xsmall px-gap-5 gap-gap-3 rounded-control-md type-caption-strong-medium [&_svg]:size-size-9",
         small: "h-forms-small px-gap-6 gap-gap-3 rounded-control-lg type-label-strong-small [&_svg]:size-size-9",
-        medium: "h-forms-medium px-gap-7 gap-gap-4 rounded-control-lg type-label-strong-small [&_svg]:size-size-11",
+        medium: "h-forms-medium px-gap-7 gap-gap-4 rounded-control-lg type-label-strong-small [&_svg]:size-size-9",
         large: "h-forms-large px-gap-9 gap-gap-4 rounded-control-xl type-label-strong-medium [&_svg]:size-size-11",
       },
     },

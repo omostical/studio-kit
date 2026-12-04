@@ -26,7 +26,7 @@
     }
   },
   "color": [
-    {"match": "^bg-canvas$", "usage": "Page canvas behind all content (grey in light). Never for cards or panels: use `bg-surface`.", "source": "code"},
+    {"match": "^bg-canvas$", "usage": "Page canvas behind all content, and the background of the app shell's NavigationBar and Sidebar. Never for cards or panels: use `bg-surface`.", "source": "code"},
     {"match": "^bg-surface-section$", "usage": "Full-width content sections placed directly on the page canvas. Cards use `bg-surface`.", "source": "team"},
     {"match": "^bg-surface$", "usage": "Cards and boxed panels (`Card`). Never for the page canvas.", "source": "code"},
     {"match": "^bg-surface-overlay$", "usage": "Floating layers: modals, menus, select lists, popovers. Never for in-page cards.", "source": "code"},
@@ -42,13 +42,14 @@
     {"match": "^bg-scrim$", "usage": "Dimmed backdrop behind modals.", "source": "code"},
     {"match": "^shadow-outline$", "usage": "Hairline outline inside `shadow-elevation-medium`. Not used as a class on its own.", "source": "code"},
     {"match": "^shadow-focus$", "usage": "Colour of the focus ring. Use it through `shadow-focus-base`, not as a class.", "source": "code"},
-    {"match": "^border-default$", "usage": "Default border and divider: cards, table rows, section separators.", "source": "code"},
+    {"match": "^border-default$", "usage": "Hairline divider: card headers, table rows, section separators. Cards don't take a border: `shadow-default` draws their edge.", "source": "code"},
     {"match": "^border-subtle$", "usage": "Lighter divider inside a section, between items that already share a container.", "source": "code"},
     {"match": "^border-strong$", "usage": "Emphasised neutral border, stronger than `border-default`.", "source": "team"},
     {"match": "^border-inverse(-subtle|-strong|)$", "usage": "Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles).", "source": "team"},
     {"match": "^text-primary$", "usage": "Headings, key values, emphasised labels.", "source": "code"},
-    {"match": "^text-body$", "usage": "Body text and default labels.", "source": "code"},
-    {"match": "^text-secondary$", "usage": "Secondary text: descriptions, helper text, captions, table metadata. Never for disabled states: use the `*-disabled` text token of the control.", "source": "code"},
+    {"match": "^text-body$", "usage": "Body text, default labels and the value a row or field is about (the first table column).", "source": "code"},
+    {"match": "^text-secondary$", "usage": "Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control.", "source": "code"},
+    {"match": "^text-tertiary$", "usage": "Icons and hints beside text that already carries the meaning (nav icons, a count after a label, a keyboard hint). Under 4.5:1, so never the only place information appears and never for text people must read.", "source": "team"},
     {"match": "^text-inverse(-body|-secondary|)$", "usage": "Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text.", "source": "code"},
     {"match": "^bg-fill-(brand|neutral|danger|success|inverse)(-hover|-pressed|-disabled|)$", "usage": "Background of a filled {intent:1} button or control, {state:2}. Text on it: `text-on-$1`.", "source": "code"},
     {"match": "^bg-fill-ghost(-hover|-pressed|)$", "usage": "Background of a ghost neutral (secondary) button or control, {state:1} (transparent at rest). Text: `text-control-*`.", "source": "code"},
@@ -112,7 +113,7 @@
     {"match": "^container-none$", "usage": "Square corners on a container.", "source": "team"}
   ],
   "shadow": [
-    {"match": "^default$", "usage": "Cards (`Card`).", "source": "code"},
+    {"match": "^default$", "usage": "Cards and the app shell's page panel (`Card`): a hairline ring plus two soft shadows, so they need no border.", "source": "code"},
     {"match": "^elevation-low$", "usage": "Slightly raised floating elements: dropdowns attached to a control.", "source": "team"},
     {"match": "^elevation-medium$", "usage": "Small floating elements: select lists, tooltips, the switch thumb.", "source": "code"},
     {"match": "^elevation-high$", "usage": "Top-layer surfaces: modals and toasts.", "source": "code"},

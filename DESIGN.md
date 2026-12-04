@@ -31,7 +31,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `bg-canvas` | `#F4F5F8` | `#090A0C` | Page canvas behind all content (grey in light). Never for cards or panels: use `bg-surface`. |
+| `bg-canvas` | `#F8F8F8` | `#090A0C` | Page canvas behind all content, and the background of the app shell's NavigationBar and Sidebar. Never for cards or panels: use `bg-surface`. |
 | `bg-control` | `#FFFFFF` | `#FFFFFF00` | Background of bordered buttons and bordered tags. |
 | `bg-field` | `#FFFFFF` | `#FFFFFF1F` | Background of form fields and checkboxes (`Input`, `Select`, `Checkbox`). |
 | `bg-field-inverse` | `#FFFFFF1F` | `#FFFFFF14` | Field or bordered-control background on an inverse surface. |
@@ -54,23 +54,24 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `text-body` | `#2C2E32` | `#C0C2C8` | Body text and default labels. |
+| `text-body` | `#000000E0` | `#C0C2C8` | Body text, default labels and the value a row or field is about (the first table column). |
 | `text-inverse` | `#FFFFFF` | `#090A0C` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-inverse-body` | `#D9DBDF` | `#27292E` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-inverse-secondary` | `#ABADB3` | `#4F525A` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-primary` | `#0E0F11` | `#FFFFFF` | Headings, key values, emphasised labels. |
-| `text-secondary` | `#5F6269` | `#AAADB4` | Secondary text: descriptions, helper text, captions, table metadata. Never for disabled states: use the `*-disabled` text token of the control. |
+| `text-secondary` | `#0000009C` | `#AAADB4` | Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control. |
+| `text-tertiary` | `#00000073` | `#FFFFFF73` | Icons and hints beside text that already carries the meaning (nav icons, a count after a label, a keyboard hint). Under 4.5:1, so never the only place information appears and never for text people must read. |
 
 ### Borders and dividers — border-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `border-default` | `#0000001F` | `#FFFFFF1F` | Default border and divider: cards, table rows, section separators. |
+| `border-default` | `#0000000F` | `#FFFFFF1F` | Hairline divider: card headers, table rows, section separators. Cards don't take a border: `shadow-default` draws their edge. |
 | `border-inverse` | `#FFFFFF1F` | `#0000001F` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-inverse-strong` | `#FFFFFF3D` | `#00000029` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-inverse-subtle` | `#FFFFFF14` | `#00000014` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-strong` | `#00000029` | `#FFFFFF1F` | Emphasised neutral border, stronger than `border-default`. |
-| `border-subtle` | `#00000014` | `#FFFFFF14` | Lighter divider inside a section, between items that already share a container. |
+| `border-subtle` | `#0000000A` | `#FFFFFF14` | Lighter divider inside a section, between items that already share a container. |
 
 ### Buttons and controls — bg-fill-*
 
@@ -440,9 +441,9 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `control-xlarge` | `h-control-xlarge` | `28px` | Inner height of a `xlarge` control part (checkbox box, switch thumb). Used inside components only. |
 | `control-xsmall` | `h-control-xsmall` | `12px` | Inner height of a `xsmall` control part (checkbox box, switch thumb). Used inside components only. |
 | `control-xxlarge` | `h-control-xxlarge` | `32px` | Inner height of a `xxlarge` control part (checkbox box, switch thumb). Used inside components only. |
-| `forms-large` | `h-forms-large` | `48px` | Height of a `large` control (`h-forms-large`). Match the component's `size` prop. |
-| `forms-medium` | `h-forms-medium` | `40px` | Height of a `medium` control (`h-forms-medium`). Match the component's `size` prop. |
-| `forms-small` | `h-forms-small` | `32px` | Height of a `small` control (`h-forms-small`). Match the component's `size` prop. |
+| `forms-large` | `h-forms-large` | `40px` | Height of a `large` control (`h-forms-large`). Match the component's `size` prop. |
+| `forms-medium` | `h-forms-medium` | `32px` | Height of a `medium` control (`h-forms-medium`). Match the component's `size` prop. |
+| `forms-small` | `h-forms-small` | `28px` | Height of a `small` control (`h-forms-small`). Match the component's `size` prop. |
 | `forms-xsmall` | `h-forms-xsmall` | `24px` | Height of a `xsmall` control (`h-forms-xsmall`). Match the component's `size` prop. |
 
 ## Radius
@@ -468,7 +469,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `2xl` | `shadow-2xl` | Deprecated (Studio foundation): Tailwind-style shadow step 2xl. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `controls-control` | `shadow-controls-control` | Built into the `control` component styles. Not for screens. |
 | `controls-tooltip` | `shadow-controls-tooltip` | Built into the `tooltip` component styles. Not for screens. |
-| `default` | `shadow-default` | Cards (`Card`). |
+| `default` | `shadow-default` | Cards and the app shell's page panel (`Card`): a hairline ring plus two soft shadows, so they need no border. |
 | `elevation-high` | `shadow-elevation-high` | Top-layer surfaces: modals and toasts. |
 | `elevation-low` | `shadow-elevation-low` | Slightly raised floating elements: dropdowns attached to a control. |
 | `elevation-medium` | `shadow-elevation-medium` | Small floating elements: select lists, tooltips, the switch thumb. |
@@ -500,23 +501,23 @@ Prefer the `Typography` component (`variant="<name>"`) over the raw class.
 | `type-subtitle-xsmall` | 18px / 24px, weight 500 | Titles of small nested groups inside a card. |
 | `type-label-large` | 18px / 24px, weight 400 | UI labels and table cell text (large). |
 | `type-label-medium` | 16px / 20px, weight 400 | UI labels and table cell text (medium). |
-| `type-label-small` | 14px / 20px, weight 400 | UI labels and table cell text (small). |
+| `type-label-small` | 13px / 20px, weight 400 | UI labels and table cell text (small). |
 | `type-label-strong-large` | 18px / 24px, weight 500 | Emphasised UI labels: button text, table headers, field labels (large). |
 | `type-label-strong-medium` | 16px / 20px, weight 500 | Emphasised UI labels: button text, table headers, field labels (medium). |
-| `type-label-strong-small` | 14px / 20px, weight 500 | Emphasised UI labels: button text, table headers, field labels (small). |
+| `type-label-strong-small` | 13px / 20px, weight 500 | Emphasised UI labels: button text, table headers, field labels (small). |
 | `type-body-large` | 16px / 24px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
-| `type-body-medium` | 14px / 20px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
+| `type-body-medium` | 13px / 20px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
 | `type-body-small` | 12px / 16px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
 | `type-body-strong-large` | 16px / 24px, weight 600 | Emphasis inside running text (large). |
-| `type-body-strong-medium` | 14px / 20px, weight 600 | Emphasis inside running text (medium). |
+| `type-body-strong-medium` | 13px / 20px, weight 600 | Emphasis inside running text (medium). |
 | `type-body-strong-small` | 12px / 16px, weight 600 | Emphasis inside running text (small). |
 | `type-number-large` | 18px / 24px, weight 400 | Figures with tabular digits: table numbers, amounts (large). |
 | `type-number-medium` | 16px / 20px, weight 400 | Figures with tabular digits: table numbers, amounts (medium). |
-| `type-number-small` | 14px / 20px, weight 400 | Figures with tabular digits: table numbers, amounts (small). |
+| `type-number-small` | 13px / 20px, weight 400 | Figures with tabular digits: table numbers, amounts (small). |
 | `type-number-xsmall` | 12px / 16px, weight 400 | Figures with tabular digits: table numbers, amounts (xsmall). |
 | `type-number-strong-large` | 18px / 24px, weight 500 | Emphasised figures with tabular digits: totals, prices (large). |
 | `type-number-strong-medium` | 16px / 20px, weight 500 | Emphasised figures with tabular digits: totals, prices (medium). |
-| `type-number-strong-small` | 14px / 20px, weight 500 | Emphasised figures with tabular digits: totals, prices (small). |
+| `type-number-strong-small` | 13px / 20px, weight 500 | Emphasised figures with tabular digits: totals, prices (small). |
 | `type-number-strong-xsmall` | 12px / 16px, weight 500 | Emphasised figures with tabular digits: totals, prices (xsmall). |
 | `type-caption-medium` | 12px / 16px, weight 400 | Small secondary text: metadata labels, timestamps (medium). |
 | `type-caption-small` | 10px / 16px, weight 400 | Small secondary text: metadata labels, timestamps (small). |

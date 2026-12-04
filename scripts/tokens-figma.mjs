@@ -33,7 +33,7 @@ const files = () =>
     .map((f) => ({ file: f, mode: MODE_OF[f.split(".")[1]], doc: JSON.parse(readFileSync(join(DIR, f), "utf8")) }));
 const write = ({ file, doc }) => writeFileSync(join(DIR, file), JSON.stringify(doc, null, 2) + "\n");
 
-/** "{wds-primitives.Radius.300}" → Figma variable ID, from every exported leaf. */
+/** "{primitives.Radius.300}" → Figma variable ID, from every exported leaf. */
 function variableIds(all) {
   const ids = new Map();
   for (const { doc } of all)

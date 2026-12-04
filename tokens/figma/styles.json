@@ -77,7 +77,7 @@
       "name": "Label/Small",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Normal",
-      "fontSize": "Font/Size/350",
+      "fontSize": "Font/Size/325",
       "lineHeight": "Font/Lineheight/500",
       "letterSpacing": "Font/Spacing/Tight-25"
     },
@@ -101,7 +101,7 @@
       "name": "Label/Strong/Small",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Medium",
-      "fontSize": "Font/Size/350",
+      "fontSize": "Font/Size/325",
       "lineHeight": "Font/Lineheight/500",
       "letterSpacing": "Font/Spacing/Tight-25"
     },
@@ -117,7 +117,7 @@
       "name": "Body/Medium",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Normal",
-      "fontSize": "Font/Size/350",
+      "fontSize": "Font/Size/325",
       "lineHeight": "Font/Lineheight/500",
       "letterSpacing": "Font/Spacing/Tight-25"
     },
@@ -141,7 +141,7 @@
       "name": "Body/Strong/Medium",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Semibold",
-      "fontSize": "Font/Size/350",
+      "fontSize": "Font/Size/325",
       "lineHeight": "Font/Lineheight/500",
       "letterSpacing": "Font/Spacing/Tight-25"
     },
@@ -173,7 +173,7 @@
       "name": "Number/Small",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Normal",
-      "fontSize": "Font/Size/350",
+      "fontSize": "Font/Size/325",
       "lineHeight": "Font/Lineheight/500",
       "letterSpacing": "Font/Spacing/Tight-25"
     },
@@ -205,7 +205,7 @@
       "name": "Number/Strong/Small",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Medium",
-      "fontSize": "Font/Size/350",
+      "fontSize": "Font/Size/325",
       "lineHeight": "Font/Lineheight/500",
       "letterSpacing": "Font/Spacing/Tight-25"
     },
@@ -325,10 +325,24 @@
       "effects": [
         [
           0,
+          0,
+          0,
+          1,
+          "border/default"
+        ],
+        [
+          0,
+          1,
+          1,
+          -1,
+          "#0000001A"
+        ],
+        [
+          0,
           1,
           2,
           0,
-          "#1018300A"
+          "#0000000D"
         ]
       ]
     },
@@ -366,25 +380,6 @@
           10,
           15,
           -3,
-          "#0000001A"
-        ]
-      ]
-    },
-    {
-      "name": "Shadow/xl",
-      "effects": [
-        [
-          0,
-          10,
-          10,
-          0,
-          "#0000000A"
-        ],
-        [
-          0,
-          20,
-          25,
-          -5,
           "#0000001A"
         ]
       ]
@@ -430,6 +425,25 @@
           1,
           1,
           0,
+          "#0000001A"
+        ]
+      ]
+    },
+    {
+      "name": "Shadow/xl",
+      "effects": [
+        [
+          0,
+          10,
+          10,
+          0,
+          "#0000000A"
+        ],
+        [
+          0,
+          20,
+          25,
+          -5,
           "#0000001A"
         ]
       ]

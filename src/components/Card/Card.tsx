@@ -22,7 +22,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, container
     className={cn(
       "group/card flex flex-col text-primary",
       container
-        ? "overflow-hidden rounded-container-lg border border-default bg-surface shadow-default"
+        ? "overflow-hidden rounded-container-lg bg-surface shadow-default"
         : "gap-gap-9",
       className
     )}

@@ -34,7 +34,7 @@ CJ's screenshot and this repo.
   Radix/Custom, children), controls per part (which property, which token scale, which `cva` key it maps to).
   Sidebar, panel and breakdown all read it, so adding a component means adding one file.
 - **Token edits respect aliases.** Most semantic tokens point at primitives (`Corner Radius/Control/lg` →
-  `{wds-primitives.Radius.300}`). Editing a semantic token re-points it to another step on its scale; editing a
+  `{primitives.Radius.300}`). Editing a semantic token re-points it to another step on its scale; editing a
   primitive changes its raw value. The panel edits the mode the canvas shows (Light/Dark, Desktop/Mobile).
 - **"Not in Figma" flag comes from the export itself.** Every token carries
   `$extensions.figma-console-mcp.lastSyncedValue` and its `variableId`. A token whose value differs from
@@ -136,7 +136,7 @@ The sidebar's Foundations open a page instead of a component (`src/workbench/fou
 
 Foundation edits are ordinary token edits: they share the same unsaved state as Tokens mode in a component, save
 through the same diff review (token files only), and show up in "not in Figma" for `/figma-push`. Tested: a Radius
-edit saved to `wds-measurements.desktop.tokens.json`, rebuilt, flagged as unsynced, then discarded.
+edit saved to `measurements.desktop.tokens.json`, rebuilt, flagged as unsynced, then discarded.
 
 ## Done when
 
