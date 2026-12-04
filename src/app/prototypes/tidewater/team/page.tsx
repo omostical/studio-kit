@@ -90,7 +90,7 @@ export default function TeamPage() {
             <TableRow>
               <TableHead>Name</TableHead>
               <TableHead className="hidden w-size-26 sm:table-cell">Role</TableHead>
-              <TableHead className="hidden w-size-27 md:table-cell">Last active</TableHead>
+              <TableHead className="hidden w-size-27 lg:table-cell">Last active</TableHead>
               <TableHead className="w-size-19">
                 <span className="sr-only">Actions</span>
               </TableHead>
@@ -128,7 +128,7 @@ export default function TeamPage() {
                   <TableCell className="hidden sm:table-cell">
                     {m.role}
                   </TableCell>
-                  <TableCell className="hidden md:table-cell">{m.lastActive}</TableCell>
+                  <TableCell className="hidden lg:table-cell">{m.lastActive}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <Tooltip content="More">

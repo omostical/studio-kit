@@ -182,13 +182,13 @@ export default function HousesPage() {
                   <TableHead sort={sortOf("address")} onSort={() => sortBy("address")}>
                     House
                   </TableHead>
-                  <TableHead className="hidden w-size-24 sm:table-cell" numeric sort={sortOf("occupancy")} onSort={() => sortBy("occupancy")}>
+                  <TableHead className="hidden w-size-25 lg:table-cell" numeric sort={sortOf("occupancy")} onSort={() => sortBy("occupancy")}>
                     Rooms let
                   </TableHead>
                   <TableHead className="hidden w-size-26 lg:table-cell" numeric sort={sortOf("rent")} onSort={() => sortBy("rent")}>
                     Rent a month
                   </TableHead>
-                  <TableHead className="hidden w-size-27 sm:table-cell">Compliance</TableHead>
+                  <TableHead className="hidden w-size-26 sm:table-cell">Compliance</TableHead>
                   <TableHead className="w-size-19">
                     <span className="sr-only">Actions</span>
                   </TableHead>
@@ -204,7 +204,7 @@ export default function HousesPage() {
                       description={
                         <span className="block truncate">
                           {h.area} · {h.contract}
-                          <span className="sm:hidden">
+                          <span className="lg:hidden">
                             {" "}
                             · {letCount(h)}/{h.rooms.length} let
                           </span>
@@ -217,7 +217,7 @@ export default function HousesPage() {
                         </Link>
                       </LinkButton>
                     </TableCell>
-                    <TableCell numeric className="hidden sm:table-cell">
+                    <TableCell numeric className="hidden lg:table-cell">
                       {letCount(h)} of {h.rooms.length}
                     </TableCell>
                     <TableCell numeric className="hidden lg:table-cell">

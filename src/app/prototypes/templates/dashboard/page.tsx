@@ -391,9 +391,6 @@ export default function DashboardTemplate() {
                           <TableHeader>
                             <TableRow>
                               <TableHead>Customer</TableHead>
-                              <TableHead className="hidden w-size-24 sm:table-cell">
-                                Date
-                              </TableHead>
                               <TableHead className="hidden w-size-25 sm:table-cell">
                                 Status
                               </TableHead>
@@ -408,7 +405,7 @@ export default function DashboardTemplate() {
                                 <TableCell
                                   description={
                                     <>
-                                      {o.id}
+                                      {o.id} · {o.date}
                                       <span className="sm:hidden">
                                         {" "}
                                         · {o.status}
@@ -419,9 +416,6 @@ export default function DashboardTemplate() {
                                   <span className="block truncate">
                                     {o.customer}
                                   </span>
-                                </TableCell>
-                                <TableCell className="hidden sm:table-cell">
-                                  {o.date}
                                 </TableCell>
                                 <TableCell className="hidden sm:table-cell">
                                   <Badge status={orderStatus[o.status]}>

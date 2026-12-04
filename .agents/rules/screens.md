@@ -170,6 +170,14 @@ the spacing below; these are the rules so a screen doesn't undo it.
   (`w-size-*`) on narrow `TableHead`s and let the first column take the rest (`table-fixed`).
 - **Rows:** `size="small"` (40) for one line, `medium` (48) when cells have a `description`. Height is a minimum;
   cells pad 8px top and bottom, so a two-line cell never touches the dividers.
+- **No text wraps, ever.** Every header and cell is one line; a cell may add one `description` line under it,
+  never more. `Table` does this for you: plain text and descriptions end in "…" when the column is too narrow. Text
+  inside your own element (a link, a name with a badge) needs `<span className="block truncate">`. Never let a
+  header or a value break onto a second line to fit: shorten the label, widen the column, or hide a column.
+- **Column budget:** the first column (the row's name) keeps at least 160px (`w-size-28`) from 640px up, with the
+  sidebar open, and at least 120px on a 375px phone. Add up the fixed widths: if the panel can't fit them plus 160, hide the least important column one
+  breakpoint later (`hidden lg:table-cell` instead of `sm:`) and fold its value into the description
+  (`<span className="lg:hidden">`). Check at 375, 768 and 1024px.
 - **Name cells with a picture:** `TableCell leading={<Avatar size="small" … alt="" />}` (or a `Thumbnail`), never
   an avatar inside `children`: the description must line up under the name, not under the picture. Wrap long text
   in `<span className="block truncate">`.
@@ -181,7 +189,7 @@ the spacing below; these are the rules so a screen doesn't undo it.
   |---|---|
   | Row checkbox (first) | `w-size-17` (44) |
   | One `IconButton size="small"` ("More", last) | `w-size-19` (56) |
-  | Badge, short status | `w-size-25`–`w-size-27` |
+  | Badge, short status | `w-size-25`–`w-size-26` |
   | Money, short number | `w-size-22`–`w-size-24` |
 
 ## Tables at 375px

@@ -90,7 +90,7 @@ export function HouseDetail({ id }: { id: string }) {
               <TableHeader>
                 <TableRow>
                   <TableHead>Room</TableHead>
-                  <TableHead className="hidden sm:table-cell">Tenant</TableHead>
+                  <TableHead className="hidden lg:table-cell">Tenant</TableHead>
                   <TableHead numeric className="w-size-22">
                     Rent
                   </TableHead>
@@ -104,13 +104,13 @@ export function HouseDetail({ id }: { id: string }) {
                       description={
                         <span className="block truncate">
                           {r.size}
-                          <span className="sm:hidden"> · {r.tenant ?? "No tenant"}</span>
+                          <span className="lg:hidden"> · {r.tenant ?? "No tenant"}</span>
                         </span>
                       }
                     >
                       {r.name}
                     </TableCell>
-                    <TableCell className="hidden sm:table-cell">{r.tenant ?? <Typography variant="body-medium" tone="subtle">No tenant</Typography>}</TableCell>
+                    <TableCell className="hidden lg:table-cell">{r.tenant ?? <Typography variant="body-medium" tone="subtle">No tenant</Typography>}</TableCell>
                     <TableCell numeric>{gbp(r.rent)}</TableCell>
                     <TableCell>
                       <Badge status={ROOM_STATUS[r.status]}>{r.status}</Badge>

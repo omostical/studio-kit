@@ -24,6 +24,8 @@ import { BadgeDefaultsContext } from "../_shared/badge-defaults";
  *   their outer side, the Card's padding, so the table lines up with the card title above it.
  * - A description sits 2px (Gap/2) under its label. `leading` (Figma Type Person / Thumbnail) puts an avatar or
  *   thumbnail before the label and description, 8px (Gap/5) away, with both lines aligned to the text.
+ * - Text never wraps: every cell and header is one line, and plain text ends in "…" when its column is too narrow
+ *   (with `table-fixed` on the Table and a width on narrow columns). Keep a cell to one line plus its description.
  * - Dividers are border/default hairlines between rows; the last row has none (the card's edge closes the table).
  * - Badges inside a table default to small + square (20px, 12px medium text, 6px corners).
  */
@@ -88,6 +90,19 @@ export interface TableHeadProps extends React.ThHTMLAttributes<HTMLTableCellElem
 /** 12px each side between columns; the first and last cells keep 16px on their outer side (the Card's padding). */
 const cellX = "px-gap-7 first:pl-gap-9 last:pr-gap-9";
 
+/**
+ * Table text never wraps: plain text (a string, a number, or a list of them) becomes one line that ends in "…" when
+ * the column is too narrow. Other content (a link, a Badge) is left as it is; it inherits `white-space: nowrap`,
+ * and long text inside it needs its own `block truncate` span.
+ */
+function oneLine(node: React.ReactNode) {
+  const plain = (n: React.ReactNode) => typeof n === "string" || typeof n === "number";
+  if (plain(node) || (Array.isArray(node) && node.every((n) => plain(n) || n == null || n === false))) {
+    return <span className="block truncate">{node}</span>;
+  }
+  return node;
+}
+
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ className, numeric, sort, onSort, children, ...props }, ref) => {
   const SortIcon = sort === "ascending" ? ArrowUp : sort === "descending" ? ArrowDown : ArrowUpDown;
   return (
@@ -95,7 +110,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ clas
       ref={ref}
       scope="col"
       aria-sort={sort}
-      className={cn("h-size-15 align-middle type-caption-strong-medium text-secondary", cellX, numeric && "text-right", className)}
+      className={cn("h-size-15 whitespace-nowrap align-middle type-caption-strong-medium text-secondary", cellX, numeric && "text-right", className)}
       {...props}
     >
       {sort ? (
@@ -103,15 +118,15 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ clas
           type="button"
           onClick={onSort}
           className={cn(
-            "inline-flex items-center gap-gap-3 rounded-control-sm focus-visible:outline-none focus-visible:shadow-focus-base [&_svg]:size-size-9 [&_svg]:text-secondary",
+            "inline-flex min-w-0 max-w-full items-center gap-gap-3 rounded-control-sm focus-visible:outline-none focus-visible:shadow-focus-base [&_svg]:size-size-9 [&_svg]:text-secondary",
             numeric && "flex-row-reverse"
           )}
         >
-          {children}
+          <span className="min-w-0 truncate">{children}</span>
           <SortIcon aria-hidden />
         </button>
       ) : (
-        children
+        oneLine(children)
       )}
     </th>
   );
@@ -120,7 +135,7 @@ TableHead.displayName = "TableHead";
 
 export interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElement> {
   numeric?: boolean;
-  /** Secondary line under the value (Figma "Description"), 2px below it. */
+  /** Secondary line under the value (Figma "Description"), 2px below it. One line: it ends in "…" when too long. */
   description?: React.ReactNode;
   /**
    * Figma Type Person / Thumbnail: an Avatar or Thumbnail before the value. The value and description stack beside
@@ -134,18 +149,18 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ clas
   const text =
     description != null ? (
       <div className="flex min-w-0 flex-col gap-gap-2">
-        <div className="min-w-0">{children}</div>
-        <div className="min-w-0 type-body-small text-secondary">{description}</div>
+        <div className="min-w-0">{oneLine(children)}</div>
+        <div className="min-w-0 truncate type-body-small text-secondary">{description}</div>
       </div>
     ) : (
-      children
+      oneLine(children)
     );
   return (
     <td
       ref={ref}
       className={cn(
         // The first column names the row in the body colour; the rest are details in secondary.
-        "py-gap-5 align-middle [&:not(:first-child)]:text-secondary",
+        "whitespace-nowrap py-gap-5 align-middle [&:not(:first-child)]:text-secondary",
         cellX,
         rowHeight[size],
         numeric ? "text-right type-number-small tabular-nums" : size === "large" ? "type-label-medium" : "type-label-small",

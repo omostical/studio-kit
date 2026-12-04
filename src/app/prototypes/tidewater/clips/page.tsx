@@ -174,8 +174,8 @@ function Clips() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Clip</TableHead>
-                  <TableHead className="hidden w-size-28 md:table-cell">Tags</TableHead>
-                  <TableHead className="hidden w-size-28 sm:table-cell">Status</TableHead>
+                  <TableHead className="hidden w-size-28 lg:table-cell">Tags</TableHead>
+                  <TableHead className="hidden w-size-26 sm:table-cell">Status</TableHead>
                   <TableHead numeric className="w-size-22">
                     Length
                   </TableHead>
@@ -200,7 +200,7 @@ function Clips() {
                         {opener(c)}
                       </span>
                     </TableCell>
-                    <TableCell className="hidden md:table-cell">
+                    <TableCell className="hidden lg:table-cell">
                       <ClipTags tags={c.tags} />
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">

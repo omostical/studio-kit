@@ -78,7 +78,8 @@ uses). Their verdicts are at the end.
     name with a description touched the dividers; every cell had 16px each side; the avatar pushed the
     description under itself; badges were 24px pills with 13px text; and the last row's divider plus the card's
     16px bottom padding left an empty strip. Fixed in `Table`, `Badge` and `Card` (CHANGELOG), and the rules are
-    in `.agents/rules/screens.md` ("Table anatomy").
+    in `.agents/rules/screens.md` ("Table anatomy"). Follow-up: table text never wraps (one line, "…"), and the
+    name column keeps 160px at every width, so Houses shows "Rooms let" from `lg` only.
 
 ## Beta verdicts
 

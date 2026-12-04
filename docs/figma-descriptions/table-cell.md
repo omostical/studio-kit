@@ -20,6 +20,7 @@ One cell of a table: text, number, badge, avatar, actions and other content type
 - Padding: 12px each side between columns, 16px on the outer side of the first and last cells (the card's edge), 8px top and bottom; the row height is a minimum. A description sits 2px under its label.
 - Type Person / Thumbnail: in code `leading` holds the Avatar or Thumbnail, 8px before the name; the description lines up with the name, not the picture.
 - Status in a table: Status Badge Small, square corners (the default inside a table).
+- Text never wraps: one line per cell (plus one description line), ending in … when the column is too narrow. The name column keeps at least 160px; hide a column before squeezing it.
 
 ---
 
