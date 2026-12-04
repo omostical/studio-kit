@@ -485,14 +485,47 @@
       ]
     },
     {
+      "name": "Forms/Hover",
+      "effects": [
+        [
+          0,
+          0,
+          0,
+          1,
+          "border/strong"
+        ],
+        [
+          0,
+          1,
+          1,
+          -1,
+          "#0000001F"
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          "#0000000F"
+        ]
+      ]
+    },
+    {
       "name": "Forms/Active",
       "effects": [
         [
           0,
           0,
           0,
+          1,
+          "border/control-pressed"
+        ],
+        [
+          0,
+          1,
           2,
-          "Colors/Light/Brand/Opacity/600-16%"
+          0,
+          "#0000000F"
         ]
       ]
     },

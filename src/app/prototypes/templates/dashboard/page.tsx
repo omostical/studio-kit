@@ -147,10 +147,10 @@ export default function DashboardTemplate() {
           <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
             <header className="flex flex-col gap-gap-9 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <Typography as="h1" variant="title-small">
+                <Typography as="h1" variant="subtitle-medium" tone="strong">
                   Overview
                 </Typography>
-                <Typography variant="body-large" tone="subtle" className="mt-gap-5">
+                <Typography variant="body-medium" tone="subtle" className="mt-gap-3">
                   Sales and support for Harbour &amp; Co., updated 5 minutes ago.
                 </Typography>
               </div>
@@ -196,7 +196,7 @@ export default function DashboardTemplate() {
                             {state === "loading" ? (
                               <span aria-hidden className="h-size-14 w-3/4 rounded-control-sm bg-surface-muted" />
                             ) : (
-                              <Typography as="p" variant="subtitle-large">
+                              <Typography as="p" variant="subtitle-small">
                                 {m.value}
                               </Typography>
                             )}

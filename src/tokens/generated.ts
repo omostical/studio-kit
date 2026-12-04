@@ -878,6 +878,7 @@ export const effectStyles = {
   "Controls/Control": "shadow-controls-control",
   "Controls/Tooltip": "shadow-controls-tooltip",
   "Forms/Base": "shadow-forms-base",
+  "Forms/Hover": "shadow-forms-hover",
   "Forms/Active": "shadow-forms-active",
   "Forms/Danger": "shadow-forms-danger",
   "Focus/Base": "shadow-focus-base",

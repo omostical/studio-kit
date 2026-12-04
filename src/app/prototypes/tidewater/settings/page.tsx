@@ -33,8 +33,8 @@ import { Page } from "../shell";
 export default function SettingsPage() {
   return (
     <Page title="Project settings" description={`How ${PROJECT.name} is set up, exported and kept.`}>
-      <Tabs defaultValue="general" className="min-w-0">
-        <TabsList>
+      <Tabs defaultValue="general" size="small" className="min-w-0">
+        <TabsList aria-label="Settings sections" divider={false}>
           <TabsTrigger value="general">General</TabsTrigger>
           <TabsTrigger value="export">Export</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
@@ -87,8 +87,8 @@ function Details() {
             <CardDescription>Everyone on the project sees these.</CardDescription>
           </div>
         </CardHeader>
-        <CardContent className="grid gap-gap-11">
-          <div className="grid gap-gap-11 sm:grid-cols-2">
+        <CardContent className="grid gap-gap-9">
+          <div className="grid gap-gap-9 sm:grid-cols-2">
             <Input label="Project name" value={name} error={errors.name} onChange={(e) => setName(e.target.value)} />
             <Input label="Final cut due" type="date" value={due} error={errors.due} onChange={(e) => setDue(e.target.value)} />
           </div>
@@ -196,8 +196,8 @@ function ExportSettings() {
           <CardDescription>Every new export starts with these. Changes save as soon as you make them.</CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="grid gap-gap-11">
-        <div className="grid gap-gap-11 sm:grid-cols-2">
+      <CardContent className="grid gap-gap-9">
+        <div className="grid gap-gap-9 sm:grid-cols-2">
           <Select
             label="Resolution"
             value={resolution}
@@ -232,7 +232,7 @@ function ExportSettings() {
           }}
         />
         <Accordion title="Advanced" icon={<Settings2 />} contained headingLevel={3}>
-          <div className="grid gap-gap-11 sm:grid-cols-2">
+          <div className="grid gap-gap-9 sm:grid-cols-2">
             <Select
               label="Video codec"
               value={codec}

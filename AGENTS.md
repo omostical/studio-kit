@@ -86,8 +86,8 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 | `Badge` | Status of an item (Active, Pending, Failed) | `status` negative·notice·positive·info·neutral · `emphasis` low·high · `size` |
 | `Tag` | Category / metadata label (not status) | `color` (13 categories) · `emphasis` filled·border · `size` · `rounded` |
 | `Card` + `CardHeader/Title/Description/Content/Footer` | Group content and its actions | `container` (false = no box, for grey backgrounds) · `CardTitle as` (h2 by default; h3 inside a titled section) |
-| `Tabs` + `TabsList/Trigger/Content` | Switch sections on one page | `variant` regular·pill · `size` small·large · `fullWidth` |
-| `SegmentedControl` + `SegmentedControlItem` | Switch the view or mode of the same content right away (List / Grid, Day / Week) | `aria-label` `value`/`onValueChange` · `variant` regular·full-width · `size` small·medium·large · item `icon` (icon-only items need `aria-label`) |
+| `Tabs` + `TabsList/Trigger/Content` | Switch sections of a page (regular, underline) or filter one list (pill, chips) | `variant` regular·pill · `size` small (use it in app screens)·large · `fullWidth` (don't) |
+| `SegmentedControl` + `SegmentedControlItem` | Switch sections inside a card or panel, or the view or mode of the same content (List / Grid, Day / Week) | `aria-label` `value`/`onValueChange` · `variant` regular·full-width · `size` small·medium·large · item `icon` (icon-only items need `aria-label`) |
 | `Modal` + `ModalTrigger/Content/Header/Body/Footer/Close` | Focused task that blocks the page | `Modal open onOpenChange` · `ModalContent size` small·medium·large · `ModalHeader title description` · see `.agents/rules/screens.md` |
 | `SidePanel` + `SidePanelTrigger/Content/ActionBar/Header/Body/Footer/KeyboardFooter/Close` | Details, filters or secondary editing in a drawer on the right | `SidePanelContent size` small·medium·large · `SidePanelActionBar start end` (Task type, first in the content) · `SidePanelHeader title description avatar actions tabs` · `SidePanelBody type` details·form·task · `SidePanelKeyboardFooter onPrevious onNext onBack` (↑ ↓ ← and esc hints that also work as keys) · same focus rules as Modal |
 | `Popup` + `PopupTrigger/Content/Header/Body/Footer/Close` | Small non-modal panel anchored to a trigger: a quick form or extra details | `PopupContent type` action·information · `PopupHeader title closeButton` · `PopupFooter start` (Switch or link) + actions · Escape / click outside closes |
@@ -103,7 +103,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 | `Thumbnail` | Small preview of a file or image (order lines, attachments) | `type` image·pdf·spreadsheet·document·video·picture·icon·logo·text · `size` xsmall 16…xlarge 40 · `src` `icon` `text` · `alt` (leave out next to a visible file name) |
 | `ProgressBar` | How far a measurable task has got (upload, setup, quota) | `label` (required) `value` 0–100 `valueText` `description` · `status` success·danger · `type` line·circle · `hideLabel` |
 | `Divider` | A line between groups when spacing isn't enough | `appearance` solid·dashed · `weight` thin·default·bold · `emphasis` base·strong·subtle · `label` `labelPosition` center·left · `semantic` (role=separator) |
-| `Breadcrumbs` + `BreadcrumbItem` | Where a page sits in the site hierarchy (pages two or more levels deep) | `separator` arrow·slash · `maxItems` (collapses the middle into …) · `BreadcrumbItem href icon currentPage asChild` (last item is the current page) |
+| `Breadcrumbs` + `BreadcrumbItem` | Where a page sits in the site hierarchy (pages two or more levels deep), just above the page title | `separator` arrow·slash · `maxItems` (collapses the middle into …) · `BreadcrumbItem href icon currentPage asChild` (last item is the current page) |
 | `Pagination` | Pages of a long list or table | `type` less-numbers·more-numbers·overflow · `page` `pageCount` `onPageChange` · `getPageHref` + `linkAs` (pages as real links, e.g. `next/link`) · `rowsPerPage` `rowsPerPageOptions` `onRowsPerPageChange` (shows the page-size Select) |
 | `ProgressStepper` + `ProgressStep` | Steps of a multi-step flow (checkout, onboarding) and where people are | `position` horizontal·vertical · `ProgressStep type` completed·active·incomplete·danger · `label` `description` `disabled` · `onClick`/`href` to go back to a step |
 | `Accordion` + `AccordionGroup` | Sections people expand when they need them (FAQs, settings groups, filters) | `AccordionGroup contained type` (multiple by default) · `Accordion title icon value disabled headingLevel` · standalone `contained defaultExpanded` |
@@ -116,7 +116,10 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
   on one row or object → DropdownMenu behind a "More" IconButton.
 - **Navigation:** app shell → `Sidebar` for many sections, `NavigationBar` for a few (or both: bar on top, sidebar on the left); link → `LinkButton asChild` around `next/link`; a link that must look like a button →
   `Button asChild`; where a page sits → Breadcrumbs; pages of a list → Pagination; steps of a flow →
-  ProgressStepper; collapsible sections → Accordion (Tabs when the sections are peers).
+  ProgressStepper; collapsible sections → Accordion (Tabs when the sections are peers). Switchers: sections of a page →
+  underline Tabs, content on the page; filter one list → chips (`Tabs variant="pill"`), content in a Card; inside a
+  card or panel, or a view/mode → SegmentedControl. All `size="small"`, no line under them, search on the same row
+  (`.agents/rules/screens.md`).
 - **Labels:** status → Badge; category → Tag; filter toggle or removable value → Chip.
 - **Messages:** about nearby content → Alert; about the whole app or account → SystemAlert; after an action →
   Toast; activity feed behind a bell → Notifications.

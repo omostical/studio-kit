@@ -27,6 +27,25 @@ with the components is covered by `.agents/rules/screens.md`.
 - A prop value that has no Figma counterpart is added in Figma first (design changes start in Figma; see
   `AGENTS.md` rule 3).
 
+## Text inside a shape
+
+- Text or a glyph centred in a small shape (avatar initials, a counter, a badge dot) takes about 40% of the
+  shape's height at weight 500. Bigger or bolder crowds the shape and reads as shouting. Below 24px, show one
+  character.
+- Light fills and photos on a white surface get a 1px inside hairline in `border-default`, so the shape keeps its
+  edge in both themes.
+
+## Containers: padding, gaps and corners
+
+- **One padding, all sides.** A container's padding is the same on every side (Card 16, Popup and menu 4 around
+  their rows). Its parts are spaced by one gap (Card 12), not by dividers. Use a divider only between rows of a
+  list or table, and inset it to the content edge when the container has padding.
+- **Corners nest.** Inner radius = outer radius − the padding between them: a 12px menu with 4px padding holds 8px
+  items; a 12px card holding an inset panel 4px in gives it 8px. A child with a bigger radius than that reads as
+  pinched.
+- **Rows that light up sit inside the padding,** not edge to edge, so the highlight keeps the nested corner (menu
+  items, filter rows, list rows in a panel).
+
 ## Intent words: `danger` and `success`
 
 The team chose one word pair for failure and success (`design-system-audit.md`, team decisions 2 and rename scope).

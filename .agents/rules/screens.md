@@ -13,26 +13,101 @@ and when to use each one: `DESIGN.md`.
 
 ## Layout recipes
 
-- **Page shell:** `<main className="min-h-screen bg-canvas">` with content in
-  `mx-auto max-w-5xl px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16` (16px gutter on phones, 24px from `sm`, as in
-  `DESIGN.md`); page title `Typography as="h1" variant="title-small"`; description
-  `body-large` + `tone="subtle"`; space sections with `gap-gap-14`.
-- **Forms:** a `Card` (or `container={false}` on a white page) with fields stacked `grid gap-gap-11`; actions in
-  `CardFooter` (secondary-border Cancel, then Primary; the same order in Modal, Popup and StatusModal footers).
-  Exception: `SidePanelFooter` follows its Figma footer, Primary first, then Cancel. Two-column fields: `grid gap-gap-11 sm:grid-cols-2`.
+- **Content width (a project setting):** when you set up a project's first page, pick its content width once and
+  use it on every page of that project: **896px `max-w-4xl` (default)**, 1024px `max-w-5xl` for data-heavy apps
+  (wide tables, dashboards), 768px `max-w-3xl` for reading and single forms. Write the choice in the project's
+  shell or layout file as a comment so later pages follow it. Tidewater uses 896px.
+- **Page shell:** content padding sits outside the width cap, so the text column gets the full width:
+  `<div className="px-gap-9 py-gap-12 sm:px-gap-13 sm:py-gap-16"><div className="mx-auto flex max-w-4xl flex-col
+  gap-gap-14">…</div></div>` (16px gutter on phones, 28px from `sm`). Standalone pages (no app shell) put that in
+  `<main className="min-h-screen bg-surface">`. Header: page title `Typography as="h1" variant="subtitle-medium" tone="strong"` (24px; keep
+  `title-small`, 32px, for marketing and empty hero screens), description `body-medium` + `tone="subtle"` 4px
+  below (`flex flex-col gap-gap-3`); header to first section `gap-gap-14`, sections `gap-gap-14`.
+- **App shell (page, sidebar, panel):** the grey `bg-canvas` page holds a full-height `Sidebar` (`bg-canvas`, no
+  divider, `SidebarHeader` with the workspace logo, name and collapse button at the top) and a white panel
+  (`main`, `bg-surface`) that runs to the top of the window. From `md`: an 8px gap above and to the right of the
+  panel and below it (`md:pt-gap-5 md:pr-gap-5 md:pb-gap-5`), `md:rounded-container-xl`, `md:border md:border-default`,
+  and the panel scrolls inside itself (`h-screen` frame, `overflow-y-auto` on `main`). The header (search,
+  notifications, account) is the first thing inside the panel, with the same side padding as the content. Below
+  `md` the sidebar is a drawer behind an "Open sidebar" `IconButton` in the header, the panel goes edge to edge
+  with square corners and no border, and the header sticks to the top. Reference: `PanelFrame` in
+  `src/app/prototypes/tidewater/shell.tsx`.
+- **Forms:** a `Card` (or `container={false}` on a white page) with fields stacked `grid gap-gap-9` (16px); actions
+  in `CardFooter` (secondary-border Cancel, then Primary; the same order in Modal, Popup and StatusModal footers).
+  Exception: `SidePanelFooter` follows its Figma footer, Primary first, then Cancel. Two-column fields:
+  `grid gap-gap-9 sm:grid-cols-2`. Groups of fields under their own sub-heading: `gap-gap-11` between groups.
 - **Settings:** sections as Cards with a `CardHeader` title/description; rows hold a `Switch
   labelPosition="left"` (it fills the row, switch on the right) or `flex items-start justify-between gap-gap-9`
   with another control on the right; separate rows with `border-b border-default`.
+- **Breadcrumbs:** on pages below the top level, put `Breadcrumbs` just above the page `h1` (inside the content
+  area, never in the top bar), 8px above it (`mb-gap-5`): the root first, the current page last, labels the same
+  as the page titles. Plain 13px text; `separator` arrow (default) or slash, one per product.
+- **Fields beside buttons:** a field (`Input`, `Search`, `Select`, `TextArea`) is a soft ring with no border line;
+  a secondary button next to it is `appearance="border"`, so you can tell where you type from what you press. Give
+  controls on one row the same `size`: field and button heights match (small 28, medium 32, large 40). App screen
+  toolbars use `size="small"` for both; forms use medium.
+- **Tabs, chips or segments:** pick the look by what the switch changes.
+
+  | Look | Use it when | Example | Content |
+  |---|---|---|---|
+  | Underline: `Tabs` (regular) | Tabs move between **sections of the page**, each holding different content. Sits right under the page header. | Settings: General / Export / Notifications; a record's Overview / Activity / Files | On the page, no card around it |
+  | Chips: `Tabs variant="pill"` | Tabs **filter one list or collection**; every tab shows the same kind of item, narrowed by status or type. | Integrations: All / Connected / Available | In one `Card` below |
+  | Segments: `SegmentedControl` | The switch sits **inside a card or panel** (sections of one object), or flips the **view or mode** of the same content. 2–5 short options. | A client card: Context / Reports / Budget; List / Grid; Day / Week | In the same `Card` |
+
+  Every look: `size="small"` (13px labels, like body text), not full width (the switcher hugs its labels:
+  no `fullWidth` on Tabs, `variant="regular"` on SegmentedControl), no line under it (`TabsList divider={false}`
+  on the underline, no `Divider` under chips or segments). Search and other tools for the content sit on the same
+  row, at the right: `flex flex-wrap items-center justify-between gap-gap-7`, so on a phone they wrap below.
+  One switcher per level: never stack two switchers of the same look, and never put underline tabs inside a card.
+  Compare them in `/prototypes/tidewater/tabs-lab`.
 - **Lists / data:** toolbar row (`Input` with search prefix + filter/primary Buttons, `gap-gap-5`) above a `Table`
   in a Card; statuses as `Badge`; one or two row actions as `IconButton` + `Tooltip`, three or more as a `DropdownMenu` behind a "More" `IconButton` (`aria-label` names the row); numbers `numeric`.
 - **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of Cards; key number
-  `Typography as="p" variant="subtitle-large"` (32px; `title-small` is the same size in semibold, for the page h1),
-  label `caption-medium tone="subtle"`.
+  `Typography as="p" variant="subtitle-small"` (20px, smaller than the 24px page h1), label `caption-medium
+  tone="subtle"` above it, 4px apart.
 - **Grid and flex children:** a child that holds a Table, a horizontal ProgressStepper or other wide content needs
   `min-w-0`, or it grows to its content and the whole page scrolls sideways.
 - **Empty / loading / error states:** every screen that has one shows it — empty: one sentence + one Primary
   action; error: `Alert status="error"` with a retry; loading: `Button loading` or skeleton blocks in
   `bg-surface-muted`.
+
+## Type and spacing rhythm (app screens)
+
+Learned from calm product screens (files, integrations, members settings; Dec 2026). Hierarchy comes from a few
+clear size steps and from space that grows with distance between ideas, not from many weights or lines.
+
+**Type ladder: four steps, each clearly smaller than the one above.**
+
+| Role | Token | Size |
+|---|---|---|
+| Page title (one `h1`) | `subtitle-medium`, `tone="strong"` | 24/32, medium |
+| Section heading (`h2` outside a card), key number | `label-strong-medium` / `subtitle-small` | 16/20 medium / 20/28 |
+| Card title, row name, body, controls, tabs | `label-strong-small` / `body-medium` | 13/20 |
+| Meta: helper text, dates, counts, stat labels | `caption-medium` / `body-small`, `tone="subtle"` | 12/16 |
+
+- Don't put a 16px description under a 24px title: the description is body text (13px), told apart by colour.
+- Weight carries the second level, size the first: a 13px medium title over 13px regular secondary text is enough
+  inside a card. Never bump a card title to 16 or 20 to make it "feel like a heading".
+- One display size per screen. If a stat, a card title and the h1 are all big, nothing is.
+- `title-*` and `subtitle-large` (32px) are for marketing pages, empty-state heroes and showcases, not app screens.
+
+**Spacing grows with the distance between ideas.** Pick the gap by the relationship, never by eye:
+
+| Relationship | Gap | Token |
+|---|---|---|
+| A pair that reads as one (title + description, value + label) | 2–4 | `gap-2`, `gap-3` |
+| Label → its control, icon → its text | 6–8 | `gap-4`, `gap-5` |
+| Parts inside a container (card header, content, footer) | 12 | `gap-7` |
+| Fields in a form, card padding, rows in a list | 16 | `gap-9` |
+| Groups of fields, cards in a grid or stack | 20–24 | `gap-11`, `gap-12` |
+| Page header → content, section → section | 32–40 | `gap-14`, `gap-16` |
+
+- Each step must be visibly bigger than the one inside it: if a card's internal gap equals the gap between cards,
+  the cards dissolve into one block.
+- A heading sits closer to what it labels than to what came before (more space above than below): a section `h2`
+  has `gap-14` above it and `gap-9` to its content.
+- Text touching text is a bug: a description directly on the next field's label means a container lost its gap
+  (check wrappers such as `<form>`, which `Card` makes `display: contents`).
 
 ## Density and quiet (app screens)
 
@@ -54,6 +129,15 @@ keep a screen quiet.
   Icons are 16px beside 13px text. Tables: `size="small"` for single-line rows, medium when cells have a
   `description`.
 - **Spacing over lines:** before adding a divider, try more space; before adding a card, try a heading.
+- **Cards are quiet boxes:** `CardTitle` is 13px medium (the page heading is the big type), the description sits
+  right under it, and a card's parts are 12px apart with no lines. Put a `Table` straight in the `Card` so its rows
+  run edge to edge; put everything else in `CardContent`. Forms in a card: fields 16px apart (`gap-gap-9`).
+- **Menus open where the eye is:** a "More" `IconButton` at the end of a row or toolbar gets
+  `DropdownMenuContent align="end"`, so the menu grows inward; a menu under a left-side button keeps the default
+  `start`. Destructive items go last, after a separator. Show shortcuts only when they work.
+- **People are told apart by colour, not weight:** `Avatar` initials sit at about 40% of the circle at weight
+  500, and each person gets their own soft category colour from their name. Don't override it with one brand
+  colour for everyone, and don't pick initials text bigger than the size's default.
 
 ## Headings
 

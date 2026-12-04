@@ -17,11 +17,11 @@ import { cn } from "@/lib/utils";
  * Type Icon → an item with `icon` and no label (give it `aria-label`) · Show Separator → automatic (every item but
  * the first) · State → hover / pressed / focus-visible.
  *
- * Item: li with gap Gap/3 and right padding Gap/3. Content: Components/Forms/Small (32) high, padding Gap/5, gap
- * Gap/3, Corner Radius/Control/lg, bg/fill/ghost → Hover → Pressed, Focus/Base ring. Label
- * Caption/Medium (inset Gap/2) in text/secondary; current page text/body. Icon 16px (Size/9) in
- * text/control-disabled; current page text/control. Slash separator: "/" in
- * Label/Strong/Small, border/strong. Arrow separator: 12px chevron (Size/7) in text/secondary.
+ * Plain text, no pill: it sits just above the page title, as in affectUI and shadcn.
+ * Item: li with gap Gap/3 and right padding Gap/3. Content: hugs its label, gap Gap/3, Corner Radius/Control/sm
+ * (only the focus ring shows it), Focus/Base ring. Label Body/Medium (13px) in text/secondary, text/body on
+ * hover and on the current page. Icon 16px (Size/9) in text/control-disabled; current page text/control.
+ * Slash separator: "/" in Body/Medium, border/strong. Arrow separator: 12px chevron (Size/7) in text/secondary.
  */
 export type BreadcrumbsSeparator = "arrow" | "slash";
 
@@ -34,7 +34,7 @@ const ItemContext = React.createContext<ItemContextValue>({ separator: "arrow", 
 
 function Separator({ separator }: { separator: BreadcrumbsSeparator }) {
   return separator === "slash" ? (
-    <span aria-hidden="true" className="type-label-strong-small text-border-strong">
+    <span aria-hidden="true" className="type-body-medium text-border-strong">
       /
     </span>
   ) : (
@@ -43,7 +43,7 @@ function Separator({ separator }: { separator: BreadcrumbsSeparator }) {
 }
 
 const content =
-  "inline-flex h-forms-small min-w-0 items-center gap-gap-3 rounded-control-lg px-gap-5 outline-none transition-[background-color,box-shadow] duration-150 [&_svg]:size-size-9 [&_svg]:shrink-0";
+  "inline-flex min-w-0 items-center gap-gap-3 rounded-control-sm type-body-medium outline-none transition-[color,box-shadow] duration-150 [&_svg]:size-size-9 [&_svg]:shrink-0";
 
 export interface BreadcrumbItemProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
   /** Where the link goes. Leave it out on the current page. */
@@ -76,7 +76,7 @@ const BreadcrumbItem = React.forwardRef<HTMLElement, BreadcrumbItemProps>(
             {icon}
           </span>
         )}
-        {children != null && <span className="truncate px-gap-2 type-caption-medium">{children}</span>}
+        {children != null && <span className="truncate">{children}</span>}
       </>
     );
 
@@ -95,7 +95,7 @@ const BreadcrumbItem = React.forwardRef<HTMLElement, BreadcrumbItemProps>(
     } else {
       const linkClasses = cn(
         content,
-        "text-secondary bg-fill-ghost hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base",
+        "text-secondary hover:text-body active:text-primary focus-visible:shadow-focus-base",
         className
       );
       node = asChild ? (
@@ -163,7 +163,7 @@ const Breadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(
                     onClick={() => setExpanded(true)}
                     className={cn(
                       content,
-                      "type-caption-medium text-secondary bg-fill-ghost hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base"
+                      "text-secondary hover:text-body active:text-primary focus-visible:shadow-focus-base"
                     )}
                   >
                     …

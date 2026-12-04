@@ -40,6 +40,8 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 - Import only from `@/components/*`, `@/icons` (icons: Nucleo UI outline) and `react`. Styling only with token classes
   (`bg-canvas`, `bg-fill-brand`, `text-primary`, `border-default`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
   pick each token by its usage column.
+- First page of a new project: set the content width ("Content width" in `.agents/rules/screens.md`, 896px by
+  default) and note it in the project's shell or layout; later pages of that project reuse it.
 - Before writing the page, read `.agents/rules/screens.md` and follow it: page shell, one Primary action per section, labels on every field,
   `aria-label` on icon buttons, statuses as `Badge`, errors as `Alert`, confirmations as `Toast` (wrap the page
   in `ToastProvider` if you use it).

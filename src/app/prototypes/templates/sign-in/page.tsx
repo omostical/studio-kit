@@ -79,7 +79,7 @@ export default function SignInTemplate() {
                   />
                 </div>
               )}
-              <form ref={formRef} noValidate onSubmit={onSubmit} className="grid gap-gap-11">
+              <form ref={formRef} noValidate onSubmit={onSubmit} className="grid gap-gap-9">
                 <Input
                   label="Email"
                   type="email"

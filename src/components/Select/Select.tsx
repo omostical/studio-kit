@@ -117,7 +117,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
             {...fieldAriaProps(triggerId, { error, helperText })}
             className={cn(
               fieldBoxVariants({ size, appearance, variant: resolvedVariant, disabled: !!disabled }),
-              "justify-between text-left outline-none focus-visible:border-brand-strong focus-visible:shadow-forms-active",
+              "justify-between text-left outline-none focus-visible:shadow-forms-active",
               "data-[placeholder]:text-secondary [&>span]:truncate",
               className
             )}

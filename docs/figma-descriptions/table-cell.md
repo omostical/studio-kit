@@ -16,6 +16,7 @@ One cell of a table: text, number, badge, avatar, actions and other content type
 
 **Usage guidelines**
 - Keep one kind of content per column and truncate long text with a tooltip.
+- Only the first column (the row's name) uses text/body; detail columns use text/secondary, so the name is what the eye finds first.
 
 ---
 

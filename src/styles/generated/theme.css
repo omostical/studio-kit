@@ -414,7 +414,8 @@
   --shadow-controls-control: 0 1px 1px 0 #14151A08;
   --shadow-controls-tooltip: 0 4px 12px -2px #10183029;
   --shadow-forms-base: 0 1px 1px 0 #1A1A1A08;
-  --shadow-forms-active: 0 0 0 2px var(--colors-light-brand-opacity-600-16pct);
+  --shadow-forms-hover: 0 0 0 1px var(--border-strong), 0 1px 1px -1px #0000001F, 0 1px 2px 0 #0000000F;
+  --shadow-forms-active: 0 0 0 1px var(--border-control-pressed), 0 1px 2px 0 #0000000F;
   --shadow-forms-danger: 0 0 0 2px var(--colors-light-red-opacity-600-16pct);
   --shadow-focus-base: 0 0 0 2px var(--bg-surface-section), 0 0 0 4px var(--bg-fill-brand);
   --shadow-focus-inversed: 0 0 0 2px var(--bg-fill-brand), 0 0 0 4px var(--bg-fill-inverse);

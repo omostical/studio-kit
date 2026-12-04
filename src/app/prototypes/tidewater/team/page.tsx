@@ -102,26 +102,27 @@ export default function TeamPage() {
               const lastOwner = m.role === "Owner" && owners === 1;
               return (
                 <TableRow key={m.id}>
-                  <TableCell
-                    description={
-                      <>
-                        {m.job}
-                        <span className="sm:hidden"> · {m.role}</span>
-                      </>
-                    }
-                  >
-                    {/* stand-in: Entity */}
-                    <span className="flex min-w-0 items-center gap-gap-5">
-                      <Avatar size="small" name={m.name} alt="" />
-                      <span className="truncate">
-                        {m.name}
-                        {isMe && " (you)"}
+                  <TableCell>
+                    {/* stand-in: Entity — avatar beside a two-line block, so the job lines up under the name */}
+                    <span className="flex min-w-0 items-center gap-gap-6">
+                      <Avatar size="medium" name={m.name} alt="" />
+                      <span className="flex min-w-0 flex-col">
+                        <span className="flex min-w-0 items-center gap-gap-4">
+                          <span className="truncate">
+                            {m.name}
+                            {isMe && " (you)"}
+                          </span>
+                          {m.status === "Invited" && (
+                            <Badge status="notice" size="small">
+                              Invited
+                            </Badge>
+                          )}
+                        </span>
+                        <span className="truncate type-body-small text-secondary">
+                          {m.job}
+                          <span className="sm:hidden"> · {m.role}</span>
+                        </span>
                       </span>
-                      {m.status === "Invited" && (
-                        <Badge status="notice" size="small">
-                          Invited
-                        </Badge>
-                      )}
                     </span>
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
@@ -264,7 +265,7 @@ function InviteModal({ onInvite }: { onInvite: (members: Member[]) => void }) {
       <ModalContent>
         <form noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
           <ModalHeader title={`Invite people to ${PROJECT.name}`} description="They get an email with a link that works for 7 days." />
-          <ModalBody className="grid gap-gap-11">
+          <ModalBody className="grid gap-gap-9">
             <Input
               ref={fieldRef}
               label="Email addresses"

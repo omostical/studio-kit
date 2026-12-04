@@ -98,10 +98,10 @@ export default function ListDetailTemplate() {
     <main className="min-h-screen bg-canvas">
       <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
         <header>
-          <Typography as="h1" variant="title-small">
+          <Typography as="h1" variant="subtitle-medium" tone="strong">
             Projects
           </Typography>
-          <Typography variant="body-large" tone="subtle" className="mt-gap-5">
+          <Typography variant="body-medium" tone="subtle" className="mt-gap-3">
             Everything Harbour &amp; Co. is working on this quarter.
           </Typography>
         </header>
@@ -233,7 +233,7 @@ export default function ListDetailTemplate() {
                     <CardTitle as="h3">Budget</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <Typography as="p" variant="subtitle-large">
+                    <Typography as="p" variant="subtitle-small">
                       {open.budget}
                     </Typography>
                     <Typography variant="body-small" tone="subtle">

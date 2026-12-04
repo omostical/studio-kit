@@ -124,6 +124,7 @@ function Clips() {
         <div className="flex flex-col gap-gap-7">
           <div className="flex flex-col gap-gap-5 sm:flex-row sm:items-end">
             <Search
+              size="small"
               label="Search clips"
               placeholder="Search by clip or owner"
               value={query}
@@ -131,7 +132,7 @@ function Clips() {
               onClear={() => setQuery("")}
               searchClassName="sm:flex-1"
             />
-            <Select wrapperClassName="sm:w-size-28" label="Status" value={status} onValueChange={setStatus}>
+            <Select size="small" wrapperClassName="sm:w-size-28" label="Status" value={status} onValueChange={setStatus}>
               <SelectItem value="all">All statuses</SelectItem>
               {(Object.keys(CLIP_STATUS) as ClipStatus[]).map((s) => (
                 <SelectItem key={s} value={s}>

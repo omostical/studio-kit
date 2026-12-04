@@ -376,12 +376,12 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `gap-4` | `p-gap-4`, `gap-gap-4` | `6px` | In-between step 4, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
 | `gap-5` | `p-gap-5`, `gap-gap-5` | `8px` | Between controls in a group or toolbar; title to description. |
 | `gap-6` | `p-gap-6`, `gap-gap-6` | `10px` | In-between step 6, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
-| `gap-7` | `p-gap-7`, `gap-gap-7` | `12px` | Tight vertical stacks: icon row to text block, list item internals. |
+| `gap-7` | `p-gap-7`, `gap-gap-7` | `12px` | Between a card's header, content and footer; icon row to text block; list item internals. |
 | `gap-8` | `p-gap-8`, `gap-gap-8` | `14px` | In-between step 8, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
-| `gap-9` | `p-gap-9`, `gap-gap-9` | `16px` | Card header padding; between a row's text and its control; mobile page gutter. |
+| `gap-9` | `p-gap-9`, `gap-gap-9` | `16px` | Card padding on every side; between form fields; between a row's text and its control; mobile page gutter. |
 | `gap-10` | `p-gap-10`, `gap-gap-10` | `18px` | In-between step 10, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
-| `gap-11` | `p-gap-11`, `gap-gap-11` | `20px` | Between form fields; between blocks inside a card. |
-| `gap-12` | `p-gap-12`, `gap-gap-12` | `24px` | Card content padding; page side padding from `sm`; grid gap between cards. |
+| `gap-11` | `p-gap-11`, `gap-gap-11` | `20px` | Between groups of fields inside a form. |
+| `gap-12` | `p-gap-12`, `gap-gap-12` | `24px` | Page side padding from `sm`; grid gap between cards. Not inside a card: cards use `gap-9`. |
 | `gap-13` | `p-gap-13`, `gap-gap-13` | `28px` | In-between step 13, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
 | `gap-14` | `p-gap-14`, `gap-gap-14` | `32px` | Between page sections. |
 | `gap-15` | `p-gap-15`, `gap-gap-15` | `36px` | In-between step 15, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
@@ -450,14 +450,14 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 
 | Token | Class example | Value | Usage |
 | --- | --- | --- | --- |
-| `container-lg` | `rounded-container-lg` | `12px` | Cards and modals. |
+| `container-lg` | `rounded-container-lg` | `12px` | Cards, modals and dropdown menus. Inside, nest radii: inner radius = outer radius − the padding between them (a menu at 12 with 4px padding holds 8px items). |
 | `container-md` | `rounded-container-md` | `10px` | Alerts, toasts, select menus. |
 | `container-none` | `rounded-container-none` | `0` | Square corners on a container. |
 | `container-sm` | `rounded-container-sm` | `8px` | Small containers: icon tiles, inline panels. |
 | `container-xl` | `rounded-container-xl` | `16px` | Large containers: full-page sheets and hero panels. |
 | `control-full` | `rounded-control-full` | `9999px` | Pills: round badges and tags, switch, pill tabs. |
-| `control-lg` | `rounded-control-lg` | `8px` | small and medium buttons, form fields. |
-| `control-md` | `rounded-control-md` | `6px` | xsmall buttons, badges (square), tags, tooltips, select items. |
+| `control-lg` | `rounded-control-lg` | `8px` | small and medium buttons, form fields, menu items. |
+| `control-md` | `rounded-control-md` | `6px` | xsmall buttons, badges (square), tags, tooltips. |
 | `control-none` | `rounded-control-none` | `0` | Square corners on a control. |
 | `control-sm` | `rounded-control-sm` | `4px` | Small control parts: checkbox box, tab focus outline, table sort button. |
 | `control-xl` | `rounded-control-xl` | `12px` | large buttons and large form fields. |
@@ -480,6 +480,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `forms-active` | `shadow-forms-active` | Built into form fields (active state). Not for screens. |
 | `forms-base` | `shadow-forms-base` | Built into form fields (base state). Not for screens. |
 | `forms-danger` | `shadow-forms-danger` | Built into form fields (danger state). Not for screens. |
+| `forms-hover` | `shadow-forms-hover` | Built into form fields (hover state). Not for screens. |
 | `lg` | `shadow-lg` | Deprecated (Studio foundation): Tailwind-style shadow step lg. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `md` | `shadow-md` | Deprecated (Studio foundation): Tailwind-style shadow step md. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `md-strong` | `shadow-md-strong` | Deprecated (Studio foundation): Tailwind-style shadow step md-strong. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
@@ -494,10 +495,10 @@ Prefer the `Typography` component (`variant="<name>"`) over the raw class.
 | --- | --- | --- |
 | `type-title-large` | 56px / 56px, weight 600 | Marketing or hero titles only (56px). |
 | `type-title-medium` | 40px / 48px, weight 600 | Page titles on marketing or overview pages (40px). |
-| `type-title-small` | 32px / 40px, weight 600 | Page titles in app screens (32px, with `as="h1"`). |
-| `type-subtitle-large` | 32px / 40px, weight 500 | Section titles and prominent values (plan names). |
-| `type-subtitle-medium` | 24px / 32px, weight 500 | Section titles and prominent values (plan names). |
-| `type-subtitle-small` | 20px / 28px, weight 500 | Card and modal titles (`CardTitle`, `ModalHeader`). |
+| `type-title-small` | 32px / 40px, weight 600 | Page titles on marketing, empty-state hero and sign-in screens (32px). App screens use subtitle-medium. |
+| `type-subtitle-large` | 32px / 40px, weight 500 | subtitle-medium: the page h1 in app screens (24px). subtitle-large: hero numbers on marketing pages only. |
+| `type-subtitle-medium` | 24px / 32px, weight 500 | subtitle-medium: the page h1 in app screens (24px). subtitle-large: hero numbers on marketing pages only. |
+| `type-subtitle-small` | 20px / 28px, weight 500 | Key numbers in dashboard cards and modal titles (`ModalHeader`). Card titles are label-strong-small. |
 | `type-subtitle-xsmall` | 18px / 24px, weight 500 | Titles of small nested groups inside a card. |
 | `type-label-large` | 18px / 24px, weight 400 | UI labels and table cell text (large). |
 | `type-label-medium` | 16px / 20px, weight 400 | UI labels and table cell text (medium). |

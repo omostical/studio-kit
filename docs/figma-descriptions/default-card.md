@@ -14,7 +14,8 @@ A box that groups related content and actions â€” a form, a summary, a setting â
 - Turn Header, Description and Footer on only when you need them.
 - Put the card's main action in the footer, following Button guidance (one Primary, last in reading order).
 - Use `Container=False` on grey backgrounds or inside other containers instead of nesting boxes.
-- Boxed cards use the `Shadow/default` effect and 24px side padding.
+- Boxed cards use the `Shadow/default` effect, 16px padding on every side and 12px between header, content and footer. No dividers inside: spacing separates the parts. A table placed straight in the card runs edge to edge.
+- The title is Label/Strong/Small (13px, medium) with the description 2px below in text/secondary: the card is a container, the page heading is the title.
 
 ---
 

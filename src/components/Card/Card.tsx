@@ -5,12 +5,16 @@ import { cn } from "@/lib/utils";
  * Card — Figma: StudioKIT 2.0 › Default Card (15489:870). Description: docs/figma-descriptions/default-card.md
  *
  * Figma property → prop:  Container (True/False) → container · Header / Footer / Description → the sub-components.
- * Boxed (container): bg/surface, 1px border/default, Corner Radius/Container/lg, Shadow/default.
- * Header 16 × 24 padding with a bottom divider; Content 24; Footer 16 × 24 with a top divider.
- * `container={false}` groups content without a box — use it on grey backgrounds instead of nesting boxes.
+ * Boxed (container): bg/surface, Corner Radius/Container/lg, Shadow/default (its 1px ring in border/default is the edge; no separate border).
+ * Inside the box: 16px (Gap/9) padding on every side and 12px (Gap/7) between header, content and footer, with no
+ * dividers: spacing separates the parts. Title Label/Strong/Small, description Body/Medium in text/secondary 2px below.
+ * A Table placed straight in the Card (not in CardContent) runs edge to edge. A `<form>` wrapping the parts is
+ * display: contents, so header, content and footer keep the 12px rhythm inside it.
+ * `container={false}` groups content without a box — use it on grey backgrounds instead of nesting boxes. Nested
+ * inside a boxed Card it stays flush: the box pads only its own header, content and footer.
  */
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Figma Container: `true` draws the box (border, shadow, dividers); `false` groups content without a box — use it on grey backgrounds. */
+  /** Figma Container: `true` draws the box (shadow ring, 16px padding); `false` groups content without a box — use it on grey backgrounds. */
   container?: boolean;
 }
 
@@ -20,9 +24,16 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, container
     ref={ref}
     data-container={container}
     className={cn(
-      "group/card flex flex-col text-primary",
+      "flex flex-col text-primary",
       container
-        ? "overflow-hidden rounded-container-lg bg-surface shadow-default"
+        ? [
+            "gap-gap-7 overflow-hidden rounded-container-lg bg-surface pb-gap-9 shadow-default [&>form]:contents",
+            // Pad only this card's own parts (direct children, or children of a wrapping <form>), so a
+            // container={false} Card nested inside keeps its parts flush instead of inheriting the 16px.
+            "[&>[data-card-part]]:px-gap-9 [&>form>[data-card-part]]:px-gap-9",
+            "[&>[data-card-part=header]]:pt-gap-9 [&>form>[data-card-part=header]]:pt-gap-9",
+            "[&>[data-card-part]:first-child]:pt-gap-9 [&>form>[data-card-part]:first-child]:pt-gap-9",
+          ]
         : "gap-gap-9",
       className
     )}
@@ -34,11 +45,8 @@ Card.displayName = "Card";
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn(
-      "flex items-start justify-between gap-gap-5",
-      "group-data-[container=true]/card:border-b group-data-[container=true]/card:border-default group-data-[container=true]/card:px-gap-12 group-data-[container=true]/card:pb-gap-8 group-data-[container=true]/card:pt-gap-9",
-      className
-    )}
+    data-card-part="header"
+    className={cn("flex items-start justify-between gap-gap-5", className)}
     {...props}
   />
 ));
@@ -50,28 +58,25 @@ export interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement>
 }
 
 const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(({ className, as: Tag = "h2", ...props }, ref) => (
-  <Tag ref={ref} className={cn("m-0 type-subtitle-small text-primary", className)} {...props} />
+  <Tag ref={ref} className={cn("m-0 type-label-strong-small text-primary", className)} {...props} />
 ));
 CardTitle.displayName = "CardTitle";
 
 const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("m-0 mt-gap-5 type-body-medium text-secondary", className)} {...props} />
+  <p ref={ref} className={cn("m-0 mt-gap-2 type-body-medium text-secondary", className)} {...props} />
 ));
 CardDescription.displayName = "CardDescription";
 
 const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("group-data-[container=true]/card:p-gap-12", className)} {...props} />
+  <div ref={ref} data-card-part="content" className={className} {...props} />
 ));
 CardContent.displayName = "CardContent";
 
 const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn(
-      "flex items-center justify-end gap-gap-5",
-      "group-data-[container=true]/card:border-t group-data-[container=true]/card:border-default group-data-[container=true]/card:px-gap-12 group-data-[container=true]/card:py-gap-9",
-      className
-    )}
+    data-card-part="footer"
+    className={cn("flex items-center justify-end gap-gap-5", className)}
     {...props}
   />
 ));

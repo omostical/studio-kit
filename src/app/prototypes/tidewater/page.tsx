@@ -136,7 +136,7 @@ function KeyNumbers({ renderCount }: { renderCount: number }) {
                 <Typography variant="caption-medium" tone="subtle">
                   {s.label}
                 </Typography>
-                <Typography as="p" variant="subtitle-large" tone="strong">
+                <Typography as="p" variant="subtitle-small" tone="strong">
                   {s.value}
                 </Typography>
                 <Typography variant="caption-medium" tone="subtle">

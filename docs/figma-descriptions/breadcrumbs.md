@@ -11,6 +11,8 @@ Shows where the current page sits in the site hierarchy and lets people go back 
 ---
 
 **Usage guidelines**
+- Place it just above the page title, inside the content area, not in the top bar.
+- Plain 13px text (Body/Medium): links in text/secondary, the current page in text/body; pick Arrow or Slash as the Separator and keep it the same across the product.
 - Start at the top level and end with the current page, which isn't a link.
 - Collapse the middle items into "…" when the trail is long.
 - Keep labels the same as the page titles they link to.

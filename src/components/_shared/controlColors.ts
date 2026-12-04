@@ -2,6 +2,7 @@
 // Every class is a literal so Tailwind can find it. Figma: Variant × Style × State on the Button/Icon Button sets.
 // Filled → bg/fill/<v>[-<state>] + text/on-<v>[-<state>]; Border → border/<v> + text/<v>;
 // Ghost → bg/fill/<v>-ghost[-<state>] + text/<v>. Focused → the Focus/* effect style.
+// Secondary ghost and border keep the Pressed look while a menu they open is open (aria-expanded; a Tooltip around the trigger overwrites data-state).
 
 export type ControlVariant = "primary" | "secondary" | "danger" | "success" | "inverse";
 export type ControlAppearance = "filled" | "border" | "ghost";
@@ -19,9 +20,9 @@ export const controlColors: Record<ControlVariant, Record<ControlAppearance, str
     filled:
       "bg-fill-neutral hover:bg-fill-neutral-hover active:bg-fill-neutral-pressed disabled:bg-fill-neutral-disabled text-on-neutral hover:text-on-neutral-hover active:text-on-neutral-pressed disabled:text-on-neutral-disabled",
     border:
-      "bg-control border border-control hover:border-control-hover active:border-control-pressed disabled:border-control-disabled text-control hover:text-control-hover active:text-control-pressed disabled:text-control-disabled shadow-controls-control disabled:shadow-none",
+      "bg-control border border-control hover:border-control-hover active:border-control-pressed aria-expanded:border-control-pressed disabled:border-control-disabled text-control hover:text-control-hover active:text-control-pressed disabled:text-control-disabled shadow-controls-control disabled:shadow-none",
     ghost:
-      "bg-fill-ghost hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed disabled:bg-transparent text-control hover:text-control-hover active:text-control-pressed disabled:text-control-disabled",
+      "bg-fill-ghost hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed aria-expanded:bg-fill-ghost-pressed disabled:bg-transparent text-control hover:text-control-hover active:text-control-pressed disabled:text-control-disabled",
   },
   danger: {
     filled:
