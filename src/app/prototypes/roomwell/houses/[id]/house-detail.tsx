@@ -143,12 +143,11 @@ export function HouseDetail({ id }: { id: string }) {
               <TableBody>
                 {tenants.map((r) => (
                   <TableRow key={r.tenant}>
-                    <TableCell description={<span className="block truncate">{r.name}<span className="sm:hidden"> · until {r.contractEnds}</span></span>}>
-                      {/* stand-in: Entity */}
-                      <span className="flex min-w-0 items-center gap-gap-5">
-                        <Avatar size="small" name={r.tenant} alt="" />
-                        <span className="truncate">{r.tenant}</span>
-                      </span>
+                    <TableCell
+                      leading={<Avatar size="small" name={r.tenant} alt="" />}
+                      description={<span className="block truncate">{r.name}<span className="sm:hidden"> · until {r.contractEnds}</span></span>}
+                    >
+                      <span className="block truncate">{r.tenant}</span>
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">{r.contractEnds}</TableCell>
                     <TableCell>

@@ -10,6 +10,10 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Table): cells pad 12px each side (16px on the outer side of the first and last cells), 8px top and bottom with the row height as a minimum, a description 2px under its label, no divider after the last row — rows looked cramped and muddy: two-line cells touched the dividers and the table didn't line up with the card title
+- extend(TableCell): `leading` (Figma Table Cell Type Person / Thumbnail) puts an Avatar or Thumbnail before the label, with the description aligned under the name — screens put the avatar inside the label, so the description sat under the picture
+- extend(Badge): inside a Table a Badge defaults to small + square (20px, 12px medium text, 6px corners); its own `size` and `shape` still win — 24px pills with 13px text were the loudest thing in every row
+- refine(Card): no bottom padding when the card ends with a Table — the last row and the 16px padding left an empty strip
 - refine(Tabs): Pill is a quiet chip — 28 / 32 tall, Control/md / lg corners, a border/default hairline, text/secondary; selected is a neutral bg/fill/ghost-pressed fill with text/primary (was full-round, border/control, brand-subtle fill and brand text) — pill tabs become the default for page sections, and tabs are navigation, not a brand action
 - refine(Breadcrumbs): plain 13px text with no pill (links text/secondary, current page text/body), arrow or slash separator — it sits above the page title like affectUI and shadcn; the 32px pills read as buttons
 - refine(Input, Search, Select, TextArea): quieter hover and focus — hover strengthens the ring (new Forms/Hover), focus is a neutral 1px ring (Forms/Active, was a brand border plus a blue glow), as in affectUI

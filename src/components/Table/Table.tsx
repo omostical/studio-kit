@@ -2,6 +2,7 @@
 import * as React from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "@/icons";
 import { cn } from "@/lib/utils";
+import { BadgeDefaultsContext } from "../_shared/badge-defaults";
 
 /**
  * Table — Figma: StudioKIT 2.0 › Table: Column (9234:85146) + Table Cell (9233:69238).
@@ -15,10 +16,22 @@ import { cn } from "@/lib/utils";
  * Cells: Label/Small (Label/Medium when large); the first column in text/body, the others in text/secondary;
  * numbers Number/Small, right-aligned with tabular figures. Single-line rows: size small; rows with a
  * description: medium.
+ *
+ * Spacing (measured against calm data tables, Dec 2026):
+ * - Row height is a minimum (40 / 48 / 64); cells also pad 8px top and bottom (Gap/5), so a two-line cell
+ *   (label + description) gets air above and below instead of touching the dividers.
+ * - Cells pad 12px on each side (Gap/7, so 24px between columns); the first and last cells pad 16px (Gap/9) on
+ *   their outer side, the Card's padding, so the table lines up with the card title above it.
+ * - A description sits 2px (Gap/2) under its label. `leading` (Figma Type Person / Thumbnail) puts an avatar or
+ *   thumbnail before the label and description, 8px (Gap/5) away, with both lines aligned to the text.
+ * - Dividers are border/default hairlines between rows; the last row has none (the card's edge closes the table).
+ * - Badges inside a table default to small + square (20px, 12px medium text, 6px corners).
  */
 type TableSize = "small" | "medium" | "large";
 const TableSizeContext = React.createContext<TableSize>("medium");
 const rowHeight: Record<TableSize, string> = { small: "h-size-16", medium: "h-size-18", large: "h-size-19" };
+
+const TABLE_BADGES = { size: "small", shape: "square" } as const;
 
 export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
   /** Figma Size: row height small (40) · medium (48, default) · large (64). */
@@ -28,9 +41,12 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
 /** Data table with real <table> markup (Figma Column + Table Cell). Compose with TableHeader, TableBody, TableRow, TableHead and TableCell. */
 const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, size = "medium", ...props }, ref) => (
   <TableSizeContext.Provider value={size}>
-    <div className="w-full overflow-x-auto">
-      <table ref={ref} className={cn("w-full border-collapse text-left text-body", className)} {...props} />
-    </div>
+    <BadgeDefaultsContext.Provider value={TABLE_BADGES}>
+      {/* data-slot="table": a Card whose last part is a table drops its bottom padding (see Card). */}
+      <div data-slot="table" className="w-full overflow-x-auto">
+        <table ref={ref} className={cn("w-full border-collapse text-left text-body", className)} {...props} />
+      </div>
+    </BadgeDefaultsContext.Provider>
   </TableSizeContext.Provider>
 ));
 Table.displayName = "Table";
@@ -53,7 +69,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(({ classNa
     aria-selected={selected || undefined}
     data-selected={selected || undefined}
     className={cn(
-      "border-b border-default transition-colors [tbody_&]:hover:bg-fill-ghost-hover",
+      "border-b border-default transition-colors [tbody_&]:hover:bg-fill-ghost-hover [tbody_&:last-child]:border-b-0",
       "data-[selected=true]:bg-fill-brand-subtle",
       className
     )}
@@ -69,6 +85,9 @@ export interface TableHeadProps extends React.ThHTMLAttributes<HTMLTableCellElem
   onSort?: () => void;
 }
 
+/** 12px each side between columns; the first and last cells keep 16px on their outer side (the Card's padding). */
+const cellX = "px-gap-7 first:pl-gap-9 last:pr-gap-9";
+
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ className, numeric, sort, onSort, children, ...props }, ref) => {
   const SortIcon = sort === "ascending" ? ArrowUp : sort === "descending" ? ArrowDown : ArrowUpDown;
   return (
@@ -76,7 +95,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ clas
       ref={ref}
       scope="col"
       aria-sort={sort}
-      className={cn("h-size-15 px-gap-9 align-middle type-caption-strong-medium text-secondary", numeric && "text-right", className)}
+      className={cn("h-size-15 align-middle type-caption-strong-medium text-secondary", cellX, numeric && "text-right", className)}
       {...props}
     >
       {sort ? (
@@ -101,26 +120,47 @@ TableHead.displayName = "TableHead";
 
 export interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElement> {
   numeric?: boolean;
-  /** Secondary line under the value (Figma "Description"). */
+  /** Secondary line under the value (Figma "Description"), 2px below it. */
   description?: React.ReactNode;
+  /**
+   * Figma Type Person / Thumbnail: an Avatar or Thumbnail before the value. The value and description stack beside
+   * it, so the description lines up with the name, not with the picture. Give the Avatar `alt=""` (the name is next to it).
+   */
+  leading?: React.ReactNode;
 }
 
-const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, numeric, description, children, ...props }, ref) => {
+const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, numeric, description, leading, children, ...props }, ref) => {
   const size = React.useContext(TableSizeContext);
+  const text =
+    description != null ? (
+      <div className="flex min-w-0 flex-col gap-gap-2">
+        <div className="min-w-0">{children}</div>
+        <div className="min-w-0 type-body-small text-secondary">{description}</div>
+      </div>
+    ) : (
+      children
+    );
   return (
     <td
       ref={ref}
       className={cn(
         // The first column names the row in the body colour; the rest are details in secondary.
-        "px-gap-9 align-middle [&:not(:first-child)]:text-secondary",
+        "py-gap-5 align-middle [&:not(:first-child)]:text-secondary",
+        cellX,
         rowHeight[size],
         numeric ? "text-right type-number-small tabular-nums" : size === "large" ? "type-label-medium" : "type-label-small",
         className
       )}
       {...props}
     >
-      {children}
-      {description != null && <div className="type-body-small text-secondary">{description}</div>}
+      {leading != null ? (
+        <div className="flex min-w-0 items-center gap-gap-5">
+          <span className="flex shrink-0">{leading}</span>
+          <div className="min-w-0 flex-1">{text}</div>
+        </div>
+      ) : (
+        text
+      )}
     </td>
   );
 });

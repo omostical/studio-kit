@@ -168,7 +168,7 @@ export default function HousesPage() {
             <Table className="table-fixed" size="medium">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-size-14">
+                  <TableHead className="w-size-17">
                     <Checkbox
                       aria-label="Select all houses on this page"
                       checked={allOnPage ? true : someOnPage ? "indeterminate" : false}
@@ -211,7 +211,7 @@ export default function HousesPage() {
                         </span>
                       }
                     >
-                      <LinkButton variant="secondary" asChild className="max-w-full">
+                      <LinkButton variant="secondary" asChild className="-ml-gap-5 max-w-full">
                         <Link href={`${BASE}/houses/${h.id}`}>
                           <span className="truncate">{h.address}</span>
                         </Link>

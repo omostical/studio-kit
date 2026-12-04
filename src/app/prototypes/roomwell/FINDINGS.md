@@ -74,6 +74,12 @@ uses). Their verdicts are at the end.
 18. **Hydration warnings in dev** (useId mismatches under `PanelFrame`) showed after hot reloads; they also show on
     Tidewater. They didn't come back on a fresh production build (see the report).
 
+19. **Tables looked muddy and cramped (fixed in the kit).** Rows had a fixed height and no vertical padding, so a
+    name with a description touched the dividers; every cell had 16px each side; the avatar pushed the
+    description under itself; badges were 24px pills with 13px text; and the last row's divider plus the card's
+    16px bottom padding left an empty strip. Fixed in `Table`, `Badge` and `Card` (CHANGELOG), and the rules are
+    in `.agents/rules/screens.md` ("Table anatomy").
+
 ## Beta verdicts
 
 | Component | Used for | Verdict |

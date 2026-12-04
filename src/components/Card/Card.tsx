@@ -27,7 +27,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, container
       "flex flex-col text-primary",
       container
         ? [
-            "gap-gap-7 overflow-hidden rounded-container-lg bg-surface pb-gap-9 shadow-default [&>form]:contents",
+            "gap-gap-7 overflow-hidden rounded-container-lg bg-surface pb-gap-9 shadow-default [&>form]:contents [&:has(>[data-slot=table]:last-child)]:pb-gap-0",
             // Pad only this card's own parts (direct children, or children of a wrapping <form>), so a
             // container={false} Card nested inside keeps its parts flush instead of inheriting the 16px.
             "[&>[data-card-part]]:px-gap-9 [&>form>[data-card-part]]:px-gap-9",

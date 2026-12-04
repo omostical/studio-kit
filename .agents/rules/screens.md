@@ -158,12 +158,38 @@ One `h1` (the page title), then `h2` per section — `CardTitle` is `h2` by defa
 - Forms inside a modal: wrap Header/Body/Footer in one `<form noValidate>` with
   `className="flex min-h-0 flex-1 flex-col"`; on a failed submit, focus the first `[aria-invalid="true"]` field.
 
+## Table anatomy (columns, rows, cells)
+
+Measured against calm data tables (affectUI data table, CRM and decision table; Dec 2026). `Table` already does
+the spacing below; these are the rules so a screen doesn't undo it.
+
+- **Put the `Table` straight in the `Card`**, not in `CardContent`: the first and last cells pad 16px on their
+  outer side, the card's padding, so the header text lines up with the card title. A card that ends with a table
+  has no bottom padding, and the last row has no divider: the card's edge closes the table.
+- **Columns:** 12px each side of a cell (24px between columns). Don't add padding classes to cells; set a width
+  (`w-size-*`) on narrow `TableHead`s and let the first column take the rest (`table-fixed`).
+- **Rows:** `size="small"` (40) for one line, `medium` (48) when cells have a `description`. Height is a minimum;
+  cells pad 8px top and bottom, so a two-line cell never touches the dividers.
+- **Name cells with a picture:** `TableCell leading={<Avatar size="small" … alt="" />}` (or a `Thumbnail`), never
+  an avatar inside `children`: the description must line up under the name, not under the picture. Wrap long text
+  in `<span className="block truncate">`.
+- **Status:** a `Badge` with no `size` or `shape`: inside a table it is small (20px, 12px medium text) with square
+  6px corners, quieter than a 24px pill. One badge per row; category labels are `Tag`, not Badge.
+- **Fixed column widths** (first or last column includes the 16px outer padding):
+
+  | Column | Width |
+  |---|---|
+  | Row checkbox (first) | `w-size-17` (44) |
+  | One `IconButton size="small"` ("More", last) | `w-size-19` (56) |
+  | Badge, short status | `w-size-25`–`w-size-27` |
+  | Money, short number | `w-size-22`–`w-size-24` |
+
 ## Tables at 375px
 
 `Table` scrolls sideways inside its container, which hides the last columns (often the row actions). Keep 3–4
 columns on mobile: hide secondary ones with `hidden sm:table-cell` on both `TableHead` and `TableCell`, and show
-the most important hidden value in the first cell's `description` inside `<span className="sm:hidden">`. Rows have
-a fixed height, so that description is one line. Add `className="table-fixed"` to `Table` and a width (`w-size-*`)
+the most important hidden value in the first cell's `description` inside `<span className="sm:hidden">`. Keep that
+description to one line (`block truncate`). Add `className="table-fixed"` to `Table` and a width (`w-size-*`)
 to each narrow `TableHead`, or the first column grows to its content and `truncate` has no effect. The row-actions
 column always stays visible; a status column may fold into the description when the first column needs the width. Check at 375px: the table's container has
 `scrollWidth === clientWidth`.
