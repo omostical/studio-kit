@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(tokens): dark mode — the dark greys are neutral instead of blue-tinted, and depth comes from lightness: canvas #000 (was #090A0C), surfaces #0A0A0A · #111111 (were #131417 · #27292E), menus #1C1C1E (was #313338), body text #E0E0E0 and secondary #8E8E93 (were #C0C2C8 and #AAADB4), borders 6% and subtle 4% white (were 12% and 8%); cards keep the light mode's ring and soft shadow, no extra highlight — learned from Apple-style dark UIs: black base, neutral greys, text from one white, lines that nearly disappear
 - refine(tokens): density pass — body text and secondary text are black at 88% and 61% (were tinted #2C2E32 and #5F6269), borders 6% and subtle 4% (were 12% and 8%), canvas #F8F8F8 (was #F4F5F8), Label/Small, Body/Medium and Number/Small 13px on desktop (new Font/Size/325), form controls small 28 · medium 32 · large 40 on desktop (were 32 · 40 · 48), Shadow/default a hairline ring plus two soft shadows; Mobile sizes and Dark colours unchanged — learned from calmer, denser product UIs; screens read about one size step too large and their lines too heavy
 - create(text/tertiary): 45% black for icons and hints beside text that carries the meaning — the kit had no third grey, so icons took the text colour and competed with it
 - refine(Card): no border; Shadow/default draws the edge — the border and shadow together read as a heavy outline

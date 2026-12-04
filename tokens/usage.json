@@ -26,7 +26,7 @@
     }
   },
   "color": [
-    {"match": "^bg-canvas$", "usage": "Page canvas behind all content, and the background of the app shell's NavigationBar and Sidebar. Never for cards or panels: use `bg-surface`.", "source": "code"},
+    {"match": "^bg-canvas$", "usage": "Page canvas behind all content (light grey in light, black in dark), and the background of the app shell's NavigationBar and Sidebar. Never for cards or panels: use `bg-surface`.", "source": "code"},
     {"match": "^bg-surface-section$", "usage": "Full-width content sections placed directly on the page canvas. Cards use `bg-surface`.", "source": "team"},
     {"match": "^bg-surface$", "usage": "Cards and boxed panels (`Card`). Never for the page canvas.", "source": "code"},
     {"match": "^bg-surface-overlay$", "usage": "Floating layers: modals, menus, select lists, popovers. Never for in-page cards.", "source": "code"},

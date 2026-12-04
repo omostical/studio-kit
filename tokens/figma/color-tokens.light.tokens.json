@@ -1,7 +1,7 @@
 {
   "$extensions": {
     "figma-console-mcp": {
-      "exportedAt": "2026-12-04T02:43:02.093Z",
+      "exportedAt": "2026-12-04T07:41:48.778Z",
       "figmaFileKey": "4Rian5XWvky57QI46fqqRd",
       "fileMode": "Light",
       "mcpVersion": "2.5.1"
@@ -20,7 +20,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.1100}"
@@ -45,7 +45,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Blue.400}"
@@ -65,7 +65,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Blue.600}"
@@ -85,7 +85,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.400}"
@@ -105,7 +105,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.600}"
@@ -125,7 +125,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Cyan.400}"
@@ -145,7 +145,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Cyan.600}"
@@ -165,7 +165,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Green.400}"
@@ -185,7 +185,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Green.600}"
@@ -205,7 +205,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Indigo.400}"
@@ -225,7 +225,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Indigo.600}"
@@ -245,7 +245,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Lime.400}"
@@ -265,7 +265,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Lime.600}"
@@ -285,7 +285,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Orange.400}"
@@ -305,7 +305,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Orange.600}"
@@ -325,7 +325,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Pink.400}"
@@ -345,7 +345,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Pink.600}"
@@ -365,7 +365,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Purple.400}"
@@ -385,7 +385,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Purple.600}"
@@ -405,7 +405,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Red.400}"
@@ -425,7 +425,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Red.600}"
@@ -445,7 +445,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Teal.400}"
@@ -465,7 +465,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Teal.600}"
@@ -485,7 +485,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Violet.400}"
@@ -505,7 +505,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Purple.600}"
@@ -525,7 +525,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Yellow.400}"
@@ -545,7 +545,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Yellow.600}"
@@ -566,7 +566,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-0%}"
@@ -586,7 +586,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-12%}"
@@ -606,7 +606,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-8%}"
@@ -627,7 +627,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.500}"
@@ -652,7 +652,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-12%}"
@@ -677,7 +677,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.Opacity.500-0%}"
@@ -702,7 +702,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.Opacity.500-12%}"
@@ -727,7 +727,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.Opacity.500-24%}"
@@ -752,7 +752,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.600}"
@@ -777,7 +777,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.700}"
@@ -802,7 +802,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.Opacity.500-16%}"
@@ -827,7 +827,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.Opacity.500-24%}"
@@ -852,7 +852,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.Opacity.500-32%}"
@@ -880,7 +880,7 @@
               },
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.400}"
@@ -905,7 +905,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -930,7 +930,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.Opacity.400-0%}"
@@ -955,7 +955,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.Opacity.400-4%}"
@@ -980,7 +980,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.Opacity.400-8%}"
@@ -1005,7 +1005,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.300}"
@@ -1030,7 +1030,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.200}"
@@ -1055,7 +1055,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.Opacity.400-4%}"
@@ -1080,7 +1080,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.Opacity.400-8%}"
@@ -1105,7 +1105,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Red.Opacity.400-12%}"
@@ -1130,7 +1130,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-0%}"
@@ -1155,7 +1155,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-8%}"
@@ -1180,7 +1180,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-12%}"
@@ -1205,7 +1205,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -1230,7 +1230,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.300}"
@@ -1255,7 +1255,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.1200-0%}"
@@ -1280,7 +1280,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.1200-4%}"
@@ -1305,7 +1305,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.1200-8%}"
@@ -1330,7 +1330,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.1000}"
@@ -1355,7 +1355,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.900}"
@@ -1380,7 +1380,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.1200-4%}"
@@ -1405,7 +1405,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.1200-8%}"
@@ -1430,7 +1430,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.1200-12%}"
@@ -1455,7 +1455,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-16%}"
@@ -1480,7 +1480,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-8%}"
@@ -1505,7 +1505,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-24%}"
@@ -1530,7 +1530,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-32%}"
@@ -1555,7 +1555,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-12%}"
@@ -1580,7 +1580,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-16%}"
@@ -1605,7 +1605,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-20%}"
@@ -1630,7 +1630,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.500}"
@@ -1655,7 +1655,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -1680,7 +1680,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.Opacity.400-0%}"
@@ -1705,7 +1705,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.Opacity.400-4%}"
@@ -1730,7 +1730,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.Opacity.400-8%}"
@@ -1755,7 +1755,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.400}"
@@ -1780,7 +1780,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.300}"
@@ -1805,7 +1805,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.Opacity.400-4%}"
@@ -1830,7 +1830,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.Opacity.400-8%}"
@@ -1855,7 +1855,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Green.Opacity.400-12%}"
@@ -1880,7 +1880,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.1100}"
@@ -1905,7 +1905,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.800}"
@@ -1930,7 +1930,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-0%}"
@@ -1955,7 +1955,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-8%}"
@@ -1980,7 +1980,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-12%}"
@@ -2005,7 +2005,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.1000}"
@@ -2030,7 +2030,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.900}"
@@ -2055,7 +2055,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-12%}"
@@ -2080,7 +2080,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-16%}"
@@ -2105,7 +2105,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.Opacity.0-24%}"
@@ -2131,7 +2131,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.1200-56%}"
@@ -2156,7 +2156,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Red.500}"
@@ -2180,7 +2180,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Red.Opacity.300-24%}"
@@ -2204,7 +2204,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Indigo.400}"
@@ -2228,7 +2228,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Blue.Opacity.300-16%}"
@@ -2252,7 +2252,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -2276,7 +2276,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-12%}"
@@ -2300,7 +2300,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Green.500}"
@@ -2324,7 +2324,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Green.Opacity.400-24%}"
@@ -2348,7 +2348,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Yellow.400}"
@@ -2372,7 +2372,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.775Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Yellow.Opacity.700-16%}"
@@ -2397,7 +2397,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.900}"
@@ -2421,7 +2421,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-12%}"
@@ -2446,7 +2446,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -2470,7 +2470,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.1200-8%}"
@@ -2490,7 +2490,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.1200-4%}"
@@ -2510,7 +2510,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -2534,7 +2534,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -2558,7 +2558,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.200}"
@@ -2582,7 +2582,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.1200-12%}"
@@ -2602,7 +2602,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-8%}"
@@ -2627,7 +2627,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.800}"
@@ -2651,7 +2651,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.1000}"
@@ -2675,7 +2675,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-16%}"
@@ -2702,7 +2702,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.500}"
@@ -2725,7 +2725,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -2748,7 +2748,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.400}"
@@ -2771,7 +2771,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.300}"
@@ -2794,7 +2794,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.400}"
@@ -2817,7 +2817,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -2840,7 +2840,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.300}"
@@ -2863,7 +2863,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.200}"
@@ -2887,7 +2887,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Blue.600}"
@@ -2907,7 +2907,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.600}"
@@ -2927,7 +2927,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Cyan.600}"
@@ -2947,7 +2947,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Green.600}"
@@ -2967,7 +2967,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Indigo.500}"
@@ -2987,7 +2987,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Lime.600}"
@@ -3007,7 +3007,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Orange.600}"
@@ -3027,7 +3027,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Pink.600}"
@@ -3047,7 +3047,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Purple.600}"
@@ -3067,7 +3067,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Red.600}"
@@ -3087,7 +3087,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Teal.600}"
@@ -3107,7 +3107,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Violet.600}"
@@ -3127,7 +3127,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Yellow.600}"
@@ -3148,7 +3148,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-16%}"
@@ -3171,7 +3171,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-12%}"
@@ -3194,7 +3194,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-20%}"
@@ -3217,7 +3217,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-32%}"
@@ -3240,7 +3240,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -3263,7 +3263,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-8%}"
@@ -3286,7 +3286,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.100}"
@@ -3309,7 +3309,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.200}"
@@ -3332,7 +3332,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.400}"
@@ -3355,7 +3355,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -3378,7 +3378,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.300}"
@@ -3401,7 +3401,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.200}"
@@ -3424,7 +3424,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.500}"
@@ -3447,7 +3447,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -3470,7 +3470,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.400}"
@@ -3493,7 +3493,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.300}"
@@ -3516,7 +3516,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.086Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-12%}"
@@ -3539,7 +3539,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.1200-12%}"
@@ -3562,7 +3562,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.400}"
@@ -3585,7 +3585,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.300}"
@@ -3608,7 +3608,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.500}"
@@ -3631,7 +3631,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -3654,7 +3654,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.500}"
@@ -3677,7 +3677,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.300}"
@@ -3700,7 +3700,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -3723,7 +3723,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.700}"
@@ -3746,7 +3746,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.1200-16%}"
@@ -3769,7 +3769,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.1200-8%}"
@@ -3792,7 +3792,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Red.600}"
@@ -3815,7 +3815,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Blue.600}"
@@ -3838,7 +3838,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.600}"
@@ -3861,7 +3861,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Green.600}"
@@ -3884,7 +3884,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Yellow.600}"
@@ -3907,7 +3907,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.085Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-12%}"
@@ -3930,7 +3930,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-8%}"
@@ -3953,7 +3953,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.400}"
@@ -3976,7 +3976,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -3999,7 +3999,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.300}"
@@ -4022,7 +4022,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.200}"
@@ -4045,7 +4045,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.500}"
@@ -4068,7 +4068,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -4091,7 +4091,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.400}"
@@ -4114,7 +4114,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.300}"
@@ -4139,7 +4139,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -4162,7 +4162,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.1200-12%}"
@@ -4187,7 +4187,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.085Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.300}"
@@ -4212,7 +4212,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.300}"
@@ -4236,7 +4236,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -4260,7 +4260,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.500}"
@@ -4284,7 +4284,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Brand.600}"
@@ -4309,7 +4309,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4329,7 +4329,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Blue.100}"
@@ -4349,7 +4349,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4369,7 +4369,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Brand.100}"
@@ -4389,7 +4389,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4409,7 +4409,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Cyan.100}"
@@ -4429,7 +4429,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4449,7 +4449,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Green.100}"
@@ -4469,7 +4469,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4489,7 +4489,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Indigo.100}"
@@ -4509,7 +4509,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4529,7 +4529,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Lime.100}"
@@ -4549,7 +4549,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4569,7 +4569,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Orange.100}"
@@ -4589,7 +4589,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4609,7 +4609,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Pink.100}"
@@ -4629,7 +4629,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4649,7 +4649,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Purple.100}"
@@ -4669,7 +4669,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4689,7 +4689,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Red.100}"
@@ -4709,7 +4709,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4729,7 +4729,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Teal.100}"
@@ -4749,7 +4749,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -4769,7 +4769,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Pink.100}"
@@ -4789,7 +4789,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.776Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Light.Yellow.1100}"
@@ -4809,7 +4809,7 @@
             "figma-console-mcp": {
               "collectionId": "VariableCollectionId:157:2009",
               "figmaResolvedType": "COLOR",
-              "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+              "lastSyncedAt": "2026-12-04T07:41:48.777Z",
               "lastSyncedValue": {
                 "Dark": {
                   "reference": "{primitives.Colors.Dark.Yellow.100}"
@@ -4830,7 +4830,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.100}"
@@ -4854,7 +4854,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -4878,7 +4878,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.200}"
@@ -4902,7 +4902,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.200}"
@@ -4926,7 +4926,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.500}"
@@ -4950,7 +4950,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -4974,7 +4974,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.400}"
@@ -4998,7 +4998,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.300}"
@@ -5022,7 +5022,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.1100}"
@@ -5047,7 +5047,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.900}"
@@ -5072,7 +5072,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{__library:VariableID:157:311}"
@@ -5096,7 +5096,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.700}"
@@ -5120,7 +5120,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{__library:VariableID:157:313}"
@@ -5144,7 +5144,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -5168,7 +5168,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.700}"
@@ -5193,7 +5193,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -5217,7 +5217,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.Opacity.0-56%}"
@@ -5241,7 +5241,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -5265,7 +5265,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -5289,7 +5289,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{__library:VariableID:157:311}"
@@ -5313,7 +5313,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -5337,7 +5337,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{__library:VariableID:157:311}"
@@ -5361,7 +5361,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{__library:VariableID:157:311}"
@@ -5385,7 +5385,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -5409,7 +5409,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.700}"
@@ -5433,7 +5433,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -5457,7 +5457,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.0}"
@@ -5481,7 +5481,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.100}"
@@ -5505,7 +5505,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -5529,7 +5529,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.100}"
@@ -5553,7 +5553,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.100}"
@@ -5577,7 +5577,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -5601,7 +5601,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Red.200}"
@@ -5625,7 +5625,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -5649,7 +5649,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Blue.200}"
@@ -5673,7 +5673,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.1100}"
@@ -5697,7 +5697,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.100}"
@@ -5721,7 +5721,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -5745,7 +5745,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Green.200}"
@@ -5769,7 +5769,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.1100}"
@@ -5793,7 +5793,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Yellow.200}"
@@ -5817,7 +5817,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -5841,7 +5841,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -5865,7 +5865,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1000}"
@@ -5889,7 +5889,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.900}"
@@ -5913,7 +5913,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.085Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.0}"
@@ -5938,7 +5938,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.085Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Dark.Neutral.400}"
@@ -5963,7 +5963,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Red.400}"
@@ -5987,7 +5987,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Indigo.400}"
@@ -6011,7 +6011,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.1100}"
@@ -6035,7 +6035,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.400}"
@@ -6059,7 +6059,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.090Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.775Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Yellow.400}"
@@ -6083,7 +6083,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.500}"
@@ -6107,7 +6107,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Neutral.600}"
@@ -6131,7 +6131,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.400}"
@@ -6155,7 +6155,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.091Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "reference": "{primitives.Colors.Light.Green.300}"
@@ -6180,7 +6180,7 @@
           "figma-console-mcp": {
             "collectionId": "VariableCollectionId:157:2009",
             "figmaResolvedType": "COLOR",
-            "lastSyncedAt": "2026-12-04T02:43:02.092Z",
+            "lastSyncedAt": "2026-12-04T07:41:48.777Z",
             "lastSyncedValue": {
               "Dark": {
                 "literal": "#FFFFFF"

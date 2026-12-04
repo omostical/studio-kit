@@ -30,7 +30,11 @@
 
   "_planOverrides": "Values for modes the Starter plan won't let us edit in Figma (Dark, Mobile). Each replaces one token's exported value in that mode. Move them into Figma when the file is on Professional, then delete them here.",
   "planOverrides": {
-    "dark": { "text/tertiary": "{primitives.Colors.Dark.Neutral.Opacity.0-45%}" },
+    "dark": {
+      "text/tertiary": "{primitives.Colors.Dark.Neutral.Opacity.0-45%}",
+      "border/default": "{primitives.Colors.Dark.Neutral.Opacity.0-6%}",
+      "border/subtle": "{primitives.Colors.Dark.Neutral.Opacity.0-4%}"
+    },
     "mobile": { "Font/Size/325": 16 }
   },
 

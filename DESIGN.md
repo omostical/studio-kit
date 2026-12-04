@@ -31,47 +31,47 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `bg-canvas` | `#F8F8F8` | `#090A0C` | Page canvas behind all content, and the background of the app shell's NavigationBar and Sidebar. Never for cards or panels: use `bg-surface`. |
+| `bg-canvas` | `#F8F8F8` | `#000000` | Page canvas behind all content (light grey in light, black in dark), and the background of the app shell's NavigationBar and Sidebar. Never for cards or panels: use `bg-surface`. |
 | `bg-control` | `#FFFFFF` | `#FFFFFF00` | Background of bordered buttons and bordered tags. |
 | `bg-field` | `#FFFFFF` | `#FFFFFF1F` | Background of form fields and checkboxes (`Input`, `Select`, `Checkbox`). |
 | `bg-field-inverse` | `#FFFFFF1F` | `#FFFFFF14` | Field or bordered-control background on an inverse surface. |
 | `bg-scrim` | `#0000007A` | `#0000008F` | Dimmed backdrop behind modals. |
-| `bg-surface` | `#FFFFFF` | `#27292E` | Cards and boxed panels (`Card`). Never for the page canvas. |
+| `bg-surface` | `#FFFFFF` | `#111111` | Cards and boxed panels (`Card`). Never for the page canvas. |
 | `bg-surface-hover` | `#00000014` | `#FFFFFF1F` | Neutral tint one step stronger than `bg-surface-muted`: hover on neutral rows and list items. |
 | `bg-surface-inverse` | `#0E0F11` | `#FFFFFF` | Inverse surface (dark in the light theme): tooltips, code blocks. |
 | `bg-surface-inverse-hover` | `#FFFFFF14` | `#00000014` | The `bg-surface-hover` tint inside an inverse surface. |
 | `bg-surface-inverse-muted` | `#FFFFFF0A` | `#0000000A` | The `bg-surface-muted` tint inside an inverse surface. |
 | `bg-surface-inverse-overlay` | `#393B40` | `#FFFFFF` | Surface roles inside an inverse surface: full-width section, raised card or overlay (overlay). |
 | `bg-surface-inverse-raised` | `#2C2E32` | `#FFFFFF` | Surface roles inside an inverse surface: full-width section, raised card or overlay (raised). |
-| `bg-surface-inverse-section` | `#191A1D` | `#D9DBE0` | Surface roles inside an inverse surface: full-width section, raised card or overlay (section). |
+| `bg-surface-inverse-section` | `#191A1D` | `#E8E8E8` | Surface roles inside an inverse surface: full-width section, raised card or overlay (section). |
 | `bg-surface-inverse-selected` | `#FFFFFF1F` | `#0000001F` | The `bg-surface-selected` tint inside an inverse surface. |
 | `bg-surface-muted` | `#0000000A` | `#FFFFFF14` | Quiet neutral fill on any surface: icon tiles, skeleton blocks, the unchecked Switch track. |
-| `bg-surface-overlay` | `#FFFFFF` | `#313338` | Floating layers: modals, menus, select lists, popovers. Never for in-page cards. |
-| `bg-surface-section` | `#FFFFFF` | `#131417` | Full-width content sections placed directly on the page canvas. Cards use `bg-surface`. |
+| `bg-surface-overlay` | `#FFFFFF` | `#1C1C1E` | Floating layers: modals, menus, select lists, popovers. Never for in-page cards. |
+| `bg-surface-section` | `#FFFFFF` | `#0A0A0A` | Full-width content sections placed directly on the page canvas. Cards use `bg-surface`. |
 | `bg-surface-selected` | `#0000001F` | `#FFFFFF29` | Strongest neutral tint: pressed or selected neutral rows and list items. |
 
 ### Text — text-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `text-body` | `#000000E0` | `#C0C2C8` | Body text, default labels and the value a row or field is about (the first table column). |
-| `text-inverse` | `#FFFFFF` | `#090A0C` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
-| `text-inverse-body` | `#D9DBDF` | `#27292E` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
-| `text-inverse-secondary` | `#ABADB3` | `#4F525A` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-body` | `#000000E0` | `#E0E0E0` | Body text, default labels and the value a row or field is about (the first table column). |
+| `text-inverse` | `#FFFFFF` | `#000000` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-inverse-body` | `#D9DBDF` | `#111111` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-inverse-secondary` | `#ABADB3` | `#48484A` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-primary` | `#0E0F11` | `#FFFFFF` | Headings, key values, emphasised labels. |
-| `text-secondary` | `#0000009C` | `#AAADB4` | Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control. |
+| `text-secondary` | `#0000009C` | `#8E8E93` | Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control. |
 | `text-tertiary` | `#00000073` | `#FFFFFF73` | Icons and hints beside text that already carries the meaning (nav icons, a count after a label, a keyboard hint). Under 4.5:1, so never the only place information appears and never for text people must read. |
 
 ### Borders and dividers — border-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `border-default` | `#0000000F` | `#FFFFFF1F` | Hairline divider: card headers, table rows, section separators. Cards don't take a border: `shadow-default` draws their edge. |
+| `border-default` | `#0000000F` | `#FFFFFF0F` | Hairline divider: card headers, table rows, section separators. Cards don't take a border: `shadow-default` draws their edge. |
 | `border-inverse` | `#FFFFFF1F` | `#0000001F` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-inverse-strong` | `#FFFFFF3D` | `#00000029` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-inverse-subtle` | `#FFFFFF14` | `#00000014` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-strong` | `#00000029` | `#FFFFFF1F` | Emphasised neutral border, stronger than `border-default`. |
-| `border-subtle` | `#0000000A` | `#FFFFFF14` | Lighter divider inside a section, between items that already share a container. |
+| `border-subtle` | `#0000000A` | `#FFFFFF0A` | Lighter divider inside a section, between items that already share a container. |
 
 ### Buttons and controls — bg-fill-*
 
@@ -127,13 +127,13 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `bg-fill-success-subtle` | `#1EB8610A` | `#9BDEB70A` | Selected or toggled-on state of a ghost success (confirming actions) control, at rest. |
 | `bg-fill-success-subtle-hover` | `#1EB86114` | `#9BDEB714` | Selected or toggled-on state of a ghost success (confirming actions) control, on hover. |
 | `bg-fill-success-subtle-pressed` | `#1EB8611F` | `#9BDEB71F` | Selected or toggled-on state of a ghost success (confirming actions) control, while pressed. |
-| `bg-fill-tertiary` | `#C0C2C7` | `#090A0C` | Solid neutral grey fill for a tertiary control at rest, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
-| `bg-fill-tertiary-disabled` | `#D9DBDF` | `#313338` | Solid neutral grey fill for a tertiary control when disabled, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary` | `#C0C2C7` | `#000000` | Solid neutral grey fill for a tertiary control at rest, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-disabled` | `#D9DBDF` | `#1C1C1E` | Solid neutral grey fill for a tertiary control when disabled, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-ghost` | `#00000000` | `#FFFFFF00` | Ghost (ghost) background of a tertiary control at rest. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-ghost-hover` | `#0000000A` | `#FFFFFF14` | Ghost (ghost) background of a tertiary control on hover. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-ghost-pressed` | `#00000014` | `#FFFFFF1F` | Ghost (ghost) background of a tertiary control while pressed. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
-| `bg-fill-tertiary-hover` | `#ABADB3` | `#131417` | Solid neutral grey fill for a tertiary control on hover, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
-| `bg-fill-tertiary-pressed` | `#9699A0` | `#27292E` | Solid neutral grey fill for a tertiary control while pressed, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-hover` | `#ABADB3` | `#0A0A0A` | Solid neutral grey fill for a tertiary control on hover, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-pressed` | `#9699A0` | `#111111` | Solid neutral grey fill for a tertiary control while pressed, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-subtle` | `#0000000A` | `#FFFFFF1F` | Ghost (subtle) background of a tertiary control at rest. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-subtle-hover` | `#00000014` | `#FFFFFF29` | Ghost (subtle) background of a tertiary control on hover. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-subtle-pressed` | `#0000001F` | `#FFFFFF3D` | Ghost (subtle) background of a tertiary control while pressed. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
@@ -179,10 +179,10 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `text-on-inverse-disabled` | `#C0C2C7` | `#6B6E76` | Text and icons on a filled `bg-fill-inverse` background, when disabled. |
 | `text-on-inverse-hover` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `bg-fill-inverse` background, on hover. |
 | `text-on-inverse-pressed` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `bg-fill-inverse` background, while pressed. |
-| `text-on-neutral` | `#2C2E32` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, at rest. |
+| `text-on-neutral` | `#2C2E32` | `#F2F2F2` | Text and icons on a filled `bg-fill-neutral` background, at rest. |
 | `text-on-neutral-disabled` | `#9699A0` | `#9699A0` | Text and icons on a filled `bg-fill-neutral` background, when disabled. |
-| `text-on-neutral-hover` | `#191A1D` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, on hover. |
-| `text-on-neutral-pressed` | `#0E0F11` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, while pressed. |
+| `text-on-neutral-hover` | `#191A1D` | `#F2F2F2` | Text and icons on a filled `bg-fill-neutral` background, on hover. |
+| `text-on-neutral-pressed` | `#0E0F11` | `#F2F2F2` | Text and icons on a filled `bg-fill-neutral` background, while pressed. |
 | `text-on-success` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `bg-fill-success` background, at rest. |
 | `text-on-success-disabled` | `#6B6E76` | `#9699A0` | Text and icons on a filled `bg-fill-success` background, when disabled. |
 | `text-on-success-hover` | `#FFFFFF` | `#191A1D` | Text and icons on a filled `bg-fill-success` background, on hover. |
@@ -206,8 +206,8 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `border-control-pressed` | `#00000052` | `#FFFFFF52` | Border of a bordered (`appearance="border"`) neutral (secondary actions and form fields) button or field while pressed. |
 | `border-control-strong` | `#0E0F11` | `#FFFFFF` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes at rest: focus and checked (brand), error (danger), strong neutral (control). |
 | `border-control-strong-disabled` | `#00000014` | `#FFFFFF14` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes when disabled: focus and checked (brand), error (danger), strong neutral (control). |
-| `border-control-strong-hover` | `#2C2E32` | `#ECEDF1` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes on hover: focus and checked (brand), error (danger), strong neutral (control). |
-| `border-control-strong-pressed` | `#393B40` | `#D9DBE0` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes while pressed: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-control-strong-hover` | `#2C2E32` | `#F2F2F2` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes on hover: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-control-strong-pressed` | `#393B40` | `#E8E8E8` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes while pressed: focus and checked (brand), error (danger), strong neutral (control). |
 | `border-danger` | `#F5CBCD` | `#EB9C9E` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field at rest. |
 | `border-danger-disabled` | `#D9DBDF` | `#0E0F11` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field when disabled. |
 | `border-danger-hover` | `#EB9C9E` | `#F5CBCD` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field on hover. |
@@ -256,11 +256,11 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `text-on-status-danger-subtle` | `#38070C` | `#F8848C` | Text on `bg-status-danger-subtle` (low-emphasis Badge, Alert text). |
 | `text-on-status-info` | `#FFFFFF` | `#FFFFFF` | Text on `bg-status-info` (high-emphasis Toast, Badge and SystemAlert). |
 | `text-on-status-info-subtle` | `#071C4E` | `#8CB6FA` | Text on `bg-status-info-subtle` (low-emphasis Badge, Alert text). |
-| `text-on-status-neutral` | `#FFFFFF` | `#090A0C` | Text on `bg-status-neutral` (high-emphasis Toast, Badge and SystemAlert). |
-| `text-on-status-neutral-subtle` | `#090A0C` | `#ECEDF1` | Text on `bg-status-neutral-subtle` (low-emphasis Badge, Alert text). |
+| `text-on-status-neutral` | `#FFFFFF` | `#000000` | Text on `bg-status-neutral` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-neutral-subtle` | `#000000` | `#F2F2F2` | Text on `bg-status-neutral-subtle` (low-emphasis Badge, Alert text). |
 | `text-on-status-success` | `#FFFFFF` | `#FFFFFF` | Text on `bg-status-success` (high-emphasis Toast, Badge and SystemAlert). |
 | `text-on-status-success-subtle` | `#073821` | `#86E093` | Text on `bg-status-success-subtle` (low-emphasis Badge, Alert text). |
-| `text-on-status-warning` | `#0E0F11` | `#090A0C` | Text on `bg-status-warning` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-warning` | `#0E0F11` | `#000000` | Text on `bg-status-warning` (high-emphasis Toast, Badge and SystemAlert). |
 | `text-on-status-warning-subtle` | `#382607` | `#EFE46E` | Text on `bg-status-warning-subtle` (low-emphasis Badge, Alert text). |
 | `text-status-danger` | `#A11C2A` | `#EB9C9E` | Text and icons that state failure or danger (props: Badge `negative`, Alert/Toast `error`) on a regular surface: the Alert icon and a field's helper text in that state. |
 | `text-status-info` | `#1B56E0` | `#ABABF5` | Text and icons that state information on a regular surface: the Alert icon and a field's helper text in that state. |
@@ -274,7 +274,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | --- | --- | --- | --- |
 | `border-status-danger` | `#DD4045` | `#712229` | Border of an element tinted for failure or danger (props: Badge `negative`, Alert/Toast `error`). |
 | `border-status-info` | `#4178FA` | `#2E4E80` | Border of an element tinted for information. |
-| `border-status-neutral` | `#9699A0` | `#82858E` | Border of an element tinted for neutral status. |
+| `border-status-neutral` | `#9699A0` | `#636366` | Border of an element tinted for neutral status. |
 | `border-status-success` | `#1EB861` | `#157843` | Border of an element tinted for success (props: Badge/Toast `positive`, Alert `success`). |
 | `border-status-warning` | `#F4C427` | `#7A721F` | Border of an element tinted for warning or attention (props: Badge `notice`, Alert `warning`). |
 
