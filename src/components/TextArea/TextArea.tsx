@@ -15,17 +15,18 @@ import {
  *
  * Figma property → prop:  Variant → variant (or set `error`) · Size → size · Filled → value/placeholder ·
  * State → interaction / disabled · Label → label. Same field shell as Input (label, Optional, helper text, error)
- * and the same box colours (`fieldBoxVariants`): bg/field, border/control,
- * Active → border/brand-strong + Forms/Active, Danger → border/danger-strong.
- * Box: Corner Radius/Container/sm. Padding: small Gap/7 × Gap/4, medium Gap/9 × Gap/6, large Gap/9 × Gap/8.
+ * and the same box colours (`fieldBoxVariants`): bg/field, a Shadow/default ring (Forms/Hover on hover),
+ * Active → Forms/Active (a neutral 1px ring), Danger → border/danger-strong.
+ * Box: Corner Radius/Container/sm. Padding matches Input so text lines up in a form: small and medium Gap/7 × Gap/4
+ * (12 × 6), large Gap/9 × Gap/6 (16 × 10).
  * Text: Body/Medium (small, medium) or Body/Large (large, 16px so iOS doesn't zoom).
  * Height comes from `rows` (default 3 ≈ the Figma 76px area); people can drag it taller.
  * Not built: the Formatting Bar slot (see GAPS.md). The Scroll Bar is the browser's own.
  */
 const sizeClasses: Record<FieldSize, string> = {
   small: "px-gap-7 py-gap-4 type-body-medium",
-  medium: "px-gap-9 py-gap-6 type-body-medium",
-  large: "px-gap-9 py-gap-8 type-body-large",
+  medium: "px-gap-7 py-gap-4 type-body-medium",
+  large: "px-gap-9 py-gap-6 type-body-large",
 };
 
 export interface TextAreaProps extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size"> {

@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils";
  * Shared pieces of Figma's Form Field (557:51656), Field Label (4803:158547) and Helper Text (1902:22669),
  * used by Input, Select and other field-type components.
  *
- * Field box (Figma Input / Single Select): bg/field fill, 1px border/control border,
- * Forms/Base shadow; focused ("Active") → border/brand-strong + Forms/Active glow;
+ * Field box (Figma Input / Single Select): bg/field fill, no border line at rest (1px transparent),
+ * Shadow/default ring; hover → Forms/Hover (the ring one step stronger); focused ("Active") → Forms/Active, a
+ * neutral 1px ring (no brand colour, no glow);
  * Danger → border/danger-strong + Forms/Danger glow; disabled → bg/surface-muted.
  */
 export type FieldSize = "small" | "medium" | "large";
@@ -20,17 +21,20 @@ export const fieldBoxVariants = cva(
     variants: {
       size: {
         small: "h-forms-small px-gap-7 gap-gap-5 rounded-control-lg type-label-small [&_svg]:size-size-9",
-        medium: "h-forms-medium px-gap-9 gap-gap-5 rounded-control-lg type-label-small [&_svg]:size-size-11",
+        medium: "h-forms-medium px-gap-7 gap-gap-5 rounded-control-lg type-label-small [&_svg]:size-size-9",
         large: "h-forms-large px-gap-9 gap-gap-5 rounded-control-xl type-label-medium [&_svg]:size-size-11",
       },
       appearance: {
+        // Soft ring: no visible border line; Shadow/default draws a hairline ring and a soft drop (as a Card
+        // does), so a field reads quieter than a bordered button beside it. Hover: Forms/Hover, the same ring one
+        // step stronger. Focus (below): Forms/Active, a neutral 1px ring with no brand colour or glow.
         border:
-          "border bg-field border-control shadow-forms-base hover:border-control-hover",
+          "border bg-field border-transparent shadow-default hover:not-focus-within:shadow-forms-hover",
         ghost: "border border-transparent bg-transparent hover:bg-fill-ghost-hover",
       },
       variant: {
         primary:
-          "focus-within:border-brand-strong focus-within:shadow-forms-active",
+          "focus-within:shadow-forms-active",
         danger:
           "border-danger-strong hover:border-danger-strong-hover focus-within:border-danger-strong focus-within:shadow-forms-danger",
       },

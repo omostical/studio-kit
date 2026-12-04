@@ -76,7 +76,7 @@ const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, S
       </div>
     );
     return (
-      <div className="inline-flex items-start gap-gap-7">
+      <div className={cn("items-start gap-gap-7", labelPosition === "left" ? "flex w-full justify-between" : "inline-flex")}>
         {labelPosition === "left" ? <>{text}{control}</> : <>{control}{text}</>}
       </div>
     );

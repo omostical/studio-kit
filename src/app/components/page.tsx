@@ -29,8 +29,10 @@ import { Tooltip } from "@/components/Tooltip";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs";
 import { Toast, ToastProvider, useToast } from "@/components/Toast";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/Table";
-import { Search, ArrowRight, BarChart3, Bell, Copy, Download, Eye, Folder, Home, LayoutGrid, List, Mail, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Trash2, X } from "@/icons";
+import { Search, ArrowRight, BarChart3, Bell, Box, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Info, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sun, Trash2, User, X } from "@/icons";
 import { PreviewFrame } from "@/site/PreviewFrame";
+import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSeparator, SidebarSwitcher } from "@/components/Sidebar";
+import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@/components/NavigationBar";
 import { Search as SearchField } from "@/components/Search";
 import { Slider } from "@/components/Slider";
 import { SegmentedControl, SegmentedControlItem } from "@/components/SegmentedControl";
@@ -137,6 +139,17 @@ function PaginationDemo({ type, pageCount }: { type: PaginationType; pageCount: 
 }
 
 // ─── Reusable doc section header ──────────────────────────────────────────────
+/** Sidebar demo: the onboarding card only fits the expanded sidebar, so it hides on the 52px rail. */
+function OnboardingCard() {
+  const { expanded } = useSidebar();
+  if (!expanded) return null;
+  return (
+    <div className="rounded-container-md border border-default p-gap-9">
+      <ProgressBar label="Onboarding" value={60} valueText="3/5" description="Add your billing details" />
+    </div>
+  );
+}
+
 function ComponentSection({
   id,
   eyebrow,
@@ -884,6 +897,137 @@ export default function ComponentsPage() {
                   Not available on your plan.
                 </Accordion>
               </AccordionGroup>
+            </PreviewFrame>
+          </SubBlock>
+        ))}
+      </ComponentSection>
+
+      {/* ─── Sidebar ────────────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="sidebar"
+        eyebrow="Navigation / 06"
+        title="Sidebar"
+        description="Figma Sidebar and Sidebar Item: the app's main navigation down the left. 260px wide, collapses to a 52px rail whose labels show in tooltips. Below 768px it starts as the rail and opens over the page; Escape or a click outside closes it."
+      >
+        {[
+          { id: "sidebar-template-1", title: "Template 1 — switcher, group, onboarding card", expanded: true },
+          { id: "sidebar-collapsed", title: "Collapsed rail", expanded: false },
+        ].map((ex) => (
+          <SubBlock key={ex.id} id={ex.id} title={ex.title}>
+            <PreviewFrame align="start" className="[&>div]:p-0">
+              <div className="flex w-full" style={{ height: 560 }}>
+                <Sidebar defaultExpanded={ex.expanded}>
+                  <SidebarHeader logo={<Avatar type="square" size="medium" name="Studio Kit" alt="" />} title="Studio Kit" />
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <SidebarSwitcher title="Northwind" description="31 seats" aria-label="Switch workspace, Northwind" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start">
+                      <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
+                      <DropdownMenuItem>Northwind</DropdownMenuItem>
+                      <DropdownMenuItem>Acme Studio</DropdownMenuItem>
+                      <DropdownMenuItem icon={<Plus />}>Create workspace</DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <SidebarContent>
+                    <div className="flex flex-col gap-gap-2">
+                      <SidebarItem label="Dashboard" icon={<LayoutGrid />} href="#sidebar" active />
+                      <SidebarItem label="Balances" icon={<CreditCard />} href="#sidebar" />
+                      <SidebarItem label="Customers" icon={<User />} href="#sidebar" />
+                      <SidebarItem label="Products" icon={<Box />} href="#sidebar" />
+                    </div>
+                    <SidebarGroup label="Reports">
+                      <SidebarItem label="Revenue" icon={<BarChart3 />} href="#sidebar" />
+                      <SidebarItem label="Invoices" icon={<FileText />} href="#sidebar" />
+                    </SidebarGroup>
+                  </SidebarContent>
+                  <SidebarFooter>
+                    <OnboardingCard />
+                    <SidebarItem label="Settings" icon={<Settings />} href="#sidebar" />
+                  </SidebarFooter>
+                </Sidebar>
+                <div className="flex-1 p-gap-12 type-body-medium text-secondary">Page content</div>
+              </div>
+            </PreviewFrame>
+          </SubBlock>
+        ))}
+        <SubBlock id="sidebar-template-3" title="Template 3 — shortcuts, collapsible group, nested items, footer divider">
+          <PreviewFrame align="start" className="[&>div]:p-0">
+            <div className="flex w-full" style={{ height: 560 }}>
+              <Sidebar>
+                <SidebarHeader logo={<Avatar type="square" size="medium" name="Studio Kit" alt="" />} title="Studio Kit" description="Team plan" />
+                <SidebarContent>
+                  <div className="flex flex-col gap-gap-2">
+                    <SidebarItem label="Home" icon={<Home />} href="#sidebar" shortcut="⌘1" />
+                    <SidebarItem label="Documents" icon={<FileText />} href="#sidebar" active shortcut="⌘2" />
+                  </div>
+                  <SidebarSeparator />
+                  <SidebarGroup label="Projects" collapsible action={<IconButton size="xsmall" icon={<Plus />} aria-label="Add project" />}>
+                    <SidebarItem label="Website refresh" icon={<Folder />} href="#sidebar" />
+                    <SidebarItem label="Homepage" level={1} href="#sidebar" />
+                    <SidebarItem label="Pricing page" level={1} href="#sidebar" />
+                    <SidebarItem label="Brand guidelines" icon={<Folder />} href="#sidebar" />
+                  </SidebarGroup>
+                </SidebarContent>
+                <SidebarFooter divider>
+                  <SidebarItem label="Settings" icon={<Settings />} href="#sidebar" />
+                  <SidebarItem label="Help" icon={<Info />} href="#sidebar" />
+                </SidebarFooter>
+              </Sidebar>
+              <div className="flex-1 p-gap-12 type-body-medium text-secondary">Page content</div>
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+      </ComponentSection>
+
+      {/* ─── Navigation Bar ─────────────────────────────────────────────────── */}
+      <ComponentSection
+        id="navigation-bar"
+        eyebrow="Navigation / 07"
+        title="Navigation Bar"
+        description="Figma Navigation Bar: the 64px bar across the top. Start holds the menu button, logo and links (or Breadcrumbs); End holds search, a segmented control and icon buttons. Links hide below 768px. Press Tab inside the frame to see the Skip to content link."
+      >
+        {(["links", "breadcrumbs"] as const).map((type) => (
+          <SubBlock key={type} id={`navigation-bar-${type}`} title={type === "links" ? "Type=Navigation" : "Type=Breadcrumbs"}>
+            <PreviewFrame align="start" className="[&>div]:p-0">
+              <div className="w-full">
+                <NavigationBar skipToContentId="navigation-bar">
+                  <NavigationBarStart>
+                    <div className="flex items-center gap-gap-5">
+                      <Tooltip content="Menu">
+                        <IconButton size="small" icon={<Menu />} aria-label="Open menu" />
+                      </Tooltip>
+                      <Avatar type="square" size="medium" name="Studio Kit" alt="Studio Kit" />
+                    </div>
+                    {type === "links" ? (
+                      <NavigationBarLinks>
+                        <NavigationBarLink href="#navigation-bar" icon={<Home />} active>Dashboard</NavigationBarLink>
+                        <NavigationBarLink href="#navigation-bar" icon={<BarChart3 />}>Analytics</NavigationBarLink>
+                        <NavigationBarLink href="#navigation-bar" icon={<Box />}>Products</NavigationBarLink>
+                        <NavigationBarLink href="#navigation-bar" icon={<CheckCircle2 />}>Tasks</NavigationBarLink>
+                      </NavigationBarLinks>
+                    ) : (
+                      <Breadcrumbs className="hidden sm:flex">
+                        <BreadcrumbItem href="#navigation-bar" icon={<BarChart3 />}>Analytics</BreadcrumbItem>
+                        <BreadcrumbItem href="#navigation-bar">Reports</BreadcrumbItem>
+                        <BreadcrumbItem>January revenue</BreadcrumbItem>
+                      </Breadcrumbs>
+                    )}
+                  </NavigationBarStart>
+                  <NavigationBarEnd>
+                    <SearchField size="small" label="Search" placeholder="Search" wrapperClassName="hidden w-size-28 sm:flex" />
+                    <SegmentedControl aria-label="Theme" size="small" defaultValue="light" className="hidden sm:flex">
+                      <SegmentedControlItem value="light" icon={<Sun />} aria-label="Light" />
+                      <SegmentedControlItem value="dark" icon={<Moon />} aria-label="Dark" />
+                    </SegmentedControl>
+                    <div className="flex items-center gap-gap-3">
+                      <Tooltip content="Inbox"><IconButton size="small" icon={<Mail />} aria-label="Inbox" /></Tooltip>
+                      <Tooltip content="Notifications"><IconButton size="small" icon={<Bell />} aria-label="Notifications, 3 unread" /></Tooltip>
+                    </div>
+                  </NavigationBarEnd>
+                </NavigationBar>
+                <div className="p-gap-12 type-body-medium text-secondary" style={{ minHeight: 160 }}>Page content</div>
+              </div>
             </PreviewFrame>
           </SubBlock>
         ))}

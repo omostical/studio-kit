@@ -75,7 +75,7 @@ function ProfileForm() {
             <CardDescription>How you appear to people in this workspace.</CardDescription>
           </div>
         </CardHeader>
-        <CardContent className="grid gap-gap-11 sm:grid-cols-2">
+        <CardContent className="grid gap-gap-9 sm:grid-cols-2">
           <Input
             label="Full name"
             autoComplete="name"
@@ -258,13 +258,14 @@ function SecuritySettings() {
 export default function SettingsTemplate() {
   return (
     <ToastProvider>
-      <main className="min-h-screen bg-canvas">
-        <div className="mx-auto flex max-w-3xl flex-col gap-gap-12 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
+      {/* Content width for this project: 896px (max-w-4xl); padding sits outside the cap (.agents/rules/screens.md). */}
+      <main className="min-h-screen bg-canvas px-gap-9 py-gap-12 sm:px-gap-13 sm:py-gap-16">
+        <div className="mx-auto flex max-w-4xl flex-col gap-gap-12">
           <header>
-            <Typography as="h1" variant="title-small">
+            <Typography as="h1" variant="subtitle-medium" tone="strong">
               Settings
             </Typography>
-            <Typography variant="body-large" tone="subtle" className="mt-gap-5">
+            <Typography variant="body-medium" tone="subtle" className="mt-gap-3">
               Your profile, notifications and workspace security.
             </Typography>
           </header>

@@ -18,6 +18,7 @@ A small read-only label for categories and metadata (project type, team, topic).
 **Usage guidelines**
 - Use colours for categories only; they don't carry meaning like success or danger.
 - Keep labels short.
+- Text sits at about half the tag's height: 12px in Small (20) and Medium (24), 13px in Large (28).
 
 ---
 

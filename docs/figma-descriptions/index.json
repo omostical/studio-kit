@@ -227,7 +227,8 @@
   {
     "id": "5321:9464",
     "name": "Navigation Bar",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/NavigationBar",
     "file": "navigation-bar.md"
   },
   {
@@ -315,7 +316,8 @@
   {
     "id": "5240:20822",
     "name": "Sidebar",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Sidebar",
     "file": "sidebar.md"
   },
   {

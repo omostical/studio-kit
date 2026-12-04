@@ -41,7 +41,7 @@ const slug = (path) =>
 const name = (path) => path.join("/");
 
 const prim = flatten(load(cfg.sources.primitives));
-const primByRef = new Map(prim.map((t) => [`wds-primitives.${t.path.join(".")}`, t]));
+const primByRef = new Map(prim.map((t) => [`primitives.${t.path.join(".")}`, t]));
 
 const sets = {
   colorLight: flatten(load(cfg.sources.color.light)),
@@ -51,6 +51,18 @@ const sets = {
   typoDesktop: flatten(load(cfg.sources.typography.desktop)),
   typoMobile: flatten(load(cfg.sources.typography.mobile)),
 };
+
+// Values Figma's Starter plan can't hold (it edits one mode per collection). Each replaces the exported value
+// of one token in one mode; drop it once the value is set in Figma.
+const planSets = { dark: sets.colorDark, mobile: [...sets.measMobile, ...sets.typoMobile] };
+for (const [mode, values] of Object.entries(cfg.planOverrides ?? {})) {
+  for (const [tokenName, value] of Object.entries(values)) {
+    if (tokenName.startsWith("_")) continue;
+    const t = planSets[mode]?.find((x) => x.path.join("/") === tokenName);
+    if (!t) throw new Error(`build.config.json planOverrides.${mode}: no token ${tokenName}`);
+    t.value = value;
+  }
+}
 
 // ─── Resolve references ──────────────────────────────────────────────────────
 const problems = [];
@@ -108,7 +120,7 @@ const measMobile = mobileDiffs(sets.measDesktop, sets.measMobile, "mobile");
 const typoMobile = mobileDiffs(sets.typoDesktop, sets.typoMobile, "mobile");
 
 const css = `${header("Design tokens — CSS custom properties")}
-/* Primitives (WDS Primitives) */
+/* Primitives (Primitives) */
 :root {
 ${decl(prim, "primitives")}
 }

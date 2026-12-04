@@ -31,46 +31,47 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `bg-canvas` | `#F4F5F8` | `#090A0C` | Page canvas behind all content (grey in light). Never for cards or panels: use `bg-surface`. |
+| `bg-canvas` | `#F8F8F8` | `#000000` | Page canvas behind all content (light grey in light, black in dark), and the background of the app shell's NavigationBar and Sidebar. Never for cards or panels: use `bg-surface`. |
 | `bg-control` | `#FFFFFF` | `#FFFFFF00` | Background of bordered buttons and bordered tags. |
 | `bg-field` | `#FFFFFF` | `#FFFFFF1F` | Background of form fields and checkboxes (`Input`, `Select`, `Checkbox`). |
 | `bg-field-inverse` | `#FFFFFF1F` | `#FFFFFF14` | Field or bordered-control background on an inverse surface. |
 | `bg-scrim` | `#0000007A` | `#0000008F` | Dimmed backdrop behind modals. |
-| `bg-surface` | `#FFFFFF` | `#27292E` | Cards and boxed panels (`Card`). Never for the page canvas. |
+| `bg-surface` | `#FFFFFF` | `#111111` | Cards and boxed panels (`Card`). Never for the page canvas. |
 | `bg-surface-hover` | `#00000014` | `#FFFFFF1F` | Neutral tint one step stronger than `bg-surface-muted`: hover on neutral rows and list items. |
 | `bg-surface-inverse` | `#0E0F11` | `#FFFFFF` | Inverse surface (dark in the light theme): tooltips, code blocks. |
 | `bg-surface-inverse-hover` | `#FFFFFF14` | `#00000014` | The `bg-surface-hover` tint inside an inverse surface. |
 | `bg-surface-inverse-muted` | `#FFFFFF0A` | `#0000000A` | The `bg-surface-muted` tint inside an inverse surface. |
 | `bg-surface-inverse-overlay` | `#393B40` | `#FFFFFF` | Surface roles inside an inverse surface: full-width section, raised card or overlay (overlay). |
 | `bg-surface-inverse-raised` | `#2C2E32` | `#FFFFFF` | Surface roles inside an inverse surface: full-width section, raised card or overlay (raised). |
-| `bg-surface-inverse-section` | `#191A1D` | `#D9DBE0` | Surface roles inside an inverse surface: full-width section, raised card or overlay (section). |
+| `bg-surface-inverse-section` | `#191A1D` | `#E8E8E8` | Surface roles inside an inverse surface: full-width section, raised card or overlay (section). |
 | `bg-surface-inverse-selected` | `#FFFFFF1F` | `#0000001F` | The `bg-surface-selected` tint inside an inverse surface. |
 | `bg-surface-muted` | `#0000000A` | `#FFFFFF14` | Quiet neutral fill on any surface: icon tiles, skeleton blocks, the unchecked Switch track. |
-| `bg-surface-overlay` | `#FFFFFF` | `#313338` | Floating layers: modals, menus, select lists, popovers. Never for in-page cards. |
-| `bg-surface-section` | `#FFFFFF` | `#131417` | Full-width content sections placed directly on the page canvas. Cards use `bg-surface`. |
+| `bg-surface-overlay` | `#FFFFFF` | `#1C1C1E` | Floating layers: modals, menus, select lists, popovers. Never for in-page cards. |
+| `bg-surface-section` | `#FFFFFF` | `#0A0A0A` | Full-width content sections placed directly on the page canvas. Cards use `bg-surface`. |
 | `bg-surface-selected` | `#0000001F` | `#FFFFFF29` | Strongest neutral tint: pressed or selected neutral rows and list items. |
 
 ### Text — text-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `text-body` | `#2C2E32` | `#C0C2C8` | Body text and default labels. |
-| `text-inverse` | `#FFFFFF` | `#090A0C` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
-| `text-inverse-body` | `#D9DBDF` | `#27292E` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
-| `text-inverse-secondary` | `#ABADB3` | `#4F525A` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-body` | `#000000E0` | `#E0E0E0` | Body text, default labels and the value a row or field is about (the first table column). |
+| `text-inverse` | `#FFFFFF` | `#000000` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-inverse-body` | `#D9DBDF` | `#111111` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
+| `text-inverse-secondary` | `#ABADB3` | `#48484A` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-primary` | `#0E0F11` | `#FFFFFF` | Headings, key values, emphasised labels. |
-| `text-secondary` | `#5F6269` | `#AAADB4` | Secondary text: descriptions, helper text, captions, table metadata. Never for disabled states: use the `*-disabled` text token of the control. |
+| `text-secondary` | `#0000009C` | `#8E8E93` | Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control. |
+| `text-tertiary` | `#00000073` | `#FFFFFF73` | Icons and hints beside text that already carries the meaning (nav icons, a count after a label, a keyboard hint). Under 4.5:1, so never the only place information appears and never for text people must read. |
 
 ### Borders and dividers — border-*
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `border-default` | `#0000001F` | `#FFFFFF1F` | Default border and divider: cards, table rows, section separators. |
+| `border-default` | `#0000000F` | `#FFFFFF0F` | Hairline divider: card headers, table rows, section separators. Cards don't take a border: `shadow-default` draws their edge. |
 | `border-inverse` | `#FFFFFF1F` | `#0000001F` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-inverse-strong` | `#FFFFFF3D` | `#00000029` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-inverse-subtle` | `#FFFFFF14` | `#00000014` | Border and divider on an inverse surface (the `border-default`, `-subtle`, `-strong` roles). |
 | `border-strong` | `#00000029` | `#FFFFFF1F` | Emphasised neutral border, stronger than `border-default`. |
-| `border-subtle` | `#00000014` | `#FFFFFF14` | Lighter divider inside a section, between items that already share a container. |
+| `border-subtle` | `#0000000A` | `#FFFFFF0A` | Lighter divider inside a section, between items that already share a container. |
 
 ### Buttons and controls — bg-fill-*
 
@@ -126,13 +127,13 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `bg-fill-success-subtle` | `#1EB8610A` | `#9BDEB70A` | Selected or toggled-on state of a ghost success (confirming actions) control, at rest. |
 | `bg-fill-success-subtle-hover` | `#1EB86114` | `#9BDEB714` | Selected or toggled-on state of a ghost success (confirming actions) control, on hover. |
 | `bg-fill-success-subtle-pressed` | `#1EB8611F` | `#9BDEB71F` | Selected or toggled-on state of a ghost success (confirming actions) control, while pressed. |
-| `bg-fill-tertiary` | `#C0C2C7` | `#090A0C` | Solid neutral grey fill for a tertiary control at rest, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
-| `bg-fill-tertiary-disabled` | `#D9DBDF` | `#313338` | Solid neutral grey fill for a tertiary control when disabled, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary` | `#C0C2C7` | `#000000` | Solid neutral grey fill for a tertiary control at rest, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-disabled` | `#D9DBDF` | `#1C1C1E` | Solid neutral grey fill for a tertiary control when disabled, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-ghost` | `#00000000` | `#FFFFFF00` | Ghost (ghost) background of a tertiary control at rest. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-ghost-hover` | `#0000000A` | `#FFFFFF14` | Ghost (ghost) background of a tertiary control on hover. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-ghost-pressed` | `#00000014` | `#FFFFFF1F` | Ghost (ghost) background of a tertiary control while pressed. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
-| `bg-fill-tertiary-hover` | `#ABADB3` | `#131417` | Solid neutral grey fill for a tertiary control on hover, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
-| `bg-fill-tertiary-pressed` | `#9699A0` | `#27292E` | Solid neutral grey fill for a tertiary control while pressed, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-hover` | `#ABADB3` | `#0A0A0A` | Solid neutral grey fill for a tertiary control on hover, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
+| `bg-fill-tertiary-pressed` | `#9699A0` | `#111111` | Solid neutral grey fill for a tertiary control while pressed, one step stronger than neutral. Used in Figma (File Upload, Pop-up); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-subtle` | `#0000000A` | `#FFFFFF1F` | Ghost (subtle) background of a tertiary control at rest. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-subtle-hover` | `#00000014` | `#FFFFFF29` | Ghost (subtle) background of a tertiary control on hover. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
 | `bg-fill-tertiary-subtle-pressed` | `#0000001F` | `#FFFFFF3D` | Ghost (subtle) background of a tertiary control while pressed. Used in Figma (File Upload, Modal search); no code component has a tertiary variant yet. |
@@ -178,10 +179,10 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `text-on-inverse-disabled` | `#C0C2C7` | `#6B6E76` | Text and icons on a filled `bg-fill-inverse` background, when disabled. |
 | `text-on-inverse-hover` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `bg-fill-inverse` background, on hover. |
 | `text-on-inverse-pressed` | `#0E0F11` | `#FFFFFF` | Text and icons on a filled `bg-fill-inverse` background, while pressed. |
-| `text-on-neutral` | `#2C2E32` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, at rest. |
+| `text-on-neutral` | `#2C2E32` | `#F2F2F2` | Text and icons on a filled `bg-fill-neutral` background, at rest. |
 | `text-on-neutral-disabled` | `#9699A0` | `#9699A0` | Text and icons on a filled `bg-fill-neutral` background, when disabled. |
-| `text-on-neutral-hover` | `#191A1D` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, on hover. |
-| `text-on-neutral-pressed` | `#0E0F11` | `#ECEDF1` | Text and icons on a filled `bg-fill-neutral` background, while pressed. |
+| `text-on-neutral-hover` | `#191A1D` | `#F2F2F2` | Text and icons on a filled `bg-fill-neutral` background, on hover. |
+| `text-on-neutral-pressed` | `#0E0F11` | `#F2F2F2` | Text and icons on a filled `bg-fill-neutral` background, while pressed. |
 | `text-on-success` | `#FFFFFF` | `#0E0F11` | Text and icons on a filled `bg-fill-success` background, at rest. |
 | `text-on-success-disabled` | `#6B6E76` | `#9699A0` | Text and icons on a filled `bg-fill-success` background, when disabled. |
 | `text-on-success-hover` | `#FFFFFF` | `#191A1D` | Text and icons on a filled `bg-fill-success` background, on hover. |
@@ -205,8 +206,8 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `border-control-pressed` | `#00000052` | `#FFFFFF52` | Border of a bordered (`appearance="border"`) neutral (secondary actions and form fields) button or field while pressed. |
 | `border-control-strong` | `#0E0F11` | `#FFFFFF` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes at rest: focus and checked (brand), error (danger), strong neutral (control). |
 | `border-control-strong-disabled` | `#00000014` | `#FFFFFF14` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes when disabled: focus and checked (brand), error (danger), strong neutral (control). |
-| `border-control-strong-hover` | `#2C2E32` | `#ECEDF1` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes on hover: focus and checked (brand), error (danger), strong neutral (control). |
-| `border-control-strong-pressed` | `#393B40` | `#D9DBE0` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes while pressed: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-control-strong-hover` | `#2C2E32` | `#F2F2F2` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes on hover: focus and checked (brand), error (danger), strong neutral (control). |
+| `border-control-strong-pressed` | `#393B40` | `#E8E8E8` | Emphasised neutral (secondary actions and form fields) border of form fields and checkboxes while pressed: focus and checked (brand), error (danger), strong neutral (control). |
 | `border-danger` | `#F5CBCD` | `#EB9C9E` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field at rest. |
 | `border-danger-disabled` | `#D9DBDF` | `#0E0F11` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field when disabled. |
 | `border-danger-hover` | `#EB9C9E` | `#F5CBCD` | Border of a bordered (`appearance="border"`) danger (destructive or failure actions) button or field on hover. |
@@ -255,11 +256,11 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `text-on-status-danger-subtle` | `#38070C` | `#F8848C` | Text on `bg-status-danger-subtle` (low-emphasis Badge, Alert text). |
 | `text-on-status-info` | `#FFFFFF` | `#FFFFFF` | Text on `bg-status-info` (high-emphasis Toast, Badge and SystemAlert). |
 | `text-on-status-info-subtle` | `#071C4E` | `#8CB6FA` | Text on `bg-status-info-subtle` (low-emphasis Badge, Alert text). |
-| `text-on-status-neutral` | `#FFFFFF` | `#090A0C` | Text on `bg-status-neutral` (high-emphasis Toast, Badge and SystemAlert). |
-| `text-on-status-neutral-subtle` | `#090A0C` | `#ECEDF1` | Text on `bg-status-neutral-subtle` (low-emphasis Badge, Alert text). |
+| `text-on-status-neutral` | `#FFFFFF` | `#000000` | Text on `bg-status-neutral` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-neutral-subtle` | `#000000` | `#F2F2F2` | Text on `bg-status-neutral-subtle` (low-emphasis Badge, Alert text). |
 | `text-on-status-success` | `#FFFFFF` | `#FFFFFF` | Text on `bg-status-success` (high-emphasis Toast, Badge and SystemAlert). |
 | `text-on-status-success-subtle` | `#073821` | `#86E093` | Text on `bg-status-success-subtle` (low-emphasis Badge, Alert text). |
-| `text-on-status-warning` | `#0E0F11` | `#090A0C` | Text on `bg-status-warning` (high-emphasis Toast, Badge and SystemAlert). |
+| `text-on-status-warning` | `#0E0F11` | `#000000` | Text on `bg-status-warning` (high-emphasis Toast, Badge and SystemAlert). |
 | `text-on-status-warning-subtle` | `#382607` | `#EFE46E` | Text on `bg-status-warning-subtle` (low-emphasis Badge, Alert text). |
 | `text-status-danger` | `#A11C2A` | `#EB9C9E` | Text and icons that state failure or danger (props: Badge `negative`, Alert/Toast `error`) on a regular surface: the Alert icon and a field's helper text in that state. |
 | `text-status-info` | `#1B56E0` | `#ABABF5` | Text and icons that state information on a regular surface: the Alert icon and a field's helper text in that state. |
@@ -273,7 +274,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | --- | --- | --- | --- |
 | `border-status-danger` | `#DD4045` | `#712229` | Border of an element tinted for failure or danger (props: Badge `negative`, Alert/Toast `error`). |
 | `border-status-info` | `#4178FA` | `#2E4E80` | Border of an element tinted for information. |
-| `border-status-neutral` | `#9699A0` | `#82858E` | Border of an element tinted for neutral status. |
+| `border-status-neutral` | `#9699A0` | `#636366` | Border of an element tinted for neutral status. |
 | `border-status-success` | `#1EB861` | `#157843` | Border of an element tinted for success (props: Badge/Toast `positive`, Alert `success`). |
 | `border-status-warning` | `#F4C427` | `#7A721F` | Border of an element tinted for warning or attention (props: Badge `notice`, Alert `warning`). |
 
@@ -375,12 +376,12 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `gap-4` | `p-gap-4`, `gap-gap-4` | `6px` | In-between step 4, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
 | `gap-5` | `p-gap-5`, `gap-gap-5` | `8px` | Between controls in a group or toolbar; title to description. |
 | `gap-6` | `p-gap-6`, `gap-gap-6` | `10px` | In-between step 6, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
-| `gap-7` | `p-gap-7`, `gap-gap-7` | `12px` | Tight vertical stacks: icon row to text block, list item internals. |
+| `gap-7` | `p-gap-7`, `gap-gap-7` | `12px` | Between a card's header, content and footer; icon row to text block; list item internals. |
 | `gap-8` | `p-gap-8`, `gap-gap-8` | `14px` | In-between step 8, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
-| `gap-9` | `p-gap-9`, `gap-gap-9` | `16px` | Card header padding; between a row's text and its control; mobile page gutter. |
+| `gap-9` | `p-gap-9`, `gap-gap-9` | `16px` | Card padding on every side; between form fields; between a row's text and its control; mobile page gutter. |
 | `gap-10` | `p-gap-10`, `gap-gap-10` | `18px` | In-between step 10, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
-| `gap-11` | `p-gap-11`, `gap-gap-11` | `20px` | Between form fields; between blocks inside a card. |
-| `gap-12` | `p-gap-12`, `gap-gap-12` | `24px` | Card content padding; page side padding from `sm`; grid gap between cards. |
+| `gap-11` | `p-gap-11`, `gap-gap-11` | `20px` | Between groups of fields inside a form. |
+| `gap-12` | `p-gap-12`, `gap-gap-12` | `24px` | Page side padding from `sm`; grid gap between cards. Not inside a card: cards use `gap-9`. |
 | `gap-13` | `p-gap-13`, `gap-gap-13` | `28px` | In-between step 13, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
 | `gap-14` | `p-gap-14`, `gap-gap-14` | `32px` | Between page sections. |
 | `gap-15` | `p-gap-15`, `gap-gap-15` | `36px` | In-between step 15, used inside components (e.g. `px-gap-6` small Button padding, `gap-gap-4` icon gap in medium Buttons) and for exact Figma values. Screen layouts use gap-3, 5, 7, 9, 11, 12, 14 and 16. |
@@ -440,23 +441,23 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `control-xlarge` | `h-control-xlarge` | `28px` | Inner height of a `xlarge` control part (checkbox box, switch thumb). Used inside components only. |
 | `control-xsmall` | `h-control-xsmall` | `12px` | Inner height of a `xsmall` control part (checkbox box, switch thumb). Used inside components only. |
 | `control-xxlarge` | `h-control-xxlarge` | `32px` | Inner height of a `xxlarge` control part (checkbox box, switch thumb). Used inside components only. |
-| `forms-large` | `h-forms-large` | `48px` | Height of a `large` control (`h-forms-large`). Match the component's `size` prop. |
-| `forms-medium` | `h-forms-medium` | `40px` | Height of a `medium` control (`h-forms-medium`). Match the component's `size` prop. |
-| `forms-small` | `h-forms-small` | `32px` | Height of a `small` control (`h-forms-small`). Match the component's `size` prop. |
+| `forms-large` | `h-forms-large` | `40px` | Height of a `large` control (`h-forms-large`). Match the component's `size` prop. |
+| `forms-medium` | `h-forms-medium` | `32px` | Height of a `medium` control (`h-forms-medium`). Match the component's `size` prop. |
+| `forms-small` | `h-forms-small` | `28px` | Height of a `small` control (`h-forms-small`). Match the component's `size` prop. |
 | `forms-xsmall` | `h-forms-xsmall` | `24px` | Height of a `xsmall` control (`h-forms-xsmall`). Match the component's `size` prop. |
 
 ## Radius
 
 | Token | Class example | Value | Usage |
 | --- | --- | --- | --- |
-| `container-lg` | `rounded-container-lg` | `12px` | Cards and modals. |
+| `container-lg` | `rounded-container-lg` | `12px` | Cards, modals and dropdown menus. Inside, nest radii: inner radius = outer radius − the padding between them (a menu at 12 with 4px padding holds 8px items). |
 | `container-md` | `rounded-container-md` | `10px` | Alerts, toasts, select menus. |
 | `container-none` | `rounded-container-none` | `0` | Square corners on a container. |
 | `container-sm` | `rounded-container-sm` | `8px` | Small containers: icon tiles, inline panels. |
 | `container-xl` | `rounded-container-xl` | `16px` | Large containers: full-page sheets and hero panels. |
 | `control-full` | `rounded-control-full` | `9999px` | Pills: round badges and tags, switch, pill tabs. |
-| `control-lg` | `rounded-control-lg` | `8px` | small and medium buttons, form fields. |
-| `control-md` | `rounded-control-md` | `6px` | xsmall buttons, badges (square), tags, tooltips, select items. |
+| `control-lg` | `rounded-control-lg` | `8px` | small and medium buttons, form fields, menu items. |
+| `control-md` | `rounded-control-md` | `6px` | xsmall buttons, badges (square), tags, tooltips. |
 | `control-none` | `rounded-control-none` | `0` | Square corners on a control. |
 | `control-sm` | `rounded-control-sm` | `4px` | Small control parts: checkbox box, tab focus outline, table sort button. |
 | `control-xl` | `rounded-control-xl` | `12px` | large buttons and large form fields. |
@@ -468,7 +469,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `2xl` | `shadow-2xl` | Deprecated (Studio foundation): Tailwind-style shadow step 2xl. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `controls-control` | `shadow-controls-control` | Built into the `control` component styles. Not for screens. |
 | `controls-tooltip` | `shadow-controls-tooltip` | Built into the `tooltip` component styles. Not for screens. |
-| `default` | `shadow-default` | Cards (`Card`). |
+| `default` | `shadow-default` | Cards and the app shell's page panel (`Card`): a hairline ring plus two soft shadows, so they need no border. |
 | `elevation-high` | `shadow-elevation-high` | Top-layer surfaces: modals and toasts. |
 | `elevation-low` | `shadow-elevation-low` | Slightly raised floating elements: dropdowns attached to a control. |
 | `elevation-medium` | `shadow-elevation-medium` | Small floating elements: select lists, tooltips, the switch thumb. |
@@ -479,6 +480,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `forms-active` | `shadow-forms-active` | Built into form fields (active state). Not for screens. |
 | `forms-base` | `shadow-forms-base` | Built into form fields (base state). Not for screens. |
 | `forms-danger` | `shadow-forms-danger` | Built into form fields (danger state). Not for screens. |
+| `forms-hover` | `shadow-forms-hover` | Built into form fields (hover state). Not for screens. |
 | `lg` | `shadow-lg` | Deprecated (Studio foundation): Tailwind-style shadow step lg. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `md` | `shadow-md` | Deprecated (Studio foundation): Tailwind-style shadow step md. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `md-strong` | `shadow-md-strong` | Deprecated (Studio foundation): Tailwind-style shadow step md-strong. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
@@ -493,30 +495,30 @@ Prefer the `Typography` component (`variant="<name>"`) over the raw class.
 | --- | --- | --- |
 | `type-title-large` | 56px / 56px, weight 600 | Marketing or hero titles only (56px). |
 | `type-title-medium` | 40px / 48px, weight 600 | Page titles on marketing or overview pages (40px). |
-| `type-title-small` | 32px / 40px, weight 600 | Page titles in app screens (32px, with `as="h1"`). |
-| `type-subtitle-large` | 32px / 40px, weight 500 | Section titles and prominent values (plan names). |
-| `type-subtitle-medium` | 24px / 32px, weight 500 | Section titles and prominent values (plan names). |
-| `type-subtitle-small` | 20px / 28px, weight 500 | Card and modal titles (`CardTitle`, `ModalHeader`). |
+| `type-title-small` | 32px / 40px, weight 600 | Page titles on marketing, empty-state hero and sign-in screens (32px). App screens use subtitle-medium. |
+| `type-subtitle-large` | 32px / 40px, weight 500 | subtitle-medium: the page h1 in app screens (24px). subtitle-large: hero numbers on marketing pages only. |
+| `type-subtitle-medium` | 24px / 32px, weight 500 | subtitle-medium: the page h1 in app screens (24px). subtitle-large: hero numbers on marketing pages only. |
+| `type-subtitle-small` | 20px / 28px, weight 500 | Key numbers in dashboard cards and modal titles (`ModalHeader`). Card titles are label-strong-small. |
 | `type-subtitle-xsmall` | 18px / 24px, weight 500 | Titles of small nested groups inside a card. |
 | `type-label-large` | 18px / 24px, weight 400 | UI labels and table cell text (large). |
 | `type-label-medium` | 16px / 20px, weight 400 | UI labels and table cell text (medium). |
-| `type-label-small` | 14px / 20px, weight 400 | UI labels and table cell text (small). |
+| `type-label-small` | 13px / 20px, weight 400 | UI labels and table cell text (small). |
 | `type-label-strong-large` | 18px / 24px, weight 500 | Emphasised UI labels: button text, table headers, field labels (large). |
 | `type-label-strong-medium` | 16px / 20px, weight 500 | Emphasised UI labels: button text, table headers, field labels (medium). |
-| `type-label-strong-small` | 14px / 20px, weight 500 | Emphasised UI labels: button text, table headers, field labels (small). |
+| `type-label-strong-small` | 13px / 20px, weight 500 | Emphasised UI labels: button text, table headers, field labels (small). |
 | `type-body-large` | 16px / 24px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
-| `type-body-medium` | 14px / 20px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
+| `type-body-medium` | 13px / 20px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
 | `type-body-small` | 12px / 16px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
 | `type-body-strong-large` | 16px / 24px, weight 600 | Emphasis inside running text (large). |
-| `type-body-strong-medium` | 14px / 20px, weight 600 | Emphasis inside running text (medium). |
+| `type-body-strong-medium` | 13px / 20px, weight 600 | Emphasis inside running text (medium). |
 | `type-body-strong-small` | 12px / 16px, weight 600 | Emphasis inside running text (small). |
 | `type-number-large` | 18px / 24px, weight 400 | Figures with tabular digits: table numbers, amounts (large). |
 | `type-number-medium` | 16px / 20px, weight 400 | Figures with tabular digits: table numbers, amounts (medium). |
-| `type-number-small` | 14px / 20px, weight 400 | Figures with tabular digits: table numbers, amounts (small). |
+| `type-number-small` | 13px / 20px, weight 400 | Figures with tabular digits: table numbers, amounts (small). |
 | `type-number-xsmall` | 12px / 16px, weight 400 | Figures with tabular digits: table numbers, amounts (xsmall). |
 | `type-number-strong-large` | 18px / 24px, weight 500 | Emphasised figures with tabular digits: totals, prices (large). |
 | `type-number-strong-medium` | 16px / 20px, weight 500 | Emphasised figures with tabular digits: totals, prices (medium). |
-| `type-number-strong-small` | 14px / 20px, weight 500 | Emphasised figures with tabular digits: totals, prices (small). |
+| `type-number-strong-small` | 13px / 20px, weight 500 | Emphasised figures with tabular digits: totals, prices (small). |
 | `type-number-strong-xsmall` | 12px / 16px, weight 500 | Emphasised figures with tabular digits: totals, prices (xsmall). |
 | `type-caption-medium` | 12px / 16px, weight 400 | Small secondary text: metadata labels, timestamps (medium). |
 | `type-caption-small` | 10px / 16px, weight 400 | Small secondary text: metadata labels, timestamps (small). |

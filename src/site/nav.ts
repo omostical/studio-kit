@@ -45,6 +45,8 @@ export const componentGroups: DocGroup[] = [
       { slug: "pagination", title: "Pagination"},
       { slug: "progress-stepper", title: "Progress Stepper"},
       { slug: "accordion", title: "Accordion" },
+      { slug: "sidebar", title: "Sidebar" },
+      { slug: "navigation-bar", title: "Navigation Bar" },
     ],
   },
   {

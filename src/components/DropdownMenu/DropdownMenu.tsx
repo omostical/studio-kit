@@ -20,8 +20,8 @@ import { Search, type SearchProps } from "@/components/Search/Search";
  * Destructive → DropdownMenuItem variant="danger" · Group → DropdownMenuLabel · Divider → DropdownMenuSeparator.
  * Show/hide Prefix → icon · Description → description · Shortcut → shortcut · Suffix → submenu chevron.
  *
- * Panel: bg/surface-overlay, Elevation/Medium, Corner Radius/Container/sm, padding Gap/3, min width 320 (no
- * container-width token yet, recorded exception). Item: 32px, padding Gap/3 × Gap/5, gap Gap/5, Control/md, Label/Small
+ * Panel: bg/surface-overlay, Elevation/Medium, Corner Radius/Container/lg, padding Gap/3 (so items at Control/lg nest: 12 = 8 + 4), min width 320 (no
+ * container-width token yet, recorded exception). Item: 32px, padding Gap/3 × Gap/6, gap Gap/5, Control/lg, Label/Small
  * in text/control; hover and keyboard focus bg/fill/ghost-hover; selected
  * bg/fill/brand-subtle; keyboard focus adds the Focus/Base ring (Figma's item ring is bound to
  * bg/surface* variables that aren't in the token export).
@@ -41,12 +41,12 @@ const DropdownMenuRadioGroup = MenuPrimitive.RadioGroup;
 
 const panel =
   // token-lint-ignore: Figma menu width 320 (no container-width token, GAPS.md) and the Radix available-height variable
-  "z-50 min-w-[320px] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-container-sm bg-surface-overlay p-gap-3 text-primary shadow-elevation-medium outline-none";
+  "z-50 min-w-[320px] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-container-lg bg-surface-overlay p-gap-3 text-primary shadow-elevation-medium outline-none";
 
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof MenuPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof MenuPrimitive.Content>
->(({ className, sideOffset = 4, align = "start", collisionPadding = 8, onEscapeKeyDown, children, ...props }, ref) => {
+>(({ className, sideOffset = 6, align = "start", collisionPadding = 8, onEscapeKeyDown, children, ...props }, ref) => {
   // A DropdownMenuSearch first: a text field isn't allowed inside role="menu", so the panel becomes a plain
   // container and the items get their own role="menu" under the field.
   const kids = React.Children.toArray(children);
@@ -86,7 +86,7 @@ const DropdownMenuContent = React.forwardRef<
 DropdownMenuContent.displayName = "DropdownMenuContent";
 
 const row =
-  "relative flex min-h-forms-small w-full cursor-pointer select-none items-center gap-gap-5 rounded-control-md px-gap-5 py-gap-3 text-left outline-none transition-colors duration-150 focus-visible:shadow-focus-base " +
+  "relative flex min-h-size-14 w-full cursor-pointer select-none items-center gap-gap-5 rounded-control-lg px-gap-6 py-gap-3 text-left outline-none transition-colors duration-150 focus-visible:shadow-focus-base " +
   "data-[disabled]:pointer-events-none data-[disabled]:text-control-disabled [&_svg]:shrink-0";
 
 const tone = {
@@ -131,13 +131,20 @@ export interface DropdownMenuItemProps
 
 /** An action. Start the label with a verb ("Duplicate", "Download invoice"). */
 const DropdownMenuItem = React.forwardRef<React.ElementRef<typeof MenuPrimitive.Item>, DropdownMenuItemProps>(
-  ({ className, variant = "default", icon, description, shortcut, children, ...props }, ref) => (
-    <MenuPrimitive.Item ref={ref} className={cn(row, tone[variant], className)} {...props}>
+  ({ className, variant = "default", icon, description, shortcut, children, asChild, ...props }, ref) => {
+    const content = (label: React.ReactNode) => (
       <ItemContent icon={icon} description={description} shortcut={shortcut} iconTone={variant === "danger" ? "text-danger" : undefined}>
-        {children}
+        {label}
       </ItemContent>
-    </MenuPrimitive.Item>
-  )
+    );
+    // With `asChild` (a link), the child element becomes the row and the icon and label go inside it.
+    const child = asChild && React.isValidElement<{ children?: React.ReactNode }>(children) ? children : null;
+    return (
+      <MenuPrimitive.Item ref={ref} asChild={Boolean(child)} className={cn(row, tone[variant], className)} {...props}>
+        {child ? React.cloneElement(child, undefined, content(child.props.children)) : content(children)}
+      </MenuPrimitive.Item>
+    );
+  }
 );
 DropdownMenuItem.displayName = "DropdownMenuItem";
 
@@ -213,18 +220,18 @@ const DropdownMenuSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <MenuPrimitive.Separator
     ref={ref}
-    className={cn("-mx-gap-3 my-gap-4 h-px bg-border-default", className)}
+    className={cn("mx-gap-4 my-gap-3 h-px bg-border-default", className)}
     {...props}
   />
 ));
 DropdownMenuSeparator.displayName = "DropdownMenuSeparator";
 
-/** Figma "Shortcut": the key hint box on the right of an item. */
+/** Figma "Shortcut" (Emphasis=Weak): the key hint on the right of an item, plain grey text with no box. */
 function DropdownMenuShortcut({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <kbd
       className={cn(
-        "ml-auto inline-flex h-size-12 shrink-0 items-center rounded-control-md border border-default px-gap-4 font-sans type-caption-medium text-secondary",
+        "ml-auto inline-flex shrink-0 items-center pl-gap-9 font-sans type-caption-medium text-secondary",
         className
       )}
       {...props}

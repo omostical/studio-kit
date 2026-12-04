@@ -52,6 +52,34 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "tidewater/layout-lab",
+    title: "Layout lab",
+    description: "The grey page, full-height sidebar and white content panel in the affectUI arrangement, with the gap, corners, edge, scrolling and phone sidebar to compare.",
+    status: "draft",
+    updated: "2026-12-04",
+  },
+  {
+    path: "tidewater/fields-lab",
+    title: "Fields lab",
+    description: "Search, text fields and buttons side by side in a toolbar, a card and a form, plus the breadcrumb above the title, to compare quieter looks.",
+    status: "draft",
+    updated: "2026-12-04",
+  },
+  {
+    path: "tidewater/tabs-lab",
+    title: "Tabs lab",
+    description: "The same screens with chips, underline or segments as the switcher, to compare them before writing the rule.",
+    status: "draft",
+    updated: "2026-12-04",
+  },
+  {
+    path: "tidewater",
+    title: "Tidewater (app flow)",
+    description: "A documentary team's project space in the app shell: overview, clips with review, team and settings.",
+    status: "review",
+    updated: "2026-12-04",
+  },
+  {
     path: "billing-settings",
     title: "Billing settings",
     description: "Plan, payment method and invoices for a workspace.",

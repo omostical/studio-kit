@@ -11,8 +11,10 @@ import { cn } from "@/lib/utils";
  * Type (Header / Text / Number …) → TableHead / TableCell (+ numeric) · Sorting → TableHead sort.
  * Rows: small 40 · medium 48 · large 64 (Size/16, /18, /19), 1px border/default divider;
  * hover bg/fill/ghost-hover; selected bg/fill/brand-subtle.
- * Header: 2px border/default divider, Label/Strong/Small. Cells: Label/Small (Label/Medium when large);
- * numbers Number/Small, right-aligned with tabular figures.
+ * Header: 36px (Size/15), 1px border/default divider, Caption/Strong/Medium in text/secondary.
+ * Cells: Label/Small (Label/Medium when large); the first column in text/body, the others in text/secondary;
+ * numbers Number/Small, right-aligned with tabular figures. Single-line rows: size small; rows with a
+ * description: medium.
  */
 type TableSize = "small" | "medium" | "large";
 const TableSizeContext = React.createContext<TableSize>("medium");
@@ -34,7 +36,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, size 
 Table.displayName = "Table";
 
 const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("border-b-2 border-default", className)} {...props} />
+  <thead ref={ref} className={cn("border-b border-default", className)} {...props} />
 ));
 TableHeader.displayName = "TableHeader";
 
@@ -68,14 +70,13 @@ export interface TableHeadProps extends React.ThHTMLAttributes<HTMLTableCellElem
 }
 
 const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ className, numeric, sort, onSort, children, ...props }, ref) => {
-  const size = React.useContext(TableSizeContext);
   const SortIcon = sort === "ascending" ? ArrowUp : sort === "descending" ? ArrowDown : ArrowUpDown;
   return (
     <th
       ref={ref}
       scope="col"
       aria-sort={sort}
-      className={cn("px-gap-9 align-middle type-label-strong-small text-body", rowHeight[size], numeric && "text-right", className)}
+      className={cn("h-size-15 px-gap-9 align-middle type-caption-strong-medium text-secondary", numeric && "text-right", className)}
       {...props}
     >
       {sort ? (
@@ -110,7 +111,8 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ clas
     <td
       ref={ref}
       className={cn(
-        "px-gap-9 align-middle",
+        // The first column names the row in the body colour; the rest are details in secondary.
+        "px-gap-9 align-middle [&:not(:first-child)]:text-secondary",
         rowHeight[size],
         numeric ? "text-right type-number-small tabular-nums" : size === "large" ? "type-label-medium" : "type-label-small",
         className

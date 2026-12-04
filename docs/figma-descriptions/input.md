@@ -41,7 +41,7 @@ Prefix (optional icon or text, e.g. a search icon or "$") · Value or placeholde
 - Connect the label to the field (`<label for>` or `aria-labelledby`).
 - Link helper and error text with `aria-describedby`, and set `aria-invalid="true"` when the variant is `Danger`.
 - Use the right `type`, `inputmode` and `autocomplete` (e.g. `type="email"`, `autocomplete="email"`) so browsers and password managers can help.
-- `Active` shows a brand border plus the `Forms/Active` glow. Never remove the focus style.
+- `Active` (focused) shows `Forms/Active`: a neutral 1px ring, darker than the hover ring (`Forms/Hover`). No brand colour or glow. Never remove the focus style.
 - Placeholder and helper text meet 4.5:1 contrast on white.
 
 ---

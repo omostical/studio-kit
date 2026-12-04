@@ -11,8 +11,9 @@ import { cn } from "@/lib/utils";
  * Show Divider → divider.
  * Regular: 40 / 48 tall, 24 between tabs, Label/Strong/Small|Medium in text/body; the selected tab gets a
  * 2px border/control-strong underline (neutral, as in Figma), hover a border/control-hover one.
- * Pill: 32 / 36 tall, Corner Radius/Control/full, 1px border/control border; selected =
- * bg/fill/brand-subtle fill with text/brand text.
+ * Pill: 28 / 32 tall, Corner Radius/Control/md / lg, padding Gap/6 / Gap/7, a 1px border/default hairline and
+ * text/secondary; hover bg/fill/ghost-hover; selected = bg/fill/ghost-pressed fill with text/primary (neutral, no
+ * brand colour: the tabs are navigation, not an action).
  *
  * The selected underline (Regular) and fill (Pill) are one indicator that slides between tabs (TabsIndicator).
  * Until it has measured the selected tab (server render, hidden list) the tab draws its own selected style.
@@ -36,11 +37,11 @@ export const tabsTriggerVariants = cva(
     variants: {
       variant: {
         regular: "-mb-px rounded-t-control-sm border-b-2 border-transparent text-body hover:border-control-hover",
-        pill: "relative rounded-control-full border border-control px-gap-9 text-body hover:border-control-hover data-[state=active]:border-transparent data-[state=active]:text-brand",
+        pill: "relative border border-default text-secondary hover:bg-fill-ghost-hover hover:text-body active:bg-fill-ghost-pressed data-[state=active]:text-primary disabled:text-control-disabled",
       },
       size: {
-        small: "gap-gap-5 type-label-strong-small data-[variant=regular]:h-size-16 data-[variant=pill]:h-size-14",
-        large: "gap-gap-5 type-label-strong-medium data-[variant=regular]:h-size-18 data-[variant=pill]:h-size-15",
+        small: "gap-gap-5 type-label-strong-small data-[variant=regular]:h-size-16 data-[variant=pill]:h-size-13 data-[variant=pill]:rounded-control-md data-[variant=pill]:px-gap-6",
+        large: "gap-gap-5 type-label-strong-medium data-[variant=regular]:h-size-18 data-[variant=pill]:h-size-14 data-[variant=pill]:rounded-control-lg data-[variant=pill]:px-gap-7",
       },
     },
     defaultVariants: { variant: "regular", size: "large" },
@@ -53,7 +54,7 @@ export const tabsTriggerVariants = cva(
  */
 const triggerSelected: Record<TabsVariant, string> = {
   regular: "data-[state=active]:border-control-strong",
-  pill: "data-[state=active]:bg-fill-brand-subtle",
+  pill: "data-[state=active]:bg-fill-ghost-pressed",
 };
 
 const indicatorVariants = cva(
@@ -62,7 +63,7 @@ const indicatorVariants = cva(
     variants: {
       variant: {
         regular: "-bottom-px h-0 border-b-2 border-control-strong",
-        pill: "top-0 rounded-control-full bg-fill-brand-subtle",
+        pill: "top-0 bg-fill-ghost-pressed",
       },
     },
   }
@@ -138,7 +139,7 @@ function useSelectedTabRect(list: React.RefObject<HTMLDivElement | null>) {
 }
 
 const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, TabsListProps>(({ className, divider = true, children, ...props }, ref) => {
-  const { variant, fullWidth } = React.useContext(TabsContext);
+  const { variant, size, fullWidth } = React.useContext(TabsContext);
   const listRef = React.useRef<HTMLDivElement | null>(null);
   const setRefs = React.useCallback(
     (node: HTMLDivElement | null) => {
@@ -168,7 +169,7 @@ const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, T
         <span
           aria-hidden
           data-part="indicator"
-          className={indicatorVariants({ variant })}
+          className={cn(indicatorVariants({ variant }), variant === "pill" && (size === "small" ? "rounded-control-md" : "rounded-control-lg"))}
           style={{
             width: rect.width,
             height: variant === "pill" ? rect.height : undefined,
