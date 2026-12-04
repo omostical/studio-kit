@@ -20,7 +20,7 @@ and when to use each one: `DESIGN.md`.
 - **Page shell:** content padding sits outside the width cap, so the text column gets the full width:
   `<div className="px-gap-9 py-gap-12 sm:px-gap-13 sm:py-gap-16"><div className="mx-auto flex max-w-4xl flex-col
   gap-gap-14">…</div></div>` (16px gutter on phones, 28px from `sm`). Standalone pages (no app shell) put that in
-  `<main className="min-h-screen bg-surface">`. Header: page title `Typography as="h1" variant="subtitle-medium" tone="strong"` (24px; keep
+  `<main className="min-h-screen bg-canvas">` (white Cards on the grey page). Header: page title `Typography as="h1" variant="subtitle-medium" tone="strong"` (24px; keep
   `title-small`, 32px, for marketing and empty hero screens), description `body-medium` + `tone="subtle"` 4px
   below (`flex flex-col gap-gap-3`); header to first section `gap-gap-14`, sections `gap-gap-14`.
 - **App shell (page, sidebar, panel):** the grey `bg-canvas` page holds a full-height `Sidebar` (`bg-canvas`, no

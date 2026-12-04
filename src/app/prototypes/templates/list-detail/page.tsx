@@ -95,8 +95,9 @@ export default function ListDetailTemplate() {
   }
 
   return (
-    <main className="min-h-screen bg-canvas">
-      <div className="mx-auto flex max-w-5xl flex-col gap-gap-14 px-gap-9 py-gap-14 sm:px-gap-12 sm:py-gap-16">
+    // Content width for this project: 896px (max-w-4xl); padding sits outside the cap (.agents/rules/screens.md).
+    <main className="min-h-screen bg-canvas px-gap-9 py-gap-12 sm:px-gap-13 sm:py-gap-16">
+      <div className="mx-auto flex max-w-4xl flex-col gap-gap-14">
         <header>
           <Typography as="h1" variant="subtitle-medium" tone="strong">
             Projects
