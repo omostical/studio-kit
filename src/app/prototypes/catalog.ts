@@ -80,6 +80,13 @@ export const screens: Prototype[] = [
     updated: "2026-12-04",
   },
   {
+    path: "roomwell/table-lab",
+    title: "Table lab",
+    description: "The Roomwell houses, tickets and tenants tables together, with clickable names, number alignment, the sort arrow and header alignment to compare. Each table shows its row height.",
+    status: "draft",
+    updated: "2026-12-05",
+  },
+  {
     path: "tidewater/layout-lab",
     title: "Layout lab",
     description: "The grey page, full-height sidebar and white content panel in the affectUI arrangement, with the gap, corners, edge, scrolling and phone sidebar to compare.",

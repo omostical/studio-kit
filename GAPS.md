@@ -27,6 +27,7 @@ line to `CHANGELOG.md`.
 - Progress Stepper fit: wrapping labels or a compact horizontal mode, so five steps with descriptions fit an 896px column — needed by `src/app/prototypes/roomwell/maintenance/page.tsx`
 - Progress Bar warning status: an amber `warning` status, and guidance for countdowns (time left before expiry) — needed by `src/app/prototypes/roomwell/houses/[id]/house-detail.tsx`
 - Slider value format: format the value for display and `aria-valuetext` (£150, 40%), and a prefix on the `inputs` field — needed by `src/app/prototypes/roomwell/settings/page.tsx`
+- Table name action: a text-height link or button for a row's name in a table cell (no box, no padding, truncates, underline on hover, focus ring), so a clickable name keeps the row height of a plain name and lines up with its description; today a ghost `Button` or `LinkButton` adds a 28px box — needed by `src/app/prototypes/roomwell/table-lab/page.tsx`
 
 ## Tokens
 
