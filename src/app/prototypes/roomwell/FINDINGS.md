@@ -2,7 +2,7 @@
 
 Roomwell (`/prototypes/roomwell`) is an agentic CRM for HMO landlords. It was built on 2026-12-04 to use as many
 components as possible, so their rough edges show. Each finding names the component, what happened and the
-workaround in this folder. Nothing in `src/components` was changed. Severity: **bug** (wrong behaviour), **gap**
+workaround in this folder. The kit was not changed while building; fixes made since are marked **Fixed**. Severity: **bug** (wrong behaviour), **gap**
 (missing prop or part), **friction** (works, but awkward or undocumented).
 
 Beta components tested for promotion: Toast, TextArea, SegmentedControl, SystemAlert (and Sidebar, which the shell
@@ -10,20 +10,21 @@ uses). Their verdicts are at the end.
 
 ## Bugs
 
-1. **SidePanel: `SidePanelActionBar` and `SidePanelKeyboardFooter` aren't exported.** `SidePanel.tsx` exports them,
+1. **Fixed in the kit (Dec 2026): exported from `@/components`, workaround removed.** **SidePanel: `SidePanelActionBar` and `SidePanelKeyboardFooter` aren't exported.** `SidePanel.tsx` exports them,
    but `src/components/SidePanel/index.ts` doesn't, so `import { … } from "@/components"` fails type-checking. Both
    are listed in `AGENTS.md`. Workaround: import from `@/components/SidePanel/SidePanel` (`page.tsx`).
-2. **ProgressStepper: screen-reader text escapes the scroll panel.** Each step's `sr-only` status (", Not started")
+2. **Fixed in the kit (Dec 2026): each step is `relative`, workaround removed.** **ProgressStepper: screen-reader text escapes the scroll panel.** Each step's `sr-only` status (", Not started")
    is absolutely positioned and has no positioned ancestor. In the app shell (a panel that scrolls inside itself) it
    lands below the window, the whole document scrolls, and the SystemAlert and sidebar header slide off screen
    (seen when a StatusModal opened). Workaround: `relative` on the `CardContent` around the stepper
    (`maintenance/page.tsx`). Fix: `relative` on `ProgressStep`'s `<li>`.
-3. **Toast over a modal SidePanel: Undo closes the panel and can't be reached by keyboard.** The toast region sits
+3. **Fixed in the kit (Dec 2026): the toast region is a Radix dismissable-layer branch, and F8 moves focus to
+   the newest toast from inside the panel (Escape returns).** **Toast over a modal SidePanel: Undo closes the panel and can't be reached by keyboard.** The toast region sits
    outside the Radix dialog. Clicking Undo counts as a click outside, so the panel closes. Keyboard users can't tab
    to Undo while focus is trapped in the panel. Approve then Undo, the inbox's core loop, depends on this.
    Workaround: none. Close-on-outside is what the panel should do, so the fix belongs in Toast (portal it inside an
    open dialog's layer, or mark the region as allowed for `onPointerDownOutside` and `onFocusOutside`).
-4. **Toast action doesn't dismiss the toast.** `onAction` runs, but the toast stays until its timer ends. Undo has
+4. **Fixed in the kit (Dec 2026): the action closes its toast; `decide` no longer keeps the id.** **Toast action doesn't dismiss the toast.** `onAction` runs, but the toast stays until its timer ends. Undo has
    to keep the id that `show()` returned in a mutable object and call `dismiss(id)` itself (`page.tsx`, `decide`).
    Expected: an action closes its toast by default (`dismissOnAction`, default true).
 
@@ -85,7 +86,7 @@ uses). Their verdicts are at the end.
 
 | Component | Used for | Verdict |
 |---|---|---|
-| Toast | Approve / reject with Undo, saves | **Not yet:** #3 and #4 break the main undo flow. |
+| Toast | Approve / reject with Undo, saves | **Ready, once checked by the team:** #3 and #4 are fixed; Undo works by mouse and keyboard (F8) over the panel. |
 | TextArea | Editable agent message, contractor note with validation | **Ready:** label, error, disabled and focus all behaved; 375px and dark fine. |
 | SegmentedControl | Autonomy preset in a Card | **Ready:** keyboard arrows, small size, dark fine. |
 | SystemAlert | Licence expiry across the app, action and dismiss | **Ready, with docs:** works; add placement guidance and a 375px note (#12). |

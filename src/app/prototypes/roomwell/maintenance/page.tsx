@@ -243,9 +243,7 @@ function TicketDetail({
           <CardTitle as="h3">Progress</CardTitle>
           <Badge status={PRIORITY_STATUS[ticket.priority]}>{ticket.priority}</Badge>
         </CardHeader>
-        {/* relative: ProgressStep's sr-only text is absolutely positioned with no positioned ancestor, so inside the
-            scrolling panel it escapes to <body> and makes the whole window scroll (FINDINGS.md). */}
-        <CardContent className="relative min-w-0">
+        <CardContent className="min-w-0">
           {/* Five steps with descriptions need ~930px laid out horizontally, wider than the 896px column, so vertical only (FINDINGS.md). */}
           <ProgressStepper position="vertical" aria-label={`Progress of ${ticket.id}`}>
             {steps}

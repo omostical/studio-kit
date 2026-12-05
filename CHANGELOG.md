@@ -10,6 +10,10 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- extend(Toast): over a Modal, SidePanel or Popup, pressing a toast's action no longer counts as a click outside (the toast region is a Radix DismissableLayer branch), and F8 moves keyboard focus to the newest toast from inside the modal's focus trap (Escape, F8 or Tab returns) — Undo closed the side panel and keyboard users couldn't reach it (Roomwell FINDINGS #3)
+- refine(Toast): pressing the action closes its toast — Undo stayed on screen until its timer ran out, so screens kept the toast id to dismiss it (Roomwell FINDINGS #4)
+- refine(ProgressStepper): each step is `position: relative`, so its screen-reader text stays inside it — the hidden text escaped a scrolling app panel and made the whole window scroll (Roomwell FINDINGS #2)
+- refactor(SidePanel): `SidePanelActionBar` and `SidePanelKeyboardFooter` (and their prop types) are exported from `@/components` — they were only importable from the component file (Roomwell FINDINGS #1)
 - create(TableLink): the row's name when it opens something — text height with a 28px click area, one line, underline on hover, `asChild` around `next/link` or `onClick` — a ghost Button or LinkButton made rows with a link 8px taller than rows with plain text and sat the name 2px off its description (Roomwell table lab)
 - extend(TableHead, TableCell): `align` start·end — numbers now sit on the left like text (`numeric` keeps tabular figures); `align="end"` right-aligns amounts people compare down a column — right-aligned counts next to left-aligned badges looked ragged
 - refine(TableHead): the sort arrow sits after the label on every column and shows on the sorted column (on hover, keyboard focus and touch screens for the others); the sort button is centred like plain header text — sortable headers sat 2px above the others

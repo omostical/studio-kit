@@ -14,9 +14,11 @@ import {
   CardTitle,
   LinkButton,
   SidePanel,
+  SidePanelActionBar,
   SidePanelBody,
   SidePanelContent,
   SidePanelHeader,
+  SidePanelKeyboardFooter,
   Table,
   TableBody,
   TableCell,
@@ -31,8 +33,6 @@ import {
   Typography,
   useToast,
 } from "@/components";
-// Not in the SidePanel index yet (FINDINGS.md #1), so imported from the component file.
-import { SidePanelActionBar, SidePanelKeyboardFooter } from "@/components/SidePanel/SidePanel";
 import {
   AGENT,
   AGENT_LOG,
@@ -63,7 +63,7 @@ const where = (p: Proposal) => {
 
 export default function AgentInbox() {
   const { proposals, setProposals } = useInbox();
-  const { show, dismiss } = useToast();
+  const { show } = useToast();
   const [filter, setFilter] = React.useState("all");
   const [showDone, setShowDone] = React.useState(false);
   const [openId, setOpenId] = React.useState<string | null>(null);
@@ -92,16 +92,13 @@ export default function AgentInbox() {
     const next = visible.slice(index + 1).find((x) => x.state === "Waiting") ?? visible.find((x) => x.state === "Waiting" && x.id !== p.id);
     if (next) openProposal(next.id);
     else setOpenId(null);
-    // The toast's action doesn't close the toast, so keep its id to dismiss it after Undo.
-    const toast = { id: 0 };
-    toast.id = show({
+    show({
       status: state === "Approved" ? "positive" : "neutral",
       title: state === "Approved" ? `Approved: ${p.title}` : `Rejected: ${p.title}`,
       description: state === "Approved" ? "The agent will do it in the next minute." : "The agent won't do it, and will note why.",
       actionLabel: "Undo",
       onAction: () => {
         setState(p.id, "Waiting");
-        dismiss(toast.id);
         show({ status: "info", emphasis: "low", title: "Undone. It's back in your inbox." });
       },
     });

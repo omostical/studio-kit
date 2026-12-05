@@ -149,7 +149,7 @@ const ProgressStep = React.forwardRef<HTMLLIElement, ProgressStepProps>(
       );
 
     return (
-      <li ref={ref} className={cn("flex items-center", vertical ? "w-full" : "shrink-0 gap-gap-9", className)} {...props}>
+      <li ref={ref} className={cn("relative flex items-center", vertical ? "w-full" : "shrink-0 gap-gap-9", className)} {...props}>
         {body}
         {!vertical && !isLast && <span aria-hidden="true" className="h-px w-size-20 shrink-0 bg-border-default" />}
       </li>
