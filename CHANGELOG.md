@@ -10,6 +10,10 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(TableLink): the row's name when it opens something — text height with a 28px click area, one line, underline on hover, `asChild` around `next/link` or `onClick` — a ghost Button or LinkButton made rows with a link 8px taller than rows with plain text and sat the name 2px off its description (Roomwell table lab)
+- extend(TableHead, TableCell): `align` start·end — numbers now sit on the left like text (`numeric` keeps tabular figures); `align="end"` right-aligns amounts people compare down a column — right-aligned counts next to left-aligned badges looked ragged
+- refine(TableHead): the sort arrow sits after the label on every column and shows on the sorted column (on hover, keyboard focus and touch screens for the others); the sort button is centred like plain header text — sortable headers sat 2px above the others
+- refine(Table): rows are the same height whatever is in them — medium 56 (was 48, grew to 55–63 with content), large 64 (was 56); an empty cell shows an en dash in text/tertiary ("No value" to screen readers); a selected row keeps its fill on hover, and keyboard focus in a row shows on the row
 - refine(Table): text never wraps — headers and cells are one line (`white-space: nowrap`), plain text, descriptions and sortable header labels end in "…" when the column is too narrow — two-line headers ("Rooms let") and names that broke under the sort arrow made rows uneven
 - refine(Table): cells pad 12px each side (16px on the outer side of the first and last cells), 8px top and bottom with the row height as a minimum, a description 2px under its label, no divider after the last row — rows looked cramped and muddy: two-line cells touched the dividers and the table didn't line up with the card title
 - extend(TableCell): `leading` (Figma Table Cell Type Person / Thumbnail) puts an Avatar or Thumbnail before the label, with the description aligned under the name — screens put the avatar inside the label, so the description sat under the picture

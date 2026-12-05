@@ -61,7 +61,7 @@ uses). Their verdicts are at the end.
     isn't documented. Roomwell puts it across the whole window, above sidebar and panel.
 13. **Table actions column has no width guidance.** `w-size-15` (36px) for a "More" IconButton overflowed by 8px
     because of cell padding; it needs `w-size-19`. `screens.md` should name the width for a row-actions column.
-14. **Clickable names in a table cell don't line up.** A ghost `Button` (or `LinkButton`) as the row name is inset
+14. **Fixed in the kit by `TableLink` (Dec 2026).** **Clickable names in a table cell don't line up.** A ghost `Button` (or `LinkButton`) as the row name is inset
     by its own padding, so the name sits right of its `description`. The inbox and maintenance tables use
     `-ml-gap-5` to pull it back; houses uses `LinkButton` and stays inset. An `Entity` or a TableCell `action`
     slot would settle it.

@@ -32,6 +32,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Tabs,
   TabsList,
@@ -97,7 +98,7 @@ export default function MaintenancePage() {
             <Table className="table-fixed">
               <TableHeader>
                 <TableRow>
-                  <TableHead>Ticket</TableHead>
+                  <TableHead className="sm:w-1/2">Ticket</TableHead>
                   <TableHead className="hidden w-size-26 sm:table-cell">Priority</TableHead>
                   <TableHead className="w-size-25">Stage</TableHead>
                 </TableRow>
@@ -113,25 +114,14 @@ export default function MaintenancePage() {
                         </span>
                       }
                     >
-                      <Button
-                        variant="secondary"
-                        appearance="ghost"
-                        size="small"
-                        className="-ml-gap-5 min-w-0 max-w-full justify-start overflow-hidden"
-                        aria-current={t.id === ticket?.id ? "true" : undefined}
-                        onClick={() => select(t.id)}
-                      >
-                        <span className="min-w-0 truncate">{t.title}</span>
-                      </Button>
+                      <TableLink aria-current={t.id === ticket?.id ? "true" : undefined} onClick={() => select(t.id)}>
+                        {t.title}
+                      </TableLink>
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">
                       <Badge status={PRIORITY_STATUS[t.priority]}>{t.priority}</Badge>
                     </TableCell>
-                    <TableCell>
-                      <Typography variant="body-medium" tone="subtle">
-                        {t.stage}
-                      </Typography>
-                    </TableCell>
+                    <TableCell>{t.stage}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

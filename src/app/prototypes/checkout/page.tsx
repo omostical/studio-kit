@@ -714,11 +714,11 @@ function ReviewStep({
         <Table aria-label="Order lines" className="table-fixed">
           <TableHeader>
             <TableRow>
-              <TableHead>Print file</TableHead>
+              <TableHead className="sm:w-1/2">Print file</TableHead>
               <TableHead numeric className="hidden w-size-20 sm:table-cell">
                 Qty
               </TableHead>
-              <TableHead numeric className="w-size-22">
+              <TableHead numeric align="end" className="w-size-22">
                 Price
               </TableHead>
             </TableRow>
@@ -726,22 +726,21 @@ function ReviewStep({
           <TableBody>
             {LINES.map((line) => (
               <TableRow key={line.id}>
-                <TableCell>
-                  <div className="flex items-center gap-gap-7">
-                    <Thumbnail type={line.fileType} size="large" />
-                    <div className="min-w-0">
-                      <div className="truncate">{line.name}</div>
-                      <div className="truncate type-body-small text-secondary">
-                        <span className="sm:hidden">Qty {line.qty} · </span>
-                        {line.file}
-                      </div>
-                    </div>
-                  </div>
+                <TableCell
+                  leading={<Thumbnail type={line.fileType} size="large" />}
+                  description={
+                    <>
+                      <span className="sm:hidden">Qty {line.qty} · </span>
+                      {line.file}
+                    </>
+                  }
+                >
+                  {line.name}
                 </TableCell>
                 <TableCell numeric className="hidden sm:table-cell">
                   {line.qty}
                 </TableCell>
-                <TableCell numeric>{gbp(line.price)}</TableCell>
+                <TableCell numeric align="end">{gbp(line.price)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

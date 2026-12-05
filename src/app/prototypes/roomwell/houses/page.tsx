@@ -17,7 +17,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   IconButton,
-  LinkButton,
   Pagination,
   Search,
   Table,
@@ -25,6 +24,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Typography,
   useToast,
@@ -179,7 +179,7 @@ export default function HousesPage() {
                       }
                     />
                   </TableHead>
-                  <TableHead sort={sortOf("address")} onSort={() => sortBy("address")}>
+                  <TableHead className="sm:w-1/2" sort={sortOf("address")} onSort={() => sortBy("address")}>
                     House
                   </TableHead>
                   <TableHead className="hidden w-size-25 lg:table-cell" numeric sort={sortOf("occupancy")} onSort={() => sortBy("occupancy")}>
@@ -211,11 +211,9 @@ export default function HousesPage() {
                         </span>
                       }
                     >
-                      <LinkButton variant="secondary" asChild className="-ml-gap-5 max-w-full">
-                        <Link href={`${BASE}/houses/${h.id}`}>
-                          <span className="truncate">{h.address}</span>
-                        </Link>
-                      </LinkButton>
+                      <TableLink asChild>
+                        <Link href={`${BASE}/houses/${h.id}`}>{h.address}</Link>
+                      </TableLink>
                     </TableCell>
                     <TableCell numeric className="hidden lg:table-cell">
                       {letCount(h)} of {h.rooms.length}

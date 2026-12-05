@@ -22,6 +22,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Tabs,
   TabsList,
@@ -179,7 +180,7 @@ export default function AgentInbox() {
             <Table className="table-fixed">
               <TableHeader>
                 <TableRow>
-                  <TableHead>Proposal</TableHead>
+                  <TableHead className="sm:w-1/2">Proposal</TableHead>
                   <TableHead className="hidden w-size-24 sm:table-cell">Risk</TableHead>
                   <TableHead className="w-size-25">Status</TableHead>
                 </TableRow>
@@ -195,18 +196,14 @@ export default function AgentInbox() {
                         </span>
                       }
                     >
-                      <Button
+                      <TableLink
                         ref={(el) => {
                           if (el) openers.current.set(p.id, el);
                         }}
-                        variant="secondary"
-                        appearance="ghost"
-                        size="small"
-                        className="-ml-gap-5 min-w-0 max-w-full justify-start overflow-hidden"
                         onClick={() => openProposal(p.id)}
                       >
-                        <span className="min-w-0 truncate">{p.title}</span>
-                      </Button>
+                        {p.title}
+                      </TableLink>
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">
                       <Badge status={RISK_STATUS[p.risk]}>{p.risk}</Badge>

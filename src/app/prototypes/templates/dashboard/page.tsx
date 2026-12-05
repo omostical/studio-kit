@@ -390,11 +390,11 @@ export default function DashboardTemplate() {
                         <Table className="table-fixed">
                           <TableHeader>
                             <TableRow>
-                              <TableHead>Customer</TableHead>
+                              <TableHead className="sm:w-1/2">Customer</TableHead>
                               <TableHead className="hidden w-size-25 sm:table-cell">
                                 Status
                               </TableHead>
-                              <TableHead numeric className="w-size-25">
+                              <TableHead numeric align="end" className="w-size-25">
                                 Total
                               </TableHead>
                             </TableRow>
@@ -422,7 +422,7 @@ export default function DashboardTemplate() {
                                     {o.status}
                                   </Badge>
                                 </TableCell>
-                                <TableCell numeric>{o.total}</TableCell>
+                                <TableCell numeric align="end">{o.total}</TableCell>
                               </TableRow>
                             ))}
                           </TableBody>

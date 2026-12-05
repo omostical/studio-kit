@@ -27,7 +27,6 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   IconButton,
-  LinkButton,
   Modal,
   ModalBody,
   ModalClose,
@@ -58,6 +57,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Tag,
   type TagColor,
@@ -331,7 +331,7 @@ function TeamMembers() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Person</TableHead>
+                  <TableHead className="sm:w-1/2">Person</TableHead>
                   <TableHead className="hidden sm:table-cell">Role</TableHead>
                   <TableHead className="hidden sm:table-cell">Status</TableHead>
                   <TableHead className="hidden md:table-cell">Last active</TableHead>
@@ -343,33 +343,28 @@ function TeamMembers() {
               <TableBody>
                 {rows.map((m) => (
                   <TableRow key={m.id} selected={m.id === panelId}>
-                    <TableCell>
-                      {/* stand-in: Entity — GAPS.md "Entity" line (Figma Table Cell Type=Person) */}
-                      <div className="flex min-w-0 items-center gap-gap-7">
-                        <Avatar name={m.name} alt="" size="medium" status={m.online} statusLabel="Online" />
-                        <div className="flex min-w-0 flex-col">
-                          <LinkButton
-                            variant="secondary"
-                            // cn() does not merge token padding (px-gap-0 loses to px-gap-5), so cancel the padding with margins to align with the email.
-                            className="-mx-gap-5 -my-gap-3"
-                            ref={(el) => {
-                              if (el) nameButtons.current.set(m.id, el);
-                              else nameButtons.current.delete(m.id);
-                            }}
-                            onClick={() => setPanelId(m.id)}
-                            aria-label={`${m.name}, view details`}
-                          >
-                            {m.name}
-                          </LinkButton>
-                          <span className="truncate type-body-small text-secondary">
-                            {/* Role and Status columns are hidden below sm; they take the email's place there. */}
-                            <span className="sm:hidden">
-                              {ROLES[m.role].label} · {STATUS[m.status].label}
-                            </span>
-                            <span className="hidden sm:inline">{m.email}</span>
+                    <TableCell
+                      leading={<Avatar name={m.name} alt="" size="medium" status={m.online} statusLabel="Online" />}
+                      description={
+                        <>
+                          {/* Role and Status columns are hidden below sm; they take the email's place there. */}
+                          <span className="sm:hidden">
+                            {ROLES[m.role].label} · {STATUS[m.status].label}
                           </span>
-                        </div>
-                      </div>
+                          <span className="hidden sm:inline">{m.email}</span>
+                        </>
+                      }
+                    >
+                      <TableLink
+                        ref={(el) => {
+                          if (el) nameButtons.current.set(m.id, el);
+                          else nameButtons.current.delete(m.id);
+                        }}
+                        onClick={() => setPanelId(m.id)}
+                        aria-label={`${m.name}, view details`}
+                      >
+                        {m.name}
+                      </TableLink>
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">{ROLES[m.role].label}</TableCell>
                     <TableCell className="hidden sm:table-cell">
@@ -377,7 +372,7 @@ function TeamMembers() {
                         {STATUS[m.status].label}
                       </Badge>
                     </TableCell>
-                    <TableCell className="hidden whitespace-nowrap md:table-cell">{m.lastActive}</TableCell>
+                    <TableCell className="hidden md:table-cell">{m.lastActive}</TableCell>
                     <TableCell>
                       <RowActions
                         member={m}

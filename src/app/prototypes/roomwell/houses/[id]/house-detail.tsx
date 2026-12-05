@@ -89,7 +89,7 @@ export function HouseDetail({ id }: { id: string }) {
             <Table className="table-fixed">
               <TableHeader>
                 <TableRow>
-                  <TableHead>Room</TableHead>
+                  <TableHead className="sm:w-1/2">Room</TableHead>
                   <TableHead className="hidden lg:table-cell">Tenant</TableHead>
                   <TableHead numeric className="w-size-22">
                     Rent
@@ -135,7 +135,7 @@ export function HouseDetail({ id }: { id: string }) {
             <Table className="table-fixed">
               <TableHeader>
                 <TableRow>
-                  <TableHead>Tenant</TableHead>
+                  <TableHead className="sm:w-1/2">Tenant</TableHead>
                   <TableHead className="hidden w-size-27 sm:table-cell">Contract ends</TableHead>
                   <TableHead className="w-size-25">Rent</TableHead>
                 </TableRow>
