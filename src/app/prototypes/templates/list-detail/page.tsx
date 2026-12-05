@@ -33,6 +33,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Typography,
 } from "@/components";
@@ -157,7 +158,7 @@ export default function ListDetailTemplate() {
               <Table className="table-fixed">
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Project</TableHead>
+                    <TableHead className="sm:w-1/2">Project</TableHead>
                     <TableHead className="hidden w-size-27 sm:table-cell">Owner</TableHead>
                     <TableHead className="hidden w-size-24 sm:table-cell">Due</TableHead>
                     <TableHead className="w-size-25">Status</TableHead>
@@ -174,18 +175,14 @@ export default function ListDetailTemplate() {
                           </>
                         }
                       >
-                        <Button
+                        <TableLink
                           ref={(el) => {
                             if (el) rowButtons.current.set(p.id, el);
                           }}
-                          variant="secondary"
-                          appearance="ghost"
-                          size="small"
-                          className="-ml-gap-5 max-w-full"
                           onClick={() => openProject(p.id)}
                         >
-                          <span className="truncate">{p.name}</span>
-                        </Button>
+                          {p.name}
+                        </TableLink>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">
                         <span className="block truncate">{p.owner}</span>

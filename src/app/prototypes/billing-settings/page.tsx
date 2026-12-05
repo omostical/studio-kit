@@ -473,9 +473,9 @@ function InvoicesCard({ invoices }: { invoices: Invoice[] }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Invoice</TableHead>
+              <TableHead className="sm:w-1/2">Invoice</TableHead>
               <TableHead className="hidden sm:table-cell">Date</TableHead>
-              <TableHead numeric className="hidden sm:table-cell">
+              <TableHead numeric align="end" className="hidden sm:table-cell">
                 Amount
               </TableHead>
               <TableHead>Status</TableHead>
@@ -500,7 +500,7 @@ function InvoicesCard({ invoices }: { invoices: Invoice[] }) {
                   {inv.id}
                 </TableCell>
                 <TableCell className="hidden whitespace-nowrap sm:table-cell">{inv.date}</TableCell>
-                <TableCell numeric className="hidden sm:table-cell">
+                <TableCell numeric align="end" className="hidden sm:table-cell">
                   {usd(inv.amount)}
                 </TableCell>
                 <TableCell>

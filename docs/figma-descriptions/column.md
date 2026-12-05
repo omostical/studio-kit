@@ -11,8 +11,9 @@ A table column with its header and **Table Cell** items, for building tables of 
 ---
 
 **Usage guidelines**
-- Left-align text and right-align numbers.
-- Let people sort columns where it's useful and show the sort direction.
+- Left-align text and numbers; right-align only amounts people compare down a column (prices, totals), header included.
+- Let people sort columns where it's useful. The arrow sits after the label and shows on the sorted column; other sortable columns show it on hover, focus and touch screens.
+- Every header sits on one line, one row of text, never wrapped.
 
 ---
 

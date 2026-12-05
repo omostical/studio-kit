@@ -158,12 +158,97 @@ One `h1` (the page title), then `h2` per section — `CardTitle` is `h2` by defa
 - Forms inside a modal: wrap Header/Body/Footer in one `<form noValidate>` with
   `className="flex min-h-0 flex-1 flex-col"`; on a failed submit, focus the first `[aria-invalid="true"]` field.
 
+## Table anatomy (columns, rows, cells)
+
+Measured against calm data tables (affectUI data table, CRM and decision table; Dec 2026) and decided in the
+Roomwell table lab (`/prototypes/roomwell/table-lab`). `Table` does the spacing and alignment below; these are the
+rules so a screen doesn't undo it. Every table on every screen should measure the same: rows 40 or 56px, header
+36px, header text on one line.
+
+**Structure**
+
+- **Put the `Table` straight in the `Card`**, not in `CardContent`: the first and last cells pad 16px on their
+  outer side, the card's padding, so the header text lines up with the card title. A card that ends with a table
+  has no bottom padding, and the last row has no divider: the card's edge closes the table.
+- **Name every table:** `aria-labelledby` pointing at the card title's `id`, or `aria-label` when there's no title.
+- **Columns:** 12px each side of a cell (24px between columns). Don't add padding classes to cells; use
+  `table-fixed` and set a width (`w-size-*`) on narrow `TableHead`s.
+- **Spare width is spread:** the name column (the first text column) gets `sm:w-1/2`, the fixed columns share the
+  rest. Without it, a wide screen leaves a gulf between the name and the next column.
+- **Rows are the same height whatever is in them:** `size="small"` (40) for one line, `medium` (56, the default)
+  when cells have a `description`, `large` (64). Never put a control taller than 28px in a cell.
+
+**Text**
+
+- **No text wraps, ever.** Every header and cell is one line; a cell may add one `description` line under it,
+  never more. `Table` does this for you: plain text and descriptions end in "…" when the column is too narrow. Text
+  inside your own element needs `<span className="block truncate">`. Never let a header or a value break onto a
+  second line to fit: shorten the label, widen the column, or hide a column.
+- **Column budget:** the name column keeps at least 160px (`w-size-28`) from 640px up, with the sidebar open, and at
+  least 120px on a 375px phone. If the fixed widths don't leave that, hide the least important column one
+  breakpoint later (`hidden lg:table-cell` instead of `sm:`) and fold its value into the description
+  (`<span className="lg:hidden">`). Check at 375, 768 and 1024px.
+- **Long names:** a name that can be cut (addresses, ticket titles, file names) gets its full text in a `Tooltip`
+  around its `TableLink`, so hover and keyboard focus both show it. Plain text that may be cut must also appear in
+  full where the row opens (its page or side panel).
+- **Missing values:** leave the cell empty (`null`); `TableCell` shows an en dash in `text-tertiary`, and screen
+  readers hear "No value". Never a blank cell, "N/A" or "0" for unknown.
+
+**Names, numbers and headers**
+
+- **A clickable name is a `TableLink`**, never a `Button` or `LinkButton`: text height, so the row keeps its
+  height and the name lines up with its description; underline on hover; a 28px click area across the cell.
+  `asChild` around `next/link` to go to a page; `onClick` to open a side panel (keep its ref for focus return).
+- **With a picture:** `TableCell leading={<Avatar size="small" … alt="" />}` (or a `Thumbnail`), never an avatar
+  inside `children`: the description lines up under the name, not under the picture.
+- **Numbers sit on the left**, like text (`numeric` gives tabular figures). The one exception: amounts people
+  compare down a column (prices, totals, balances, invoice amounts) are `align="end"` on both the `TableHead` and
+  its cells, so the digits line up. Counts, durations, dates and "5 of 6" stay on the left.
+- **Sorting:** `TableHead sort onSort`. The arrow sits after the label and shows on the sorted column; the other
+  sortable columns show it on hover, keyboard focus and touch screens. Every header shares one line.
+
+**Status, tags and actions**
+
+- **Status:** a `Badge` with no `size` or `shape`: inside a table it is small (20px, 12px medium text) with square
+  6px corners. One badge per row; category labels are `Tag`, not Badge. Never put a badge or a control in the name
+  line: it grows to its touch size on phones and makes that row taller. A status that belongs to the name
+  ("Invited") is text in the description, or its own column.
+- **Two or more tags:** show the first, then a "+2" `Tag` (`emphasis="border"`, `tabIndex={0}`, an `aria-label`
+  naming the rest) in a `Tooltip` that lists them. The row stays one line.
+- **Row actions:** one or two `IconButton size="small"` with a `Tooltip` (and an `aria-label` naming the row);
+  three or more behind a "More" `IconButton` with a `DropdownMenu`. The actions column is always visible.
+- **Selection and bulk actions:** a checkbox column first; when rows are selected, the count and the bulk
+  actions sit above the table (a row in the card, or the toolbar above it), never inside the header row. A
+  selected row keeps its fill on hover.
+
+**States**
+
+- **Loading:** the real header with three skeleton rows the same height as real rows (a `bg-surface-muted`
+  bar, `animate-pulse`), and `aria-busy` on the `Table`.
+- **Empty or no results:** keep the header; one row across every column (`colSpan`) with one sentence and one
+  action ("No houses match. Try another address or remove a filter." + "Clear search and filters").
+- **Error:** an `Alert status="error"` above the card with "Try again"; the rows already loaded stay.
+- **Totals and group rows** aren't in the kit yet (`GAPS.md`: Table Footer, Table group row). Until they are,
+  copy the stand-ins in the table lab.
+- **Not in tables:** expandable rows and inline editing. Open the row in a `SidePanel` instead. A table too wide
+  for the screen hides columns first; it scrolls only as the last resort.
+
+**Fixed column widths** (first or last column includes the 16px outer padding):
+
+| Column | Width |
+|---|---|
+| Row checkbox (first) | `w-size-17` (44) |
+| One `IconButton size="small"` (last) | `w-size-19` (56) |
+| Two `IconButton`s (last) | `w-size-23` (88) |
+| Badge, short status, date | `w-size-25`–`w-size-27` |
+| Money, short number | `w-size-22`–`w-size-25` |
+
 ## Tables at 375px
 
 `Table` scrolls sideways inside its container, which hides the last columns (often the row actions). Keep 3–4
 columns on mobile: hide secondary ones with `hidden sm:table-cell` on both `TableHead` and `TableCell`, and show
-the most important hidden value in the first cell's `description` inside `<span className="sm:hidden">`. Rows have
-a fixed height, so that description is one line. Add `className="table-fixed"` to `Table` and a width (`w-size-*`)
+the most important hidden value in the first cell's `description` inside `<span className="sm:hidden">`. Keep that
+description to one line (`block truncate`). Add `className="table-fixed"` to `Table` and a width (`w-size-*`)
 to each narrow `TableHead`, or the first column grows to its content and `truncate` has no effect. The row-actions
 column always stays visible; a status column may fold into the description when the first column needs the width. Check at 375px: the table's container has
 `scrollWidth === clientWidth`.

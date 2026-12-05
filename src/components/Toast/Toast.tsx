@@ -1,5 +1,7 @@
 "use client";
 import * as React from "react";
+import { Branch as DismissableLayerBranch } from "@radix-ui/react-dismissable-layer";
+import { FocusScope } from "@radix-ui/react-focus-scope";
 import { CheckCircle2, Info, XCircle, X, Bell } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "../Button/Button";
@@ -16,7 +18,20 @@ import { IconButton } from "../IconButton/IconButton";
  * Low emphasis: bg/surface-overlay card, Corner Radius/Container/lg, Elevation/High, icon in text/status-<status>.
  *
  * Use <ToastProvider> once near the root and call `useToast().show({ … })`. Toasts sit in a polite live region,
- * stay at least 5 s, pause while hovered or focused, and can be dismissed by keyboard.
+ * stay at least 5 s, pause while hovered or focused, and can be dismissed by keyboard. Pressing the action (Undo)
+ * runs `onAction` and closes the toast.
+ *
+ * Over a modal Modal or SidePanel (the inbox's "Approve, then Undo"):
+ * - Mouse: the toast region is a Radix DismissableLayer branch, so pressing Undo doesn't count as a click outside
+ *   and the panel stays open. Every Radix overlay (Modal, SidePanel, StatusModal, Popup, menus) honours this, so no
+ *   overlay needs its own check.
+ * - Keyboard: F8 moves focus to the newest toast's first button, even from inside a modal's focus trap; Escape,
+ *   F8 again, Tab, or the toast closing returns focus to where it was. Inside the toasts the modal's trap is paused
+ *   through Radix's own focus-scope stack. F8 is the shortcut Radix Toast and most toast libraries use, and the
+ *   region's name says it ("Messages (F8)"). The region stays readable to screen readers while a modal is open
+ *   because modals don't hide `aria-live` regions.
+ * Why not render the toasts inside the open dialog instead: Modal centres itself with a transform, which would
+ * pin a fixed toast to the modal box, and the toast would vanish (unannounced) when the panel closes.
  */
 export type ToastStatus = "neutral" | "info" | "positive" | "error";
 
@@ -49,7 +64,7 @@ export interface ToastProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   action?: React.ReactNode;
   /** Label for a single action button (e.g. "Undo", "Retry"). */
   actionLabel?: string;
-  /** Called when the action button is pressed. */
+  /** Called when the action button is pressed; the toast then closes (calls `onDismiss`). */
   onAction?: () => void;
   /** Show the dismiss (×) button. */
   dismissible?: boolean;
@@ -76,7 +91,10 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
           appearance="border"
           // Figma: on a coloured toast the action label takes the toast's OnInverse text colour, not the inverse button's.
           className={isHigh && status !== "neutral" ? "text-current hover:text-current active:text-current" : undefined}
-          onClick={onAction}
+          onClick={() => {
+            onAction?.();
+            onDismiss?.();
+          }}
         >
           {actionLabel}
         </Button>
@@ -85,6 +103,7 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
     return (
       <div
         ref={ref}
+        data-slot="toast"
         className={cn(
           "pointer-events-auto flex w-full items-start gap-gap-7",
           isHigh
@@ -144,9 +163,16 @@ function TimedToast({ item, dismiss }: { item: ToastItem; dismiss: (id: number) 
   );
 }
 
-/** Wrap the page once. `label` names the toast region (default "Messages"); keep it unique among the page's landmarks. */
+/** The key that moves focus to the newest toast (and back). */
+const HOTKEY = "F8";
+
+/** Wrap the page once. `label` names the toast region (default "Messages", read as "Messages (F8)"); keep it unique among the page's landmarks. */
 export function ToastProvider({ children, label = "Messages" }: { children: React.ReactNode; label?: string }) {
   const [items, setItems] = React.useState<ToastItem[]>([]);
+  const regionRef = React.useRef<HTMLElement>(null);
+  // True while keyboard focus is in the toasts (after F8). A FocusScope is mounted meanwhile, which pauses any
+  // open modal's focus trap; unmounting it resumes the trap and returns focus to where it was.
+  const [focused, setFocused] = React.useState(false);
   const nextId = React.useRef(1);
   const dismiss = React.useCallback((id: number) => setItems((all) => all.filter((t) => t.toastId !== id)), []);
   const show = React.useCallback((t: ToastInput) => {
@@ -155,20 +181,81 @@ export function ToastProvider({ children, label = "Messages" }: { children: Reac
     return id;
   }, []);
   const value = React.useMemo(() => ({ show, dismiss }), [show, dismiss]);
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== HOTKEY || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!regionRef.current?.querySelector("button")) return;
+      e.preventDefault();
+      setFocused((f) => !f);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  React.useEffect(() => {
+    const region = regionRef.current;
+    if (!focused || !region) return;
+    // Escape inside the toasts leaves them; stop it before an open modal sees it (window capture runs first).
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !(e.target instanceof Node) || !region.contains(e.target)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setFocused(false);
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      if (!(e.relatedTarget instanceof Node) || !region.contains(e.relatedTarget)) setFocused(false);
+    };
+    window.addEventListener("keydown", onEscape, true);
+    region.addEventListener("focusout", onFocusOut);
+    return () => {
+      window.removeEventListener("keydown", onEscape, true);
+      region.removeEventListener("focusout", onFocusOut);
+    };
+  }, [focused]);
+
+  // The focused toast closed (its action ran, or ×): hand focus back. Checked only when the toasts change, since
+  // focus arrives a commit after `focused` turns on.
+  const seenItems = React.useRef(items);
+  React.useEffect(() => {
+    if (seenItems.current === items) return;
+    seenItems.current = items;
+    if (focused && !regionRef.current?.contains(document.activeElement)) setFocused(false);
+  }, [items, focused]);
+
+  const focusNewest = (e: Event) => {
+    e.preventDefault();
+    const toasts = regionRef.current?.querySelectorAll<HTMLElement>('[data-slot="toast"]');
+    const newest = toasts?.[toasts.length - 1];
+    const target = newest?.querySelector<HTMLElement>("button");
+    if (target) target.focus();
+    else setFocused(false);
+  };
+
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <section
-        aria-label={label}
-        role="status"
-        aria-live="polite"
-        // token-lint-ignore: z-60 keeps toasts above an open Modal (z-50); 16px gutters; no z-index or width token
-        className="pointer-events-none fixed bottom-gap-12 left-1/2 z-[60] flex w-[calc(100%-32px)] max-w-[460px] -translate-x-1/2 flex-col items-center gap-gap-5"
-      >
-        {items.map((item) => (
-          <TimedToast key={item.toastId} item={item} dismiss={dismiss} />
-        ))}
-      </section>
+      {/* Branch: pressing a toast is not a click outside an open Modal, SidePanel or Popup. */}
+      <DismissableLayerBranch asChild>
+        <section
+          ref={regionRef}
+          aria-label={`${label} (${HOTKEY})`}
+          aria-keyshortcuts={HOTKEY}
+          role="status"
+          aria-live="polite"
+          // token-lint-ignore: z-60 keeps toasts above an open Modal (z-50); 16px gutters; no z-index or width token
+          className="pointer-events-none fixed bottom-gap-12 left-1/2 z-[60] flex w-[calc(100%-32px)] max-w-[460px] -translate-x-1/2 flex-col items-center gap-gap-5"
+        >
+          {items.map((item) => (
+            <TimedToast key={item.toastId} item={item} dismiss={dismiss} />
+          ))}
+        </section>
+      </DismissableLayerBranch>
+      {focused && (
+        <FocusScope asChild onMountAutoFocus={focusNewest}>
+          <span hidden />
+        </FocusScope>
+      )}
     </ToastContext.Provider>
   );
 }
