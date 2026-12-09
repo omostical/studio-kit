@@ -3,7 +3,11 @@
 import * as React from "react";
 import { Alert } from "@/components/Alert";
 import { ToastProvider, useToast } from "@/components/Toast";
-import { Canvas, CanvasFrame } from "./Canvas";
+import { BreakdownTree } from "./Breakdown";
+import { Canvas, CanvasFrame, ViewSwitch, type View } from "./Canvas";
+import { playgrounds } from "./playgrounds";
+import { defaultsOf, type PropValues } from "./props";
+import { LivePreview, PropsPanel } from "./PropsPanel";
 import { FoundationPanel, FoundationStage } from "./Foundation";
 import { foundationById, type FoundationId } from "./foundations";
 import { Panel, type ColorTarget, type EditMode } from "./Panel";
@@ -53,6 +57,17 @@ function WorkbenchInner() {
   const [figmaSyncOpen, setFigmaSyncOpen] = React.useState(false);
   const [componentId, setComponentId] = React.useState(editable[0].id);
   const meta = editable.find((m) => m.id === componentId) ?? editable[0];
+  /** A component that has a playground but no metadata (Slider): Properties and Breakdown only. */
+  const [playOnly, setPlayOnly] = React.useState<string | null>(null);
+  const playground = playOnly ? playgrounds[playOnly] : playgrounds[meta.name];
+  const views: View[] = playOnly ? ["properties", "breakdown"] : playground ? ["properties", "style", "breakdown"] : ["style", "breakdown"];
+  const [viewChoice, setView] = React.useState<View>("properties");
+  const view: View = views.includes(viewChoice) ? viewChoice : views[0];
+  /** Each playground's property values, kept while you move between components. */
+  const [propValues, setPropValues] = React.useState<Record<string, PropValues>>({});
+  const propsNow = playground ? propValues[playground.name] ?? defaultsOf(playground.props) : null;
+  const [dots, setDots] = React.useState(true);
+  const [playPart, setPlayPart] = React.useState("all");
   /** A foundation page (Colour, Radius …) replaces the component view while one is selected. */
   const [foundationId, setFoundationId] = React.useState<FoundationId | null>(null);
   const foundation = foundationId ? foundationById(foundationId) ?? null : null;
@@ -116,6 +131,13 @@ function WorkbenchInner() {
   };
 
   const selectItem = (id: string) => {
+    if (id.startsWith("play:")) {
+      setFoundationId(null);
+      setPlayOnly(id.slice("play:".length));
+      setPlayPart("all");
+      return;
+    }
+    setPlayOnly(null);
     if (id.startsWith("foundation:")) {
       setFoundationId(id.slice("foundation:".length) as FoundationId);
       return;
@@ -254,8 +276,8 @@ function WorkbenchInner() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-surface-section text-primary lg:h-screen lg:flex-row">
-      <Sidebar selected={foundation ? `foundation:${foundation.id}` : meta.id} onSelect={selectItem} theme={theme} onThemeChange={changeTheme} />
+    <div className="flex h-screen bg-canvas text-primary">
+      <Sidebar selected={foundation ? `foundation:${foundation.id}` : playOnly ? `play:${playOnly}` : meta.id} onSelect={selectItem} theme={theme} onThemeChange={changeTheme} />
       <main className="flex min-w-0 flex-1 flex-col">
         <h1 className="sr-only">{foundation ? foundation.name : meta.name} workbench</h1>
         {foundation ? (
@@ -289,8 +311,52 @@ function WorkbenchInner() {
           >
             <FoundationStage foundation={foundation} index={index} tokenEdits={tokenEdits} colourMode={colourMode} colourGroup={group} />
           </CanvasFrame>
+        ) : playground && propsNow && (view === "properties" || playOnly) ? (
+          <CanvasFrame
+            fit
+            toolbarStart={<ViewSwitch value={view} onChange={setView} views={views} />}
+            previewStyle={previewStyle(index, tokenEdits, colourMode)}
+            theme={canvasTheme}
+            onThemeChange={setCanvasTheme}
+            dots={dots}
+            onDotsChange={setDots}
+            panelOpen={panelOpen}
+            onTogglePanel={() => setPanelOpen((o) => !o)}
+            panel={
+              <div data-theme={theme} className="contents">
+                <PropsPanel
+                  playground={playground}
+                  values={propsNow}
+                  onChange={(v) => setPropValues((all) => ({ ...all, [playground.name]: v }))}
+                  canvasTheme={canvasTheme}
+                  onCanvasThemeChange={setCanvasTheme}
+                  dots={dots}
+                  onDotsChange={setDots}
+                />
+              </div>
+            }
+          >
+            {view === "breakdown" && playground.parts ? (
+              <BreakdownTree
+                name={playground.name}
+                file={playground.file}
+                rootPreview={<LivePreview playground={playground} values={propsNow} compact />}
+                parts={playground.parts}
+                ctx={{ size: "medium", className: "", classes: {} }}
+                part={playPart}
+                onSelect={setPlayPart}
+              />
+            ) : (
+              <LivePreview playground={playground} values={propsNow} />
+            )}
+          </CanvasFrame>
         ) : (
           <Canvas
+            view={view}
+            onViewChange={setView}
+            views={views}
+            dots={dots}
+            onDotsChange={setDots}
             meta={meta}
             size={size}
             values={values ? values[size] : null}

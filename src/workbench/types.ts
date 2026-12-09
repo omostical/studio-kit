@@ -14,6 +14,8 @@ export interface ComponentPart {
   description: string;
   /** Parent part in the breakdown tree; parts without one hang off the component itself. */
   parent?: string;
+  /** A look the parent part can take (Slider inputs instead of min/max text): a faded card on a dashed line. */
+  look?: boolean;
   /** Live preview of just this part, for its breakdown node. */
   preview: (ctx: PartPreviewContext) => React.ReactNode;
 }

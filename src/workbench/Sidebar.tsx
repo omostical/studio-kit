@@ -1,55 +1,16 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { Moon, Search, Sun } from "@/icons";
-import { cn } from "@/lib/utils";
-import { Input } from "@/components/Input";
+import { Moon, Sun } from "@/icons";
+import { Search } from "@/components/Search";
+import { Sidebar as KitSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem } from "@/components/Sidebar";
+import { Typography } from "@/components/Typography";
 import { allComponents, editable } from "./registry";
 import { foundationList } from "./foundations";
+import { playgrounds } from "./playgrounds";
 import { Segmented } from "./ui";
 
 export type Theme = "light" | "dark";
-
-function Group({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
-  return (
-    <section className="grid gap-gap-2">
-      <h2 className="flex items-center justify-between px-gap-5 py-gap-3">
-        <span className="type-label-strong-small text-primary">{title}</span>
-        <span className="rounded-control-md bg-surface-muted px-gap-4 type-caption-medium text-secondary">{count}</span>
-      </h2>
-      <ul className="grid gap-gap-1">{children}</ul>
-    </section>
-  );
-}
-
-function SoonItem({ name }: { name: string }) {
-  return (
-    <li className="flex h-forms-small items-center justify-between px-gap-5 type-label-small text-secondary">
-      {name}
-      <span className="type-caption-small">Soon</span>
-    </li>
-  );
-}
-
-function NavItem({ name, active, onClick, note }: { name: string; active: boolean; onClick: () => void; note?: string }) {
-  return (
-    <li>
-      <button
-        type="button"
-        aria-current={active ? "page" : undefined}
-        onClick={onClick}
-        className={cn(
-          "flex h-forms-small w-full items-center justify-between rounded-control-lg px-gap-5 text-left type-label-small outline-none transition-colors duration-150 focus-visible:shadow-focus-base",
-          active ? "bg-surface-muted type-label-strong-small text-primary" : "text-body hover:bg-surface-muted"
-        )}
-      >
-        {name}
-        {note && <span className="type-caption-small text-secondary">{note}</span>}
-      </button>
-    </li>
-  );
-}
 
 export function Sidebar({
   selected,
@@ -63,6 +24,8 @@ export function Sidebar({
   onThemeChange: (t: Theme) => void;
 }) {
   const [query, setQuery] = React.useState("");
+  // The rail (collapsed, and always below 768px) shows only the expand button: the items have no icons.
+  const [expanded, setExpanded] = React.useState(true);
   const searchRef = React.useRef<HTMLInputElement>(null);
 
   // "/" focuses search, like CJ's prototype.
@@ -83,55 +46,76 @@ export function Sidebar({
   const shownFoundations = foundationList.filter((f) => match(f.name));
   const shownComponents = allComponents.filter(match);
 
-  return (
-    <nav aria-label="Workbench" className="flex flex-col gap-gap-9 bg-surface-section p-gap-7 lg:h-full lg:w-64 lg:shrink-0 lg:overflow-y-auto">
-      <div className="flex items-center justify-between px-gap-3">
-        <Link href="/" className="rounded-control-md type-label-strong-medium text-primary outline-none focus-visible:shadow-focus-base">
-          Studio Kit
-        </Link>
-        <span className="type-caption-medium text-secondary">Workbench</span>
-      </div>
+  const note = (text: string) => (
+    <Typography variant="caption-medium" tone="subtle">
+      {text}
+    </Typography>
+  );
 
-      <Input
-        ref={searchRef}
-        size="small"
-        aria-label="Search components and foundations"
-        placeholder="Search"
-        prefix={<Search aria-hidden />}
-        suffix={<kbd className="rounded-control-sm border border-default px-gap-3 font-mono type-caption-small text-secondary">/</kbd>}
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
+  // The app shell from .agents/rules/screens.md: the kit Sidebar on the grey page, no divider.
+  return (
+    <KitSidebar divider={false} className="bg-canvas" expanded={expanded} onExpandedChange={setExpanded}>
+      <SidebarHeader
+        logo={
+          <span aria-hidden="true" className="flex size-size-14 items-center justify-center rounded-control-lg bg-surface-inverse type-label-strong-small text-inverse">
+            SK
+          </span>
+        }
+        title="Studio Kit"
+        description="Workbench"
       />
 
-      {shownFoundations.length > 0 && (
-        <Group title="Foundations" count={foundationList.length}>
-          {shownFoundations.map((f) => (
-            <NavItem
-              key={f.id}
-              name={f.name}
-              active={selected === `foundation:${f.id}`}
-              onClick={() => onSelect(`foundation:${f.id}`)}
-              note={f.kind === "type" || f.kind === "elevation" ? "View" : f.kind === "none" ? "None yet" : undefined}
-            />
-          ))}
-        </Group>
-      )}
+      {expanded && (
+        <>
+      <Search
+        ref={searchRef}
+        size="small"
+        label="Search components and foundations"
+        placeholder="Search"
+        shortcut="/"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onClear={() => setQuery("")}
+      />
 
-      {shownComponents.length > 0 && (
-        <Group title="Components" count={allComponents.length}>
-          {shownComponents.map((name) => {
-            const id = editableNames.get(name);
-            if (!id) return <SoonItem key={name} name={name} />;
-            return <NavItem key={name} name={name} active={id === selected} onClick={() => onSelect(id)} />;
-          })}
-        </Group>
-      )}
+      <SidebarContent aria-label="Workbench">
+        {shownFoundations.length > 0 && (
+          <SidebarGroup label="Foundations" action={note(String(foundationList.length))}>
+            {shownFoundations.map((f) => (
+              <SidebarItem
+                key={f.id}
+                label={f.name}
+                active={selected === `foundation:${f.id}`}
+                onClick={() => onSelect(`foundation:${f.id}`)}
+                badge={f.kind === "type" || f.kind === "elevation" ? note("View") : f.kind === "none" ? note("None yet") : undefined}
+              />
+            ))}
+          </SidebarGroup>
+        )}
 
-      {shownFoundations.length + shownComponents.length === 0 && (
-        <p className="px-gap-5 type-body-small text-secondary">Nothing matches “{query}”. Try a component name such as Button.</p>
-      )}
+        {shownComponents.length > 0 && (
+          <SidebarGroup label="Components" action={note(String(allComponents.length))}>
+            {shownComponents.map((name) => {
+              const id = editableNames.get(name);
+              if (!id && playgrounds[name]) {
+                // A playground without metadata: Properties and Breakdown, no Style yet.
+                const playId = `play:${name}`;
+                return <SidebarItem key={name} label={name} active={selected === playId} onClick={() => onSelect(playId)} badge={note("Props")} />;
+              }
+              if (!id) return <SidebarItem key={name} label={name} disabled badge={note("Soon")} />;
+              return <SidebarItem key={name} label={name} active={id === selected} onClick={() => onSelect(id)} />;
+            })}
+          </SidebarGroup>
+        )}
 
-      <div className="mt-auto grid gap-gap-5 border-t border-subtle pt-gap-7">
+        {shownFoundations.length + shownComponents.length === 0 && (
+          <Typography as="p" variant="body-small" tone="subtle" className="px-gap-5">
+            Nothing matches “{query}”. Try a component name such as Button.
+          </Typography>
+        )}
+      </SidebarContent>
+
+      <SidebarFooter>
         <Segmented
           label="Theme"
           value={theme}
@@ -141,10 +125,12 @@ export function Sidebar({
             { value: "dark", label: "Dark", icon: <Moon /> },
           ]}
         />
-        <p className="px-gap-3 type-caption-medium text-secondary">
-          {allComponents.length} components · {foundationList.length} foundations · {editable.length} editable
-        </p>
-      </div>
-    </nav>
+        <Typography as="p" variant="caption-medium" tone="subtle" className="px-gap-3">
+          {allComponents.filter((n) => editableNames.has(n) || playgrounds[n]).length} of {allComponents.length} components open here
+        </Typography>
+      </SidebarFooter>
+        </>
+      )}
+    </KitSidebar>
   );
 }
