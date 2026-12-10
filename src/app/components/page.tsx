@@ -1426,26 +1426,26 @@ export default function ComponentsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Customer</TableHead>
+                  <TableHead className="sm:w-1/2">Customer</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead numeric sort="descending">Amount</TableHead>
+                  <TableHead numeric align="end" sort="descending">Amount</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableRow>
                   <TableCell description="adam@example.com">Adam Smith</TableCell>
                   <TableCell><Badge status="positive" size="small">Paid</Badge></TableCell>
-                  <TableCell numeric>$4,320.10</TableCell>
+                  <TableCell numeric align="end">$4,320.10</TableCell>
                 </TableRow>
                 <TableRow selected>
                   <TableCell description="bola@example.com">Bola Ade</TableCell>
                   <TableCell><Badge status="notice" size="small">Pending</Badge></TableCell>
-                  <TableCell numeric>$990.59</TableCell>
+                  <TableCell numeric align="end">$990.59</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell description="chen@example.com">Chen Li</TableCell>
                   <TableCell><Badge status="negative" size="small">Overdue</Badge></TableCell>
-                  <TableCell numeric>$120.00</TableCell>
+                  <TableCell numeric align="end">$120.00</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

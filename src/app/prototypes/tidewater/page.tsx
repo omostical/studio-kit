@@ -30,6 +30,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   TextArea,
   Thumbnail,
@@ -169,7 +170,7 @@ function NeedsReview({ className }: { className?: string }) {
       <Table className="table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead>Clip</TableHead>
+            <TableHead className="sm:w-1/2">Clip</TableHead>
             <TableHead className="hidden w-size-28 sm:table-cell">Status</TableHead>
           </TableRow>
         </TableHeader>
@@ -185,14 +186,11 @@ function NeedsReview({ className }: { className?: string }) {
                     <span className="sm:hidden">{c.status}</span>
                   </>
                 }
+                leading={<Thumbnail type="video" size="medium" />}
               >
-                {/* stand-in: Entity */}
-                <span className="flex min-w-0 items-center gap-gap-5">
-                  <Thumbnail type="video" size="medium" />
-                  <Link href={`${BASE}/clips?clip=${c.id}`} className="truncate rounded-control-sm text-body outline-none hover:underline focus-visible:shadow-focus-base">
-                    {c.name}
-                  </Link>
-                </span>
+                <TableLink asChild>
+                  <Link href={`${BASE}/clips?clip=${c.id}`}>{c.name}</Link>
+                </TableLink>
               </TableCell>
               <TableCell className="hidden sm:table-cell">
                 <Badge status={CLIP_STATUS[c.status]}>{c.status}</Badge>

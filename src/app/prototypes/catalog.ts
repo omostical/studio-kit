@@ -52,6 +52,41 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "roomwell",
+    title: "Roomwell agent inbox (HMO CRM)",
+    description: "An AI lettings agent's proposals waiting for the landlord's approval, with key numbers, a review panel and undo.",
+    status: "draft",
+    updated: "2026-12-04",
+  },
+  {
+    path: "roomwell/houses",
+    title: "Roomwell houses and rooms",
+    description: "Shared houses with selection, sorting, filters and pages; each opens rooms, tenants, certificates and documents.",
+    status: "draft",
+    updated: "2026-12-04",
+  },
+  {
+    path: "roomwell/maintenance",
+    title: "Roomwell maintenance",
+    description: "Repair tickets the agent triaged, with each ticket's progress, quick reassignment, a contractor note and closing.",
+    status: "draft",
+    updated: "2026-12-04",
+  },
+  {
+    path: "roomwell/settings",
+    title: "Roomwell agent settings",
+    description: "What the agent may do without asking: autonomy, spend limit, tone of voice and rules by topic.",
+    status: "draft",
+    updated: "2026-12-04",
+  },
+  {
+    path: "roomwell/table-lab",
+    title: "Table lab",
+    description: "The Roomwell houses, tickets and tenants tables together, with clickable names, number alignment, the sort arrow and header alignment to compare. Each table shows its row height.",
+    status: "draft",
+    updated: "2026-12-05",
+  },
+  {
     path: "tidewater/layout-lab",
     title: "Layout lab",
     description: "The grey page, full-height sidebar and white content panel in the affectUI arrangement, with the gap, corners, edge, scrolling and phone sidebar to compare.",

@@ -27,6 +27,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Tag,
   TextArea,
@@ -173,9 +174,9 @@ function Clips() {
             <Table className="table-fixed">
               <TableHeader>
                 <TableRow>
-                  <TableHead>Clip</TableHead>
-                  <TableHead className="hidden w-size-28 md:table-cell">Tags</TableHead>
-                  <TableHead className="hidden w-size-28 sm:table-cell">Status</TableHead>
+                  <TableHead className="sm:w-1/2">Clip</TableHead>
+                  <TableHead className="hidden w-size-28 lg:table-cell">Tags</TableHead>
+                  <TableHead className="hidden w-size-26 sm:table-cell">Status</TableHead>
                   <TableHead numeric className="w-size-22">
                     Length
                   </TableHead>
@@ -185,6 +186,7 @@ function Clips() {
                 {filtered.map((c) => (
                   <TableRow key={c.id} selected={c.id === openId}>
                     <TableCell
+                      leading={<Thumbnail type="video" size="medium" />}
                       description={
                         <>
                           <span className="hidden sm:inline">
@@ -194,13 +196,16 @@ function Clips() {
                         </>
                       }
                     >
-                      {/* stand-in: Entity */}
-                      <span className="flex min-w-0 items-center gap-gap-5">
-                        <Thumbnail type="video" size="medium" />
-                        {opener(c)}
-                      </span>
+                      <TableLink
+                        ref={(el) => {
+                          if (el) openers.current.set(c.id, el);
+                        }}
+                        onClick={() => openClip(c.id)}
+                      >
+                        {c.name}
+                      </TableLink>
                     </TableCell>
-                    <TableCell className="hidden md:table-cell">
+                    <TableCell className="hidden lg:table-cell">
                       <ClipTags tags={c.tags} />
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">

@@ -402,14 +402,23 @@ function RenderQueue({ renders, onRetry }: { renders: Render[]; onRetry: (id: st
 
 /* ---------- Clips ---------- */
 
+/** Tags in a table cell stay on one line: the first tag, then "+N" with the rest in a Tooltip (screens.md, Table anatomy). */
 function ClipTags({ tags }: { tags: ClipTag[] }) {
+  const [first, ...rest] = tags;
   return (
-    <span className="flex flex-wrap gap-gap-3">
-      {tags.map((t) => (
-        <Tag key={t} color={TAG_COLOR[t]} size="small">
-          {t}
+    <span className="flex items-center gap-gap-3">
+      {first && (
+        <Tag color={TAG_COLOR[first]} size="small">
+          {first}
         </Tag>
-      ))}
+      )}
+      {rest.length > 0 && (
+        <Tooltip content={rest.join(", ")}>
+          <Tag color={TAG_COLOR[rest[0]]} emphasis="border" size="small" tabIndex={0} aria-label={`${rest.length} more: ${rest.join(", ")}`}>
+            +{rest.length}
+          </Tag>
+        </Tooltip>
+      )}
     </span>
   );
 }
@@ -439,26 +448,21 @@ function Clips() {
 
       {view === "list" ? (
         <Card>
-          <Table>
+          <Table className="table-fixed">
             <TableHeader>
               <TableRow>
-                <TableHead>Clip</TableHead>
-                <TableHead className="hidden sm:table-cell">Tags</TableHead>
-                <TableHead numeric>Duration</TableHead>
+                <TableHead className="sm:w-1/2">Clip</TableHead>
+                <TableHead className="hidden w-size-28 sm:table-cell">Tags</TableHead>
+                <TableHead numeric className="w-size-22">
+                  Duration
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {CLIPS.map((c) => (
                 <TableRow key={c.id}>
-                  <TableCell className="w-full max-w-0">
-                    {/* stand-in: Entity */}
-                    <span className="flex items-center gap-gap-5">
-                      <Thumbnail type="video" size="large" />
-                      <span className="flex min-w-0 flex-col">
-                        <span className="truncate">{c.name}</span>
-                        <span className="truncate type-body-small text-secondary sm:hidden">{c.tags.join(", ")}</span>
-                      </span>
-                    </span>
+                  <TableCell leading={<Thumbnail type="video" size="large" />} description={<span className="sm:hidden">{c.tags.join(", ")}</span>}>
+                    {c.name}
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
                     <ClipTags tags={c.tags} />

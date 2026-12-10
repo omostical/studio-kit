@@ -390,14 +390,11 @@ export default function DashboardTemplate() {
                         <Table className="table-fixed">
                           <TableHeader>
                             <TableRow>
-                              <TableHead>Customer</TableHead>
-                              <TableHead className="hidden w-size-24 sm:table-cell">
-                                Date
-                              </TableHead>
+                              <TableHead className="sm:w-1/2">Customer</TableHead>
                               <TableHead className="hidden w-size-25 sm:table-cell">
                                 Status
                               </TableHead>
-                              <TableHead numeric className="w-size-25">
+                              <TableHead numeric align="end" className="w-size-25">
                                 Total
                               </TableHead>
                             </TableRow>
@@ -408,7 +405,7 @@ export default function DashboardTemplate() {
                                 <TableCell
                                   description={
                                     <>
-                                      {o.id}
+                                      {o.id} · {o.date}
                                       <span className="sm:hidden">
                                         {" "}
                                         · {o.status}
@@ -421,14 +418,11 @@ export default function DashboardTemplate() {
                                   </span>
                                 </TableCell>
                                 <TableCell className="hidden sm:table-cell">
-                                  {o.date}
-                                </TableCell>
-                                <TableCell className="hidden sm:table-cell">
                                   <Badge status={orderStatus[o.status]}>
                                     {o.status}
                                   </Badge>
                                 </TableCell>
-                                <TableCell numeric>{o.total}</TableCell>
+                                <TableCell numeric align="end">{o.total}</TableCell>
                               </TableRow>
                             ))}
                           </TableBody>

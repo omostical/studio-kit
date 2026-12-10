@@ -4,7 +4,6 @@ import * as React from "react";
 import { Mail, MoreHorizontal, RotateCcw, Trash2, UserPlus } from "@/icons";
 import {
   Avatar,
-  Badge,
   Button,
   Card,
   CardDescription,
@@ -88,9 +87,9 @@ export default function TeamPage() {
         <Table className="table-fixed">
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
+              <TableHead className="sm:w-1/2">Name</TableHead>
               <TableHead className="hidden w-size-26 sm:table-cell">Role</TableHead>
-              <TableHead className="hidden w-size-27 md:table-cell">Last active</TableHead>
+              <TableHead className="hidden w-size-27 lg:table-cell">Last active</TableHead>
               <TableHead className="w-size-19">
                 <span className="sr-only">Actions</span>
               </TableHead>
@@ -102,33 +101,24 @@ export default function TeamPage() {
               const lastOwner = m.role === "Owner" && owners === 1;
               return (
                 <TableRow key={m.id}>
-                  <TableCell>
-                    {/* stand-in: Entity — avatar beside a two-line block, so the job lines up under the name */}
-                    <span className="flex min-w-0 items-center gap-gap-6">
-                      <Avatar size="medium" name={m.name} alt="" />
-                      <span className="flex min-w-0 flex-col">
-                        <span className="flex min-w-0 items-center gap-gap-4">
-                          <span className="truncate">
-                            {m.name}
-                            {isMe && " (you)"}
-                          </span>
-                          {m.status === "Invited" && (
-                            <Badge status="notice" size="small">
-                              Invited
-                            </Badge>
-                          )}
-                        </span>
-                        <span className="truncate type-body-small text-secondary">
-                          {m.job}
-                          <span className="sm:hidden"> · {m.role}</span>
-                        </span>
-                      </span>
-                    </span>
+                  <TableCell
+                    leading={<Avatar size="medium" name={m.name} alt="" />}
+                    description={
+                      <>
+                        {/* "Invited" is text in the description: a badge in the name line would make this row taller than the others. */}
+                        {m.status === "Invited" ? "Invited · " : ""}
+                        {m.job}
+                        <span className="sm:hidden"> · {m.role}</span>
+                      </>
+                    }
+                  >
+                    {m.name}
+                    {isMe && " (you)"}
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
                     {m.role}
                   </TableCell>
-                  <TableCell className="hidden md:table-cell">{m.lastActive}</TableCell>
+                  <TableCell className="hidden lg:table-cell">{m.lastActive}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <Tooltip content="More">
