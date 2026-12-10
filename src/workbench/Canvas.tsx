@@ -13,6 +13,16 @@ import type { Theme } from "./Sidebar";
 
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
+/** Properties: play with the props on one live instance. Style: tune sizes and colours, saved to code. Breakdown: the parts. */
+export type View = "properties" | "style" | "breakdown";
+
+const VIEW_LABELS: Record<View, string> = { properties: "Properties", style: "Style", breakdown: "Breakdown" };
+
+/** The canvas's view switch. A component without a playground has no Properties; one without metadata has no Style. */
+export function ViewSwitch({ value, onChange, views }: { value: View; onChange: (v: View) => void; views: readonly View[] }) {
+  return <Segmented label="View" hideLabel value={value} onChange={onChange} options={views.map((v) => ({ value: v, label: VIEW_LABELS[v] }))} />;
+}
+
 
 function ToolButton({ label, icon, onClick, pressed }: { label: string; icon: React.ReactNode; onClick: () => void; pressed?: boolean }) {
   return (
@@ -37,6 +47,8 @@ export function CanvasFrame({
   onTogglePanel,
   panel,
   children,
+  dots: dotsProp,
+  onDotsChange,
 }: {
   toolbarStart?: React.ReactNode;
   /** Fit content to the preview's width (text pages) instead of sizing to the widest item (component grids). */
@@ -49,15 +61,20 @@ export function CanvasFrame({
   onTogglePanel: () => void;
   panel: React.ReactNode;
   children: React.ReactNode;
+  /** The dotted background, when something outside (the Properties panel) also sets it. */
+  dots?: boolean;
+  onDotsChange?: (dots: boolean) => void;
 }) {
   const [zoom, setZoom] = React.useState(1);
-  const [dots, setDots] = React.useState(true);
+  const [ownDots, setOwnDots] = React.useState(true);
+  const dots = dotsProp ?? ownDots;
+  const setDots = (update: (d: boolean) => boolean) => (onDotsChange ? onDotsChange(update(dots)) : setOwnDots(update));
   const zi = ZOOMS.indexOf(zoom);
 
   return (
     <div
       data-theme={theme}
-      className="relative flex min-h-[40rem] flex-1 flex-col overflow-hidden rounded-container-xl bg-canvas lg:m-gap-5 lg:min-h-0"
+      className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface md:mt-gap-5 md:mr-gap-5 md:mb-gap-5 md:rounded-container-xl md:border md:border-default"
       style={dots ? { backgroundImage: "radial-gradient(var(--border-default) 1px, transparent 1px)", backgroundSize: "16px 16px" } : undefined}
     >
       {/* Toolbar */}
@@ -126,7 +143,17 @@ export function Canvas({
   panelOpen,
   onTogglePanel,
   panel,
+  view,
+  onViewChange,
+  views,
+  dots,
+  onDotsChange,
 }: {
+  view: View;
+  onViewChange: (v: View) => void;
+  views: readonly View[];
+  dots: boolean;
+  onDotsChange: (dots: boolean) => void;
   meta: ComponentMeta;
   size: string;
   /** Current size's control values, for the breakdown's part previews. */
@@ -145,8 +172,6 @@ export function Canvas({
   onTogglePanel: () => void;
   panel: React.ReactNode;
 }) {
-  const [view, setView] = React.useState<"preview" | "breakdown">("preview");
-
   const pick = (e: React.MouseEvent) => {
     const target = e.target as Element;
     const root = (e.currentTarget as Element).firstElementChild;
@@ -157,18 +182,9 @@ export function Canvas({
 
   return (
     <CanvasFrame
-      toolbarStart={
-        <Segmented
-          label="View"
-          hideLabel
-          value={view}
-          onChange={setView}
-          options={[
-            { value: "preview", label: "Preview" },
-            { value: "breakdown", label: "Breakdown" },
-          ]}
-        />
-      }
+      toolbarStart={<ViewSwitch value={view} onChange={onViewChange} views={views} />}
+      dots={dots}
+      onDotsChange={onDotsChange}
       previewStyle={previewStyle}
       theme={theme}
       onThemeChange={onThemeChange}

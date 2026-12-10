@@ -7,10 +7,11 @@
  * Styled with Studio Kit tokens so it follows the workbench theme.
  */
 import * as React from "react";
-import { Check, ChevronDown, ChevronsUpDown, CloudUpload, Copy, RotateCcw } from "@/icons";
+import { Check, ChevronDown, ChevronsUpDown, CloudUpload, Copy, Minus, Plus, RotateCcw } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";
+import { Switch } from "@/components/Switch";
 import { Tooltip } from "@/components/Tooltip";
 import { SegmentedControl, SegmentedControlItem } from "@/components/SegmentedControl";
 import type { Scale } from "../scales";
@@ -573,5 +574,183 @@ export function SaveBar({
         </Button>
       )}
     </div>
+  );
+}
+
+// ── Property rows (Properties mode): icon + label on the left, the control on the right ──
+const PROP_ROW = "flex min-h-size-14 items-center justify-between gap-gap-5 [&>*:last-child]:shrink-0";
+
+function PropLabel({ id, icon, children }: { id: string; icon?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <span id={id} className="flex min-w-0 items-center gap-gap-4 pl-gap-2 type-label-small text-primary">
+      <span aria-hidden className="flex size-size-9 shrink-0 items-center justify-center text-secondary [&_svg]:size-size-9">
+        {icon}
+      </span>
+      <span className="truncate">{children}</span>
+    </span>
+  );
+}
+
+/** Help under a property row, lined up with the label text. */
+export function PropHelp({ id, children }: { id?: string; children?: React.ReactNode }) {
+  if (!children) return null;
+  return (
+    <p id={id} className="-mt-gap-3 pl-gap-13 type-caption-medium text-secondary">
+      {children}
+    </p>
+  );
+}
+
+export function SwitchRow({ label, icon, checked, onChange }: { label: string; icon?: React.ReactNode; checked: boolean; onChange: (v: boolean) => void }) {
+  const id = React.useId();
+  return (
+    <div className={PROP_ROW}>
+      <PropLabel id={id} icon={icon}>
+        {label}
+      </PropLabel>
+      <Switch size="small" aria-labelledby={id} checked={checked} onCheckedChange={onChange} />
+    </div>
+  );
+}
+
+/** A number with − and + beside it (the reference panel's stepper). */
+export function NumberRow({
+  label,
+  icon,
+  value,
+  onChange,
+  min = -Infinity,
+  max = Infinity,
+  step = 1,
+  helpId,
+}: {
+  label: string;
+  icon?: React.ReactNode;
+  value: number;
+  onChange: (v: number) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  helpId?: string;
+}) {
+  const id = React.useId();
+  const clamp = (n: number) => Math.min(max, Math.max(min, n));
+  return (
+    <div className={PROP_ROW}>
+      <PropLabel id={id} icon={icon}>
+        {label}
+      </PropLabel>
+      <div className="flex h-forms-small w-32 items-center rounded-control-md bg-surface-muted pl-gap-5 has-[:focus-visible]:shadow-focus-base">
+        <input
+          type="number"
+          aria-labelledby={id}
+          aria-describedby={helpId}
+          value={value}
+          min={Number.isFinite(min) ? min : undefined}
+          max={Number.isFinite(max) ? max : undefined}
+          step={step}
+          onChange={(e) => e.target.value !== "" && onChange(clamp(Number(e.target.value)))}
+          className="min-w-0 flex-1 bg-transparent type-label-small text-primary outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+        />
+        <IconButton size="xsmall" aria-label={`Decrease ${label.toLowerCase()}`} icon={<Minus />} disabled={value <= min} onClick={() => onChange(clamp(value - step))} />
+        <IconButton size="xsmall" aria-label={`Increase ${label.toLowerCase()}`} icon={<Plus />} disabled={value >= max} onClick={() => onChange(clamp(value + step))} />
+      </div>
+    </div>
+  );
+}
+
+export function TextRow({ label, icon, value, onChange }: { label: string; icon?: React.ReactNode; value: string; onChange: (v: string) => void }) {
+  const id = React.useId();
+  return (
+    <div className={PROP_ROW}>
+      <PropLabel id={id} icon={icon}>
+        {label}
+      </PropLabel>
+      <input
+        aria-labelledby={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-forms-small w-32 rounded-control-md bg-surface-muted px-gap-5 type-label-small text-primary outline-none focus-visible:shadow-focus-base"
+      />
+    </div>
+  );
+}
+
+/** Up to three short options as segments; more, or long ones, as a select. */
+export function ChoiceRow({
+  label,
+  icon,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  icon?: React.ReactNode;
+  options: readonly string[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const id = React.useId();
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  // Sizes read as XS · S · M · L, like the Style panel's size switch.
+  const SHORT: Record<string, string> = { xsmall: "XS", small: "S", medium: "M", large: "L", xlarge: "XL", xxlarge: "XXL" };
+  const sizes = options.every((o) => o in SHORT);
+  const segments = sizes || (options.length <= 3 && options.every((o) => o.length <= 7));
+  return (
+    <div className={PROP_ROW}>
+      <PropLabel id={id} icon={icon}>
+        {label}
+      </PropLabel>
+      {segments ? (
+        <SegmentedControl size="small" aria-labelledby={id} value={value} onValueChange={onChange}>
+          {options.map((o) => (
+            <SegmentedControlItem key={o} value={o}>
+              {sizes ? SHORT[o] : cap(o)}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+      ) : (
+        <div className="relative w-32">
+          <select
+            aria-labelledby={id}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            className="h-forms-small w-full cursor-pointer appearance-none truncate rounded-control-md bg-surface-muted pl-gap-5 pr-gap-12 type-label-small text-primary outline-none focus-visible:shadow-focus-base"
+          >
+            {options.map((o) => (
+              <option key={o} value={o}>
+                {cap(o)}
+              </option>
+            ))}
+          </select>
+          <ChevronsUpDown aria-hidden className="pointer-events-none absolute right-gap-4 top-1/2 size-size-8 -translate-y-1/2 text-secondary" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A section with a heading that folds it away (the reference panel's "Component ⌄" and "Canvas ⌄"). */
+export function FoldSection({ title, children, defaultOpen = true }: { title: string; children: React.ReactNode; defaultOpen?: boolean }) {
+  const [open, setOpen] = React.useState(defaultOpen);
+  const id = React.useId();
+  return (
+    <section className="grid gap-gap-3">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((o) => !o)}
+          className="flex items-center gap-gap-3 rounded-control-md px-gap-2 type-label-strong-small text-primary outline-none focus-visible:shadow-focus-base"
+        >
+          {title}
+          <ChevronDown aria-hidden className={cn("size-size-8 text-secondary transition-transform duration-150", !open && "-rotate-90")} />
+        </button>
+      </h3>
+      <div id={id} hidden={!open} className="grid gap-gap-3">
+        {children}
+      </div>
+    </section>
   );
 }

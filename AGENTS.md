@@ -172,6 +172,9 @@ by its usage, never by the nearest value. Interactive browser view: the `/tokens
 - **Missing component or token:** a line in `GAPS.md` (see "When the answer doesn't exist").
 - **Open a pull request:** `main` only takes pull requests with the `tokens` check green. Fill in the template's
   change type; component and token changes add a line to `CHANGELOG.md`.
+- **The installable package:** `packages/ui` builds `@studio-kit/ui` from `src/components`, `src/icons` and the
+  generated tokens (`npm run package:build`). A change to what it ships also adds a change note (`npx changeset`,
+  sizes in `.changeset/README.md`); the Release workflow turns the notes into a "Release" pull request.
 
 ## Agent files
 
