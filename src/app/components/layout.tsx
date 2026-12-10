@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Github } from "@/icons";
+import { ArrowRight, Github } from "@studio-kit/ui/icons";
 import { Sidebar } from "@/site/Sidebar";
 import { TOC } from "@/site/TOC";
 

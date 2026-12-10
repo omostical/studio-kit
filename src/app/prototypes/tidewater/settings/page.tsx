@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Settings2 } from "@/icons";
+import { Settings2 } from "@studio-kit/ui/icons";
 import {
   Accordion,
   Button,
@@ -26,7 +26,7 @@ import {
   TabsTrigger,
   TextArea,
   useToast,
-} from "@/components";
+} from "@studio-kit/ui";
 import { PROJECT } from "../data";
 import { Page } from "../shell";
 

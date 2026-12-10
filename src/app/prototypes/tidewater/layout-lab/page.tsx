@@ -8,7 +8,7 @@
  */
 
 import * as React from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Typography } from "@/components";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, Typography } from "@studio-kit/ui";
 import { Page, useShellLayout } from "../shell";
 
 const PARTS: [string, string][] = [

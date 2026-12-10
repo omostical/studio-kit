@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Button, LinkButton, SegmentedControl, SegmentedControlItem, Typography } from "@/components";
-import { ArrowLeft, Eye, Maximize, Moon, Sun } from "@/icons";
+import { Button, LinkButton, SegmentedControl, SegmentedControlItem, Typography } from "@studio-kit/ui";
+import { ArrowLeft, Eye, Maximize, Moon, Sun } from "@studio-kit/ui/icons";
 
 type Theme = "light" | "dark";
 type Frame = "desktop" | "mobile";

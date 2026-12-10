@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { ChevronDown, Moon, Plus, Settings2, Sun, X } from "@/icons";
+import { ChevronDown, Moon, Plus, Settings2, Sun, X } from "@studio-kit/ui/icons";
 import {
   Avatar,
   Badge,
@@ -33,7 +33,7 @@ import {
   TabsTrigger,
   Tooltip,
   Typography,
-} from "@/components";
+} from "@studio-kit/ui";
 import { Page } from "../shell";
 import { CopyDecisions } from "../lab-copy";
 

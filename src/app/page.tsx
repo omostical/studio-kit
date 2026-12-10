@@ -10,7 +10,7 @@ import {
   Palette,
   PlayCircle,
   Settings2,
-} from "@/icons";
+} from "@studio-kit/ui/icons";
 import {
   Avatar,
   AvatarGroup,
@@ -35,7 +35,7 @@ import {
   Switch,
   Tag,
   Typography,
-} from "@/components";
+} from "@studio-kit/ui";
 
 /*
  * The Studio Kit home page, built only from kit components and tokens (see .agents/rules/screens.md).

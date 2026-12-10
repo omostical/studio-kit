@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy } from "@/icons";
-import { Button } from "@/components";
+import { Check, Copy } from "@studio-kit/ui/icons";
+import { Button } from "@studio-kit/ui";
 
 /** Copies a lab's current choices as plain text, to paste back into a conversation or a ticket. */
 export function CopyDecisions({ text }: { text: string }) {

@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { Plus } from "@/icons";
+import { Plus } from "@studio-kit/ui/icons";
 import {
   Badge,
   type BadgeStatus,
@@ -35,7 +35,7 @@ import {
   TableHeader,
   TableRow,
   Typography,
-} from "@/components";
+} from "@studio-kit/ui";
 
 /* ---------- Data ---------- */
 

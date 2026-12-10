@@ -14,10 +14,11 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Rules (must)
 
-1. **Use the components.** Import from `@/components` (or `@/components/<Name>`). Don't hand-build a button,
+1. **Use the components.** In pages (`src/app`), import from `@studio-kit/ui`, as other projects do; code inside the
+   kit (`src/components`, `src/workbench`, stories) imports from `@/components`. Don't hand-build a button,
    input, badge, tag, card, tabs, modal, tooltip, toast or table — the component already handles states, focus
    and accessibility.
-   **Icons** come from `@/icons`: the team's Nucleo UI icons (outline, 18px), named for what they show (`Check`,
+   **Icons** come from `@studio-kit/ui/icons` (`@/icons` inside the kit): the team's Nucleo UI icons (outline, 18px), named for what they show (`Check`,
    `ChevronDown`, `Settings`). Never import an icon package (`lucide-react` fails lint). If an icon is missing, add it
    as described at the top of `src/icons/index.ts`; the repository is public and the Nucleo licence allows 100 icons,
    which `npm run lint:tokens` enforces.
@@ -38,7 +39,7 @@ you to everything else; you shouldn't have to read the component source to use t
    the card."), never only "Invalid" or "Error"; one Primary button per section; status is never shown by colour
    alone; headings go h1 → h2 → h3 without skips.
 6. **Before you finish:** `npm run tokens:check && npm run design:check && npm run descriptions:check &&
-   npm run lint:tokens && npx eslint src --max-warnings=0 && npx tsc --noEmit && npm run build` (what CI runs; `main` only merges green
+   npm run lint:tokens && npx eslint src --max-warnings=0 && npm run package:build && npx tsc --noEmit && npm run build` (what CI runs; `main` only merges green
    pull requests), then look at the result in the browser in light **and** dark (`data-theme="dark"` on a parent)
    and at 375px wide.
 
@@ -175,6 +176,9 @@ by its usage, never by the nearest value. Interactive browser view: the `/tokens
 - **The installable package:** `packages/ui` builds `@studio-kit/ui` from `src/components`, `src/icons` and the
   generated tokens (`npm run package:build`). A change to what it ships also adds a change note (`npx changeset`,
   sizes in `.changeset/README.md`); the Release workflow turns the notes into a "Release" pull request.
+  The site's pages use the package too: `next build` and `tsc` read the built package (`prebuild` and `postinstall`
+  build it), `next dev` reads the source (`next.config.ts`). After changing a component's props, run
+  `npm run package:build` before `tsc`, or it checks the pages against the old build.
 
 ## Agent files
 

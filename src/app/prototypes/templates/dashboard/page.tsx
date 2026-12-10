@@ -21,7 +21,7 @@ import {
   RefreshCw,
   Settings,
   User,
-} from "@/icons";
+} from "@studio-kit/ui/icons";
 import {
   Alert,
   Avatar,
@@ -58,7 +58,7 @@ import {
   TableRow,
   Tooltip,
   Typography,
-} from "@/components";
+} from "@studio-kit/ui";
 
 /* ---------- Data ---------- */
 

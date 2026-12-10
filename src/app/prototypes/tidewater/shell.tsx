@@ -16,7 +16,7 @@ import {
   User,
   Video,
   X,
-} from "@/icons";
+} from "@studio-kit/ui/icons";
 import {
   Avatar,
   BreadcrumbItem,
@@ -61,7 +61,7 @@ import {
   Typography,
   useSidebar,
   useToast,
-} from "@/components";
+} from "@studio-kit/ui";
 import { CopyDecisions } from "./lab-copy";
 import {
   BASE,

@@ -3,7 +3,7 @@
  * numbers; replace them freely.
  */
 
-import type { BadgeStatus, TagColor } from "@/components";
+import type { BadgeStatus, TagColor } from "@studio-kit/ui";
 
 export const BASE = "/prototypes/tidewater";
 

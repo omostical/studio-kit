@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { Trash2 } from "@/icons";
+import { Trash2 } from "@studio-kit/ui/icons";
 import {
   Button,
   Card,
@@ -31,7 +31,7 @@ import {
   ToastProvider,
   Typography,
   useToast,
-} from "@/components";
+} from "@studio-kit/ui";
 
 /* ---------- Profile form ---------- */
 
