@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button, type ButtonAppearance, type ButtonVariant } from "@studio-kit/ui";
-import { Badge, type BadgeStatus } from "@studio-kit/ui";
-import { Input } from "@studio-kit/ui";
-import { Switch } from "@studio-kit/ui";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@studio-kit/ui";
-import { ArrowRight, Download } from "@studio-kit/ui/icons";
+import { Button, type ButtonAppearance, type ButtonVariant } from "@omostical/studio-kit";
+import { Badge, type BadgeStatus } from "@omostical/studio-kit";
+import { Input } from "@omostical/studio-kit";
+import { Switch } from "@omostical/studio-kit";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@omostical/studio-kit";
+import { ArrowRight, Download } from "@omostical/studio-kit/icons";
 
 // ── Code snippet ─────────────────────────────────────────────────────────────
 function CodeBlock({ code }: { code: string }) {

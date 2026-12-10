@@ -13,8 +13,8 @@ import {
   IconButton,
   Tooltip,
   Typography,
-} from "@studio-kit/ui";
-import { Copy, Download, Mail, MoreHorizontal, Pencil, Trash2 } from "@studio-kit/ui/icons";
+} from "@omostical/studio-kit";
+import { Copy, Download, Mail, MoreHorizontal, Pencil, Trash2 } from "@omostical/studio-kit/icons";
 import { Stage } from "../Stage";
 
 /** Scene: a payroll run's More menu, opened from an IconButton with a Tooltip; destructive action last. */

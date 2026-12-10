@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { SegmentedControl, SegmentedControlItem, Typography } from "@studio-kit/ui";
-import { Check, FileText, LayoutGrid, List, Rows3, Trash2 } from "@studio-kit/ui/icons";
+import { SegmentedControl, SegmentedControlItem, Typography } from "@omostical/studio-kit";
+import { Check, FileText, LayoutGrid, List, Rows3, Trash2 } from "@omostical/studio-kit/icons";
 import { Stage } from "../Stage";
 
 const claimCounts: Record<string, number> = { pending: 12, approved: 48, declined: 3 };

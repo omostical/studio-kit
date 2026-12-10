@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Button, LinkButton, SegmentedControl, SegmentedControlItem, Typography } from "@studio-kit/ui";
-import { ArrowLeft, Eye, Maximize, Moon, Sun } from "@studio-kit/ui/icons";
+import { Button, LinkButton, SegmentedControl, SegmentedControlItem, Typography } from "@omostical/studio-kit";
+import { ArrowLeft, Eye, Maximize, Moon, Sun } from "@omostical/studio-kit/icons";
 
 type Theme = "light" | "dark";
 type Frame = "desktop" | "mobile";

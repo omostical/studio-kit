@@ -14,11 +14,11 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Rules (must)
 
-1. **Use the components.** In pages (`src/app`), import from `@studio-kit/ui`, as other projects do; code inside the
+1. **Use the components.** In pages (`src/app`), import from `@omostical/studio-kit`, as other projects do; code inside the
    kit (`src/components`, `src/workbench`, stories) imports from `@/components`. Don't hand-build a button,
    input, badge, tag, card, tabs, modal, tooltip, toast or table — the component already handles states, focus
    and accessibility.
-   **Icons** come from `@studio-kit/ui/icons` (`@/icons` inside the kit): the team's Nucleo UI icons (outline, 18px), named for what they show (`Check`,
+   **Icons** come from `@omostical/studio-kit/icons` (`@/icons` inside the kit): the team's Nucleo UI icons (outline, 18px), named for what they show (`Check`,
    `ChevronDown`, `Settings`). Never import an icon package (`lucide-react` fails lint). If an icon is missing, add it
    as described at the top of `src/icons/index.ts`; the repository is public and the Nucleo licence allows 100 icons,
    which `npm run lint:tokens` enforces.
@@ -173,7 +173,7 @@ by its usage, never by the nearest value. Interactive browser view: the `/tokens
 - **Missing component or token:** a line in `GAPS.md` (see "When the answer doesn't exist").
 - **Open a pull request:** `main` only takes pull requests with the `tokens` check green. Fill in the template's
   change type; component and token changes add a line to `CHANGELOG.md`.
-- **The installable package:** `packages/ui` builds `@studio-kit/ui` from `src/components`, `src/icons` and the
+- **The installable package:** `packages/ui` builds `@omostical/studio-kit` from `src/components`, `src/icons` and the
   generated tokens (`npm run package:build`). A change to what it ships also adds a change note (`npx changeset`,
   sizes in `.changeset/README.md`); the Release workflow turns the notes into a "Release" pull request.
   The site's pages use the package too: `next build` and `tsc` read the built package (`prebuild` and `postinstall`

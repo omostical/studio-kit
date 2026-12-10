@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { Plus } from "@studio-kit/ui/icons";
+import { Plus } from "@omostical/studio-kit/icons";
 import {
   Badge,
   type BadgeStatus,
@@ -35,7 +35,7 @@ import {
   TableHeader,
   TableRow,
   Typography,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 
 /* ---------- Data ---------- */
 

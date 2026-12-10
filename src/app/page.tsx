@@ -10,7 +10,7 @@ import {
   Palette,
   PlayCircle,
   Settings2,
-} from "@studio-kit/ui/icons";
+} from "@omostical/studio-kit/icons";
 import {
   Avatar,
   AvatarGroup,
@@ -35,7 +35,7 @@ import {
   Switch,
   Tag,
   Typography,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 
 /*
  * The Studio Kit home page, built only from kit components and tokens (see .agents/rules/screens.md).

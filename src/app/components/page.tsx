@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@studio-kit/ui";
-import { IconButton } from "@studio-kit/ui";
-import { Avatar } from "@studio-kit/ui";
-import { Badge, type BadgeStatus } from "@studio-kit/ui";
-import { Input } from "@studio-kit/ui";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@studio-kit/ui";
-import { Typography, type TypographyVariant } from "@studio-kit/ui";
-import { Switch } from "@studio-kit/ui";
-import { Checkbox } from "@studio-kit/ui";
+import { Button } from "@omostical/studio-kit";
+import { IconButton } from "@omostical/studio-kit";
+import { Avatar } from "@omostical/studio-kit";
+import { Badge, type BadgeStatus } from "@omostical/studio-kit";
+import { Input } from "@omostical/studio-kit";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@omostical/studio-kit";
+import { Typography, type TypographyVariant } from "@omostical/studio-kit";
+import { Switch } from "@omostical/studio-kit";
+import { Checkbox } from "@omostical/studio-kit";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -20,42 +20,42 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-} from "@studio-kit/ui";
-import { Alert } from "@studio-kit/ui";
-import { Select, SelectItem } from "@studio-kit/ui";
-import { Tag, tagColors } from "@studio-kit/ui";
-import { Modal, ModalTrigger, ModalClose, ModalContent, ModalHeader, ModalBody, ModalFooter } from "@studio-kit/ui";
-import { Tooltip } from "@studio-kit/ui";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@studio-kit/ui";
-import { Toast, ToastProvider, useToast } from "@studio-kit/ui";
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@studio-kit/ui";
-import { Search, ArrowRight, BarChart3, Bell, Box, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Info, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sun, Trash2, User, X } from "@studio-kit/ui/icons";
+} from "@omostical/studio-kit";
+import { Alert } from "@omostical/studio-kit";
+import { Select, SelectItem } from "@omostical/studio-kit";
+import { Tag, tagColors } from "@omostical/studio-kit";
+import { Modal, ModalTrigger, ModalClose, ModalContent, ModalHeader, ModalBody, ModalFooter } from "@omostical/studio-kit";
+import { Tooltip } from "@omostical/studio-kit";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@omostical/studio-kit";
+import { Toast, ToastProvider, useToast } from "@omostical/studio-kit";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@omostical/studio-kit";
+import { Search, ArrowRight, BarChart3, Bell, Box, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Info, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sun, Trash2, User, X } from "@omostical/studio-kit/icons";
 import { PreviewFrame } from "@/site/PreviewFrame";
-import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSeparator, SidebarSwitcher } from "@studio-kit/ui";
-import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@studio-kit/ui";
-import { Search as SearchField } from "@studio-kit/ui";
-import { Slider } from "@studio-kit/ui";
-import { SegmentedControl, SegmentedControlItem } from "@studio-kit/ui";
-import { CheckboxGroup } from "@studio-kit/ui";
-import { TextArea } from "@studio-kit/ui";
-import { RadioButton } from "@studio-kit/ui";
-import { RadioGroup } from "@studio-kit/ui";
-import { Divider } from "@studio-kit/ui";
-import { ProgressBar } from "@studio-kit/ui";
-import { Thumbnail } from "@studio-kit/ui";
-import { LinkButton } from "@studio-kit/ui";
-import { Chip } from "@studio-kit/ui";
-import { AvatarGroup } from "@studio-kit/ui";
-import { SplitButton } from "@studio-kit/ui";
-import { Breadcrumbs, BreadcrumbItem } from "@studio-kit/ui";
-import { Pagination, type PaginationType } from "@studio-kit/ui";
-import { ProgressStepper, ProgressStep } from "@studio-kit/ui";
-import { Accordion, AccordionGroup } from "@studio-kit/ui";
-import { SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelFooter } from "@studio-kit/ui";
-import { Popup, PopupTrigger, PopupClose, PopupContent, PopupHeader, PopupBody, PopupFooter } from "@studio-kit/ui";
-import { StatusModal, StatusModalTrigger, StatusModalClose, StatusModalContent } from "@studio-kit/ui";
-import { SystemAlert, type SystemAlertStatus } from "@studio-kit/ui";
-import { Notifications, NotificationsTrigger, NotificationsContent, NotificationsHeader, NotificationsToolbar, NotificationList, NotificationItem, NotificationGroupLabel, NotificationsFooter } from "@studio-kit/ui";
+import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSeparator, SidebarSwitcher } from "@omostical/studio-kit";
+import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@omostical/studio-kit";
+import { Search as SearchField } from "@omostical/studio-kit";
+import { Slider } from "@omostical/studio-kit";
+import { SegmentedControl, SegmentedControlItem } from "@omostical/studio-kit";
+import { CheckboxGroup } from "@omostical/studio-kit";
+import { TextArea } from "@omostical/studio-kit";
+import { RadioButton } from "@omostical/studio-kit";
+import { RadioGroup } from "@omostical/studio-kit";
+import { Divider } from "@omostical/studio-kit";
+import { ProgressBar } from "@omostical/studio-kit";
+import { Thumbnail } from "@omostical/studio-kit";
+import { LinkButton } from "@omostical/studio-kit";
+import { Chip } from "@omostical/studio-kit";
+import { AvatarGroup } from "@omostical/studio-kit";
+import { SplitButton } from "@omostical/studio-kit";
+import { Breadcrumbs, BreadcrumbItem } from "@omostical/studio-kit";
+import { Pagination, type PaginationType } from "@omostical/studio-kit";
+import { ProgressStepper, ProgressStep } from "@omostical/studio-kit";
+import { Accordion, AccordionGroup } from "@omostical/studio-kit";
+import { SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelFooter } from "@omostical/studio-kit";
+import { Popup, PopupTrigger, PopupClose, PopupContent, PopupHeader, PopupBody, PopupFooter } from "@omostical/studio-kit";
+import { StatusModal, StatusModalTrigger, StatusModalClose, StatusModalContent } from "@omostical/studio-kit";
+import { SystemAlert, type SystemAlertStatus } from "@omostical/studio-kit";
+import { Notifications, NotificationsTrigger, NotificationsContent, NotificationsHeader, NotificationsToolbar, NotificationList, NotificationItem, NotificationGroupLabel, NotificationsFooter } from "@omostical/studio-kit";
 
 const controlVariants = ["primary", "secondary", "danger", "success", "inverse"] as const;
 const appearances = ["filled", "border", "ghost"] as const;

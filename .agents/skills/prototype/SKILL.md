@@ -37,7 +37,7 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
   `"use client";` if it has state or handlers.
 - Add the screen to `screens` in `src/app/prototypes/catalog.ts` (`path`, `title`, one-sentence `description`,
   `status: "draft"`, today's date as `updated`), so it shows on the index at `/prototypes`.
-- Import only from `@studio-kit/ui`, `@studio-kit/ui/icons` (icons: Nucleo UI outline) and `react`. Styling only with token classes
+- Import only from `@omostical/studio-kit`, `@omostical/studio-kit/icons` (icons: Nucleo UI outline) and `react`. Styling only with token classes
   (`bg-canvas`, `bg-fill-brand`, `text-primary`, `border-default`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
   pick each token by its usage column.
 - First page of a new project: set the content width ("Content width" in `.agents/rules/screens.md`, 896px by

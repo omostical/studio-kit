@@ -9,7 +9,7 @@
  */
 
 import * as React from "react";
-import { ChevronDown, Moon, MoreHorizontal, Plus, Settings2, Sun, X } from "@studio-kit/ui/icons";
+import { ChevronDown, Moon, MoreHorizontal, Plus, Settings2, Sun, X } from "@omostical/studio-kit/icons";
 import {
   Avatar,
   Badge,
@@ -35,7 +35,7 @@ import {
   TextArea,
   Tooltip,
   Typography,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 import { Page } from "../shell";
 import { CopyDecisions } from "../lab-copy";
 

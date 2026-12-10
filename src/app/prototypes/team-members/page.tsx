@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "@studio-kit/ui/icons";
+import { Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "@omostical/studio-kit/icons";
 import {
   Avatar,
   AvatarGroup,
@@ -65,7 +65,7 @@ import {
   ToastProvider,
   Typography,
   useToast,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 
 /* ---------- Data ---------- */
 

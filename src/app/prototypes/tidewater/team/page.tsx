@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Mail, MoreHorizontal, RotateCcw, Trash2, UserPlus } from "@studio-kit/ui/icons";
+import { Mail, MoreHorizontal, RotateCcw, Trash2, UserPlus } from "@omostical/studio-kit/icons";
 import {
   Avatar,
   Badge,
@@ -41,7 +41,7 @@ import {
   Tooltip,
   Typography,
   useToast,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 import { ME, type Member, MEMBERS, PROJECT, type Role, ROLE_HELP } from "../data";
 import { Page } from "../shell";
 
