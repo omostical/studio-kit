@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { KeyRound } from "@/icons";
+import { KeyRound } from "@studio-kit/ui/icons";
 import {
   Alert,
   Button,
@@ -18,7 +18,7 @@ import {
   Input,
   LinkButton,
   Typography,
-} from "@/components";
+} from "@studio-kit/ui";
 
 export default function SignInTemplate() {
   const [email, setEmail] = React.useState("");

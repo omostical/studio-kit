@@ -30,7 +30,7 @@ Storybook MCP `docs-show` (start `npm run storybook` if port 6006 is free), or t
 - Keep the scene compact: a centred column (`max-w-md` or narrower) or a single Card. It should fill a recording
   frame, not a page.
 - Make every control work with local state, so the recording shows real interaction (selection moves, menus open).
-- Import only from `@/components`, `@/icons` and `react`; style only with token classes (`DESIGN.md`).
+- Import only from `@studio-kit/ui`, `@studio-kit/ui/icons` and `react`; style only with token classes (`DESIGN.md`).
   `npm run lint:tokens` rejects arbitrary values here, as in prototypes.
 - Add the scene to `scenes` in `src/app/showcase/catalog.ts` (`path`, `title`, `components`, one-sentence
   `description`, today's date as `updated`).

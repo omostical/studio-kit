@@ -37,7 +37,7 @@ import {
   Thumbnail,
   type ThumbnailType,
   Typography,
-} from "@/components";
+} from "@studio-kit/ui";
 
 /* ---------- Data ---------- */
 

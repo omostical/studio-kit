@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge, type BadgeStatus, Card, CardContent, CardDescription, CardHeader, CardTitle, Typography } from "@/components";
+import { Badge, type BadgeStatus, Card, CardContent, CardDescription, CardHeader, CardTitle, Typography } from "@studio-kit/ui";
 import { type Prototype, type PrototypeStatus, screens, templates } from "./catalog";
 
 export const metadata = { title: "Prototypes — Studio Kit" };

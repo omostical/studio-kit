@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger, Typography } from "@/components";
+import { Tabs, TabsContent, TabsList, TabsTrigger, Typography } from "@studio-kit/ui";
 import { Stage } from "../Stage";
 
 const sections = [

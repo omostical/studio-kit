@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Plus, RotateCcw } from "@/icons";
+import { ArrowRight, Plus, RotateCcw } from "@studio-kit/ui/icons";
 import {
   Avatar,
   AvatarGroup,
@@ -35,7 +35,7 @@ import {
   Thumbnail,
   Typography,
   useToast,
-} from "@/components";
+} from "@studio-kit/ui";
 import { BASE, CLIP_STATUS, CLIPS, MEMBERS, PROJECT, RENDERS, type Render } from "./data";
 import { Page } from "./shell";
 

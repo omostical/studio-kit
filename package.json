@@ -7,6 +7,7 @@
   ],
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run package:build",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -24,7 +25,8 @@
     "descriptions:build": "node scripts/build-descriptions.mjs",
     "descriptions:check": "node scripts/build-descriptions.mjs --check",
     "package:build": "npm run build -w @studio-kit/ui",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "postinstall": "npm run package:build"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.3.1",

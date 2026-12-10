@@ -13,8 +13,8 @@ import {
   IconButton,
   Tooltip,
   Typography,
-} from "@/components";
-import { Copy, Download, Mail, MoreHorizontal, Pencil, Trash2 } from "@/icons";
+} from "@studio-kit/ui";
+import { Copy, Download, Mail, MoreHorizontal, Pencil, Trash2 } from "@studio-kit/ui/icons";
 import { Stage } from "../Stage";
 
 /** Scene: a payroll run's More menu, opened from an IconButton with a Tooltip; destructive action last. */

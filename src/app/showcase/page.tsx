@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card, CardDescription, CardHeader, CardTitle, CardContent, Tag, Typography } from "@/components";
+import { Card, CardDescription, CardHeader, CardTitle, CardContent, Tag, Typography } from "@studio-kit/ui";
 import { scenes } from "./catalog";
 
 export const metadata = { title: "Showcase — Studio Kit" };

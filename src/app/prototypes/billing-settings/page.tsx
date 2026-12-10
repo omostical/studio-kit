@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, CreditCard, Download } from "@/icons";
+import { ArrowUpRight, CreditCard, Download } from "@studio-kit/ui/icons";
 import {
   Alert,
   Badge,
@@ -34,7 +34,7 @@ import {
   Tooltip,
   Typography,
   useToast,
-} from "@/components";
+} from "@studio-kit/ui";
 
 /* ---------- Data ---------- */
 

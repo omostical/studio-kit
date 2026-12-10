@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/Button";
-import { IconButton } from "@/components/IconButton";
-import { Avatar } from "@/components/Avatar";
-import { Badge, type BadgeStatus } from "@/components/Badge";
-import { Input } from "@/components/Input";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/Card";
-import { Typography, type TypographyVariant } from "@/components/Typography";
-import { Switch } from "@/components/Switch";
-import { Checkbox } from "@/components/Checkbox";
+import { Button } from "@studio-kit/ui";
+import { IconButton } from "@studio-kit/ui";
+import { Avatar } from "@studio-kit/ui";
+import { Badge, type BadgeStatus } from "@studio-kit/ui";
+import { Input } from "@studio-kit/ui";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@studio-kit/ui";
+import { Typography, type TypographyVariant } from "@studio-kit/ui";
+import { Switch } from "@studio-kit/ui";
+import { Checkbox } from "@studio-kit/ui";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -20,42 +20,42 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-} from "@/components/DropdownMenu";
-import { Alert } from "@/components/Alert";
-import { Select, SelectItem } from "@/components/Select";
-import { Tag, tagColors } from "@/components/Tag";
-import { Modal, ModalTrigger, ModalClose, ModalContent, ModalHeader, ModalBody, ModalFooter } from "@/components/Modal";
-import { Tooltip } from "@/components/Tooltip";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/Tabs";
-import { Toast, ToastProvider, useToast } from "@/components/Toast";
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/Table";
-import { Search, ArrowRight, BarChart3, Bell, Box, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Info, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sun, Trash2, User, X } from "@/icons";
+} from "@studio-kit/ui";
+import { Alert } from "@studio-kit/ui";
+import { Select, SelectItem } from "@studio-kit/ui";
+import { Tag, tagColors } from "@studio-kit/ui";
+import { Modal, ModalTrigger, ModalClose, ModalContent, ModalHeader, ModalBody, ModalFooter } from "@studio-kit/ui";
+import { Tooltip } from "@studio-kit/ui";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@studio-kit/ui";
+import { Toast, ToastProvider, useToast } from "@studio-kit/ui";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@studio-kit/ui";
+import { Search, ArrowRight, BarChart3, Bell, Box, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Info, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sun, Trash2, User, X } from "@studio-kit/ui/icons";
 import { PreviewFrame } from "@/site/PreviewFrame";
-import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSeparator, SidebarSwitcher } from "@/components/Sidebar";
-import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@/components/NavigationBar";
-import { Search as SearchField } from "@/components/Search";
-import { Slider } from "@/components/Slider";
-import { SegmentedControl, SegmentedControlItem } from "@/components/SegmentedControl";
-import { CheckboxGroup } from "@/components/CheckboxGroup";
-import { TextArea } from "@/components/TextArea";
-import { RadioButton } from "@/components/RadioButton";
-import { RadioGroup } from "@/components/RadioGroup";
-import { Divider } from "@/components/Divider";
-import { ProgressBar } from "@/components/ProgressBar";
-import { Thumbnail } from "@/components/Thumbnail";
-import { LinkButton } from "@/components/LinkButton";
-import { Chip } from "@/components/Chip";
-import { AvatarGroup } from "@/components/AvatarGroup";
-import { SplitButton } from "@/components/SplitButton";
-import { Breadcrumbs, BreadcrumbItem } from "@/components/Breadcrumbs";
-import { Pagination, type PaginationType } from "@/components/Pagination";
-import { ProgressStepper, ProgressStep } from "@/components/ProgressStepper";
-import { Accordion, AccordionGroup } from "@/components/Accordion";
-import { SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelFooter } from "@/components/SidePanel";
-import { Popup, PopupTrigger, PopupClose, PopupContent, PopupHeader, PopupBody, PopupFooter } from "@/components/Popup";
-import { StatusModal, StatusModalTrigger, StatusModalClose, StatusModalContent } from "@/components/StatusModal";
-import { SystemAlert, type SystemAlertStatus } from "@/components/SystemAlert";
-import { Notifications, NotificationsTrigger, NotificationsContent, NotificationsHeader, NotificationsToolbar, NotificationList, NotificationItem, NotificationGroupLabel, NotificationsFooter } from "@/components/Notifications";
+import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSeparator, SidebarSwitcher } from "@studio-kit/ui";
+import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@studio-kit/ui";
+import { Search as SearchField } from "@studio-kit/ui";
+import { Slider } from "@studio-kit/ui";
+import { SegmentedControl, SegmentedControlItem } from "@studio-kit/ui";
+import { CheckboxGroup } from "@studio-kit/ui";
+import { TextArea } from "@studio-kit/ui";
+import { RadioButton } from "@studio-kit/ui";
+import { RadioGroup } from "@studio-kit/ui";
+import { Divider } from "@studio-kit/ui";
+import { ProgressBar } from "@studio-kit/ui";
+import { Thumbnail } from "@studio-kit/ui";
+import { LinkButton } from "@studio-kit/ui";
+import { Chip } from "@studio-kit/ui";
+import { AvatarGroup } from "@studio-kit/ui";
+import { SplitButton } from "@studio-kit/ui";
+import { Breadcrumbs, BreadcrumbItem } from "@studio-kit/ui";
+import { Pagination, type PaginationType } from "@studio-kit/ui";
+import { ProgressStepper, ProgressStep } from "@studio-kit/ui";
+import { Accordion, AccordionGroup } from "@studio-kit/ui";
+import { SidePanel, SidePanelTrigger, SidePanelClose, SidePanelContent, SidePanelHeader, SidePanelBody, SidePanelFooter } from "@studio-kit/ui";
+import { Popup, PopupTrigger, PopupClose, PopupContent, PopupHeader, PopupBody, PopupFooter } from "@studio-kit/ui";
+import { StatusModal, StatusModalTrigger, StatusModalClose, StatusModalContent } from "@studio-kit/ui";
+import { SystemAlert, type SystemAlertStatus } from "@studio-kit/ui";
+import { Notifications, NotificationsTrigger, NotificationsContent, NotificationsHeader, NotificationsToolbar, NotificationList, NotificationItem, NotificationGroupLabel, NotificationsFooter } from "@studio-kit/ui";
 
 const controlVariants = ["primary", "secondary", "danger", "success", "inverse"] as const;
 const appearances = ["filled", "border", "ghost"] as const;
