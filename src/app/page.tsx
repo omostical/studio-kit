@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
   Component,
   Github,
   Layers,
@@ -12,6 +13,7 @@ import {
   Settings2,
 } from "@omostical/studio-kit/icons";
 import {
+  Accordion,
   Avatar,
   AvatarGroup,
   Badge,
@@ -36,6 +38,7 @@ import {
   Tag,
   Typography,
 } from "@omostical/studio-kit";
+import { CodeSnippet } from "@/site/CodeSnippet";
 
 /*
  * The Studio Kit home page, built only from kit components and tokens (see .agents/rules/screens.md).
@@ -44,6 +47,7 @@ import {
  */
 
 const NAV = [
+  { href: "/#install", label: "Install" },
   { href: "/tokens", label: "Tokens" },
   { href: "/components", label: "Components" },
   { href: "/prototypes", label: "Prototypes" },
@@ -52,6 +56,81 @@ const NAV = [
 
 const GITHUB = "https://github.com/omostical/studio-kit";
 const STORYBOOK = "https://storybook-static-pi-sable.vercel.app";
+const PACKAGE = "@omostical/studio-kit";
+const INSTALL = `npm install ${PACKAGE}`;
+const GUIDE = `${GITHUB}/tree/main/packages/ui#readme`;
+const SITE = "https://studio-kit-xi.vercel.app";
+const SETUP = `curl -fsSL ${SITE}/install | sh`;
+
+// What public/install.sh does, in its order. Change both together.
+const SETUP_DOES = [
+  "Finds a token that can read the private package: your NPM_TOKEN, your GitHub CLI login, or one you paste",
+  "Adds the GitHub Packages lines to the project's .npmrc (no secret in it)",
+  "Installs the kit with your package manager",
+  "Adds the styles import after Tailwind in your global CSS",
+  "Adds the Studio Kit instructions for AI agents to AGENTS.md",
+];
+
+// The install guide. Mirrors packages/ui/README.md: change both together.
+const STEPS: { title: string; description: React.ReactNode; code?: string; label?: string; prompt?: boolean }[] = [
+  {
+    title: "Make a read-only token",
+    description: (
+      <>
+        The package is private on GitHub Packages. Create a GitHub token (classic) with only the{" "}
+        <code className="font-code">read:packages</code> scope, then save it in your shell as{" "}
+        <code className="font-code">NPM_TOKEN</code>, and in Vercel under the same name.
+      </>
+    ),
+    code: "export NPM_TOKEN=your-token",
+    label: "the token line",
+    prompt: true,
+  },
+  {
+    title: "Point npm at GitHub Packages",
+    description: (
+      <>
+        Add an <code className="font-code">.npmrc</code> file at the project&rsquo;s root. It holds no secret, so commit it.
+      </>
+    ),
+    code: "@omostical:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${NPM_TOKEN}",
+    label: "the .npmrc lines",
+  },
+  {
+    title: "Install the kit",
+    description: "Needs React 19 and Tailwind CSS v4.",
+    code: INSTALL,
+    label: "the install command",
+    prompt: true,
+  },
+  {
+    title: "Add the styles",
+    description: "In your global CSS, after Tailwind. This brings the tokens in light and dark, and the fonts.",
+    code: `@import "tailwindcss";\n@import "${PACKAGE}/styles.css";`,
+    label: "the CSS imports",
+  },
+  {
+    title: "Use the components",
+    description: (
+      <>
+        Dark mode is <code className="font-code">{'data-theme="dark"'}</code> on any parent.
+      </>
+    ),
+    code: `import { Button } from "${PACKAGE}";\nimport { Plus } from "${PACKAGE}/icons";\n\n<Button prefixIcon={<Plus />}>Create</Button>`,
+    label: "the example code",
+  },
+  {
+    title: "Tell your AI agents",
+    description: (
+      <>
+        Add this to the project&rsquo;s <code className="font-code">AGENTS.md</code> or{" "}
+        <code className="font-code">CLAUDE.md</code>, so Claude builds with the kit instead of inventing UI.
+      </>
+    ),
+    code: `Build UI only from ${PACKAGE} and its token classes. Every token, its light and dark value and when to use it:\nnode_modules/${PACKAGE}/dist/DESIGN.md. No hex codes, no Tailwind palette classes, no other icon packages.`,
+    label: "the agent instructions",
+  },
+];
 
 // Counts from docs/figma-descriptions/index.json and src/components (2026-12-05).
 const NUMBERS = [
@@ -203,6 +282,12 @@ export default function Home() {
                   <Link href="/prototypes">See prototypes</Link>
                 </Button>
               </div>
+              <div className="flex max-w-full flex-wrap items-center gap-gap-5">
+                <CodeSnippet inline prompt code={SETUP} label="the setup command" />
+                <LinkButton asChild size="small" suffixIcon={<ArrowRight />}>
+                  <a href="#install">Setup guide</a>
+                </LinkButton>
+              </div>
             </section>
 
             {/* Key numbers */}
@@ -219,6 +304,82 @@ export default function Home() {
                   </CardContent>
                 </Card>
               ))}
+            </section>
+
+            {/* Install guide */}
+            <section id="install" aria-labelledby="install-title" className="flex scroll-mt-gap-12 flex-col gap-gap-12">
+              <div className="flex flex-col gap-gap-3">
+                <Typography as="h2" id="install-title" variant="subtitle-medium" tone="strong">
+                  Use it in your project
+                </Typography>
+                <Typography variant="body-medium" tone="subtle">
+                  One command in your project&rsquo;s folder. After that, every release arrives as a normal package update.
+                </Typography>
+              </div>
+              <Card>
+                <CardContent className="flex flex-col gap-gap-12">
+                  <div className="flex flex-col gap-gap-7">
+                    <CodeSnippet prompt code={SETUP} label="the setup command" />
+                    <div className="flex flex-col gap-gap-5">
+                      <Typography as="h3" variant="label-strong-medium" tone="strong">
+                        What it does
+                      </Typography>
+                      <ul className="flex flex-col gap-gap-3">
+                        {SETUP_DOES.map((line) => (
+                          <li key={line} className="flex gap-gap-5">
+                            <Check aria-hidden="true" className="mt-gap-1 size-size-9 shrink-0 text-status-success" />
+                            <Typography variant="body-medium" tone="subtle">
+                              {line}
+                            </Typography>
+                          </li>
+                        ))}
+                      </ul>
+                      <Typography variant="body-medium" tone="subtle">
+                        It skips what is already done, asks before saving the token in your shell, and never prints it.
+                        Deploying on Vercel? Add <code className="font-code">NPM_TOKEN</code> in the project&rsquo;s
+                        environment variables too.
+                      </Typography>
+                    </div>
+                  </div>
+                  <Accordion contained title="Set it up by hand" headingLevel={3}>
+                    <ol className="flex w-full flex-col gap-gap-12">
+                      {STEPS.map((step, i) => (
+                        <li key={step.title} className="flex gap-gap-7">
+                          <span
+                            aria-hidden="true"
+                            className="flex size-size-12 shrink-0 items-center justify-center rounded-full bg-surface-muted type-label-strong-small text-secondary"
+                          >
+                            {i + 1}
+                          </span>
+                          <div className="flex min-w-0 flex-1 flex-col gap-gap-5">
+                            <div className="flex flex-col gap-gap-2">
+                              <Typography as="h4" variant="label-strong-medium" tone="strong">
+                                {step.title}
+                              </Typography>
+                              <Typography variant="body-medium" tone="subtle">
+                                {step.description}
+                              </Typography>
+                            </div>
+                            {step.code && <CodeSnippet code={step.code} label={step.label ?? step.title} prompt={step.prompt} />}
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </Accordion>
+                </CardContent>
+                <CardFooter className="flex-wrap justify-start gap-gap-9">
+                  <LinkButton asChild size="small" suffixIcon={<ArrowUpRight />}>
+                    <a href="/install" target="_blank" rel="noopener noreferrer">
+                      Read the script
+                    </a>
+                  </LinkButton>
+                  <LinkButton asChild size="small" suffixIcon={<ArrowUpRight />}>
+                    <a href={GUIDE} target="_blank" rel="noopener noreferrer">
+                      Full guide, with automatic updates
+                    </a>
+                  </LinkButton>
+                </CardFooter>
+              </Card>
             </section>
 
             {/* What's inside */}
