@@ -20,6 +20,19 @@ const nextConfig: NextConfig = {
         },
       }
     : undefined,
+  // public/install.sh as plain text, so a browser shows it instead of downloading it (/install is
+  // src/app/install/route.ts).
+  async headers() {
+    return [
+      {
+        source: "/install.sh",
+        headers: [
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=300" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
