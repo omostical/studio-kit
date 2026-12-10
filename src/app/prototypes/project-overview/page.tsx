@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Bell, LayoutGrid, List, Plus, RotateCcw, Settings2 } from "@studio-kit/ui/icons";
+import { Bell, LayoutGrid, List, Plus, RotateCcw, Settings2 } from "@omostical/studio-kit/icons";
 import {
   Accordion,
   Avatar,
@@ -57,7 +57,7 @@ import {
   Tooltip,
   Typography,
   useToast,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 
 /* ---------- Data ---------- */
 

@@ -24,7 +24,7 @@
     "design:check": "node scripts/build-design-md.mjs --check",
     "descriptions:build": "node scripts/build-descriptions.mjs",
     "descriptions:check": "node scripts/build-descriptions.mjs --check",
-    "package:build": "npm run build -w @studio-kit/ui",
+    "package:build": "npm run build -w @omostical/studio-kit",
     "changeset": "changeset",
     "postinstall": "npm run package:build"
   },

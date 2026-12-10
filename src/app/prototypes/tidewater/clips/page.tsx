@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
-import { CloudUpload, LayoutGrid, List, PlayCircle } from "@studio-kit/ui/icons";
+import { CloudUpload, LayoutGrid, List, PlayCircle } from "@omostical/studio-kit/icons";
 import {
   Avatar,
   Badge,
@@ -33,7 +33,7 @@ import {
   Thumbnail,
   Typography,
   useToast,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 import { CLIP_STATUS, CLIP_TAGS, CLIPS, type Clip, type ClipStatus, type ClipTag, ME, TAG_COLOR } from "../data";
 import { Page } from "../shell";
 

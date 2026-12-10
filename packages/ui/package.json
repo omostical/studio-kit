@@ -1,9 +1,17 @@
 {
-  "name": "@studio-kit/ui",
+  "name": "@omostical/studio-kit",
   "version": "0.1.0",
   "description": "Studio Kit: React components, icons and design tokens from the StudioKIT 2.0 Figma library.",
-  "private": true,
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omostical/studio-kit.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -26,7 +34,8 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup && node scripts/build-css.mjs"
+    "build": "tsup && node scripts/build-css.mjs",
+    "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
     "react": ">=19",

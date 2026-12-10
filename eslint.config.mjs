@@ -30,7 +30,7 @@ const eslintConfig = defineConfig([
             {
               name: "lucide-react",
               message:
-                "Studio Kit uses the team's Nucleo UI icons: import from @studio-kit/ui/icons (@/icons inside the kit). If the icon you need isn't there, add it from Nucleo (family ui, outline, 18px) as described at the top of src/icons/index.ts.",
+                "Studio Kit uses the team's Nucleo UI icons: import from @omostical/studio-kit/icons (@/icons inside the kit). If the icon you need isn't there, add it from Nucleo (family ui, outline, 18px) as described at the top of src/icons/index.ts.",
             },
           ],
         },
@@ -62,7 +62,7 @@ const eslintConfig = defineConfig([
             {
               name: "lucide-react",
               message:
-                "Studio Kit uses the team's Nucleo UI icons: import from @studio-kit/ui/icons (@/icons inside the kit). If the icon you need isn't there, add it from Nucleo (family ui, outline, 18px) as described at the top of src/icons/index.ts.",
+                "Studio Kit uses the team's Nucleo UI icons: import from @omostical/studio-kit/icons (@/icons inside the kit). If the icon you need isn't there, add it from Nucleo (family ui, outline, 18px) as described at the top of src/icons/index.ts.",
             },
           ],
           patterns: [

@@ -31,7 +31,7 @@ jobs:
       - run: npx eslint src --max-warnings=0
       - run: npx tsc --noEmit
       - run: npm run build
-      # The installable package (@studio-kit/ui) must build: components, types, styles and fonts.
+      # The installable package (@omostical/studio-kit) must build: components, types, styles and fonts.
       - run: npm run package:build
       # Change discipline (warnings, not blocking): a pull request that changes a component ticks a change type in
       # the template and adds a CHANGELOG.md line.
@@ -59,4 +59,4 @@ jobs:
             | grep -vE '\.(stories|meta)\.tsx$' || true)
           [ -n "$shipped" ] || { echo "Nothing the package ships changed."; exit 0; }
           printf '%s\n' "$changed" | grep -qE '^\.changeset/[^/]+\.md$' \
-            || echo "::warning::@studio-kit/ui changed without a change note. Run 'npx changeset', pick the size (patch, minor, major) and write one line (.changeset/README.md)."
+            || echo "::warning::@omostical/studio-kit changed without a change note. Run 'npx changeset', pick the size (patch, minor, major) and write one line (.changeset/README.md)."

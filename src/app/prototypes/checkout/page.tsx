@@ -37,7 +37,7 @@ import {
   Thumbnail,
   type ThumbnailType,
   Typography,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 
 /* ---------- Data ---------- */
 

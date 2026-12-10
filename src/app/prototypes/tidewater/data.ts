@@ -3,7 +3,7 @@
  * numbers; replace them freely.
  */
 
-import type { BadgeStatus, TagColor } from "@studio-kit/ui";
+import type { BadgeStatus, TagColor } from "@omostical/studio-kit";
 
 export const BASE = "/prototypes/tidewater";
 

@@ -16,7 +16,7 @@ import {
   User,
   Video,
   X,
-} from "@studio-kit/ui/icons";
+} from "@omostical/studio-kit/icons";
 import {
   Avatar,
   BreadcrumbItem,
@@ -61,7 +61,7 @@ import {
   Typography,
   useSidebar,
   useToast,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 import { CopyDecisions } from "./lab-copy";
 import {
   BASE,

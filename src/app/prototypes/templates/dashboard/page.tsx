@@ -21,7 +21,7 @@ import {
   RefreshCw,
   Settings,
   User,
-} from "@studio-kit/ui/icons";
+} from "@omostical/studio-kit/icons";
 import {
   Alert,
   Avatar,
@@ -58,7 +58,7 @@ import {
   TableRow,
   Tooltip,
   Typography,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 
 /* ---------- Data ---------- */
 

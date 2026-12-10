@@ -7,7 +7,7 @@
  */
 
 import * as React from "react";
-import { Trash2 } from "@studio-kit/ui/icons";
+import { Trash2 } from "@omostical/studio-kit/icons";
 import {
   Button,
   Card,
@@ -31,7 +31,7 @@ import {
   ToastProvider,
   Typography,
   useToast,
-} from "@studio-kit/ui";
+} from "@omostical/studio-kit";
 
 /* ---------- Profile form ---------- */
 

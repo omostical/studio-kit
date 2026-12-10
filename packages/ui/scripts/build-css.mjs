@@ -47,9 +47,9 @@ await writeFile(
 
 await writeFile(
   join(dist, "styles.css"),
-  `/* @studio-kit/ui styles. In your global CSS, after Tailwind:
+  `/* @omostical/studio-kit styles. In your global CSS, after Tailwind:
  *   @import "tailwindcss";
- *   @import "@studio-kit/ui/styles.css";
+ *   @import "@omostical/studio-kit/styles.css";
  * theme.css maps the tokens to utilities (bg-fill-brand, p-gap-9, type-label-strong-small …), tokens.css holds their
  * light and dark values ([data-theme="dark"] on any parent switches), fonts.css loads Inter and Geist Mono, and
  * @source lets Tailwind see the classes the components use. To rebrand, import your own token overrides after this. */
