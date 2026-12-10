@@ -1,0 +1,33 @@
+name: Release
+
+# Gathers the change notes in .changeset/ into one "Release @studio-kit/ui" pull request that bumps the version and
+# writes packages/ui/CHANGELOG.md. Merging that pull request is the release.
+#
+# Publishing is not switched on yet: there is no `publish` step until the registry is chosen. To switch it on, add
+# `publish: npm run package:build && npx changeset publish` to the changesets step and the registry token as a secret.
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: changesets/action@v1
+        with:
+          title: Release @studio-kit/ui
+          commit: "release: @studio-kit/ui"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

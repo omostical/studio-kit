@@ -31,6 +31,8 @@ jobs:
       - run: npx eslint src --max-warnings=0
       - run: npx tsc --noEmit
       - run: npm run build
+      # The installable package (@studio-kit/ui) must build: components, types, styles and fonts.
+      - run: npm run package:build
       # Change discipline (warnings, not blocking): a pull request that changes a component ticks a change type in
       # the template and adds a CHANGELOG.md line.
       - name: Change type and changelog
@@ -46,3 +48,15 @@ jobs:
             || echo "::warning::src/components changed without a CHANGELOG.md line. Add '- <type>(<Component>): <what> — <why> (#<PR>)' under Unreleased."
           printf '%s' "$PR_BODY" | grep -Eiq '^- \[x\] (create|refine|extend|refactor)' \
             || echo "::warning::No change type ticked in the PR description. Tick one of create, refine, extend, refactor (.github/pull_request_template.md)."
+      # What the package ships changed: a change note in .changeset/ sets the next version (warning, not blocking).
+      - name: Change note for the package
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          shipped=$(printf '%s\n' "$changed" | grep -E '^(src/components/.+\.tsx?|src/icons/.+|src/lib/.+|src/styles/generated/.+|public/fonts/.+)$' \
+            | grep -vE '\.(stories|meta)\.tsx$' || true)
+          [ -n "$shipped" ] || { echo "Nothing the package ships changed."; exit 0; }
+          printf '%s\n' "$changed" | grep -qE '^\.changeset/[^/]+\.md$' \
+            || echo "::warning::@studio-kit/ui changed without a change note. Run 'npx changeset', pick the size (patch, minor, major) and write one line (.changeset/README.md)."
