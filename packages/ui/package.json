@@ -1,6 +1,6 @@
 {
   "name": "@omostical/studio-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Studio Kit: React components, icons and design tokens from the StudioKIT 2.0 Figma library.",
   "license": "UNLICENSED",
   "repository": {
