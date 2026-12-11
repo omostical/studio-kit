@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(icons): 15 icons — Mic, MicOff, VideoOff, PhoneOff, Volume2, Users, BookOpen, Clock, Lock, HelpCircle, Sparkles, Share, Play, Pause, MailCheck (Nucleo UI outline 18) — Bishop's call screen and app shell need them to drop lucide-react
 - refine(Tabs): Pill is a quiet chip — 28 / 32 tall, Control/md / lg corners, a border/default hairline, text/secondary; selected is a neutral bg/fill/ghost-pressed fill with text/primary (was full-round, border/control, brand-subtle fill and brand text) — pill tabs become the default for page sections, and tabs are navigation, not a brand action
 - refine(Breadcrumbs): plain 13px text with no pill (links text/secondary, current page text/body), arrow or slash separator — it sits above the page title like affectUI and shadcn; the 32px pills read as buttons
 - refine(Input, Search, Select, TextArea): quieter hover and focus — hover strengthens the ring (new Forms/Hover), focus is a neutral 1px ring (Forms/Active, was a brand border plus a blue glow), as in affectUI
