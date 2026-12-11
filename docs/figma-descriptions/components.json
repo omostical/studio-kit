@@ -79,5 +79,6 @@
   "938:37191": { "name": "Shortcut", "status": "planned", "summary": "Shows a keyboard shortcut (⌘ K) in menus, tooltips and search.", "usage": ["Only show shortcuts that work, and use the right modifier keys for the platform."], "a11y": ["Expose shortcuts with `aria-keyshortcuts` on the control they trigger."] },
   "code:Button": { "name": "Button", "status": "stable", "code": "src/components/Button", "file": "button.md" },
   "code:Input": { "name": "Input", "status": "stable", "code": "src/components/Input", "file": "input.md" },
+  "code:CommandMenu": { "name": "Command Menu", "status": "beta", "code": "src/components/CommandMenu", "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows" },
   "code:Typography": { "name": "Typography", "status": "stable", "code": "src/components/Typography", "via": "Figma text styles, not a Figma component" }
 }
