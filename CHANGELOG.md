@@ -10,6 +10,8 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(Skeleton): placeholder shapes (text lines, circle, rect) in `bg-surface-muted` that pulse unless reduced motion is on, and `SkeletonGroup`, which announces what is loading once; enters as beta — every screen's loading state was hand-built grey boxes (GAPS.md Tier 1)
+- create(EmptyState): icon tile, title, one line of help and an action, small (in a Card or Table) or large (a page); enters as beta — every screen's empty state and no-results search (GAPS.md Tier 1)
 - create(icons): 15 icons — Mic, MicOff, VideoOff, PhoneOff, Volume2, Users, BookOpen, Clock, Lock, HelpCircle, Sparkles, Share, Play, Pause, MailCheck (Nucleo UI outline 18) — Bishop's call screen and app shell need them to drop lucide-react
 - refine(Tabs): Pill is a quiet chip — 28 / 32 tall, Control/md / lg corners, a border/default hairline, text/secondary; selected is a neutral bg/fill/ghost-pressed fill with text/primary (was full-round, border/control, brand-subtle fill and brand text) — pill tabs become the default for page sections, and tabs are navigation, not a brand action
 - refine(Breadcrumbs): plain 13px text with no pill (links text/secondary, current page text/body), arrow or slash separator — it sits above the page title like affectUI and shadcn; the 32px pills read as buttons

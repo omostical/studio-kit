@@ -67,9 +67,10 @@ and when to use each one: `DESIGN.md`.
   tone="subtle"` above it, 4px apart.
 - **Grid and flex children:** a child that holds a Table, a horizontal ProgressStepper or other wide content needs
   `min-w-0`, or it grows to its content and the whole page scrolls sideways.
-- **Empty / loading / error states:** every screen that has one shows it — empty: one sentence + one Primary
-  action; error: `Alert status="error"` with a retry; loading: `Button loading` or skeleton blocks in
-  `bg-surface-muted`.
+- **Empty / loading / error states:** every screen that has one shows it — empty: `EmptyState` (icon, title, one
+  line of help, one action; `titleAs="h3"` inside a titled Card; the same component for a search with no
+  results); error: `Alert status="error"` with a retry; loading: `Skeleton` shapes in a `SkeletonGroup` that names
+  what is loading, shaped like the real content, or `Button loading` while an action runs.
 
 ## Type and spacing rhythm (app screens)
 

@@ -79,5 +79,7 @@
   "938:37191": { "name": "Shortcut", "status": "planned", "summary": "Shows a keyboard shortcut (⌘ K) in menus, tooltips and search.", "usage": ["Only show shortcuts that work, and use the right modifier keys for the platform."], "a11y": ["Expose shortcuts with `aria-keyshortcuts` on the control they trigger."] },
   "code:Button": { "name": "Button", "status": "stable", "code": "src/components/Button", "file": "button.md" },
   "code:Input": { "name": "Input", "status": "stable", "code": "src/components/Input", "file": "input.md" },
+  "code:Skeleton": { "name": "Skeleton", "status": "beta", "code": "src/components/Skeleton", "via": "Not in Figma yet; bg/surface-muted shapes (DESIGN.md: skeleton blocks)" },
+  "code:EmptyState": { "name": "Empty State", "status": "beta", "code": "src/components/EmptyState", "via": "Not in Figma yet; composed from text styles and an icon tile" },
   "code:Typography": { "name": "Typography", "status": "stable", "code": "src/components/Typography", "via": "Figma text styles, not a Figma component" }
 }

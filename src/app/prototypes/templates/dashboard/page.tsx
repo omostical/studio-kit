@@ -3,8 +3,8 @@
 /**
  * Template: dashboard. Copy this folder to src/app/prototypes/<slug>/, add the screen to ../../catalog.ts, then
  * replace the data. Shows: the app shell (full-height Sidebar, white panel with the header inside it; a drawer on phones), key
- * numbers, a recent-activity table, progress towards goals, and the loading and error states (use the "Preview
- * state" select to see them).
+ * numbers, a recent-activity table, progress towards goals, and the loading (Skeleton), empty (EmptyState) and error
+ * states (use the "Preview state" select to see them).
  */
 
 import * as React from "react";
@@ -18,7 +18,6 @@ import {
   LayoutGrid,
   LogOut,
   Menu,
-  RefreshCw,
   Settings,
   User,
 } from "@omostical/studio-kit/icons";
@@ -50,6 +49,9 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarItem,
+  EmptyState,
+  Skeleton,
+  SkeletonGroup,
   Table,
   TableBody,
   TableCell,
@@ -140,7 +142,7 @@ const goals = [
   { label: "Support replies within a day", value: 91, valueText: "91%" },
 ];
 
-type ViewState = "ready" | "loading" | "error";
+type ViewState = "ready" | "loading" | "empty" | "error";
 
 /* ---------- Page ---------- */
 
@@ -294,6 +296,7 @@ export default function DashboardTemplate() {
                   >
                     <SelectItem value="ready">Data</SelectItem>
                     <SelectItem value="loading">Loading</SelectItem>
+                    <SelectItem value="empty">Empty</SelectItem>
                     <SelectItem value="error">Error</SelectItem>
                   </Select>
                   <Button prefixIcon={<Download />}>Export report</Button>
@@ -333,16 +336,15 @@ export default function DashboardTemplate() {
                                 {m.label}
                               </Typography>
                               {state === "loading" ? (
-                                <span
-                                  aria-hidden
-                                  className="h-size-14 w-3/4 rounded-control-sm bg-surface-muted"
-                                />
+                                <SkeletonGroup label={`Loading ${m.label}`}>
+                                  <Skeleton shape="rect" className="h-size-14 w-3/4" />
+                                </SkeletonGroup>
                               ) : (
                                 <Typography as="p" variant="subtitle-small">
                                   {m.value}
                                 </Typography>
                               )}
-                              {state === "ready" && (
+                              {state !== "loading" && (
                                 <div className="flex flex-wrap items-center gap-gap-3">
                                   <Badge status={m.trend} size="small">
                                     {m.change}
@@ -373,19 +375,31 @@ export default function DashboardTemplate() {
                         </div>
                       </CardHeader>
                       {state === "loading" ? (
-                        <CardContent
-                          className="flex flex-col gap-gap-7"
-                          aria-busy="true"
-                          aria-label="Loading orders"
-                        >
-                          {orders.map((o) => (
-                            <span
-                              key={o.id}
-                              aria-hidden
-                              className="h-size-12 rounded-control-sm bg-surface-muted"
-                            />
-                          ))}
+                        <CardContent>
+                          <SkeletonGroup
+                            label="Loading orders"
+                            className="flex flex-col gap-gap-9"
+                          >
+                            {orders.map((o) => (
+                              <div key={o.id} className="flex items-center gap-gap-9">
+                                <Skeleton lines={2} className="w-1/2" />
+                                <Skeleton shape="rect" className="ml-auto h-size-11 w-size-18" />
+                              </div>
+                            ))}
+                          </SkeletonGroup>
                         </CardContent>
+                      ) : state === "empty" ? (
+                        <EmptyState
+                          titleAs="h3"
+                          icon={<Box />}
+                          title="No orders yet"
+                          description="Orders show up here as soon as a customer checks out."
+                          action={
+                            <Button variant="secondary" appearance="border">
+                              Share your shop link
+                            </Button>
+                          }
+                        />
                       ) : (
                         <Table className="table-fixed">
                           <TableHeader>
@@ -447,14 +461,17 @@ export default function DashboardTemplate() {
                       </CardHeader>
                       <CardContent className="flex flex-col gap-gap-11">
                         {state === "loading" ? (
-                          <Button
-                            appearance="ghost"
-                            variant="secondary"
-                            loading
-                            prefixIcon={<RefreshCw />}
+                          <SkeletonGroup
+                            label="Loading goals"
+                            className="flex flex-col gap-gap-11"
                           >
-                            Loading goals
-                          </Button>
+                            {goals.map((g) => (
+                              <div key={g.label} className="flex flex-col gap-gap-5">
+                                <Skeleton className="w-2/3" />
+                                <Skeleton shape="rect" className="h-size-3 w-full" />
+                              </div>
+                            ))}
+                          </SkeletonGroup>
                         ) : (
                           goals.map((g) => (
                             <ProgressBar
