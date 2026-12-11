@@ -10,6 +10,11 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- extend(Sidebar): SidebarAccount, the account row (one line: avatar, name, arrow; `showEmail` for two) that opens the account menu with the name and email on top; collapsed, the avatar with a tooltip — every app rebuilt this row from SidebarItem and DropdownMenu
+- extend(Sidebar): SidebarAnnouncements ("What's new" cards stacked like a deck; closing one shows the next) and SidebarProgressCard (a Getting started card with progress, one link), both hidden when collapsed — the footer's onboarding card was hand-built in each app, as in affectUI's App Shell
+- extend(Sidebar): SidebarHeader `menu` turns the logo and name into a workspace switcher ("Acme ▾"); collapsed, the logo becomes the expand button on hover or focus — a lighter header with no separate switcher row, as in affectUI's App Shell
+- extend(Sidebar): SidebarItem `description` and `suffix` for the account row (avatar, name, email, menu arrow); the switcher shows an up-and-down arrow — the footer had no way to show who is signed in
+
 - refine(Tabs): Pill is a quiet chip — 28 / 32 tall, Control/md / lg corners, a border/default hairline, text/secondary; selected is a neutral bg/fill/ghost-pressed fill with text/primary (was full-round, border/control, brand-subtle fill and brand text) — pill tabs become the default for page sections, and tabs are navigation, not a brand action
 - refine(Breadcrumbs): plain 13px text with no pill (links text/secondary, current page text/body), arrow or slash separator — it sits above the page title like affectUI and shadcn; the 32px pills read as buttons
 - refine(Input, Search, Select, TextArea): quieter hover and focus — hover strengthens the ring (new Forms/Hover), focus is a neutral 1px ring (Forms/Active, was a brand border plus a blue glow), as in affectUI
