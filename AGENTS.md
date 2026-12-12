@@ -63,7 +63,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, Skeleton, EmptyState; every other component in this table is `stable`.
+Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Skeleton, EmptyState; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -110,7 +110,8 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 | `Skeleton` + `SkeletonGroup` | Placeholder shapes while content loads | `Skeleton shape` text·circle·rect · `lines` (text; last line shorter) · `size` xsmall…xlarge (circle, matches Avatar) · rect sized with `className` · wrap in `SkeletonGroup label="Loading orders"` (one announcement, aria-busy) · pulse stops with reduced motion |
 | `EmptyState` | An empty list, table, page or a search with no results | `icon` `title` `description` `action` (one Button, or two in a fragment) · `size` small (in a Card or Table)·large (page) · `titleAs` h2·h3·h4·p |
 | `Accordion` + `AccordionGroup` | Sections people expand when they need them (FAQs, settings groups, filters) | `AccordionGroup contained type` (multiple by default) · `Accordion title icon value disabled headingLevel` · standalone `contained defaultExpanded` |
-| `Sidebar` + `SidebarHeader/Switcher/Content/Item/Group/Separator/Footer` | The app's main side navigation (many sections), collapsible to an icon rail | `Sidebar expanded defaultExpanded onExpandedChange divider` · `SidebarHeader logo title description` (has the collapse button) · `SidebarSwitcher title description` in a `DropdownMenuTrigger asChild` · `SidebarItem label icon href active shortcut badge level asChild` (around `next/link`) · `SidebarGroup label collapsible action` · rail with tooltips below 768px |
+| `Sidebar` + `SidebarHeader/Switcher/Search/Content/Item/Group/Separator/Footer/Announcements/ProgressCard/Account` | The app's main side navigation (many sections), collapsible to an icon rail | `Sidebar expanded defaultExpanded onExpandedChange divider` · `SidebarHeader logo title description menu` (has the collapse button; `menu` makes the name a workspace switcher) · `SidebarSearch` in `CommandMenuTrigger asChild` (⌘K) · `SidebarSwitcher title description` in a `DropdownMenuTrigger asChild` · `SidebarItem label icon href active shortcut badge level asChild` (around `next/link`) · `SidebarGroup label collapsible action` · footer: `SidebarAnnouncements items onDismiss href` · `SidebarProgressCard title value description href` · `SidebarAccount name email avatarSrc showEmail` (menu items as children) · rail with tooltips below 768px |
+| `CommandMenu` + `CommandMenuTrigger/Content/Group/Item/Empty` | Keyboard search that jumps to pages and runs actions (⌘K) | `CommandMenu open onOpenChange hotkey` (default "k" with ⌘/Ctrl) · `CommandMenuTrigger asChild` around `SidebarSearch` or a Button · `CommandMenuContent title label placeholder footer` · `CommandMenuGroup heading` · `CommandMenuItem icon description shortcut keywords onSelect keepOpen disabled` (filters itself) · `CommandMenuEmpty` last |
 | `NavigationBar` + `NavigationBarStart/End/Links/Link` | The app's top bar: menu button, logo, top-level links or Breadcrumbs, then search and icon buttons | `NavigationBar skipToContentId` · `NavigationBarLink href icon active asChild` (5–7 links; hidden below 768px, so pair with a Sidebar or menu) · `Breadcrumbs` in `NavigationBarStart` for Type=Breadcrumbs |
 
 **Choosing** (nothing fits? see "When the answer doesn't exist" below):
@@ -127,7 +128,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 - **States:** loading → Skeleton in a SkeletonGroup (Button `loading` for a running action); nothing there yet or no results → EmptyState; failed → Alert.
 - **Messages:** about nearby content → Alert; about the whole app or account → SystemAlert; after an action →
   Toast; activity feed behind a bell → Notifications.
-- **Overlays:** blocking task → Modal; single result or confirmation → StatusModal; item details or side editing →
+- **Overlays:** jump to a page or run an action by typing → CommandMenu; blocking task → Modal; single result or confirmation → StatusModal; item details or side editing →
   SidePanel; quick form or details anchored to a button → Popup.
 - **Form controls:** setting that applies at once → Switch; on/off or multi-select → Checkbox; pick one of a few
   visible options → RadioGroup; pick one of many → Select.

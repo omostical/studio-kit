@@ -81,5 +81,6 @@
   "code:Input": { "name": "Input", "status": "stable", "code": "src/components/Input", "file": "input.md" },
   "code:Skeleton": { "name": "Skeleton", "status": "beta", "code": "src/components/Skeleton", "via": "Not in Figma yet; bg/surface-muted shapes (DESIGN.md: skeleton blocks)" },
   "code:EmptyState": { "name": "Empty State", "status": "beta", "code": "src/components/EmptyState", "via": "Not in Figma yet; composed from text styles and an icon tile" },
+  "code:CommandMenu": { "name": "Command Menu", "status": "beta", "code": "src/components/CommandMenu", "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows" },
   "code:Typography": { "name": "Typography", "status": "stable", "code": "src/components/Typography", "via": "Figma text styles, not a Figma component" }
 }

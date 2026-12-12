@@ -28,7 +28,9 @@ import {
   SidebarProgressCard,
   SidebarAccount,
   SidebarSwitcher,
+  SidebarSearch,
 } from "./Sidebar";
+import { CommandMenu, CommandMenuContent, CommandMenuEmpty, CommandMenuGroup, CommandMenuItem, CommandMenuTrigger } from "../CommandMenu";
 
 const meta: Meta<typeof Sidebar> = {
   title: "Components/Sidebar",
@@ -135,10 +137,35 @@ function Workspace() {
  * Collapsed, the workspace mark stays and turns into the expand button on hover. The footer stacks "What's new"
  * cards (close one to see the next), a Getting started card and the account row.
  */
+/** The search field opens the CommandMenu; ⌘K (Ctrl K) opens it from anywhere. */
+function SearchMenu() {
+  return (
+    <CommandMenu>
+      <CommandMenuTrigger asChild>
+        <SidebarSearch />
+      </CommandMenuTrigger>
+      <CommandMenuContent>
+        <CommandMenuGroup heading="Pages">
+          <CommandMenuItem icon={<LayoutGrid />}>Dashboard</CommandMenuItem>
+          <CommandMenuItem icon={<CreditCard />} keywords={["money", "payouts"]}>Balances</CommandMenuItem>
+          <CommandMenuItem icon={<User />}>Customers</CommandMenuItem>
+          <CommandMenuItem icon={<BarChart3 />}>Revenue</CommandMenuItem>
+        </CommandMenuGroup>
+        <CommandMenuGroup heading="Actions">
+          <CommandMenuItem icon={<UserPlus />} keywords={["team", "member"]}>Invite people</CommandMenuItem>
+          <CommandMenuItem icon={<Settings />}>Workspace settings</CommandMenuItem>
+        </CommandMenuGroup>
+        <CommandMenuEmpty />
+      </CommandMenuContent>
+    </CommandMenu>
+  );
+}
+
 export const Default: Story = {
   render: (args) => (
     <Sidebar {...args}>
       <SidebarHeader logo={acme} title="Acme" menu={<WorkspaceMenu />} />
+      <SearchMenu />
       <SidebarContent>
         <div className="flex flex-col gap-gap-2">
           <SidebarItem label="Dashboard" icon={<LayoutGrid />} href="#" active />
