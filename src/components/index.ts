@@ -45,6 +45,7 @@ export * from "./Skeleton";
 export * from "./EmptyState";
 export * from "./Spinner";
 export * from "./StatCard";
+export * from "./ComboBox";
 export * from "./CommandMenu";
 export * from "./Sidebar";
 export * from "./NavigationBar";

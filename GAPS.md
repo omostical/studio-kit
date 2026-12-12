@@ -30,10 +30,9 @@ line to `CHANGELOG.md`.
 Pieces a full kit needs that Studio Kit doesn't have yet, found by comparing it with affectUI. Tier 1 (foundation)
 comes first. Tiers 2–4 are listed under their own headings below. Already built from this list (beta, not in Figma
 yet): the Sidebar header switcher, announcements, Getting started card and account row, CommandMenu, Skeleton,
-EmptyState, Spinner and StatCard.
+EmptyState, Spinner, StatCard and ComboBox.
 
 - App Shell: one component for the page frame that places Sidebar, Navigation Bar and the main content, with the "Skip to content" link and the mobile drawer; today it is a recipe (`.agents/rules/screens.md`, `contentArea()` in `src/app/prototypes/contentArea.ts`, `PanelFrame` in `src/app/prototypes/tidewater/shell.tsx`) copied into each screen (not in the catalog) — needed by every prototype screen
-- Combo Box: a Select you can type in to filter a long list of options (catalog `planned`) — needed by forms with many options (country, timezone, assignee)
 - Multi Select: pick several values from a list, shown as removable chips in the field (catalog `planned`; see also "Multi Select free entry" above) — needed by filters and assignee pickers
 - Date picker (Single date): a date field with a Calendar popover, typed or picked (catalog `planned`, with Calendar) — needed by forms with dates (due date, billing date)
 - Date picker (Date range): pick a start and end date, with presets (Last 7 days) (catalog `planned`) — needed by analytics and report filters

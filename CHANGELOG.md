@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(ComboBox): Figma Combo Box — a field that filters a long list as you type (matching text in strong weight, a live count of matches) and picks one option, with Input's field props, avatars or icons and a second line per option, and a clear button; enters as beta — forms with long lists (country, assignee) only had Select (GAPS.md Tier 1)
 - create(Spinner): an indeterminate loading ring with an accessible label (or `decorative` next to text), four sizes, still when reduced motion is on; enters as beta — panels that load in place had no indicator besides Button `loading` (GAPS.md Tier 1)
 - create(StatCard): a key number in a Card with its change as arrow, sign and status colour (`trend`, `goodWhen`, `sentiment`), a comparison and a loading placeholder; enters as beta — the dashboard template's number cards were hand-built (GAPS.md Tier 1)
 - create(Skeleton): placeholder shapes (text lines, circle, rect) in `bg-surface-muted` that pulse unless reduced motion is on, and `SkeletonGroup`, which announces what is loading once; enters as beta — every screen's loading state was hand-built grey boxes (GAPS.md Tier 1)
