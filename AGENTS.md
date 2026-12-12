@@ -63,7 +63,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Skeleton, EmptyState, Spinner, StatCard, ComboBox; every other component in this table is `stable`.
+Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -75,6 +75,8 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 | `TextArea` | Multi-line text field (message, note, description) | same field props as Input · `rows` (default 3) `resizable` · `size` small·medium·large |
 | `Select` + `SelectItem` | Pick one value in a form | same field props as Input; `value`/`onValueChange` |
 | `ComboBox` | Pick one value from a long list by typing (country, person, timezone) | same field props as Input · `options` (`value label description icon disabled`) · `value`/`onValueChange` (`null` = none) · `emptyMessage` · value must come from the list |
+| `DatePicker` | One date near today in a form (due date, delivery date): typed or picked from a calendar | same field props as Input · `value`/`onValueChange` (`Date \| null`) · `min` `max` `isDateDisabled` · `locale` · `calendarProps` (`weekStartsOn helperText`) · for birth dates use Input |
+| `Calendar` | A month grid on its own, when the calendar is the page's main content (booking) | `value`/`onValueChange` · `min` `max` `isDateDisabled` · `weekStartsOn` `locale` · `helperText` · `container` |
 | `Checkbox` | On/off option, multi-select, row selection | `checked` (true·false·"indeterminate") `label` `description` · `size` small·large |
 | `CheckboxGroup` + `Checkbox` | A labelled list of options where any number can be picked | `label` `helperText` `error` `optional` `disabled` · `orientation` vertical·horizontal |
 | `RadioButton` | One option of a pick-one set (always inside `RadioGroup`) | `value` `label` `description` · `size` small·large · `variant` primary·danger · `disabled` |
@@ -135,7 +137,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 - **Overlays:** jump to a page or run an action by typing → CommandMenu; blocking task → Modal; single result or confirmation → StatusModal; item details or side editing →
   SidePanel; quick form or details anchored to a button → Popup.
 - **Form controls:** setting that applies at once → Switch; on/off or multi-select → Checkbox; pick one of a few
-  visible options → RadioGroup; pick one of many → Select; pick one of a long list by typing → ComboBox.
+  visible options → RadioGroup; pick one of many → Select; pick one of a long list by typing → ComboBox; a date → DatePicker.
 
 **Intent words.** The team's canonical words are `danger` (failure, destructive) and `success`. Three components
 still use older values until they are renamed in Figma: `Alert` `status="error"`, `Toast` `status="error"` /
