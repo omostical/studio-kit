@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
   DropdownMenuItem,
+  Entity,
   LinkButton,
   Popup,
   PopupBody,
@@ -32,7 +33,6 @@ import {
   TableHeader,
   TableRow,
   TextArea,
-  Thumbnail,
   Typography,
   useToast,
 } from "@omostical/studio-kit";
@@ -186,13 +186,16 @@ function NeedsReview({ className }: { className?: string }) {
                   </>
                 }
               >
-                {/* stand-in: Entity */}
-                <span className="flex min-w-0 items-center gap-gap-5">
-                  <Thumbnail type="video" size="medium" />
-                  <Link href={`${BASE}/clips?clip=${c.id}`} className="truncate rounded-control-sm text-body outline-none hover:underline focus-visible:shadow-focus-base">
-                    {c.name}
-                  </Link>
-                </span>
+                <Entity
+                  type="thumbnail"
+                  thumbnailType="video"
+                  size="medium"
+                  title={
+                    <Link href={`${BASE}/clips?clip=${c.id}`} className="rounded-control-sm outline-none hover:underline focus-visible:shadow-focus-base">
+                      {c.name}
+                    </Link>
+                  }
+                />
               </TableCell>
               <TableCell className="hidden sm:table-cell">
                 <Badge status={CLIP_STATUS[c.status]}>{c.status}</Badge>

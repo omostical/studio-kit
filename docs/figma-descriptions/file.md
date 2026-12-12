@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `FileUpload`.
 
 One uploaded or uploading file in **File Upload**: name, size, progress or status, and actions.
 
@@ -13,6 +13,7 @@ One uploaded or uploading file in **File Upload**: name, size, progress or statu
 
 **Usage guidelines**
 - Show errors on the file itself ("Too large — max 10 MB").
+- In code: `FileUploadItem name size status description error errorDescription container thumbnail onRemove onCancel onRetry`; status `danger` is Figma "Error".
 
 ---
 

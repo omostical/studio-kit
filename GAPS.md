@@ -16,7 +16,6 @@ line to `CHANGELOG.md`.
 - Select clear option: reset a filter Select back to "All" without picking a value — needed by the Phase 3 re-test filters
 - Toast warning status: a warning-level confirmation (e.g. "Saved, but 2 rows were skipped") — needed by the Phase 3 re-test
 - Media Card: a card led by a 16:9 video or image preview with title, metadata and tags, for grid views of media (catalog `planned`) — needed by `src/app/prototypes/project-overview/page.tsx` (Clips grid view), `src/app/prototypes/tidewater/clips/page.tsx` (grid view)
-- Entity: a person or object with an avatar (or thumbnail), a title and a one-line secondary text, for table cells (Figma Table Cell Type=Person), lists and menus (catalog `planned`); `TableCell` has no leading-avatar slot — needed by `src/app/prototypes/team-members/page.tsx`, `src/app/prototypes/project-overview/page.tsx` (clip name cell), `src/app/prototypes/tidewater/page.tsx`, `src/app/prototypes/tidewater/clips/page.tsx` and `src/app/prototypes/tidewater/team/page.tsx` (name cells; a clickable name next to a thumbnail can't truncate with an ellipsis, because the ghost `Button` doesn't shrink its label)
 - Multi Select free entry: type several email addresses that each become a removable chip and are validated one by one (Figma Multi Select, Filled=Yes (Tags), allowing free text) — needed by `src/app/prototypes/team-members/page.tsx`; a TextArea with comma-separated addresses is used until then
 - Checkbox error: a single required checkbox (accept the terms) with its own error message, Danger styling and aria-invalid, like Input `error`; today only CheckboxGroup takes `error`, so the terms checkbox sits in an unlabelled CheckboxGroup — needed by `src/app/prototypes/checkout/page.tsx`
 - Code Snippet: a command or a few lines of code in a mono box with a copy button, inline (one line, for a hero) or as a block whose long lines wrap (not in the catalog) — needed by `src/site/CodeSnippet.tsx` (used by `src/app/page.tsx`, the install guide)
@@ -30,12 +29,11 @@ line to `CHANGELOG.md`.
 Pieces a full kit needs that Studio Kit doesn't have yet, found by comparing it with affectUI. Tier 1 (foundation)
 comes first. Tiers 2–4 are listed under their own headings below. Already built from this list (beta, not in Figma
 yet): the Sidebar header switcher, announcements, Getting started card and account row, CommandMenu, Skeleton,
-EmptyState, Spinner, StatCard, ComboBox, Calendar and DatePicker.
+EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, Entity and FileUpload.
 
 - App Shell: one component for the page frame that places Sidebar, Navigation Bar and the main content, with the "Skip to content" link and the mobile drawer; today it is a recipe (`.agents/rules/screens.md`, `contentArea()` in `src/app/prototypes/contentArea.ts`, `PanelFrame` in `src/app/prototypes/tidewater/shell.tsx`) copied into each screen (not in the catalog) — needed by every prototype screen
 - Multi Select: pick several values from a list, shown as removable chips in the field (catalog `planned`; see also "Multi Select free entry" above) — needed by filters and assignee pickers
 - Date picker (Date range): pick a start and end date, with presets (Last 7 days) (catalog `planned`) — builds on `src/components/Calendar` (add Type Date Range, Date Range (Two) and Predefined Options) — needed by analytics and report filters
-- File Upload: a Dropzone plus a list of File rows with progress, size and remove (catalog `planned`: File Upload, Dropzone, File) — needed by settings and form screens with attachments
 - Context Menu: the DropdownMenu content opened by right-click or long-press on a row or card (not in the catalog) — needed by tables, file lists and boards
 - Hover Card: a preview card shown on hover or focus of a person or link (not in the catalog) — needed by tables and comments that mention people
 - Number Input: a numeric field with step buttons, min and max (not in the catalog) — needed by quantity and limit settings

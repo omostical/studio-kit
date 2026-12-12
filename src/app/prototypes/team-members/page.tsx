@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "@omostical/studio-kit/icons";
 import {
+  Entity,
   Avatar,
   AvatarGroup,
   Badge,
@@ -344,10 +345,12 @@ function TeamMembers() {
                 {rows.map((m) => (
                   <TableRow key={m.id} selected={m.id === panelId}>
                     <TableCell>
-                      {/* stand-in: Entity — GAPS.md "Entity" line (Figma Table Cell Type=Person) */}
-                      <div className="flex min-w-0 items-center gap-gap-7">
-                        <Avatar name={m.name} alt="" size="medium" status={m.online} statusLabel="Online" />
-                        <div className="flex min-w-0 flex-col">
+                      <Entity
+                        type="avatar"
+                        name={m.name}
+                        status={m.online}
+                        statusLabel="Online"
+                        title={
                           <LinkButton
                             variant="secondary"
                             // cn() does not merge token padding (px-gap-0 loses to px-gap-5), so cancel the padding with margins to align with the email.
@@ -361,15 +364,17 @@ function TeamMembers() {
                           >
                             {m.name}
                           </LinkButton>
-                          <span className="truncate type-body-small text-secondary">
+                        }
+                        description={
+                          <>
                             {/* Role and Status columns are hidden below sm; they take the email's place there. */}
                             <span className="sm:hidden">
                               {ROLES[m.role].label} · {STATUS[m.status].label}
                             </span>
                             <span className="hidden sm:inline">{m.email}</span>
-                          </span>
-                        </div>
-                      </div>
+                          </>
+                        }
+                      />
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">{ROLES[m.role].label}</TableCell>
                     <TableCell className="hidden sm:table-cell">
@@ -491,10 +496,8 @@ function OnlineNow({ people }: { people: Member[] }) {
           <PopupBody>
             <ul className="m-0 flex list-none flex-col gap-gap-7 p-gap-0">
               {people.map((p) => (
-                <li key={p.id} className="flex items-center gap-gap-5">
-                  {/* stand-in: Entity — GAPS.md "Entity" line */}
-                  <Avatar name={p.name} alt="" size="small" status statusLabel="Online" />
-                  <span className="type-label-small text-body">{p.name}</span>
+                <li key={p.id}>
+                  <Entity type="avatar" size="medium" name={p.name} title={p.name} status statusLabel="Online" />
                 </li>
               ))}
             </ul>
