@@ -21,6 +21,7 @@ line to `CHANGELOG.md`.
 - Checkbox error: a single required checkbox (accept the terms) with its own error message, Danger styling and aria-invalid, like Input `error`; today only CheckboxGroup takes `error`, so the terms checkbox sits in an unlabelled CheckboxGroup — needed by `src/app/prototypes/checkout/page.tsx`
 - Code Snippet: a command or a few lines of code in a mono box with a copy button, inline (one line, for a hero) or as a block whose long lines wrap (not in the catalog) — needed by `src/site/CodeSnippet.tsx` (used by `src/app/page.tsx`, the install guide)
 - Command Menu: a keyboard-first search that finds actions, pages and people across the app, with scope chips in the field, filter tabs, a hover preview and a key-hint footer (not in the catalog) — needed by `src/app/showcase` (a scene for it)
+- Stat Card sparkline: a small trend line beside or under the value, labelled for screen readers (a sentence or a data table), as in affectUI's stat cards; there is no chart component or chart colour tokens yet — needed by `src/components/StatCard/StatCard.tsx`, `src/app/prototypes/templates/dashboard/page.tsx`
 - Tabs counts, overflow and vertical: a count next to a tab label (All 8), a tab row that scrolls with faded edges when it overflows, and a vertical orientation for in-page navigation — needed by `src/app/showcase/tabs/page.tsx`
 
 ## Tokens

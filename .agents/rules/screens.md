@@ -62,15 +62,16 @@ and when to use each one: `DESIGN.md`.
   Compare them in `/prototypes/tidewater/tabs-lab`.
 - **Lists / data:** toolbar row (`Input` with search prefix + filter/primary Buttons, `gap-gap-5`) above a `Table`
   in a Card; statuses as `Badge`; one or two row actions as `IconButton` + `Tooltip`, three or more as a `DropdownMenu` behind a "More" `IconButton` (`aria-label` names the row); numbers `numeric`.
-- **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of Cards; key number
-  `Typography as="p" variant="subtitle-small"` (20px, smaller than the 24px page h1), label `caption-medium
-  tone="subtle"` above it, 4px apart.
+- **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of `StatCard`s (in a `ul`,
+  one per `li`): `label`, `value`, `change` with `trend`, and `goodWhen="down"` for numbers that should fall
+  (refunds, open tickets); `loading` while they load. Other dashboard panels are Cards.
 - **Grid and flex children:** a child that holds a Table, a horizontal ProgressStepper or other wide content needs
   `min-w-0`, or it grows to its content and the whole page scrolls sideways.
 - **Empty / loading / error states:** every screen that has one shows it — empty: `EmptyState` (icon, title, one
   line of help, one action; `titleAs="h3"` inside a titled Card; the same component for a search with no
   results); error: `Alert status="error"` with a retry; loading: `Skeleton` shapes in a `SkeletonGroup` that names
-  what is loading, shaped like the real content, or `Button loading` while an action runs.
+  what is loading, shaped like the real content; `Spinner` when the shape isn't known; `Button loading` while an
+  action runs.
 
 ## Type and spacing rhythm (app screens)
 
