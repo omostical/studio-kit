@@ -12,9 +12,10 @@ import {
   CardHeader,
   CardTitle,
   Chip,
+  Entity,
+  Search,
   SegmentedControl,
   SegmentedControlItem,
-  Search,
   Select,
   SelectItem,
   SidePanel,
@@ -194,11 +195,7 @@ function Clips() {
                         </>
                       }
                     >
-                      {/* stand-in: Entity */}
-                      <span className="flex min-w-0 items-center gap-gap-5">
-                        <Thumbnail type="video" size="medium" />
-                        {opener(c)}
-                      </span>
+                      <Entity type="thumbnail" thumbnailType="video" size="medium" title={opener(c)} />
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
                       <ClipTags tags={c.tags} />

@@ -52,3 +52,5 @@ export * from "./DatePicker";
 export * from "./CommandMenu";
 export * from "./Sidebar";
 export * from "./NavigationBar";
+export * from "./Entity";
+export * from "./FileUpload";
