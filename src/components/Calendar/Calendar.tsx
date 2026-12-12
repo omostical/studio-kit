@@ -7,11 +7,14 @@ import { IconButton } from "../IconButton";
 /**
  * Calendar — Figma: StudioKIT 2.0 › Calendar (557:17399), Type Single Date. Description: docs/figma-descriptions/calendar.md
  *
- * A month grid for picking one date. Usually inside DatePicker; on its own only when the calendar is the main content.
- * Figma property → prop:  Container → container · Helper Text → helperText · First/Last Month → yearButtons ·
- * Previous/Next Month are always shown. Type Date Range, Month, Year and Predefined Options aren't built yet.
+ * A month grid for picking one date, or showing a date range. Usually inside DatePicker or DateRangePicker; on its own
+ * only when the calendar is the main content.
+ * Figma property → prop:  Type Single Date → value · Type Date Range → range · Container → container ·
+ * Helper Text → helperText · First/Last Month → yearButtons · Previous/Next Month → previousMonth / nextMonth.
+ * Date Range (Two) and Predefined Options are DateRangePicker's popover. Type Month and Year aren't built yet.
  * Sizes from Figma: 296 wide, 8 padding; 40px header with 28px arrow buttons; 32px weekday row; 40px round days. Day numbers are 13px (Figma Number/Small), like the field text.
- * Today has a brand ring; the chosen day is filled brand; days you can't pick are at half opacity.
+ * Today has a brand ring; the chosen day is filled brand; days you can't pick are at half opacity. In a range, the start
+ * and end days are filled brand and the days between sit on a brand-subtle band with brand text.
  * Keyboard (grid pattern): arrows move by day, Page Up / Page Down by month (with Shift by year), Home / End to the
  * start or end of the week, Enter or Space picks. Only one day is in the tab order.
  */
@@ -44,6 +47,17 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   locale?: string;
   /** Show « » to move a year at a time (Figma First/Last Month). Default true. */
   yearButtons?: boolean;
+  /** Show the ‹ button (Figma Previous Month). Default true; the right-hand month of two hides it. */
+  previousMonth?: boolean;
+  /** Show the › button (Figma Next Month). Default true; the left-hand month of two hides it. */
+  nextMonth?: boolean;
+  /**
+   * A date range to show (Figma Type Date Range): start and end filled, the days between on a band. When set,
+   * `value` is ignored. Picking still calls `onValueChange` with one day; DateRangePicker turns those into a range.
+   */
+  range?: { start: Date | null; end: Date | null };
+  /** Called with the day under the pointer (and `null` when it leaves the grid), to preview a range. */
+  onDayHover?: (date: Date | null) => void;
   /** Line under the grid, e.g. "Based on Pacific Time zone." (Figma Helper Text). */
   helperText?: React.ReactNode;
   /** Draw the white panel with a shadow (Figma Container). DatePicker turns this on in its popover. */
@@ -81,6 +95,10 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
       weekStartsOn = 0,
       locale = "en-US",
       yearButtons = true,
+      previousMonth = true,
+      nextMonth = true,
+      range,
+      onDayHover,
       helperText,
       container = false,
       autoFocus = false,
@@ -90,12 +108,19 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
     ref
   ) => {
     const [internalValue, setInternalValue] = React.useState<Date | null>(defaultValue);
-    const value = valueProp !== undefined ? valueProp : internalValue;
+    const value = range ? null : valueProp !== undefined ? valueProp : internalValue;
+    // The range in date order; a band shows only when it spans more than one day.
+    const [rangeStart, rangeEnd] =
+      range?.start && range.end && range.end < range.start ? [range.end, range.start] : [range?.start ?? null, range?.end ?? null];
+    const banded = !!rangeStart && !!rangeEnd && !isSameDay(rangeStart, rangeEnd);
     const [today] = React.useState(() => startOfDay(new Date()));
 
-    const [internalMonth, setInternalMonth] = React.useState(() => startOfMonth(defaultMonth ?? value ?? today));
+    const [internalMonth, setInternalMonth] = React.useState(() => startOfMonth(defaultMonth ?? value ?? rangeStart ?? today));
     const month = monthProp ? startOfMonth(monthProp) : internalMonth;
-    const [focused, setFocused] = React.useState<Date>(() => startOfDay(value ?? (sameMonth(today, month) ? today : month)));
+    const anchor = value ?? rangeStart;
+    const [focused, setFocused] = React.useState<Date>(() =>
+      startOfDay(anchor && sameMonth(anchor, month) ? anchor : sameMonth(today, month) ? today : month)
+    );
     const shouldFocus = React.useRef(autoFocus);
     const gridRef = React.useRef<HTMLTableElement>(null);
     const captionId = React.useId();
@@ -114,8 +139,8 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
     const focusDay = sameMonth(focused, month) ? focused : addMonths(month, 0);
     const tabbable = sameMonth(focused, month)
       ? focused
-      : value && sameMonth(value, month)
-        ? value
+      : anchor && sameMonth(anchor, month)
+        ? anchor
         : sameMonth(today, month)
           ? today
           : month;
@@ -211,19 +236,26 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
         <div className="flex w-[296px] min-w-0 max-w-full flex-col p-gap-5">
           <div className="relative flex h-size-18 items-center justify-center p-gap-3">
             <div className="absolute left-gap-3 flex items-center gap-gap-5">
-              {yearButtons && nav(-12, "Previous year", <ChevronsLeft />)}
-              {nav(-1, "Previous month", <ChevronLeft />)}
+              {previousMonth && yearButtons && nav(-12, "Previous year", <ChevronsLeft />)}
+              {previousMonth && nav(-1, "Previous month", <ChevronLeft />)}
             </div>
             <p id={captionId} aria-live="polite" className="m-0 px-gap-6 type-label-strong-small text-primary">
               {caption}
             </p>
             <div className="absolute right-gap-3 flex items-center gap-gap-5">
-              {nav(1, "Next month", <ChevronRight />)}
-              {yearButtons && nav(12, "Next year", <ChevronsRight />)}
+              {nextMonth && nav(1, "Next month", <ChevronRight />)}
+              {nextMonth && yearButtons && nav(12, "Next year", <ChevronsRight />)}
             </div>
           </div>
 
-          <table ref={gridRef} role="grid" aria-labelledby={captionId} className="w-full table-fixed border-collapse">
+          <table
+            ref={gridRef}
+            role="grid"
+            aria-labelledby={captionId}
+            aria-multiselectable={range ? true : undefined}
+            onMouseLeave={onDayHover ? () => onDayHover(null) : undefined}
+            className="w-full table-fixed border-collapse"
+          >
             <thead>
               <tr>
                 {weekdays.map((w) => (
@@ -244,11 +276,26 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                 <tr key={i}>
                   {week.map((d, j) => {
                     if (!d) return <td key={`empty-${i}-${j}`} className="h-size-16 p-0" />;
-                    const isSelected = isSameDay(d, value);
+                    const isStart = isSameDay(d, rangeStart);
+                    const isEnd = isSameDay(d, rangeEnd);
+                    const isBetween = banded && d > rangeStart! && d < rangeEnd!;
+                    const isSelected = isSameDay(d, value) || isStart || isEnd;
                     const isToday = isSameDay(d, today);
                     const isDisabled = disabled(d);
                     return (
-                      <td key={key(d)} role="gridcell" aria-selected={isSelected} className="h-size-16 p-0 text-center">
+                      <td
+                        key={key(d)}
+                        role="gridcell"
+                        aria-selected={isSelected || isBetween}
+                        className={cn(
+                          "relative h-size-16 p-0 text-center",
+                          // The band: full width between the ends, half a cell on the inside of each end.
+                          isBetween && "bg-fill-brand-subtle",
+                          banded && (isStart || isEnd) && "before:absolute before:inset-y-0 before:bg-fill-brand-subtle",
+                          banded && isStart && "before:left-1/2 before:right-0",
+                          banded && isEnd && "before:left-0 before:right-1/2"
+                        )}
+                      >
                         <button
                           type="button"
                           data-day={key(d)}
@@ -259,15 +306,18 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                           onClick={() => pick(d)}
                           onKeyDown={(e) => onKeyDown(e, d)}
                           onFocus={() => !isSameDay(d, focused) && setFocused(d)}
+                          onMouseEnter={onDayHover && !isDisabled ? () => onDayHover(d) : undefined}
                           className={cn(
-                            "mx-auto flex size-size-16 items-center justify-center rounded-full outline-none",
+                            "relative mx-auto flex size-size-16 items-center justify-center rounded-full outline-none",
                             "type-label-small text-secondary transition-colors duration-100 motion-reduce:transition-none",
                             "focus-visible:shadow-focus-base",
                             isSelected
                               ? "bg-fill-brand type-label-strong-small text-on-brand hover:bg-fill-brand-hover"
-                              : isToday
-                                ? "border border-brand-strong type-label-strong-small text-brand hover:bg-fill-brand-ghost-hover"
-                                : "hover:bg-fill-ghost-hover hover:text-primary",
+                              : isBetween
+                                ? cn("text-brand hover:bg-fill-brand-subtle-hover", isToday && "border border-brand-strong type-label-strong-small")
+                                : isToday
+                                  ? "border border-brand-strong type-label-strong-small text-brand hover:bg-fill-brand-ghost-hover"
+                                  : "hover:bg-fill-ghost-hover hover:text-primary",
                             isDisabled && "cursor-not-allowed opacity-50 hover:bg-transparent"
                           )}
                         >
