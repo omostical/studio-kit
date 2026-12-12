@@ -35,7 +35,9 @@ export interface ComboBoxOption {
   label: string;
   /** Second line in the list (a country code, an email). Typing matches it too. */
   description?: string;
-  /** Icon or avatar before the label. */
+  /** Icon or avatar before the label. With a `description`, use `<Avatar size="medium" alt="" />` (32px, as tall as
+   * the two lines of text); on one-line options use an 18px icon or `size="xsmall"`. A person gets a round avatar
+   * (the default), a company or workspace `type="square"`. */
   icon?: React.ReactNode;
   /** Shown but can't be picked. */
   disabled?: boolean;
@@ -301,7 +303,9 @@ const ComboBox = React.forwardRef<HTMLInputElement, ComboBoxProps>(
                       onPointerMove={() => !option.disabled && !isActive && setActive(option.value)}
                       onClick={() => !option.disabled && pick(option)}
                       className={cn(
-                        "relative flex min-h-forms-small w-full cursor-pointer select-none items-center gap-gap-5 rounded-control-md py-gap-3 pl-gap-5 pr-gap-12",
+                        "relative flex min-h-forms-small w-full cursor-pointer select-none items-center rounded-control-md py-gap-3 pl-gap-5 pr-gap-12",
+                        // Two-line options read as list items: a 32px avatar beside the name and second line, 12px apart.
+                        option.description != null ? "gap-gap-7 py-gap-5" : "gap-gap-5",
                         "type-label-small text-primary data-[active]:bg-fill-ghost-hover",
                         isSelected && "bg-fill-brand-ghost-hover",
                         option.disabled && "pointer-events-none text-control-disabled"

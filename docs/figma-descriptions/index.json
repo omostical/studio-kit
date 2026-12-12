@@ -71,7 +71,8 @@
   {
     "id": "557:17399",
     "name": "Calendar",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Calendar",
     "file": "calendar.md"
   },
   {
@@ -130,7 +131,8 @@
   {
     "id": "4209:13875",
     "name": "Date picker (Single date)",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/DatePicker",
     "file": "date-picker-single-date.md"
   },
   {

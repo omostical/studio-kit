@@ -46,6 +46,8 @@ export * from "./EmptyState";
 export * from "./Spinner";
 export * from "./StatCard";
 export * from "./ComboBox";
+export * from "./Calendar";
+export * from "./DatePicker";
 export * from "./CommandMenu";
 export * from "./Sidebar";
 export * from "./NavigationBar";
