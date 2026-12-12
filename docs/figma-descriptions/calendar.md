@@ -15,7 +15,8 @@ A month grid for picking a date or date range. Usually used inside **Date picker
 **Usage guidelines**
 - Make today easy to find and disable dates people can't choose.
 - Days outside the current month are shown faded; they're decoration, not choices, unless the product needs them.
-- In code: `Calendar value onValueChange min max isDateDisabled weekStartsOn locale helperText container yearButtons`; Type Single Date only so far (Date Range, Month, Year and Predefined Options are not built). Days of other months are empty cells, as in Figma.
+- In code: `Calendar value onValueChange min max isDateDisabled weekStartsOn locale helperText container yearButtons`; Type Single Date only so far (Type Month and Year are not built). Days of other months are empty cells, as in Figma.
+- Type Date Range in code: `range={{ start, end }}` draws the band, and `onDayHover` previews it; `previousMonth` / `nextMonth` hide the arrows for two months side by side. DateRangePicker uses all three.
 
 ---
 

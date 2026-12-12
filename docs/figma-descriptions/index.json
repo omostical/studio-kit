@@ -138,7 +138,8 @@
   {
     "id": "4209:18675",
     "name": "Date picker (Date range)",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/DateRangePicker",
     "file": "date-picker-date-range.md"
   },
   {
