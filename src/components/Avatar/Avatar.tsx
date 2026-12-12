@@ -199,6 +199,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
           radius(type, size),
           className
         )}
+        data-size={size}
         {...props}
       >
         {shown === "image" && (

@@ -4,6 +4,7 @@ import * as React from "react";
 import * as MenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronRight, Minus } from "@/icons";
 import { cn } from "@/lib/utils";
+import { listCheck, listDescription, listLabel, listLeading, listRow, listText, listTrailing } from "../_shared/listRow";
 import { checkboxVariants } from "@/components/Checkbox/Checkbox";
 import { Search, type SearchProps } from "@/components/Search/Search";
 
@@ -85,9 +86,12 @@ const DropdownMenuContent = React.forwardRef<
 });
 DropdownMenuContent.displayName = "DropdownMenuContent";
 
-const row =
-  "relative flex min-h-size-14 w-full cursor-pointer select-none items-center gap-gap-5 rounded-control-lg px-gap-6 py-gap-3 text-left outline-none transition-colors duration-150 focus-visible:shadow-focus-base " +
-  "data-[disabled]:pointer-events-none data-[disabled]:text-control-disabled [&_svg]:shrink-0";
+/** Rows follow the shared list-row rule (`_shared/listRow.ts`): 32px one line, 48px with a description. */
+const row = (twoLine: boolean) =>
+  cn(
+    listRow(twoLine),
+    "transition-colors duration-150 focus-visible:shadow-focus-base data-[disabled]:pointer-events-none data-[disabled]:text-control-disabled [&_svg]:shrink-0"
+  );
 
 const tone = {
   default:
@@ -109,13 +113,13 @@ function ItemContent({ icon, description, shortcut, children, iconTone }: ItemCo
   return (
     <>
       {icon && (
-        <span aria-hidden="true" className={cn("flex size-size-9 items-center justify-center [&_svg]:size-size-9", iconTone ?? "text-secondary")}>
+        <span aria-hidden="true" className={cn(listLeading, iconTone)}>
           {icon}
         </span>
       )}
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="type-label-small">{children}</span>
-        {description && <span className="type-body-small text-secondary">{description}</span>}
+      <span className={listText}>
+        <span className={listLabel}>{children}</span>
+        {description && <span className={listDescription}>{description}</span>}
       </span>
       {shortcut && <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut>}
     </>
@@ -140,7 +144,7 @@ const DropdownMenuItem = React.forwardRef<React.ElementRef<typeof MenuPrimitive.
     // With `asChild` (a link), the child element becomes the row and the icon and label go inside it.
     const child = asChild && React.isValidElement<{ children?: React.ReactNode }>(children) ? children : null;
     return (
-      <MenuPrimitive.Item ref={ref} asChild={Boolean(child)} className={cn(row, tone[variant], className)} {...props}>
+      <MenuPrimitive.Item ref={ref} asChild={Boolean(child)} className={cn(row(Boolean(description)), tone[variant], className)} {...props}>
         {child ? React.cloneElement(child, undefined, content(child.props.children)) : content(children)}
       </MenuPrimitive.Item>
     );
@@ -160,7 +164,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   <MenuPrimitive.CheckboxItem
     ref={ref}
     checked={checked}
-    className={cn(row, tone.default, className)}
+    className={cn(row(Boolean(description)), tone.default, className)}
     {...props}
   >
     <span
@@ -186,14 +190,14 @@ const DropdownMenuRadioItem = React.forwardRef<React.ElementRef<typeof MenuPrimi
   ({ className, icon, description, shortcut, children, ...props }, ref) => (
     <MenuPrimitive.RadioItem
       ref={ref}
-      className={cn(row, tone.default, "data-[state=checked]:bg-fill-brand-subtle", className)}
+      className={cn(row(Boolean(description)), tone.default, className)}
       {...props}
     >
       <ItemContent icon={icon} description={description} shortcut={shortcut}>
         {children}
       </ItemContent>
-      <MenuPrimitive.ItemIndicator>
-        <Check aria-hidden="true" className="size-size-11 text-brand" />
+      <MenuPrimitive.ItemIndicator className={listTrailing}>
+        <Check aria-hidden="true" className={listCheck} />
       </MenuPrimitive.ItemIndicator>
     </MenuPrimitive.RadioItem>
   )
@@ -248,13 +252,15 @@ const DropdownMenuSubTrigger = React.forwardRef<React.ElementRef<typeof MenuPrim
   ({ className, icon, description, children, ...props }, ref) => (
     <MenuPrimitive.SubTrigger
       ref={ref}
-      className={cn(row, tone.default, "data-[state=open]:bg-fill-ghost-hover", className)}
+      className={cn(row(Boolean(description)), tone.default, "data-[state=open]:bg-fill-ghost-hover", className)}
       {...props}
     >
       <ItemContent icon={icon} description={description}>
         {children}
       </ItemContent>
-      <ChevronRight aria-hidden="true" className="ml-auto size-size-9" />
+      <span aria-hidden="true" className={listTrailing}>
+        <ChevronRight />
+      </span>
     </MenuPrimitive.SubTrigger>
   )
 );

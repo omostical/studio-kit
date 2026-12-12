@@ -88,6 +88,13 @@ update the beta list in `AGENTS.md`, and add a `CHANGELOG.md` line.
   CI) fails when a generated file differs from its source.
 - When behaviour changes, update the JSDoc, the story and the description in the same change.
 
+## List rows
+
+Rows in a list panel come from `src/components/_shared/listRow.ts` (`listPanel`, `listRow(twoLine)`, `listLeading`,
+`listText`, `listLabel`, `listDescription`, `listTrailing`, `listCheck`). A new component with a list of options or
+actions uses those classes instead of its own heights, padding and gaps; the rule itself is the "List rows" table in
+`AGENTS.md`. Changing the rule changes it there and in that file, in the same pull request.
+
 ## Values without a token
 
 Component code has no arbitrary values (`max-w-[400px]`, `z-[60]`), except recorded ones. When a Figma value has

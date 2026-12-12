@@ -3,6 +3,7 @@ import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Check, ChevronDown, X } from "@/icons";
 import { cn } from "@/lib/utils";
+import { listCheck, listDescription, listLabel, listLeading, listRow, listText, listTrailing } from "../_shared/listRow";
 import { IconButton } from "../IconButton";
 import {
   FieldAffix,
@@ -36,7 +37,7 @@ export interface ComboBoxOption {
   /** Second line in the list (a country code, an email). Typing matches it too. */
   description?: string;
   /** Icon or avatar before the label. With a `description`, use `<Avatar size="medium" alt="" />` (32px, as tall as
-   * the two lines of text); on one-line options use an 18px icon or `size="xsmall"`. A person gets a round avatar
+   * the two lines of text); on one-line options use a 16px icon or `size="xsmall"`. A person gets a round avatar
    * (the default), a company or workspace `type="square"`. */
   icon?: React.ReactNode;
   /** Shown but can't be picked. */
@@ -285,7 +286,7 @@ const ComboBox = React.forwardRef<HTMLInputElement, ComboBoxProps>(
                 if (event.target instanceof Node && inputRef.current?.parentElement?.contains(event.target)) event.preventDefault();
               }}
               // token-lint-ignore: Radix runtime variables, so the list is as wide as the field and fits the screen height
-              className="z-50 max-h-[min(20rem,var(--radix-popover-content-available-height))] w-[var(--radix-popover-trigger-width)] overflow-y-auto rounded-container-md bg-surface-overlay p-gap-3 shadow-elevation-medium outline-none"
+              className="z-50 max-h-[min(20rem,var(--radix-popover-content-available-height))] w-[var(--radix-popover-trigger-width)] overflow-y-auto rounded-container-lg bg-surface-overlay p-gap-3 shadow-elevation-medium outline-none"
             >
               <div id={listId} role="listbox" aria-label={typeof label === "string" ? label : undefined}>
                 {filtered.map((option) => {
@@ -303,28 +304,29 @@ const ComboBox = React.forwardRef<HTMLInputElement, ComboBoxProps>(
                       onPointerMove={() => !option.disabled && !isActive && setActive(option.value)}
                       onClick={() => !option.disabled && pick(option)}
                       className={cn(
-                        "relative flex min-h-forms-small w-full cursor-pointer select-none items-center rounded-control-md py-gap-3 pl-gap-5 pr-gap-12",
-                        // Two-line options read as list items: a 32px avatar beside the name and second line, 12px apart.
-                        option.description != null ? "gap-gap-7 py-gap-5" : "gap-gap-5",
-                        "type-label-small text-primary data-[active]:bg-fill-ghost-hover",
-                        isSelected && "bg-fill-brand-ghost-hover",
+                        listRow(option.description != null),
+                        "text-primary data-[active]:bg-fill-ghost-hover",
                         option.disabled && "pointer-events-none text-control-disabled"
                       )}
                     >
                       {option.icon != null && (
-                        <span aria-hidden="true" className="flex shrink-0 text-secondary [&_svg]:size-size-9">
+                        <span aria-hidden="true" className={listLeading}>
                           {option.icon}
                         </span>
                       )}
-                      <span className="flex min-w-0 flex-col">
-                        <span className="truncate">
+                      <span className={listText}>
+                        <span className={cn("truncate", listLabel)}>
                           <Highlight text={option.label} query={query ?? ""} />
                         </span>
                         {option.description != null && (
-                          <span className="truncate type-caption-medium text-secondary">{option.description}</span>
+                          <span className={cn("truncate", listDescription)}>{option.description}</span>
                         )}
                       </span>
-                      {isSelected && <Check aria-hidden="true" className="absolute right-gap-5 size-size-9 text-brand" />}
+                      {isSelected && (
+                        <span className={listTrailing}>
+                          <Check aria-hidden="true" className={listCheck} />
+                        </span>
+                      )}
                     </div>
                   );
                 })}
