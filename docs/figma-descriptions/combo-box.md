@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `ComboBox`.
 
 A text field with a filtered list of options, for choosing from long lists (countries, people, products) by typing. Use **Single Select** for short lists that don't need search.
 
@@ -19,6 +19,7 @@ A text field with a filtered list of options, for choosing from long lists (coun
 - Start filtering after the first character and highlight the matching part.
 - Say clearly whether free text is allowed or a value must be picked from the list.
 - Show an empty state when nothing matches.
+- In code: `ComboBox label options value onValueChange` with `options` of `{ value, label, description, icon, disabled }`; same field props as Input (`size appearance helperText error optional prefix`). The value must come from the list; unmatched text is put back on blur, and the clear button sets `null`.
 
 ---
 
