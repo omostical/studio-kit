@@ -8,6 +8,7 @@
  */
 
 import * as React from "react";
+import { contentArea, type ContentAreaStyle } from "@/app/prototypes/contentArea";
 import {
   BarChart3,
   Bell,
@@ -142,11 +143,15 @@ export default function DashboardTemplate() {
   const [range, setRange] = React.useState("30d");
   const [state, setState] = React.useState<ViewState>("ready");
   const [sidebarOpen, setSidebarOpen] = React.useState(true);
+  // Content area for this project (ask the designer: .agents/rules/screens.md, "Content area"): "inset" (rounded
+  // white panel on the grey canvas) or "flat" (straight edges, edge to edge). The "Content area" select previews both.
+  const [contentStyle, setContentStyle] = React.useState<ContentAreaStyle>("inset");
+  const content = contentArea(contentStyle);
 
   return (
-    // App shell (.agents/rules/screens.md): grey page, full-height sidebar, white panel that runs to the top and scrolls.
+    // App shell (.agents/rules/screens.md): full-height sidebar, the page on the right, scrolling inside itself.
     // Content width for this project: 896px (max-w-4xl).
-    <div className="flex h-screen bg-canvas">
+    <div className={`flex h-screen ${content.frame}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-gap-5 focus:top-gap-5 focus:z-50 focus:rounded-control-lg focus:bg-surface focus:px-gap-7 focus:py-gap-5 focus:shadow-focus-base"
@@ -162,8 +167,8 @@ export default function DashboardTemplate() {
       >
         <Sidebar
           id="app-sidebar"
-          divider={false}
-          className="bg-canvas"
+          divider={content.sidebarDivider}
+          className={content.sidebar}
           expanded={sidebarOpen}
           onExpandedChange={setSidebarOpen}
         >
@@ -201,11 +206,11 @@ export default function DashboardTemplate() {
         </Sidebar>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col md:pb-gap-5 md:pr-gap-5 md:pt-gap-5">
+      <div className={`flex min-w-0 flex-1 flex-col ${content.wrapper}`}>
         <main
           id="main"
           tabIndex={-1}
-          className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-surface outline-none md:rounded-container-xl md:border md:border-default"
+          className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-surface outline-none ${content.main}`}
         >
           <header className="sticky top-0 z-30 flex items-center gap-gap-5 bg-surface px-gap-9 py-gap-5 sm:px-gap-13 md:static md:pt-gap-7">
             <Tooltip content="Open sidebar">
@@ -297,6 +302,15 @@ export default function DashboardTemplate() {
                     <SelectItem value="loading">Loading</SelectItem>
                     <SelectItem value="empty">Empty</SelectItem>
                     <SelectItem value="error">Error</SelectItem>
+                  </Select>
+                  <Select
+                    label="Content area"
+                    value={contentStyle}
+                    onValueChange={(v) => setContentStyle(v as ContentAreaStyle)}
+                    wrapperClassName="w-size-28"
+                  >
+                    <SelectItem value="inset">Rounded (inset)</SelectItem>
+                    <SelectItem value="flat">Flat</SelectItem>
                   </Select>
                   <Button prefixIcon={<Download />}>Export report</Button>
                 </div>

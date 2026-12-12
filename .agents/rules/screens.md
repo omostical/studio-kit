@@ -23,15 +23,25 @@ and when to use each one: `DESIGN.md`.
   `<main className="min-h-screen bg-canvas">` (white Cards on the grey page). Header: page title `Typography as="h1" variant="subtitle-medium" tone="strong"` (24px; keep
   `title-small`, 32px, for marketing and empty hero screens), description `body-medium` + `tone="subtle"` 4px
   below (`flex flex-col gap-gap-3`); header to first section `gap-gap-14`, sections `gap-gap-14`.
-- **App shell (page, sidebar, panel):** the grey `bg-canvas` page holds a full-height `Sidebar` (`bg-canvas`, no
-  divider, `SidebarHeader` with the workspace logo, name and collapse button at the top) and a white panel
-  (`main`, `bg-surface`) that runs to the top of the window. From `md`: an 8px gap above and to the right of the
-  panel and below it (`md:pt-gap-5 md:pr-gap-5 md:pb-gap-5`), `md:rounded-container-xl`, `md:border md:border-default`,
-  and the panel scrolls inside itself (`h-screen` frame, `overflow-y-auto` on `main`). The header (search,
-  notifications, account) is the first thing inside the panel, with the same side padding as the content. Below
-  `md` the sidebar is a drawer behind an "Open sidebar" `IconButton` in the header, the panel goes edge to edge
-  with square corners and no border, and the header sticks to the top. Reference: `PanelFrame` in
-  `src/app/prototypes/tidewater/shell.tsx`.
+- **Content area (ask first):** an app shell's page comes in two styles, and the designer picks one per project.
+  Before building the first screen of a project with an app shell, ask: "Rounded content area (a white panel inset
+  on the grey canvas) or flat (straight edges, edge to edge)?" Don't choose it yourself and don't mix the two in
+  one project. Write the answer in the project's shell or layout file as a comment, next to the content width, and
+  later screens reuse it. Both styles are in code: `contentArea("inset" | "flat")` from
+  `src/app/prototypes/contentArea.ts` gives the classes for the frame, the Sidebar and the page; the dashboard
+  template's "Content area" select previews both.
+  - `inset` (rounded): grey `bg-canvas` frame; `Sidebar divider={false}` on `bg-canvas`; from `md` the white
+    panel (`main`, `bg-surface`) sits 8px in from the top, right and bottom (`md:pt-gap-5 md:pr-gap-5
+    md:pb-gap-5`) with `md:rounded-container-xl md:border md:border-default`.
+  - `flat`: the page fills the rest of the window with straight edges and no gap; the Sidebar keeps its own
+    background and its divider line.
+- **App shell (page, sidebar, panel):** a full-height `Sidebar` (`SidebarHeader` with the workspace logo, name and
+  collapse button at the top) and the page (`main`, `bg-surface`), styled by the content area above. The page runs
+  to the top of the window and scrolls inside itself (`h-screen` frame, `overflow-y-auto` on `main`). The header
+  (search, notifications, account) is the first thing inside the page, with the same side padding as the content.
+  Below `md` the sidebar is a drawer behind an "Open sidebar" `IconButton` in the header, the page goes edge to edge
+  with square corners and no border in both styles, and the header sticks to the top. Reference: the dashboard
+  template, and `PanelFrame` in `src/app/prototypes/tidewater/shell.tsx`.
 - **Forms:** a `Card` (or `container={false}` on a white page) with fields stacked `grid gap-gap-9` (16px); actions
   in `CardFooter` (secondary-border Cancel, then Primary; the same order in Modal, Popup and StatusModal footers).
   Exception: `SidePanelFooter` follows its Figma footer, Primary first, then Cancel. Two-column fields:
@@ -116,9 +126,9 @@ clear size steps and from space that grows with distance between ideas, not from
 Learned from calm, dense product UIs (Dec 2026). The tokens already carry the values; these are the choices that
 keep a screen quiet.
 
-- **App shell:** `NavigationBar` and `Sidebar` (`divider={false}`) sit on `bg-canvas`; the page is one white
-  panel, `bg-surface sm:rounded-container-lg sm:shadow-default`, inset by `gap-4` on the right and bottom. No
-  rules between the bars and the page: the panel's edge does the separating.
+- **App shell:** with the `inset` content area, `NavigationBar` and `Sidebar` (`divider={false}`) sit on
+  `bg-canvas` and the page is one white panel: no rules between the bars and the page, the panel's edge does the
+  separating. With `flat`, the Sidebar's divider and the NavigationBar's bottom border are the only lines.
 - **Two greys do the work:** names, titles and values the reader came for in `text-body`/`text-primary`;
   everything that describes them (column headers, other columns, dates, counts, descriptions) in
   `text-secondary`. `text-tertiary` is for icons and hints beside text that already carries the meaning, never
