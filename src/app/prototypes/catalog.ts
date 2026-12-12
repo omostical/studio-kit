@@ -52,6 +52,13 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "new-invoice",
+    title: "New invoice",
+    description: "An invoice form that uses the Combo Box (customer, country) and Date picker (issue and due date, linked to payment terms), with validation and a toast.",
+    status: "draft",
+    updated: "2026-12-12",
+  },
+  {
     path: "tidewater/layout-lab",
     title: "Layout lab",
     description: "The grey page, full-height sidebar and white content panel in the affectUI arrangement, with the gap, corners, edge, scrolling and phone sidebar to compare.",
