@@ -60,6 +60,7 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarItem,
+  Shortcut,
   SidebarSearch,
   EmptyState,
   Skeleton,
@@ -221,9 +222,13 @@ export default function DashboardTemplate() {
             <CommandMenuContent
               footer={
                 <>
-                  <span>↑ ↓ to move</span>
-                  <span>↵ to open</span>
-                  <span>esc to close</span>
+                  <span className="flex items-center gap-gap-3">
+                    <Shortcut keys={["↑"]} />
+                    <Shortcut keys={["↓"]} /> to move
+                  </span>
+                  <span className="flex items-center gap-gap-3">
+                    <Shortcut keys={["↵"]} /> to open
+                  </span>
                 </>
               }
             >
@@ -241,10 +246,10 @@ export default function DashboardTemplate() {
                 ))}
               </CommandMenuGroup>
               <CommandMenuGroup heading="Actions">
-                <CommandMenuItem icon={<Plus />} keywords={["create", "sale"]} onSelect={() => setLastAction("New order started.")}>
+                <CommandMenuItem icon={<Plus />} description="Opens a blank order" keywords={["create", "sale"]} onSelect={() => setLastAction("New order started.")}>
                   New order
                 </CommandMenuItem>
-                <CommandMenuItem icon={<FileText />} keywords={["download", "csv"]} onSelect={() => setLastAction("Report exported.")}>
+                <CommandMenuItem icon={<FileText />} description="CSV, last 30 days" keywords={["download", "csv"]} onSelect={() => setLastAction("Report exported.")}>
                   Export report
                 </CommandMenuItem>
                 <CommandMenuItem icon={<UserPlus />} keywords={["team", "member", "invite"]} onSelect={() => setLastAction("Invite sent.")}>

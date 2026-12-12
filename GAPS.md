@@ -40,7 +40,6 @@ EmptyState, Spinner, StatCard, ComboBox, Calendar and DatePicker.
 - Hover Card: a preview card shown on hover or focus of a person or link (not in the catalog) — needed by tables and comments that mention people
 - Number Input: a numeric field with step buttons, min and max (not in the catalog) — needed by quantity and limit settings
 - OTP Input: one box per digit for a verification code, with paste support (not in the catalog) — needed by sign-in and two-factor screens
-- Shortcut: a keyboard key hint (⌘ K) used in menus, tooltips and Search (catalog `planned`) — needed by DropdownMenu items and Command Menu
 - Code Block: monospace code with copy button and optional line numbers (not in the catalog) — needed by developer settings (API keys, install snippets) and AI answers
 - Tree View: an expandable hierarchy (folders, org chart) with keyboard navigation (not in the catalog) — needed by file and folder screens
 - Data Table: Table plus a toolbar (Search, Filter Button, column visibility), row selection with a bulk Action Bar, sorting and Pagination together (catalog `planned`: Filter Button, Action Bar) — needed by `src/app/prototypes/team-members/page.tsx` and list screens

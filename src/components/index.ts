@@ -44,6 +44,7 @@ export * from "./Notifications";
 export * from "./Skeleton";
 export * from "./EmptyState";
 export * from "./Spinner";
+export * from "./Shortcut";
 export * from "./StatCard";
 export * from "./ComboBox";
 export * from "./Calendar";

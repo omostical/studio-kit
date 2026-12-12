@@ -485,7 +485,8 @@
   {
     "id": "938:37191",
     "name": "Shortcut",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Shortcut",
     "file": "shortcut.md"
   },
   {

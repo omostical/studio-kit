@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { BarChart3, Box, CreditCard, FileText, LayoutGrid, Moon, Plus, Settings, User, UserPlus } from "@/icons";
 import { Button } from "../Button/Button";
+import { Shortcut } from "../Shortcut/Shortcut";
 import { CommandMenu, CommandMenuContent, CommandMenuEmpty, CommandMenuGroup, CommandMenuItem, CommandMenuTrigger } from "./CommandMenu";
 
 const meta: Meta<typeof CommandMenu> = {
@@ -13,21 +14,34 @@ const meta: Meta<typeof CommandMenu> = {
 export default meta;
 type Story = StoryObj<typeof CommandMenu>;
 
+/** The footer's key hints, drawn as Shortcut key caps. */
+const Hints = () => (
+  <>
+    <span className="flex items-center gap-gap-3">
+      <Shortcut keys={["↑"]} />
+      <Shortcut keys={["↓"]} /> to move
+    </span>
+    <span className="flex items-center gap-gap-3">
+      <Shortcut keys={["↵"]} /> to open
+    </span>
+  </>
+);
+
 const Items = ({ onRun }: { onRun?: (label: string) => void }) => (
   <>
     <CommandMenuGroup heading="Pages">
-      <CommandMenuItem icon={<LayoutGrid />} shortcut="G then D" onSelect={() => onRun?.("Dashboard")}>Dashboard</CommandMenuItem>
+      <CommandMenuItem icon={<LayoutGrid />} shortcut={["G", "D"]} onSelect={() => onRun?.("Dashboard")}>Dashboard</CommandMenuItem>
       <CommandMenuItem icon={<Box />} onSelect={() => onRun?.("Orders")}>Orders</CommandMenuItem>
       <CommandMenuItem icon={<User />} onSelect={() => onRun?.("Customers")}>Customers</CommandMenuItem>
       <CommandMenuItem icon={<CreditCard />} keywords={["billing", "money"]} onSelect={() => onRun?.("Payments")}>Payments</CommandMenuItem>
       <CommandMenuItem icon={<BarChart3 />} description="Reports" onSelect={() => onRun?.("Sales")}>Sales</CommandMenuItem>
     </CommandMenuGroup>
     <CommandMenuGroup heading="Actions">
-      <CommandMenuItem icon={<Plus />} onSelect={() => onRun?.("New order")}>New order</CommandMenuItem>
+      <CommandMenuItem icon={<Plus />} description="Opens a blank order" shortcut={["N"]} onSelect={() => onRun?.("New order")}>New order</CommandMenuItem>
       <CommandMenuItem icon={<UserPlus />} keywords={["team", "member"]} onSelect={() => onRun?.("Invite people")}>Invite people</CommandMenuItem>
       <CommandMenuItem icon={<FileText />} disabled>Export report</CommandMenuItem>
       <CommandMenuItem icon={<Moon />} keywords={["theme", "appearance"]} onSelect={() => onRun?.("Dark mode")}>Switch to dark mode</CommandMenuItem>
-      <CommandMenuItem icon={<Settings />} onSelect={() => onRun?.("Settings")}>Settings</CommandMenuItem>
+      <CommandMenuItem icon={<Settings />} shortcut={["⌘", ","]} onSelect={() => onRun?.("Settings")}>Settings</CommandMenuItem>
     </CommandMenuGroup>
     <CommandMenuEmpty />
   </>
@@ -43,7 +57,7 @@ export const Default: Story = {
           <CommandMenuTrigger asChild>
             <Button variant="secondary" appearance="border">Open command menu</Button>
           </CommandMenuTrigger>
-          <CommandMenuContent footer={<><span>↑ ↓ to move</span><span>↵ to open</span><span>esc to close</span></>}>
+          <CommandMenuContent footer={<Hints />}>
             <Items onRun={setLast} />
           </CommandMenuContent>
         </CommandMenu>
@@ -57,7 +71,7 @@ export const Default: Story = {
 export const Open: Story = {
   render: () => (
     <CommandMenu defaultOpen>
-      <CommandMenuContent>
+      <CommandMenuContent footer={<Hints />}>
         <Items />
       </CommandMenuContent>
     </CommandMenu>

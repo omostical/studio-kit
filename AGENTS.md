@@ -63,7 +63,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker; every other component in this table is `stable`.
+Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Shortcut, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -116,7 +116,8 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 | `EmptyState` | An empty list, table, page or a search with no results | `icon` `title` `description` `action` (one Button, or two in a fragment) · `size` small (in a Card or Table)·large (page) · `titleAs` h2·h3·h4·p |
 | `Accordion` + `AccordionGroup` | Sections people expand when they need them (FAQs, settings groups, filters) | `AccordionGroup contained type` (multiple by default) · `Accordion title icon value disabled headingLevel` · standalone `contained defaultExpanded` |
 | `Sidebar` + `SidebarHeader/Switcher/Search/Content/Item/Group/Separator/Footer/Announcements/ProgressCard/Account` | The app's main side navigation (many sections), collapsible to an icon rail | `Sidebar expanded defaultExpanded onExpandedChange divider` · `SidebarHeader logo title description menu` (has the collapse button; `menu` makes the name a workspace switcher) · `SidebarSearch` in `CommandMenuTrigger asChild` (⌘K) · `SidebarSwitcher title description` in a `DropdownMenuTrigger asChild` · `SidebarItem label icon href active shortcut badge level asChild` (around `next/link`) · `SidebarGroup label collapsible action` · footer: `SidebarAnnouncements items onDismiss href` · `SidebarProgressCard title value description href` · `SidebarAccount name email avatarSrc showEmail` (menu items as children) · rail with tooltips below 768px |
-| `CommandMenu` + `CommandMenuTrigger/Content/Group/Item/Empty` | Keyboard search that jumps to pages and runs actions (⌘K) | `CommandMenu open onOpenChange hotkey` (default "k" with ⌘/Ctrl) · `CommandMenuTrigger asChild` around `SidebarSearch` or a Button · `CommandMenuContent title label placeholder footer` · `CommandMenuGroup heading` · `CommandMenuItem icon description shortcut keywords onSelect keepOpen disabled` (filters itself) · `CommandMenuEmpty` last |
+| `CommandMenu` + `CommandMenuTrigger/Content/Group/Item/Empty` | Keyboard search that jumps to pages and runs actions (⌘K) | `CommandMenu open onOpenChange hotkey` (default "k" with ⌘/Ctrl) · `CommandMenuTrigger asChild` around `SidebarSearch` or a Button · `CommandMenuContent title label placeholder footer` · `CommandMenuGroup heading` · `CommandMenuItem icon description shortcut keywords onSelect keepOpen disabled` (filters itself; `description` sits inline after the label; `shortcut` takes keys: `["⌘", ","]`) · `CommandMenuEmpty` last · footer hints as `Shortcut`s; the result count is added for you |
+| `Shortcut` | The keys of a keyboard shortcut (⌘ K) in menus, tooltips, search and key hints | `keys` (1–4, e.g. `["⌘", "K"]`; ⌘ ⇧ ↵ esc are read by name) · `emphasis` strong (key-cap outline, 24px)·weak (plain, 20px) · only show shortcuts that work; put `aria-keyshortcuts` on the control they trigger |
 | `NavigationBar` + `NavigationBarStart/End/Links/Link` | The app's top bar: menu button, logo, top-level links or Breadcrumbs, then search and icon buttons | `NavigationBar skipToContentId` · `NavigationBarLink href icon active asChild` (5–7 links; hidden below 768px, so pair with a Sidebar or menu) · `Breadcrumbs` in `NavigationBarStart` for Type=Breadcrumbs |
 
 **Choosing** (nothing fits? see "When the answer doesn't exist" below):
@@ -152,6 +153,8 @@ two-line lists look the same wherever they appear:
 Rows have 8px corners and 10px side padding inside a panel with 12px corners and 4px padding. A check, shortcut or
 chevron sits on the right edge, 16px from the text. The selected row shows the brand check only, never a fill: the grey
 fill marks the row under the pointer or keyboard. A person gets a round avatar, a company or workspace `type="square"`.
+The Command Menu is the one exception, as a full-screen launcher: 36px rows with the icon in a 24px tile, any extra
+text inline after the label (never a second line), 10px uppercase group headings and `Shortcut` key caps on the right.
 Don't restyle rows in a screen; a list that needs something else is a gap (see below).
 
 **Intent words.** The team's canonical words are `danger` (failure, destructive) and `success`. Three components
