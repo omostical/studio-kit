@@ -3,6 +3,7 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Search as SearchIcon } from "@/icons";
 import { cn } from "@/lib/utils";
+import { listDescription, listLabel, listLeading, listRow, listText, listTrailing } from "../_shared/listRow";
 
 /**
  * CommandMenu — a search dialog for jumping to pages and running actions from the keyboard (⌘K / Ctrl+K).
@@ -264,7 +265,8 @@ const CommandMenuItem = React.forwardRef<HTMLDivElement, CommandMenuItemProps>(
           if (!keepOpen) close();
         }}
         className={cn(
-          "flex min-h-size-14 cursor-pointer select-none items-center gap-gap-5 rounded-control-lg px-gap-6 py-gap-3 text-control [&_svg]:shrink-0",
+          listRow(description != null),
+          "text-control [&_svg]:shrink-0",
           "data-[active]:bg-fill-ghost-hover active:bg-fill-ghost-pressed",
           disabled && "pointer-events-none text-control-disabled",
           className
@@ -272,15 +274,15 @@ const CommandMenuItem = React.forwardRef<HTMLDivElement, CommandMenuItemProps>(
         {...props}
       >
         {icon != null && (
-          <span aria-hidden="true" className="flex size-size-9 items-center justify-center text-secondary [&_svg]:size-size-9">
+          <span aria-hidden="true" className={listLeading}>
             {icon}
           </span>
         )}
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate type-label-small">{children}</span>
-          {description != null && <span className="truncate type-caption-medium text-secondary">{description}</span>}
+        <span className={listText}>
+          <span className={cn("truncate", listLabel)}>{children}</span>
+          {description != null && <span className={cn("truncate", listDescription)}>{description}</span>}
         </span>
-        {shortcut != null && <kbd className="ml-auto shrink-0 pl-gap-9 font-sans type-caption-medium text-secondary">{shortcut}</kbd>}
+        {shortcut != null && <kbd className={cn(listTrailing, "font-sans type-caption-medium")}>{shortcut}</kbd>}
       </div>
     );
   }

@@ -139,6 +139,21 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 - **Form controls:** setting that applies at once → Switch; on/off or multi-select → Checkbox; pick one of a few
   visible options → RadioGroup; pick one of many → Select; pick one of a long list by typing → ComboBox; a date → DatePicker.
 
+**List rows.** Every list panel (Select, ComboBox, DropdownMenu, CommandMenu) follows one row rule, so one-line and
+two-line lists look the same wherever they appear:
+
+| | One line | Two lines (label + description) |
+|---|---|---|
+| Row height | at least 32px | 48px (6px padding above and below) |
+| Text | label 13/20 | label 13/20, description 12/16 in `text-secondary` |
+| Leading | 16px icon, or `Avatar size="xsmall"` (20px) | 16px icon, or `Avatar size="medium"` (32px) |
+| Leading to text | 8px | 8px after an icon, 12px after a 32px avatar |
+
+Rows have 8px corners and 10px side padding inside a panel with 12px corners and 4px padding. A check, shortcut or
+chevron sits on the right edge, 16px from the text. The selected row shows the brand check only, never a fill: the grey
+fill marks the row under the pointer or keyboard. A person gets a round avatar, a company or workspace `type="square"`.
+Don't restyle rows in a screen; a list that needs something else is a gap (see below).
+
 **Intent words.** The team's canonical words are `danger` (failure, destructive) and `success`. Three components
 still use older values until they are renamed in Figma: `Alert` `status="error"`, `Toast` `status="error"` /
 `"positive"`, `Badge` `status="negative"` / `"positive"`. Use those values on those three components today; never
