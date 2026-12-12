@@ -37,7 +37,7 @@ const people: ComboBoxOption[] = [
   value: p.email,
   label: p.name,
   description: p.email,
-  icon: <Avatar size="xsmall" name={p.name} alt="" />,
+  icon: <Avatar size="medium" name={p.name} alt="" />,
 }));
 
 const meta: Meta<typeof ComboBox> = {
