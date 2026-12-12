@@ -7,6 +7,7 @@ import {
   FileUpload,
   FileUploadItem,
   formatFileSize,
+  MultiSelect,
   Button,
   Card,
   CardContent,
@@ -72,6 +73,20 @@ const longDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long
 
 /* ---------- Form ---------- */
 
+// People who get a copy of the invoice email: the customer's other contacts and your own finance team.
+const copyTo: ComboBoxOption[] = [
+  ["Ama Owusu", "accounts@harbourcoffee.co", "Harbour Coffee · Accounts"],
+  ["Daniel Brooks", "daniel@thorntonhale.com", "Thornton & Hale · Finance"],
+  ["Kenji Watanabe", "kenji@northwind.studio", "Northwind · Finance"],
+  ["Lucas Moreau", "lucas@northwind.studio", "Northwind · Bookkeeping"],
+  ["Priya Raman", "priya@northwind.studio", "Northwind · Founder"],
+].map(([name, email, org]) => ({
+  value: email,
+  label: name,
+  description: `${email} · ${org.split(" · ")[1]}`,
+  icon: <Avatar size="medium" name={name} alt="" />,
+}));
+
 type Attachment = { id: number; name: string; size: number; status: "uploading" | "success" | "danger"; left?: string };
 const MAX_BYTES = 10 * 1024 * 1024;
 const ACCEPT = /\.(pdf|png|jpe?g)$/i;
@@ -88,6 +103,7 @@ function InvoiceForm() {
   const [due, setDue] = React.useState<Date | null>(() => addDays(today(), 30));
   const [amount, setAmount] = React.useState("");
   const [note, setNote] = React.useState("");
+  const [cc, setCc] = React.useState<string[]>(["kenji@northwind.studio"]);
   const [errors, setErrors] = React.useState<Errors>({});
   const [files, setFiles] = React.useState<Attachment[]>([]);
   const nextFile = React.useRef(1);
@@ -169,6 +185,7 @@ function InvoiceForm() {
     setDue(addDays(today(), 30));
     setAmount("");
     setNote("");
+    setCc(["kenji@northwind.studio"]);
     files.forEach((f) => removeFile(f.id));
     setErrors({});
   }
@@ -267,6 +284,16 @@ function InvoiceForm() {
             error={errors.due}
             helperText={issue && due ? `${daysBetween(issue, due)} days after the issue date.` : undefined}
             calendarProps={{ weekStartsOn: 1 }}
+          />
+          <MultiSelect
+            label="Send a copy to"
+            optional
+            options={copyTo}
+            value={cc}
+            onValueChange={setCc}
+            placeholder="Search people or emails"
+            helperText="They get the same email as the customer."
+            wrapperClassName="sm:col-span-2"
           />
           <TextArea
             label="Note to customer"

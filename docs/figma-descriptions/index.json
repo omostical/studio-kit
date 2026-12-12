@@ -316,7 +316,8 @@
   {
     "id": "1902:4145",
     "name": "Multi Select",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/MultiSelect",
     "file": "multi-select.md"
   },
   {

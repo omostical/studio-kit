@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(MultiSelect): Figma Multi Select — type to filter a long list and pick several values, shown as removable Small Chips in the field (Filled Tags) or as "3 selected" (Aggregated); ComboBox options, list rows and keys, Backspace removes the last value.
 - create(Entity): Figma Entity — a person or object as a small graphic (icon in four tones, avatar, thumbnail, flag, payment method or logo) at 16–32px, with an optional name and one line of detail laid out like a list row.
 - create(FileUpload): Figma File Upload, Dropzone and File — an Upload button or a dashed drop area over a real file input, and `FileUploadItem` rows for uploading (spinner, cancel), uploaded (remove) and failed files (the error on the file itself, retry), each action named with the file.
 - create(Shortcut): Figma Shortcut — 1 to 4 keys in one box, Emphasis strong (24px, border/default, Control/md) or weak (20px), Caption/Medium in text/secondary; symbols read by name (⌘ "Command", ↵ "Enter") — key caps for the Command Menu, menus and tooltips; was planned in GAPS.md

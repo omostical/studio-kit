@@ -54,3 +54,4 @@ export * from "./Sidebar";
 export * from "./NavigationBar";
 export * from "./Entity";
 export * from "./FileUpload";
+export * from "./MultiSelect";
