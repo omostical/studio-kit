@@ -10,7 +10,7 @@ import { IconButton } from "../IconButton";
  * A month grid for picking one date. Usually inside DatePicker; on its own only when the calendar is the main content.
  * Figma property → prop:  Container → container · Helper Text → helperText · First/Last Month → yearButtons ·
  * Previous/Next Month are always shown. Type Date Range, Month, Year and Predefined Options aren't built yet.
- * Sizes from Figma: 296 wide, 8 padding; 40px header with 28px arrow buttons; 32px weekday row; 40px round days.
+ * Sizes from Figma: 296 wide, 8 padding; 40px header with 28px arrow buttons; 32px weekday row; 40px round days. Day numbers are 13px (Label/Small), like the field text, not Figma's 16px.
  * Today has a brand ring; the chosen day is filled brand; days you can't pick are at half opacity.
  * Keyboard (grid pattern): arrows move by day, Page Up / Page Down by month (with Shift by year), Home / End to the
  * start or end of the week, Enter or Space picks. Only one day is in the tab order.
@@ -261,12 +261,12 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                           onFocus={() => !isSameDay(d, focused) && setFocused(d)}
                           className={cn(
                             "mx-auto flex size-size-16 items-center justify-center rounded-full outline-none",
-                            "type-label-medium text-secondary transition-colors duration-100 motion-reduce:transition-none",
+                            "type-label-small text-secondary transition-colors duration-100 motion-reduce:transition-none",
                             "focus-visible:shadow-focus-base",
                             isSelected
-                              ? "bg-fill-brand type-label-strong-medium text-on-brand hover:bg-fill-brand-hover"
+                              ? "bg-fill-brand type-label-strong-small text-on-brand hover:bg-fill-brand-hover"
                               : isToday
-                                ? "border border-brand-strong type-label-strong-medium text-brand hover:bg-fill-brand-ghost-hover"
+                                ? "border border-brand-strong type-label-strong-small text-brand hover:bg-fill-brand-ghost-hover"
                                 : "hover:bg-fill-ghost-hover hover:text-primary",
                             isDisabled && "cursor-not-allowed opacity-50 hover:bg-transparent"
                           )}
