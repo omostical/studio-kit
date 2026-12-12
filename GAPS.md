@@ -22,6 +22,7 @@ line to `CHANGELOG.md`.
 - Code Snippet: a command or a few lines of code in a mono box with a copy button, inline (one line, for a hero) or as a block whose long lines wrap (not in the catalog) — needed by `src/site/CodeSnippet.tsx` (used by `src/app/page.tsx`, the install guide)
 - Command Menu extras: scope chips in the field, filter tabs and a hover preview beside the results (affectUI's command palette); `CommandMenu` has search, groups, keyboard and a key-hint footer only — needed by `src/app/showcase` (a scene for it)
 - App Shell work panel: a resizable panel on the right of the app frame with its own tabs, a list of tools with shortcuts and a list of suggested sources, as in affectUI's App Shell Inset (not in the catalog) — needed by future AI-workspace prototypes; logged for later, not planned yet
+- Stat Card sparkline: a small trend line beside or under the value, labelled for screen readers (a sentence or a data table), as in affectUI's stat cards; there is no chart component or chart colour tokens yet — needed by `src/components/StatCard/StatCard.tsx`, `src/app/prototypes/templates/dashboard/page.tsx`
 - Tabs counts, overflow and vertical: a count next to a tab label (All 8), a tab row that scrolls with faded edges when it overflows, and a vertical orientation for in-page navigation — needed by `src/app/showcase/tabs/page.tsx`
 
 ## Tokens

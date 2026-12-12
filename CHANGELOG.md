@@ -10,6 +10,8 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(Spinner): an indeterminate loading ring with an accessible label (or `decorative` next to text), four sizes, still when reduced motion is on; enters as beta — panels that load in place had no indicator besides Button `loading` (GAPS.md Tier 1)
+- create(StatCard): a key number in a Card with its change as arrow, sign and status colour (`trend`, `goodWhen`, `sentiment`), a comparison and a loading placeholder; enters as beta — the dashboard template's number cards were hand-built (GAPS.md Tier 1)
 - create(Skeleton): placeholder shapes (text lines, circle, rect) in `bg-surface-muted` that pulse unless reduced motion is on, and `SkeletonGroup`, which announces what is loading once; enters as beta — every screen's loading state was hand-built grey boxes (GAPS.md Tier 1)
 - create(EmptyState): icon tile, title, one line of help and an action, small (in a Card or Table) or large (a page); enters as beta — every screen's empty state and no-results search (GAPS.md Tier 1)
 - create(CommandMenu): a ⌘K search dialog with groups, keywords, ↑ ↓ / Enter keyboard and an empty state, plus `SidebarSearch`, a field-looking button in the Sidebar that opens it; enters as beta — the sidebar search picked from affectUI's App Shell needed it (GAPS.md Command Menu)

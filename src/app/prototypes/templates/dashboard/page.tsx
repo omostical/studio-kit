@@ -53,6 +53,10 @@ import {
   EmptyState,
   Skeleton,
   SkeletonGroup,
+  Spinner,
+  StatCard,
+  type StatSentiment,
+  type StatTrend,
   Table,
   TableBody,
   TableCell,
@@ -65,31 +69,19 @@ import {
 
 /* ---------- Data ---------- */
 
-const metrics = [
-  {
-    label: "Revenue",
-    value: "£48,210",
-    change: "+12%",
-    trend: "positive" as BadgeStatus,
-  },
-  {
-    label: "New customers",
-    value: "312",
-    change: "+4%",
-    trend: "positive" as BadgeStatus,
-  },
-  {
-    label: "Refund rate",
-    value: "2.1%",
-    change: "+0.4 pts",
-    trend: "notice" as BadgeStatus,
-  },
-  {
-    label: "Open tickets",
-    value: "27",
-    change: "−9",
-    trend: "positive" as BadgeStatus,
-  },
+const metrics: {
+  label: string;
+  value: string;
+  change: string;
+  trend: StatTrend;
+  goodWhen?: "up" | "down";
+  sentiment?: StatSentiment;
+}[] = [
+  { label: "Revenue", value: "£48,210", change: "12%", trend: "up" },
+  { label: "New customers", value: "312", change: "4%", trend: "up" },
+  // Refunds going up is bad; a small rise is worth watching rather than alarming.
+  { label: "Refund rate", value: "2.1%", change: "0.4 pts", trend: "up", goodWhen: "down", sentiment: "warning" },
+  { label: "Open tickets", value: "27", change: "9", trend: "down", goodWhen: "down" },
 ];
 
 const orders = [
@@ -276,10 +268,17 @@ export default function DashboardTemplate() {
                   <Typography
                     variant="body-medium"
                     tone="subtle"
-                    className="mt-gap-3"
+                    className="mt-gap-3 flex items-start gap-gap-3"
                   >
-                    Sales and support for Harbour &amp; Co., updated 5 minutes
-                    ago.
+                    {state === "loading" ? (
+                      <>
+                        {/* The text already says it, so the Spinner is decorative. */}
+                        <Spinner decorative size="xsmall" className="mt-gap-3" />
+                        Updating the numbers…
+                      </>
+                    ) : (
+                      "Sales and support for Harbour & Co., updated 5 minutes ago."
+                    )}
                   </Typography>
                 </div>
                 <div className="flex flex-wrap items-end gap-gap-5">
@@ -341,38 +340,16 @@ export default function DashboardTemplate() {
                     <ul className="m-0 grid list-none grid-cols-2 gap-gap-9 p-0 lg:grid-cols-4 lg:gap-gap-12">
                       {metrics.map((m) => (
                         <li key={m.label} className="flex">
-                          <Card className="w-full">
-                            <CardContent className="flex flex-col gap-gap-5">
-                              <Typography
-                                variant="caption-medium"
-                                tone="subtle"
-                              >
-                                {m.label}
-                              </Typography>
-                              {state === "loading" ? (
-                                <SkeletonGroup label={`Loading ${m.label}`}>
-                                  <Skeleton shape="rect" className="h-size-14 w-3/4" />
-                                </SkeletonGroup>
-                              ) : (
-                                <Typography as="p" variant="subtitle-small">
-                                  {m.value}
-                                </Typography>
-                              )}
-                              {state !== "loading" && (
-                                <div className="flex flex-wrap items-center gap-gap-3">
-                                  <Badge status={m.trend} size="small">
-                                    {m.change}
-                                  </Badge>
-                                  <Typography
-                                    variant="caption-medium"
-                                    tone="subtle"
-                                  >
-                                    vs last month
-                                  </Typography>
-                                </div>
-                              )}
-                            </CardContent>
-                          </Card>
+                          <StatCard
+                            label={m.label}
+                            value={m.value}
+                            change={m.change}
+                            trend={m.trend}
+                            goodWhen={m.goodWhen}
+                            sentiment={m.sentiment}
+                            comparison="vs last month"
+                            loading={state === "loading"}
+                          />
                         </li>
                       ))}
                     </ul>

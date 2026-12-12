@@ -63,7 +63,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Skeleton, EmptyState; every other component in this table is `stable`.
+Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Skeleton, EmptyState, Spinner, StatCard; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -108,6 +108,8 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 | `Pagination` | Pages of a long list or table | `type` less-numbers·more-numbers·overflow · `page` `pageCount` `onPageChange` · `getPageHref` + `linkAs` (pages as real links, e.g. `next/link`) · `rowsPerPage` `rowsPerPageOptions` `onRowsPerPageChange` (shows the page-size Select) |
 | `ProgressStepper` + `ProgressStep` | Steps of a multi-step flow (checkout, onboarding) and where people are | `position` horizontal·vertical · `ProgressStep type` completed·active·incomplete·danger · `label` `description` `disabled` · `onClick`/`href` to go back to a step |
 | `Skeleton` + `SkeletonGroup` | Placeholder shapes while content loads | `Skeleton shape` text·circle·rect · `lines` (text; last line shorter) · `size` xsmall…xlarge (circle, matches Avatar) · rect sized with `className` · wrap in `SkeletonGroup label="Loading orders"` (one announcement, aria-busy) · pulse stops with reduced motion |
+| `Spinner` | Something loading in place when its shape isn't known (a panel, "Load more") | `label` (read once; default "Loading") · `decorative` (next to text that says it) · `size` xsmall 12·small 16·medium 20·large 32 · colour follows text (brand by default) |
+| `StatCard` | A key number with its change on a dashboard | `label` `value` `change` (no arrow or sign) · `trend` up·down·flat (arrow) · `goodWhen` up·down (colour) · `sentiment` success·danger·warning·neutral (override) · `comparison` ("vs last month") · `loading` · `container` |
 | `EmptyState` | An empty list, table, page or a search with no results | `icon` `title` `description` `action` (one Button, or two in a fragment) · `size` small (in a Card or Table)·large (page) · `titleAs` h2·h3·h4·p |
 | `Accordion` + `AccordionGroup` | Sections people expand when they need them (FAQs, settings groups, filters) | `AccordionGroup contained type` (multiple by default) · `Accordion title icon value disabled headingLevel` · standalone `contained defaultExpanded` |
 | `Sidebar` + `SidebarHeader/Switcher/Search/Content/Item/Group/Separator/Footer/Announcements/ProgressCard/Account` | The app's main side navigation (many sections), collapsible to an icon rail | `Sidebar expanded defaultExpanded onExpandedChange divider` · `SidebarHeader logo title description menu` (has the collapse button; `menu` makes the name a workspace switcher) · `SidebarSearch` in `CommandMenuTrigger asChild` (⌘K) · `SidebarSwitcher title description` in a `DropdownMenuTrigger asChild` · `SidebarItem label icon href active shortcut badge level asChild` (around `next/link`) · `SidebarGroup label collapsible action` · footer: `SidebarAnnouncements items onDismiss href` · `SidebarProgressCard title value description href` · `SidebarAccount name email avatarSrc showEmail` (menu items as children) · rail with tooltips below 768px |
@@ -124,8 +126,9 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
   underline Tabs, content on the page; filter one list → chips (`Tabs variant="pill"`), content in a Card; inside a
   card or panel, or a view/mode → SegmentedControl. All `size="small"`, no line under them, search on the same row
   (`.agents/rules/screens.md`).
+- **Numbers:** a key number and its change → StatCard (in a grid; the Dashboards recipe in screens.md).
 - **Labels:** status → Badge; category → Tag; filter toggle or removable value → Chip.
-- **States:** loading → Skeleton in a SkeletonGroup (Button `loading` for a running action); nothing there yet or no results → EmptyState; failed → Alert.
+- **States:** loading → Skeleton in a SkeletonGroup when the shape is known, Spinner when it isn't, Button `loading` for a running action; nothing there yet or no results → EmptyState; failed → Alert.
 - **Messages:** about nearby content → Alert; about the whole app or account → SystemAlert; after an action →
   Toast; activity feed behind a bell → Notifications.
 - **Overlays:** jump to a page or run an action by typing → CommandMenu; blocking task → Modal; single result or confirmation → StatusModal; item details or side editing →

@@ -514,6 +514,20 @@
     "via": "Not in Figma yet; composed from text styles and an icon tile"
   },
   {
+    "id": "code:Spinner",
+    "name": "Spinner",
+    "status": "beta",
+    "code": "src/components/Spinner",
+    "via": "Not in Figma yet; Button's loading spinner as its own component"
+  },
+  {
+    "id": "code:StatCard",
+    "name": "Stat Card",
+    "status": "beta",
+    "code": "src/components/StatCard",
+    "via": "Not in Figma yet; a Default Card with status-subtle change pill"
+  },
+  {
     "id": "code:CommandMenu",
     "name": "Command Menu",
     "status": "beta",

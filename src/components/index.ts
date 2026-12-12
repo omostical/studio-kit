@@ -43,6 +43,8 @@ export * from "./SystemAlert";
 export * from "./Notifications";
 export * from "./Skeleton";
 export * from "./EmptyState";
+export * from "./Spinner";
+export * from "./StatCard";
 export * from "./CommandMenu";
 export * from "./Sidebar";
 export * from "./NavigationBar";
