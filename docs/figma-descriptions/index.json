@@ -500,6 +500,20 @@
     "file": "input.md"
   },
   {
+    "id": "code:Skeleton",
+    "name": "Skeleton",
+    "status": "beta",
+    "code": "src/components/Skeleton",
+    "via": "Not in Figma yet; bg/surface-muted shapes (DESIGN.md: skeleton blocks)"
+  },
+  {
+    "id": "code:EmptyState",
+    "name": "Empty State",
+    "status": "beta",
+    "code": "src/components/EmptyState",
+    "via": "Not in Figma yet; composed from text styles and an icon tile"
+  },
+  {
     "id": "code:CommandMenu",
     "name": "Command Menu",
     "status": "beta",
