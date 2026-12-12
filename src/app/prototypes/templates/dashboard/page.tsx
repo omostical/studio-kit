@@ -4,7 +4,8 @@
  * Template: dashboard. Copy this folder to src/app/prototypes/<slug>/, add the screen to ../../catalog.ts, then
  * replace the data. Shows: the app shell (full-height Sidebar, white panel with the header inside it; a drawer on phones), key
  * numbers, a recent-activity table, progress towards goals, and the loading (Skeleton), empty (EmptyState) and error
- * states (use the "Preview state" select to see them).
+ * states (use the "Preview state" select to see them). Search in the sidebar, or ⌘K / Ctrl K anywhere, opens the
+ * CommandMenu: jump to a page or run an action.
  */
 
 import * as React from "react";
@@ -15,12 +16,16 @@ import {
   Box,
   CreditCard,
   Download,
+  FileText,
   Info,
   LayoutGrid,
   LogOut,
   Menu,
+  Moon,
+  Plus,
   Settings,
   User,
+  UserPlus,
 } from "@omostical/studio-kit/icons";
 import {
   Alert,
@@ -33,6 +38,12 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CommandMenu,
+  CommandMenuContent,
+  CommandMenuEmpty,
+  CommandMenuGroup,
+  CommandMenuItem,
+  CommandMenuTrigger,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -41,7 +52,6 @@ import {
   DropdownMenuTrigger,
   IconButton,
   ProgressBar,
-  Search,
   Select,
   SelectItem,
   Sidebar,
@@ -50,6 +60,7 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarItem,
+  SidebarSearch,
   EmptyState,
   Skeleton,
   SkeletonGroup,
@@ -147,6 +158,25 @@ export default function DashboardTemplate() {
   // white panel on the grey canvas) or "flat" (straight edges, edge to edge). The "Content area" select previews both.
   const [contentStyle, setContentStyle] = React.useState<ContentAreaStyle>("inset");
   const content = contentArea(contentStyle);
+  // The page picked in the sidebar or the command menu (this template only has the Overview content).
+  const [page, setPage] = React.useState("Overview");
+  const [lastAction, setLastAction] = React.useState("");
+  const toggleTheme = () => {
+    const html = document.documentElement;
+    const dark = html.getAttribute("data-theme") === "dark";
+    if (dark) html.removeAttribute("data-theme");
+    else html.setAttribute("data-theme", "dark");
+    setLastAction(dark ? "Switched to light mode." : "Switched to dark mode.");
+  };
+  const pages = [
+    { label: "Overview", icon: <LayoutGrid /> },
+    { label: "Orders", icon: <Box /> },
+    { label: "Customers", icon: <User /> },
+    { label: "Payments", icon: <CreditCard />, keywords: ["billing", "money", "refunds"] },
+    { label: "Sales", icon: <BarChart3 />, description: "Reports" },
+    { label: "Support", icon: <Info />, description: "Reports", keywords: ["help", "tickets"] },
+    { label: "Settings", icon: <Settings />, keywords: ["account", "preferences"] },
+  ];
 
   return (
     // App shell (.agents/rules/screens.md): full-height sidebar, the page on the right, scrolling inside itself.
@@ -183,25 +213,64 @@ export default function DashboardTemplate() {
             }
             title="Harbour & Co."
           />
+          {/* Command menu: the sidebar search opens it, and so does ⌘K / Ctrl K from anywhere on the page. */}
+          <CommandMenu>
+            <CommandMenuTrigger asChild>
+              <SidebarSearch />
+            </CommandMenuTrigger>
+            <CommandMenuContent
+              footer={
+                <>
+                  <span>↑ ↓ to move</span>
+                  <span>↵ to open</span>
+                  <span>esc to close</span>
+                </>
+              }
+            >
+              <CommandMenuGroup heading="Pages">
+                {pages.map((p) => (
+                  <CommandMenuItem
+                    key={p.label}
+                    icon={p.icon}
+                    description={p.description}
+                    keywords={p.keywords}
+                    onSelect={() => setPage(p.label)}
+                  >
+                    {p.label}
+                  </CommandMenuItem>
+                ))}
+              </CommandMenuGroup>
+              <CommandMenuGroup heading="Actions">
+                <CommandMenuItem icon={<Plus />} keywords={["create", "sale"]} onSelect={() => setLastAction("New order started.")}>
+                  New order
+                </CommandMenuItem>
+                <CommandMenuItem icon={<FileText />} keywords={["download", "csv"]} onSelect={() => setLastAction("Report exported.")}>
+                  Export report
+                </CommandMenuItem>
+                <CommandMenuItem icon={<UserPlus />} keywords={["team", "member", "invite"]} onSelect={() => setLastAction("Invite sent.")}>
+                  Invite people
+                </CommandMenuItem>
+                <CommandMenuItem icon={<Moon />} keywords={["theme", "appearance", "light"]} onSelect={toggleTheme}>
+                  Switch light or dark mode
+                </CommandMenuItem>
+              </CommandMenuGroup>
+              <CommandMenuEmpty />
+            </CommandMenuContent>
+          </CommandMenu>
           <SidebarContent>
             <div className="flex flex-col gap-gap-2">
-              <SidebarItem
-                label="Overview"
-                icon={<LayoutGrid />}
-                href="#"
-                active
-              />
-              <SidebarItem label="Orders" icon={<Box />} href="#" />
-              <SidebarItem label="Customers" icon={<User />} href="#" />
-              <SidebarItem label="Payments" icon={<CreditCard />} href="#" />
+              {pages.slice(0, 4).map((p) => (
+                <SidebarItem key={p.label} label={p.label} icon={p.icon} href="#" active={page === p.label} onClick={() => setPage(p.label)} />
+              ))}
             </div>
             <SidebarGroup label="Reports">
-              <SidebarItem label="Sales" icon={<BarChart3 />} href="#" />
-              <SidebarItem label="Support" icon={<Info />} href="#" />
+              {pages.slice(4, 6).map((p) => (
+                <SidebarItem key={p.label} label={p.label} icon={p.icon} href="#" active={page === p.label} onClick={() => setPage(p.label)} />
+              ))}
             </SidebarGroup>
           </SidebarContent>
           <SidebarFooter>
-            <SidebarItem label="Settings" icon={<Settings />} href="#" />
+            <SidebarItem label="Settings" icon={<Settings />} href="#" active={page === "Settings"} onClick={() => setPage("Settings")} />
           </SidebarFooter>
         </Sidebar>
       </div>
@@ -223,13 +292,8 @@ export default function DashboardTemplate() {
                 onClick={() => setSidebarOpen(true)}
               />
             </Tooltip>
+            <p className="sr-only" role="status">{lastAction}</p>
             <div className="ml-auto flex items-center gap-gap-5">
-              <Search
-                size="small"
-                label="Search orders and customers"
-                placeholder="Search"
-                wrapperClassName="hidden w-size-28 md:flex"
-              />
               <Tooltip content="Notifications">
                 <IconButton
                   size="small"
