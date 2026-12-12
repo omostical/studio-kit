@@ -1,5 +1,11 @@
 # @omostical/studio-kit
 
+## 0.3.0
+
+### Minor Changes
+
+- 318c96a: Add 15 icons used by Bishop: Mic, MicOff, VideoOff, PhoneOff, Volume2, Users, BookOpen, Clock, Lock, HelpCircle, Sparkles, Share, Play, Pause and MailCheck (`@omostical/studio-kit/icons`).
+
 ## 0.2.0
 
 ### Minor Changes
