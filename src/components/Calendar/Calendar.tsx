@@ -10,7 +10,7 @@ import { IconButton } from "../IconButton";
  * A month grid for picking one date. Usually inside DatePicker; on its own only when the calendar is the main content.
  * Figma property → prop:  Container → container · Helper Text → helperText · First/Last Month → yearButtons ·
  * Previous/Next Month are always shown. Type Date Range, Month, Year and Predefined Options aren't built yet.
- * Sizes from Figma: 296 wide, 8 padding; 40px header with 28px arrow buttons; 32px weekday row; 40px round days. Day numbers are 13px (Label/Small), like the field text, not Figma's 16px.
+ * Sizes from Figma: 296 wide, 8 padding; 40px header with 28px arrow buttons; 32px weekday row; 40px round days. Day numbers are 13px (Figma Number/Small), like the field text.
  * Today has a brand ring; the chosen day is filled brand; days you can't pick are at half opacity.
  * Keyboard (grid pattern): arrows move by day, Page Up / Page Down by month (with Shift by year), Home / End to the
  * start or end of the week, Enter or Space picks. Only one day is in the tab order.
