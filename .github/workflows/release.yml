@@ -2,10 +2,14 @@ name: Release
 
 # Gathers the change notes in .changeset/ into one "Release @omostical/studio-kit" pull request that bumps the
 # version and writes packages/ui/CHANGELOG.md. Merging that pull request publishes the new version to GitHub
-# Packages (https://npm.pkg.github.com), tags it and adds a GitHub release with the changelog.
+# Packages (https://npm.pkg.github.com), pushes its tag (@omostical/studio-kit@x.y.z) and adds a GitHub release with
+# the changelog, which Renovate shows in the update pull requests of projects that use the kit.
 #
 # Publishing uses this workflow's own GITHUB_TOKEN (packages: write), so no secret is needed here. Projects that
 # install the package need a token with read:packages (packages/ui/README.md).
+#
+# Keep @changesets/cli on version 2: changesets/action@v1 finds what was published by reading the "New tag:" lines
+# that version 2 prints. Version 3 prints none, and the action then skips the tags and the GitHub release.
 on:
   push:
     branches: [main]
@@ -16,6 +20,7 @@ permissions:
   contents: write
   pull-requests: write
   packages: write
+  actions: write
 
 jobs:
   release:
@@ -30,6 +35,7 @@ jobs:
           scope: "@omostical"
       - run: npm ci
       - uses: changesets/action@v1
+        id: changesets
         with:
           title: Release @omostical/studio-kit
           commit: "release: @omostical/studio-kit"
@@ -37,3 +43,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # A pull request opened with GITHUB_TOKEN gets no pull_request runs, so start the required `tokens` check on
+      # the Release pull request's branch here.
+      - name: Run the tokens check on the Release pull request
+        if: steps.changesets.outputs.pullRequestNumber
+        run: gh workflow run tokens.yml --ref changeset-release/main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
