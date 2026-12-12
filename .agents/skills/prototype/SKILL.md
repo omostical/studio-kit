@@ -18,6 +18,9 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
   it out or build a minimal stand-in marked `// stand-in: <Name>`. Never a lookalike of an existing component.
 - Decide realistic content: real-sounding names, amounts, dates; no "Lorem ipsum", no "Label".
 - Ask only if the screen's purpose is genuinely unclear; otherwise choose sensible defaults and state them.
+  One exception: a new project with an app shell (Sidebar and a page beside it). Ask the designer which content area
+  it uses, rounded (inset) or flat, before building ("Content area" in `.agents/rules/screens.md`). Don't pick it
+  yourself.
 
 ## 2. Set up and look up the components
 - If `AGENTS.md` or `src/components/index.ts` is missing, this checkout predates the design system: stop and say
@@ -37,11 +40,13 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
   `"use client";` if it has state or handlers.
 - Add the screen to `screens` in `src/app/prototypes/catalog.ts` (`path`, `title`, one-sentence `description`,
   `status: "draft"`, today's date as `updated`), so it shows on the index at `/prototypes`.
-- Import only from `@omostical/studio-kit`, `@omostical/studio-kit/icons` (icons: Nucleo UI outline) and `react`. Styling only with token classes
+- Import only from `@omostical/studio-kit`, `@omostical/studio-kit/icons` (icons: Nucleo UI outline), `react`, and
+  `@/app/prototypes/contentArea` for an app shell's content area. Styling only with token classes
   (`bg-canvas`, `bg-fill-brand`, `text-primary`, `border-default`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
   pick each token by its usage column.
 - First page of a new project: set the content width ("Content width" in `.agents/rules/screens.md`, 896px by
-  default) and note it in the project's shell or layout; later pages of that project reuse it.
+  default) and, for an app shell, the content area the designer chose (`inset` or `flat`); note both in the
+  project's shell or layout. Later pages of that project reuse them.
 - Before writing the page, read `.agents/rules/screens.md` and follow it: page shell, one Primary action per section, labels on every field,
   `aria-label` on icon buttons, statuses as `Badge`, errors as `Alert`, confirmations as `Toast` (wrap the page
   in `ToastProvider` if you use it).
