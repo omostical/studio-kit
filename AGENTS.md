@@ -63,7 +63,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Shortcut, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, Entity, FileUpload; every other component in this table is `stable`.
+Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Shortcut, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, Entity, FileUpload, MultiSelect; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -75,6 +75,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 | `TextArea` | Multi-line text field (message, note, description) | same field props as Input · `rows` (default 3) `resizable` · `size` small·medium·large |
 | `Select` + `SelectItem` | Pick one value in a form | same field props as Input; `value`/`onValueChange` |
 | `ComboBox` | Pick one value from a long list by typing (country, person, timezone) | same field props as Input · `options` (`value label description icon disabled`) · `value`/`onValueChange` (`null` = none) · `emptyMessage` · value must come from the list |
+| `MultiSelect` | Pick several values from a long list by typing (tags, assignees, regions) | ComboBox options and field props · `value`/`onValueChange` (string[]) · `display` tags·count · `countLabel` |
 | `Entity` | A person or object in a table cell, list or menu: a small graphic, its name and one line of detail | `type` icon-subtle·icon-base·icon-strong·icon-danger·avatar·thumbnail·flag·payment·logo · `size` xsmall·small·medium·large · `title` `description` · `name` `src` `icon` `thumbnailType` · `alt` when shown without a title |
 | `FileUpload` + `FileUploadItem` | Attaching files to a form (receipts, documents) | `label` `helperText` (types and size limit) `error` · `type` button·dropzone · `accept` `multiple` `onFilesSelected` (you keep the list) · item `name size status` uploading·success·danger `description error errorDescription onRemove onCancel onRetry` |
 | `DatePicker` | One date near today in a form (due date, delivery date): typed or picked from a calendar | same field props as Input · `value`/`onValueChange` (`Date \| null`) · `min` `max` `isDateDisabled` · `locale` · `calendarProps` (`weekStartsOn helperText`) · for birth dates use Input |
@@ -140,9 +141,9 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 - **Overlays:** jump to a page or run an action by typing → CommandMenu; blocking task → Modal; single result or confirmation → StatusModal; item details or side editing →
   SidePanel; quick form or details anchored to a button → Popup.
 - **Form controls:** setting that applies at once → Switch; on/off or multi-select → Checkbox; pick one of a few
-  visible options → RadioGroup; pick one of many → Select; pick one of a long list by typing → ComboBox; a date → DatePicker.
+  visible options → RadioGroup; pick one of many → Select; pick one of a long list by typing → ComboBox; several from a long list → MultiSelect; a date → DatePicker.
 
-**List rows.** Every list panel (Select, ComboBox, DropdownMenu, CommandMenu) follows one row rule, so one-line and
+**List rows.** Every list panel (Select, ComboBox, MultiSelect, DropdownMenu, CommandMenu) follows one row rule, so one-line and
 two-line lists look the same wherever they appear:
 
 | | One line | Two lines (label + description) |

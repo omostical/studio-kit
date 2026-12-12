@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /*
- * One rule for every row in a list panel: Select, Combo Box, Dropdown Menu and Command Menu.
+ * One rule for every row in a list panel: Select, Combo Box, Multi Select, Dropdown Menu and Command Menu.
  * Written up for people and agents in AGENTS.md ("List rows").
  *
  *   Panel      12px corners, 4px padding.
