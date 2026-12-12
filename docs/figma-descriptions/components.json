@@ -83,5 +83,6 @@
   "code:EmptyState": { "name": "Empty State", "status": "beta", "code": "src/components/EmptyState", "via": "Not in Figma yet; composed from text styles and an icon tile" },
   "code:Spinner": { "name": "Spinner", "status": "beta", "code": "src/components/Spinner", "via": "Not in Figma yet; Button's loading spinner as its own component" },
   "code:StatCard": { "name": "Stat Card", "status": "beta", "code": "src/components/StatCard", "via": "Not in Figma yet; a Default Card with status-subtle change pill" },
+  "code:CommandMenu": { "name": "Command Menu", "status": "beta", "code": "src/components/CommandMenu", "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows" },
   "code:Typography": { "name": "Typography", "status": "stable", "code": "src/components/Typography", "via": "Figma text styles, not a Figma component" }
 }
