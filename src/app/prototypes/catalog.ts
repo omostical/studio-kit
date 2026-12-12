@@ -52,6 +52,13 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "command-menu-lab",
+    title: "Command menu lab",
+    description: "The command menu drawn four ways (today, Calm, Compact, Guided) with switches for search size, row height, second text, headings, shortcuts, icons and footer, to pick a direction before the component changes.",
+    status: "draft",
+    updated: "2026-12-12",
+  },
+  {
     path: "new-invoice",
     title: "New invoice",
     description: "An invoice form that uses the Combo Box (customer, country) and Date picker (issue and due date, linked to payment terms), with validation and a toast.",

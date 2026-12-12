@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `Shortcut`.
 
 Shows a keyboard shortcut (⌘ K) in menus, tooltips and search.
 

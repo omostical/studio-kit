@@ -10,6 +10,9 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(Shortcut): Figma Shortcut — 1 to 4 keys in one box, Emphasis strong (24px, border/default, Control/md) or weak (20px), Caption/Medium in text/secondary; symbols read by name (⌘ "Command", ↵ "Enter") — key caps for the Command Menu, menus and tooltips; was planned in GAPS.md
+- refine(CommandMenu): search 13px like the rows (was 16px), 36px rows with icons in 24px tiles, `description` inline after the label in text/secondary (was a second line), 10px uppercase headings, `esc` cap in the search, result count in the footer — one size and one row height, chosen in /prototypes/command-menu-lab
+- extend(CommandMenu): `shortcut` takes keys (`["⌘", ","]`) and draws them as Shortcut key caps (was any text) — beta API change; the only callers were the stories
 - create(DatePicker): Figma Date picker (Single date) — a date field you type in (words, numbers in the locale's order, or ISO) or fill from a Calendar popover, with Input's field props, min/max and built-in errors that say how to fix the text; enters as beta — forms had no date field (GAPS.md Tier 1)
 - create(Calendar): Figma Calendar, Type Single Date — 296 wide, 40px round days with 13px numbers (Figma Calendar Cell moved from 16px to 13px to match the field text), today ringed, the chosen day filled brand, « ‹ › » month and year buttons, the grid keyboard pattern and an optional helper line; enters as beta — DatePicker needs it
 - create(icons): Calendar, ChevronsLeft, ChevronsRight (98 of 100) — the Date picker button and the Calendar's year buttons

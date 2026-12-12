@@ -3,7 +3,8 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Search as SearchIcon } from "@/icons";
 import { cn } from "@/lib/utils";
-import { listDescription, listLabel, listLeading, listRow, listText, listTrailing } from "../_shared/listRow";
+import { listLabel, listRow, listTrailing } from "../_shared/listRow";
+import { Shortcut } from "../Shortcut/Shortcut";
 
 /**
  * CommandMenu — a search dialog for jumping to pages and running actions from the keyboard (⌘K / Ctrl+K).
@@ -14,6 +15,10 @@ import { listDescription, listLabel, listLeading, listRow, listText, listTrailin
  * `aria-activedescendant` names the highlighted one), Enter runs it, Home / End jump to the first / last.
  * Typing filters items by their text and `keywords`; groups with no match hide, and `CommandMenuEmpty` shows
  * when nothing matches.
+ *
+ * Look (chosen in the command menu lab, 2026-12-12): one 13px size for the search and the rows; every row 36px
+ * with its icon in a 24px tile and any second text inline after the label; 10px uppercase group headings;
+ * shortcuts as `Shortcut` key caps on the right; key-cap hints and the result count in the footer.
  */
 
 interface CommandMenuContextValue {
@@ -108,7 +113,7 @@ export interface CommandMenuContentProps extends Omit<React.ComponentPropsWithou
   label?: string;
   /** Placeholder of the search field. Default "Search or jump to…". */
   placeholder?: string;
-  /** Hint row under the results (e.g. key hints). Leave out for none. */
+  /** Hint row under the results, e.g. `<Shortcut keys={["↵"]} /> to open`. The result count shows on its right. Leave out for no footer. */
   footer?: React.ReactNode;
 }
 
@@ -118,37 +123,40 @@ const CommandMenuContent = React.forwardRef<React.ElementRef<typeof DialogPrimit
     { title = "Command menu", label = "Search pages and actions", placeholder = "Search or jump to…", footer, className, children, ...props },
     ref
   ) => {
-    const { query, setQuery, activeId, setActiveId, listId, setResultCount } = useCommandMenu();
-    const listRef = React.useRef<HTMLDivElement>(null);
+    const { query, setQuery, activeId, setActiveId, listId, resultCount, setResultCount } = useCommandMenu();
+    // The list only exists while the dialog is open (Radix renders it in a portal a moment after opening), so it's
+    // kept in state: the effect below runs again as soon as it appears.
+    const [listEl, setListEl] = React.useState<HTMLDivElement | null>(null);
     const inputId = React.useId();
 
-    const options = () => Array.from(listRef.current?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ?? []);
+    const options = React.useCallback(() => Array.from(listEl?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ?? []), [listEl]);
 
-    // Highlight the first result whenever the results change.
+    // Highlight the first result and count the results when the menu opens and whenever the search changes.
     React.useLayoutEffect(() => {
-      const list = options();
-      setActiveId(list[0]?.id ?? null);
-      setResultCount(list.length);
-    }, [query, setActiveId, setResultCount]);
+      if (!listEl) return;
+      const found = options();
+      setActiveId(found[0]?.id ?? null);
+      setResultCount(found.length);
+    }, [listEl, options, query, setActiveId, setResultCount]);
 
     React.useEffect(() => {
       if (activeId) document.getElementById(activeId)?.scrollIntoView({ block: "nearest" });
     }, [activeId]);
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-      const list = options();
-      const index = list.findIndex((el) => el.id === activeId);
+      const found = options();
+      const index = found.findIndex((el) => el.id === activeId);
       const move = (next: number) => {
         event.preventDefault();
-        if (list.length) setActiveId(list[(next + list.length) % list.length].id);
+        if (found.length) setActiveId(found[(next + found.length) % found.length].id);
       };
       if (event.key === "ArrowDown") move(index + 1);
       else if (event.key === "ArrowUp") move(index - 1);
-      else if (event.key === "Home" && list.length) move(0);
-      else if (event.key === "End" && list.length) move(list.length - 1);
+      else if (event.key === "Home" && found.length) move(0);
+      else if (event.key === "End" && found.length) move(found.length - 1);
       else if (event.key === "Enter" && index >= 0) {
         event.preventDefault();
-        list[index].click();
+        found[index].click();
       }
     };
 
@@ -167,7 +175,7 @@ const CommandMenuContent = React.forwardRef<React.ElementRef<typeof DialogPrimit
           {...props}
         >
           <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>
-          <div className="flex items-center gap-gap-5 border-b border-default px-gap-9">
+          <div className="flex h-size-18 items-center gap-gap-5 border-b border-default px-gap-9">
             <SearchIcon aria-hidden="true" className="size-size-9 shrink-0 text-secondary" />
             <label htmlFor={inputId} className="sr-only">
               {label}
@@ -186,15 +194,17 @@ const CommandMenuContent = React.forwardRef<React.ElementRef<typeof DialogPrimit
               placeholder={placeholder}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={onKeyDown}
-              className="h-size-19 min-w-0 flex-1 bg-transparent type-body-large text-primary outline-none placeholder:text-secondary"
+              className="h-full min-w-0 flex-1 bg-transparent type-label-small text-primary outline-none placeholder:text-secondary"
             />
+            <Shortcut keys={["esc"]} aria-hidden="true" />
           </div>
-          <div ref={listRef} id={listId} role="listbox" aria-label={label} className="flex min-h-0 flex-col overflow-y-auto p-gap-3">
+          <div ref={setListEl} id={listId} role="listbox" aria-label={label} className="flex min-h-0 flex-col overflow-y-auto p-gap-3">
             {children}
           </div>
           {footer != null && (
-            <div className="flex items-center gap-gap-9 border-t border-default px-gap-9 py-gap-5 type-caption-medium text-secondary">
+            <div className="flex flex-wrap items-center gap-x-gap-9 gap-y-gap-3 border-t border-default px-gap-9 py-gap-5 type-caption-medium text-secondary">
               {footer}
+              <span className="ml-auto">{resultCount === 1 ? "1 result" : `${resultCount} results`}</span>
             </div>
           )}
         </DialogPrimitive.Content>
@@ -214,7 +224,7 @@ const CommandMenuGroup = React.forwardRef<HTMLDivElement, CommandMenuGroupProps>
   const headingId = React.useId();
   return (
     <div ref={ref} role="group" aria-labelledby={headingId} className={cn("hidden flex-col has-[[role=option]]:flex", className)} {...props}>
-      <div id={headingId} className="px-gap-5 pb-gap-5 pt-gap-7 type-caption-strong-medium text-secondary">
+      <div id={headingId} className="px-gap-6 pb-gap-3 pt-gap-7 type-caption-strong-small uppercase text-secondary">
         {heading}
       </div>
       {children}
@@ -224,12 +234,12 @@ const CommandMenuGroup = React.forwardRef<HTMLDivElement, CommandMenuGroupProps>
 CommandMenuGroup.displayName = "CommandMenuGroup";
 
 export interface CommandMenuItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
-  /** Icon on the left (an `@/icons` icon). */
+  /** Icon on the left (an `@/icons` icon), drawn in a 24px tile. */
   icon?: React.ReactNode;
-  /** Second line in text/secondary (where it goes, what it does). */
+  /** Short extra text after the label in text/secondary: where it lives or what it does ("Reports", "CSV, last 30 days"). One line; it truncates first. */
   description?: React.ReactNode;
-  /** Keyboard shortcut shown on the right, e.g. "G then O". Only show shortcuts that really work. */
-  shortcut?: React.ReactNode;
+  /** Keys of a shortcut that runs this item, shown as key caps on the right: `["⌘", ","]`. Only show shortcuts that really work. */
+  shortcut?: string[];
   /** Extra words that should find this item ("billing" for "Payments"). */
   keywords?: string[];
   /** The text to match the search against. Defaults to the item's text when children are a string. */
@@ -265,8 +275,9 @@ const CommandMenuItem = React.forwardRef<HTMLDivElement, CommandMenuItemProps>(
           if (!keepOpen) close();
         }}
         className={cn(
-          listRow(description != null),
-          "text-control [&_svg]:shrink-0",
+          // 36px rows (Size/15) for the launcher: 6px above and below the 24px icon tile
+          listRow(false),
+          "min-h-size-15 py-gap-4 text-control [&_svg]:shrink-0",
           "data-[active]:bg-fill-ghost-hover active:bg-fill-ghost-pressed",
           disabled && "pointer-events-none text-control-disabled",
           className
@@ -274,15 +285,23 @@ const CommandMenuItem = React.forwardRef<HTMLDivElement, CommandMenuItemProps>(
         {...props}
       >
         {icon != null && (
-          <span aria-hidden="true" className={listLeading}>
+          <span
+            aria-hidden="true"
+            className="flex size-size-12 shrink-0 items-center justify-center rounded-control-md border border-default bg-surface text-secondary [&_svg]:size-size-8"
+          >
             {icon}
           </span>
         )}
-        <span className={listText}>
-          <span className={cn("truncate", listLabel)}>{children}</span>
-          {description != null && <span className={cn("truncate", listDescription)}>{description}</span>}
+        <span className="flex min-w-0 flex-1 items-baseline gap-gap-4">
+          {/* The label keeps its width; the extra text after it truncates first. */}
+          <span className={cn("max-w-full shrink-0 truncate", listLabel)}>{children}</span>
+          {description != null && <span className={cn("min-w-0 truncate text-secondary", listLabel)}>{description}</span>}
         </span>
-        {shortcut != null && <kbd className={cn(listTrailing, "font-sans type-caption-medium")}>{shortcut}</kbd>}
+        {shortcut != null && shortcut.length > 0 && (
+          <span className={listTrailing}>
+            <Shortcut keys={shortcut} />
+          </span>
+        )}
       </div>
     );
   }
