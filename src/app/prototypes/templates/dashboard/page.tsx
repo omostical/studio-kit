@@ -9,7 +9,6 @@
  */
 
 import * as React from "react";
-import { contentArea, type ContentAreaStyle } from "@/app/prototypes/contentArea";
 import {
   BarChart3,
   Bell,
@@ -20,7 +19,6 @@ import {
   Info,
   LayoutGrid,
   LogOut,
-  Menu,
   Moon,
   Plus,
   Settings,
@@ -38,6 +36,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  AppShell,
   CommandMenu,
   CommandMenuContent,
   CommandMenuEmpty,
@@ -164,11 +163,9 @@ type ViewState = "ready" | "loading" | "empty" | "error";
 export default function DashboardTemplate() {
   const [range, setRange] = React.useState<DateRange>(() => rangePresets[1].range(new Date(new Date().toDateString())));
   const [state, setState] = React.useState<ViewState>("ready");
-  const [sidebarOpen, setSidebarOpen] = React.useState(true);
   // Content area for this project (ask the designer: .agents/rules/screens.md, "Content area"): "inset" (rounded
   // white panel on the grey canvas) or "flat" (straight edges, edge to edge). The "Content area" select previews both.
-  const [contentStyle, setContentStyle] = React.useState<ContentAreaStyle>("inset");
-  const content = contentArea(contentStyle);
+  const [contentStyle, setContentStyle] = React.useState<"inset" | "flat">("inset");
   // The page picked in the sidebar or the command menu (this template only has the Overview content).
   const [page, setPage] = React.useState("Overview");
   const [lastAction, setLastAction] = React.useState("");
@@ -190,29 +187,12 @@ export default function DashboardTemplate() {
   ];
 
   return (
-    // App shell (.agents/rules/screens.md): full-height sidebar, the page on the right, scrolling inside itself.
-    // Content width for this project: 896px (max-w-4xl).
-    <div className={`flex h-screen ${content.frame}`}>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-gap-5 focus:top-gap-5 focus:z-50 focus:rounded-control-lg focus:bg-surface focus:px-gap-7 focus:py-gap-5 focus:shadow-focus-base"
-      >
-        Skip to content
-      </a>
-      <div
-        className={
-          sidebarOpen
-            ? "h-full shrink-0 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50"
-            : "h-full shrink-0 max-md:hidden"
-        }
-      >
-        <Sidebar
-          id="app-sidebar"
-          divider={content.sidebarDivider}
-          className={content.sidebar}
-          expanded={sidebarOpen}
-          onExpandedChange={setSidebarOpen}
-        >
+    // App shell. Project settings (ask the designer, .agents/rules/screens.md): content area "inset" or "flat" (the
+    // "Content area" select previews both), content width 896px (`width="4xl"`, the default).
+    <AppShell
+      contentArea={contentStyle}
+      sidebar={
+        <Sidebar>
           <SidebarHeader
             logo={
               <Avatar
@@ -288,278 +268,257 @@ export default function DashboardTemplate() {
             <SidebarItem label="Settings" icon={<Settings />} href="#" active={page === "Settings"} onClick={() => setPage("Settings")} />
           </SidebarFooter>
         </Sidebar>
-      </div>
-
-      <div className={`flex min-w-0 flex-1 flex-col ${content.wrapper}`}>
-        <main
-          id="main"
-          tabIndex={-1}
-          className={`flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-surface outline-none ${content.main}`}
-        >
-          <header className="sticky top-0 z-30 flex items-center gap-gap-5 bg-surface px-gap-9 py-gap-5 sm:px-gap-13 md:static md:pt-gap-7">
-            <Tooltip content="Open sidebar">
+      }
+      header={
+        <>
+          <p className="sr-only" role="status">{lastAction}</p>
+          <div className="ml-auto flex items-center gap-gap-5">
+            <Tooltip content="Notifications">
               <IconButton
                 size="small"
-                icon={<Menu />}
-                aria-label="Open sidebar"
-                aria-controls="app-sidebar"
-                className="md:hidden"
-                onClick={() => setSidebarOpen(true)}
+                icon={<Bell />}
+                aria-label="Notifications, 2 unread"
               />
             </Tooltip>
-            <p className="sr-only" role="status">{lastAction}</p>
-            <div className="ml-auto flex items-center gap-gap-5">
-              <Tooltip content="Notifications">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
                 <IconButton
                   size="small"
-                  icon={<Bell />}
-                  aria-label="Notifications, 2 unread"
+                  icon={<Avatar size="xsmall" name="Mira Patel" alt="" />}
+                  aria-label="Account menu, Mira Patel"
                 />
-              </Tooltip>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <IconButton
-                    size="small"
-                    icon={<Avatar size="xsmall" name="Mira Patel" alt="" />}
-                    aria-label="Account menu, Mira Patel"
-                  />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuLabel>Mira Patel · Owner</DropdownMenuLabel>
-                  <DropdownMenuItem icon={<User />}>Profile</DropdownMenuItem>
-                  <DropdownMenuItem icon={<Settings />}>
-                    Settings
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem icon={<LogOut />}>Log out</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          </header>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Mira Patel · Owner</DropdownMenuLabel>
+                <DropdownMenuItem icon={<User />}>Profile</DropdownMenuItem>
+                <DropdownMenuItem icon={<Settings />}>
+                  Settings
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem icon={<LogOut />}>Log out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </>
+      }
+    >
+      <header className="flex flex-col gap-gap-9 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Typography as="h1" variant="subtitle-medium" tone="strong">
+            Overview
+          </Typography>
+          <Typography
+            variant="body-medium"
+            tone="subtle"
+            className="mt-gap-3 flex items-start gap-gap-3"
+          >
+            {state === "loading" ? (
+              <>
+                {/* The text already says it, so the Spinner is decorative. */}
+                <Spinner decorative size="xsmall" className="mt-gap-3" />
+                Updating the numbers…
+              </>
+            ) : (
+              "Sales and support for Harbour & Co., updated 5 minutes ago."
+            )}
+          </Typography>
+        </div>
+        <div className="flex flex-wrap items-end gap-gap-5">
+          <DateRangePicker
+            label="Date range"
+            value={range}
+            onValueChange={setRange}
+            presets={rangePresets}
+            formatOptions={{ month: "short", day: "numeric", year: "numeric" }}
+            max={new Date()}
+            wrapperClassName="w-full max-w-xs"
+          />
+          <Select
+            label="Preview state"
+            value={state}
+            onValueChange={(v) => setState(v as ViewState)}
+            wrapperClassName="w-size-28"
+          >
+            <SelectItem value="ready">Data</SelectItem>
+            <SelectItem value="loading">Loading</SelectItem>
+            <SelectItem value="empty">Empty</SelectItem>
+            <SelectItem value="error">Error</SelectItem>
+          </Select>
+          <Select
+            label="Content area"
+            value={contentStyle}
+            onValueChange={(v) => setContentStyle(v as "inset" | "flat")}
+            wrapperClassName="w-size-28"
+          >
+            <SelectItem value="inset">Rounded (inset)</SelectItem>
+            <SelectItem value="flat">Flat</SelectItem>
+          </Select>
+          <Button prefixIcon={<Download />}>Export report</Button>
+        </div>
+      </header>
 
-          <div className="px-gap-9 py-gap-12 sm:px-gap-13 sm:py-gap-16">
-            <div className="mx-auto flex max-w-4xl flex-col gap-gap-14">
-              <header className="flex flex-col gap-gap-9 sm:flex-row sm:items-end sm:justify-between">
+      {state === "error" ? (
+        <Alert
+          status="error"
+          position="vertical"
+          titleAs="h2"
+          title="We couldn't load your numbers"
+          description="The reporting service didn't respond. Your data is safe — try again in a moment."
+          actionLabel="Try again"
+          onAction={() => setState("ready")}
+        />
+      ) : (
+        <>
+          <section aria-labelledby="key-numbers">
+            <Typography
+              as="h2"
+              id="key-numbers"
+              variant="subtitle-large"
+              className="sr-only"
+            >
+              Key numbers
+            </Typography>
+            <ul className="m-0 grid list-none grid-cols-2 gap-gap-9 p-0 lg:grid-cols-4 lg:gap-gap-12">
+              {metrics.map((m) => (
+                <li key={m.label} className="flex">
+                  <StatCard
+                    label={m.label}
+                    value={m.value}
+                    change={m.change}
+                    trend={m.trend}
+                    goodWhen={m.goodWhen}
+                    sentiment={m.sentiment}
+                    comparison="vs last month"
+                    loading={state === "loading"}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div className="grid gap-gap-9 lg:grid-cols-3 lg:gap-gap-12">
+            <Card className="min-w-0 lg:col-span-2">
+              <CardHeader>
                 <div>
-                  <Typography as="h1" variant="subtitle-medium" tone="strong">
-                    Overview
-                  </Typography>
-                  <Typography
-                    variant="body-medium"
-                    tone="subtle"
-                    className="mt-gap-3 flex items-start gap-gap-3"
-                  >
-                    {state === "loading" ? (
-                      <>
-                        {/* The text already says it, so the Spinner is decorative. */}
-                        <Spinner decorative size="xsmall" className="mt-gap-3" />
-                        Updating the numbers…
-                      </>
-                    ) : (
-                      "Sales and support for Harbour & Co., updated 5 minutes ago."
-                    )}
-                  </Typography>
+                  <CardTitle>Recent orders</CardTitle>
+                  <CardDescription>
+                    The last five orders across all channels.
+                  </CardDescription>
                 </div>
-                <div className="flex flex-wrap items-end gap-gap-5">
-                  <DateRangePicker
-                    label="Date range"
-                    value={range}
-                    onValueChange={setRange}
-                    presets={rangePresets}
-                    formatOptions={{ month: "short", day: "numeric", year: "numeric" }}
-                    max={new Date()}
-                    wrapperClassName="w-full max-w-xs"
-                  />
-                  <Select
-                    label="Preview state"
-                    value={state}
-                    onValueChange={(v) => setState(v as ViewState)}
-                    wrapperClassName="w-size-28"
+              </CardHeader>
+              {state === "loading" ? (
+                <CardContent>
+                  <SkeletonGroup
+                    label="Loading orders"
+                    className="flex flex-col gap-gap-9"
                   >
-                    <SelectItem value="ready">Data</SelectItem>
-                    <SelectItem value="loading">Loading</SelectItem>
-                    <SelectItem value="empty">Empty</SelectItem>
-                    <SelectItem value="error">Error</SelectItem>
-                  </Select>
-                  <Select
-                    label="Content area"
-                    value={contentStyle}
-                    onValueChange={(v) => setContentStyle(v as ContentAreaStyle)}
-                    wrapperClassName="w-size-28"
-                  >
-                    <SelectItem value="inset">Rounded (inset)</SelectItem>
-                    <SelectItem value="flat">Flat</SelectItem>
-                  </Select>
-                  <Button prefixIcon={<Download />}>Export report</Button>
-                </div>
-              </header>
-
-              {state === "error" ? (
-                <Alert
-                  status="error"
-                  position="vertical"
-                  titleAs="h2"
-                  title="We couldn't load your numbers"
-                  description="The reporting service didn't respond. Your data is safe — try again in a moment."
-                  actionLabel="Try again"
-                  onAction={() => setState("ready")}
+                    {orders.map((o) => (
+                      <div key={o.id} className="flex items-center gap-gap-9">
+                        <Skeleton lines={2} className="w-1/2" />
+                        <Skeleton shape="rect" className="ml-auto h-size-11 w-size-18" />
+                      </div>
+                    ))}
+                  </SkeletonGroup>
+                </CardContent>
+              ) : state === "empty" ? (
+                <EmptyState
+                  titleAs="h3"
+                  icon={<Box />}
+                  title="No orders yet"
+                  description="Orders show up here as soon as a customer checks out."
+                  action={
+                    <Button variant="secondary" appearance="border">
+                      Share your shop link
+                    </Button>
+                  }
                 />
               ) : (
-                <>
-                  <section aria-labelledby="key-numbers">
-                    <Typography
-                      as="h2"
-                      id="key-numbers"
-                      variant="subtitle-large"
-                      className="sr-only"
-                    >
-                      Key numbers
-                    </Typography>
-                    <ul className="m-0 grid list-none grid-cols-2 gap-gap-9 p-0 lg:grid-cols-4 lg:gap-gap-12">
-                      {metrics.map((m) => (
-                        <li key={m.label} className="flex">
-                          <StatCard
-                            label={m.label}
-                            value={m.value}
-                            change={m.change}
-                            trend={m.trend}
-                            goodWhen={m.goodWhen}
-                            sentiment={m.sentiment}
-                            comparison="vs last month"
-                            loading={state === "loading"}
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-
-                  <div className="grid gap-gap-9 lg:grid-cols-3 lg:gap-gap-12">
-                    <Card className="min-w-0 lg:col-span-2">
-                      <CardHeader>
-                        <div>
-                          <CardTitle>Recent orders</CardTitle>
-                          <CardDescription>
-                            The last five orders across all channels.
-                          </CardDescription>
-                        </div>
-                      </CardHeader>
-                      {state === "loading" ? (
-                        <CardContent>
-                          <SkeletonGroup
-                            label="Loading orders"
-                            className="flex flex-col gap-gap-9"
-                          >
-                            {orders.map((o) => (
-                              <div key={o.id} className="flex items-center gap-gap-9">
-                                <Skeleton lines={2} className="w-1/2" />
-                                <Skeleton shape="rect" className="ml-auto h-size-11 w-size-18" />
-                              </div>
-                            ))}
-                          </SkeletonGroup>
-                        </CardContent>
-                      ) : state === "empty" ? (
-                        <EmptyState
-                          titleAs="h3"
-                          icon={<Box />}
-                          title="No orders yet"
-                          description="Orders show up here as soon as a customer checks out."
-                          action={
-                            <Button variant="secondary" appearance="border">
-                              Share your shop link
-                            </Button>
+                <Table className="table-fixed">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Customer</TableHead>
+                      <TableHead className="hidden w-size-24 sm:table-cell">
+                        Date
+                      </TableHead>
+                      <TableHead className="hidden w-size-25 sm:table-cell">
+                        Status
+                      </TableHead>
+                      <TableHead numeric className="w-size-25">
+                        Total
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {orders.map((o) => (
+                      <TableRow key={o.id}>
+                        <TableCell
+                          description={
+                            <>
+                              {o.id}
+                              <span className="sm:hidden">
+                                {" "}
+                                · {o.status}
+                              </span>
+                            </>
                           }
-                        />
-                      ) : (
-                        <Table className="table-fixed">
-                          <TableHeader>
-                            <TableRow>
-                              <TableHead>Customer</TableHead>
-                              <TableHead className="hidden w-size-24 sm:table-cell">
-                                Date
-                              </TableHead>
-                              <TableHead className="hidden w-size-25 sm:table-cell">
-                                Status
-                              </TableHead>
-                              <TableHead numeric className="w-size-25">
-                                Total
-                              </TableHead>
-                            </TableRow>
-                          </TableHeader>
-                          <TableBody>
-                            {orders.map((o) => (
-                              <TableRow key={o.id}>
-                                <TableCell
-                                  description={
-                                    <>
-                                      {o.id}
-                                      <span className="sm:hidden">
-                                        {" "}
-                                        · {o.status}
-                                      </span>
-                                    </>
-                                  }
-                                >
-                                  <span className="block truncate">
-                                    {o.customer}
-                                  </span>
-                                </TableCell>
-                                <TableCell className="hidden sm:table-cell">
-                                  {o.date}
-                                </TableCell>
-                                <TableCell className="hidden sm:table-cell">
-                                  <Badge status={orderStatus[o.status]}>
-                                    {o.status}
-                                  </Badge>
-                                </TableCell>
-                                <TableCell numeric>{o.total}</TableCell>
-                              </TableRow>
-                            ))}
-                          </TableBody>
-                        </Table>
-                      )}
-                    </Card>
-
-                    <Card>
-                      <CardHeader>
-                        <div>
-                          <CardTitle>Goals</CardTitle>
-                          <CardDescription>
-                            This quarter, to 31 December.
-                          </CardDescription>
-                        </div>
-                      </CardHeader>
-                      <CardContent className="flex flex-col gap-gap-11">
-                        {state === "loading" ? (
-                          <SkeletonGroup
-                            label="Loading goals"
-                            className="flex flex-col gap-gap-11"
-                          >
-                            {goals.map((g) => (
-                              <div key={g.label} className="flex flex-col gap-gap-5">
-                                <Skeleton className="w-2/3" />
-                                <Skeleton shape="rect" className="h-size-3 w-full" />
-                              </div>
-                            ))}
-                          </SkeletonGroup>
-                        ) : (
-                          goals.map((g) => (
-                            <ProgressBar
-                              key={g.label}
-                              label={g.label}
-                              value={g.value}
-                              valueText={g.valueText}
-                            />
-                          ))
-                        )}
-                      </CardContent>
-                    </Card>
-                  </div>
-                </>
+                        >
+                          <span className="block truncate">
+                            {o.customer}
+                          </span>
+                        </TableCell>
+                        <TableCell className="hidden sm:table-cell">
+                          {o.date}
+                        </TableCell>
+                        <TableCell className="hidden sm:table-cell">
+                          <Badge status={orderStatus[o.status]}>
+                            {o.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell numeric>{o.total}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               )}
-            </div>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <div>
+                  <CardTitle>Goals</CardTitle>
+                  <CardDescription>
+                    This quarter, to 31 December.
+                  </CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-gap-11">
+                {state === "loading" ? (
+                  <SkeletonGroup
+                    label="Loading goals"
+                    className="flex flex-col gap-gap-11"
+                  >
+                    {goals.map((g) => (
+                      <div key={g.label} className="flex flex-col gap-gap-5">
+                        <Skeleton className="w-2/3" />
+                        <Skeleton shape="rect" className="h-size-3 w-full" />
+                      </div>
+                    ))}
+                  </SkeletonGroup>
+                ) : (
+                  goals.map((g) => (
+                    <ProgressBar
+                      key={g.label}
+                      label={g.label}
+                      value={g.value}
+                      valueText={g.valueText}
+                    />
+                  ))
+                )}
+              </CardContent>
+            </Card>
           </div>
-        </main>
-      </div>
-    </div>
+        </>
+      )}
+    </AppShell>
   );
 }

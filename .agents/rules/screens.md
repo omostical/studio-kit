@@ -27,21 +27,20 @@ and when to use each one: `DESIGN.md`.
   Before building the first screen of a project with an app shell, ask: "Rounded content area (a white panel inset
   on the grey canvas) or flat (straight edges, edge to edge)?" Don't choose it yourself and don't mix the two in
   one project. Write the answer in the project's shell or layout file as a comment, next to the content width, and
-  later screens reuse it. Both styles are in code: `contentArea("inset" | "flat")` from
-  `src/app/prototypes/contentArea.ts` gives the classes for the frame, the Sidebar and the page; the dashboard
-  template's "Content area" select previews both.
+  later screens reuse it. Both styles are in code: `AppShell contentArea="inset" | "flat"`; the dashboard template's "Content area"
+  select previews both.
   - `inset` (rounded): grey `bg-canvas` frame; `Sidebar divider={false}` on `bg-canvas`; from `md` the white
     panel (`main`, `bg-surface`) sits 8px in from the top, right and bottom (`md:pt-gap-5 md:pr-gap-5
     md:pb-gap-5`) with `md:rounded-container-xl md:border md:border-default`.
   - `flat`: the page fills the rest of the window with straight edges and no gap; the Sidebar keeps its own
     background and its divider line.
-- **App shell (page, sidebar, panel):** a full-height `Sidebar` (`SidebarHeader` with the workspace logo, name and
-  collapse button at the top) and the page (`main`, `bg-surface`), styled by the content area above. The page runs
-  to the top of the window and scrolls inside itself (`h-screen` frame, `overflow-y-auto` on `main`). The header
-  (search, notifications, account) is the first thing inside the page, with the same side padding as the content.
-  Below `md` the sidebar is a drawer behind an "Open sidebar" `IconButton` in the header, the page goes edge to edge
-  with square corners and no border in both styles, and the header sticks to the top. Reference: the dashboard
-  template, and `PanelFrame` in `src/app/prototypes/tidewater/shell.tsx`.
+- **App shell (page, sidebar, panel):** use `AppShell` (`@/components/AppShell`): pass the project's
+  `contentArea`, the `Sidebar` as `sidebar` (`SidebarHeader` with the workspace logo, name and collapse button at the
+  top), the header row (search, notifications, account) as `header`, and the page's header and sections as children;
+  they land in the content column with the gutters and `gap-gap-14` above, so don't add the page-shell wrapper
+  again. It gives the skip link, the page scrolling inside itself, and below `md` the sidebar as a drawer behind an
+  "Open sidebar" button with focus moved in and back. Don't hand-build the frame; a project that needs another frame
+  (a NavigationBar on top, a work panel on the right) logs a gap. Reference: the dashboard template.
 - **Forms:** a `Card` (or `container={false}` on a white page) with fields stacked `grid gap-gap-9` (16px); actions
   in `CardFooter` (secondary-border Cancel, then Primary; the same order in Modal, Popup and StatusModal footers).
   Exception: `SidePanelFooter` follows its Figma footer, Primary first, then Cancel. Two-column fields:
