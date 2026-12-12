@@ -500,6 +500,13 @@
     "file": "input.md"
   },
   {
+    "id": "code:CommandMenu",
+    "name": "Command Menu",
+    "status": "beta",
+    "code": "src/components/CommandMenu",
+    "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows"
+  },
+  {
     "id": "code:Typography",
     "name": "Typography",
     "status": "stable",

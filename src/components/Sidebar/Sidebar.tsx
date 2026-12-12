@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
-import { ChevronDown, ChevronRight, ChevronsUpDown, PanelLeft, X } from "@/icons";
+import { ChevronDown, ChevronRight, ChevronsUpDown, PanelLeft, Search as SearchIcon, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "@/components/IconButton/IconButton";
 import { Tooltip } from "@/components/Tooltip/Tooltip";
@@ -298,6 +298,60 @@ const SidebarSwitcher = React.forwardRef<HTMLButtonElement, SidebarSwitcherProps
   }
 );
 SidebarSwitcher.displayName = "SidebarSwitcher";
+
+export interface SidebarSearchProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Text in the field and the button's name. Default "Search". */
+  label?: string;
+  /** Shortcut hint on the right. Default "⌘K" on Mac and "Ctrl K" elsewhere; `null` hides it. Only show a shortcut that works (CommandMenu `hotkey`). */
+  shortcut?: React.ReactNode | null;
+}
+
+/**
+ * A search field that opens the CommandMenu: put it in `CommandMenuTrigger asChild`, between the header and the
+ * items. It is a button that looks like a field, because typing happens in the menu. Collapsed: an icon button
+ * with a tooltip.
+ */
+const SidebarSearch = React.forwardRef<HTMLButtonElement, SidebarSearchProps>(
+  ({ label = "Search", shortcut, className, ...props }, ref) => {
+    const { expanded } = useSidebar();
+    const [mac, setMac] = React.useState(true);
+    React.useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
+    const hint = shortcut === undefined ? (mac ? "⌘K" : "Ctrl K") : shortcut;
+    const button = (
+      <button
+        ref={ref}
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={expanded ? undefined : label}
+        aria-keyshortcuts={shortcut === undefined ? (mac ? "Meta+K" : "Control+K") : undefined}
+        className={cn(
+          "flex shrink-0 items-center rounded-control-lg text-left outline-none transition-colors duration-150 hover:bg-fill-ghost-hover focus-visible:shadow-focus-base",
+          expanded
+            ? "h-forms-small w-full gap-gap-5 border border-control bg-field px-gap-5 shadow-forms-base"
+            : "mx-auto size-forms-small justify-center",
+          className
+        )}
+        {...props}
+      >
+        <SearchIcon aria-hidden="true" className="size-size-9 shrink-0 text-secondary" />
+        {expanded && (
+          <>
+            <span className="min-w-0 flex-1 truncate type-label-small text-secondary">{label}</span>
+            {hint != null && <kbd aria-hidden="true" className="shrink-0 font-sans type-label-small text-secondary">{hint}</kbd>}
+          </>
+        )}
+      </button>
+    );
+    return expanded ? (
+      button
+    ) : (
+      <Tooltip content={label} description={typeof hint === "string" ? hint : undefined} side="right">
+        {button}
+      </Tooltip>
+    );
+  }
+);
+SidebarSearch.displayName = "SidebarSearch";
 
 export interface SidebarContentProps extends React.HTMLAttributes<HTMLElement> {
   /** Names the navigation landmark for screen readers. Default "Main". */
@@ -732,6 +786,7 @@ export {
   Sidebar,
   SidebarHeader,
   SidebarSwitcher,
+  SidebarSearch,
   SidebarContent,
   SidebarItem,
   SidebarGroup,
