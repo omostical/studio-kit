@@ -38,7 +38,7 @@ const customers: ComboBoxOption[] = [
   value: c.email,
   label: `${c.company} · ${c.name}`,
   description: c.email,
-  icon: <Avatar size="medium" type="square" name={c.company} alt="" />,
+  icon: <Avatar size="medium" name={c.name} alt="" />,
 }));
 
 const countries: ComboBoxOption[] = [

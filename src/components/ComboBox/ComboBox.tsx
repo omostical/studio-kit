@@ -36,7 +36,8 @@ export interface ComboBoxOption {
   /** Second line in the list (a country code, an email). Typing matches it too. */
   description?: string;
   /** Icon or avatar before the label. With a `description`, use `<Avatar size="medium" alt="" />` (32px, as tall as
-   * the two lines of text); on one-line options use an 18px icon or `size="xsmall"`. */
+   * the two lines of text); on one-line options use an 18px icon or `size="xsmall"`. A person gets a round avatar
+   * (the default), a company or workspace `type="square"`. */
   icon?: React.ReactNode;
   /** Shown but can't be picked. */
   disabled?: boolean;
