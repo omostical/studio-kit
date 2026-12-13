@@ -31,6 +31,7 @@ import { Toast, ToastProvider, useToast } from "@omostical/studio-kit";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@omostical/studio-kit";
 import { Search, ArrowRight, BarChart3, Bell, Box, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Info, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sun, Trash2, User, X } from "@omostical/studio-kit/icons";
 import { PreviewFrame } from "@/site/PreviewFrame";
+import { CopyPrompt } from "@/site/CopyPrompt";
 import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSeparator, SidebarSwitcher } from "@omostical/studio-kit";
 import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@omostical/studio-kit";
 import { Search as SearchField } from "@omostical/studio-kit";
@@ -190,7 +191,7 @@ function ComponentSection({
         {title}
       </h2>
       <p
-        className="mb-8 max-w-2xl"
+        className="mb-5 max-w-2xl"
         style={{
           fontSize: "15px",
           lineHeight: 1.55,
@@ -199,6 +200,9 @@ function ComponentSection({
       >
         {description}
       </p>
+      <div className="mb-8">
+        <CopyPrompt slug={id} title={title} />
+      </div>
       <div className="flex flex-col gap-6">{children}</div>
     </section>
   );
