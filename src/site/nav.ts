@@ -26,6 +26,12 @@ export const componentGroups: DocGroup[] = [
       { slug: "segmented-control", title: "Segmented Control" },
       { slug: "slider", title: "Slider" },
       { slug: "search", title: "Search" },
+      { slug: "combo-box", title: "Combo Box" },
+      { slug: "multi-select", title: "Multi Select" },
+      { slug: "date-picker", title: "Date Picker" },
+      { slug: "date-range-picker", title: "Date Range Picker" },
+      { slug: "calendar", title: "Calendar" },
+      { slug: "file-upload", title: "File Upload" },
     ],
   },
   {
@@ -35,6 +41,9 @@ export const componentGroups: DocGroup[] = [
       { slug: "system-alert", title: "System Alert" },
       { slug: "toast", title: "Toast" },
       { slug: "progress-bar", title: "Progress Bar" },
+      { slug: "spinner", title: "Spinner" },
+      { slug: "skeleton", title: "Skeleton" },
+      { slug: "empty-state", title: "Empty State" },
     ],
   },
   {
@@ -47,6 +56,7 @@ export const componentGroups: DocGroup[] = [
       { slug: "accordion", title: "Accordion" },
       { slug: "sidebar", title: "Sidebar" },
       { slug: "navigation-bar", title: "Navigation Bar" },
+      { slug: "command-menu", title: "Command Menu" },
     ],
   },
   {
@@ -72,6 +82,9 @@ export const componentGroups: DocGroup[] = [
       { slug: "thumbnail", title: "Thumbnail" },
       { slug: "chip", title: "Chip" },
       { slug: "avatar-group", title: "Avatar Group" },
+      { slug: "entity", title: "Entity" },
+      { slug: "stat-card", title: "Stat Card" },
+      { slug: "shortcut", title: "Shortcut" },
     ],
   },
   {
@@ -79,6 +92,7 @@ export const componentGroups: DocGroup[] = [
     items: [
       { slug: "card", title: "Card" },
       { slug: "divider", title: "Divider" },
+      { slug: "app-shell", title: "App Shell" },
     ],
   },
 ];
