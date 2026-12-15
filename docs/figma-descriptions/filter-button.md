@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `FilterButton`.
 
 A button that opens a filter and shows whether it's active, for table and list toolbars.
 
@@ -14,6 +14,7 @@ A button that opens a filter and shows whether it's active, for table and list t
 ---
 
 **Usage guidelines**
+- In code: `<FilterButton label="Status" value="Open" onClear={…}>` inside `PopupTrigger asChild` or `DropdownMenuTrigger asChild`; `count` for a combined "Filters · 2".
 - Show the active value or count in the button ("Status: Open", "Filters · 2").
 - Offer a quick way to clear filters.
 

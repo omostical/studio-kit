@@ -67,7 +67,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, AppShell, Sidebar, NavigationBar, CommandMenu, Shortcut, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRangePicker, Entity, FileUpload, MultiSelect; every other component in this table is `stable`.
+Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, AppShell, Sidebar, NavigationBar, CommandMenu, Shortcut, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRangePicker, Entity, FileUpload, MultiSelect, ActionBar, FilterButton, MediaCard, ChartCard, KanbanCard, ProgressTracker, Spreadsheet, SelectTile, ActionTile; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -100,13 +100,13 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, AppShell, Sideb
 | `Card` + `CardHeader/Title/Description/Content/Footer` | Group content and its actions | `container` (false = no box, for grey backgrounds) · `CardTitle as` (h2 by default; h3 inside a titled section) |
 | `Tabs` + `TabsList/Trigger/Content` | Switch sections of a page (regular, underline) or filter one list (pill, chips) | `variant` regular·pill · `size` small (use it in app screens)·large · `fullWidth` (don't) |
 | `SegmentedControl` + `SegmentedControlItem` | Switch sections inside a card or panel, or the view or mode of the same content (List / Grid, Day / Week) | `aria-label` `value`/`onValueChange` · `variant` regular·full-width · `size` small·medium·large · item `icon` (icon-only items need `aria-label`) |
-| `Modal` + `ModalTrigger/Content/Header/Body/Footer/Close` | Focused task that blocks the page | `Modal open onOpenChange` · `ModalContent size` small·medium·large · `ModalHeader title description` · see `.agents/rules/screens.md` |
+| `Modal` + `ModalTrigger/Content/Header/Body/Footer/Close` | Focused task that blocks the page | `Modal open onOpenChange` · `ModalContent size` small·medium·large · `ModalHeader title description divider onBack` · `ModalFooter divider` · see `.agents/rules/screens.md` |
 | `SidePanel` + `SidePanelTrigger/Content/ActionBar/Header/Body/Footer/KeyboardFooter/Close` | Details, filters or secondary editing in a drawer on the right | `SidePanelContent size` small·medium·large · `SidePanelActionBar start end` (Task type, first in the content) · `SidePanelHeader title description avatar actions tabs` · `SidePanelBody type` details·form·task · `SidePanelKeyboardFooter onPrevious onNext onBack` (↑ ↓ ← and esc hints that also work as keys) · same focus rules as Modal |
 | `Popup` + `PopupTrigger/Content/Header/Body/Footer/Close` | Small non-modal panel anchored to a trigger: a quick form or extra details | `PopupContent type` action·information · `PopupHeader title closeButton` · `PopupFooter start` (Switch or link) + actions · Escape / click outside closes |
 | `StatusModal` + `StatusModalTrigger/Content/Close` | One result or confirmation with a status icon (delete?, payment received) | `StatusModalContent type` danger·success·info·warning·neutral · `orientation` vertical·horizontal · `title description actions footerStart` · danger defaults to `role="alertdialog"` |
 | `Notifications` + `NotificationsTrigger/Content/Header/Toolbar/Footer`, `NotificationList/Item/GroupLabel` | Activity panel opened from a bell button, read and unread | `NotificationItem avatar title time unread href content actions` · TabsList in `NotificationsToolbar` · bell `aria-label` includes the unread count |
 | `Tooltip` | Hint for icon buttons / truncated text | `content` `description` `variant` default·inverse `side` |
-| `Table` + `TableHeader/Body/Row/Head/Cell` | Structured data | `Table size` · `TableRow selected` · `TableHead sort onSort numeric` · `TableCell numeric description` |
+| `Table` + `TableHeader/Body/Row/Head/Cell` | Structured data | `Table size` · `TableRow selected` · `TableHead sort onSort numeric freeze` · `TableCell numeric description freeze` (freeze = sticky first column with the Column Divider) |
 | `Typography` | Text in a Figma text style | `variant` e.g. title-small·subtitle-small·label-strong-small·body-medium·caption-medium · `tone` strong·base·subtle · `as` — the tag follows the variant (title → h1/h2, subtitle → h3/h4, body → p, rest → span), so set `as="p"` when a title/subtitle style isn't a heading |
 | `SplitButton` | A main action plus a short menu of related alternatives ("Save" + "Save as draft") | Button props for the main part (`variant` `size` `prefixIcon` `loading` `onClick`) · `appearance` filled·border · `menu` (DropdownMenuItems) · required `menuLabel` for the arrow |
 | `AvatarGroup` | A set of people (members, assignees) with a "+N" counter | `Avatar` children · required `aria-label` ("12 members") · `layout` row·grid · `size` xsmall·small·medium·large · `max` `total` · `onMoreClick` `moreLabel` |
@@ -128,18 +128,30 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, AppShell, Sideb
 | `CommandMenu` + `CommandMenuTrigger/Content/Group/Item/Empty` | Keyboard search that jumps to pages and runs actions (⌘K) | `CommandMenu open onOpenChange hotkey` (default "k" with ⌘/Ctrl) · `CommandMenuTrigger asChild` around `SidebarSearch` or a Button · `CommandMenuContent title label placeholder footer` · `CommandMenuGroup heading` · `CommandMenuItem icon description shortcut keywords onSelect keepOpen disabled` (filters itself; `description` sits inline after the label; `shortcut` takes keys: `["⌘", ","]`) · `CommandMenuEmpty` last · footer hints as `Shortcut`s; the result count is added for you |
 | `Shortcut` | The keys of a keyboard shortcut (⌘ K) in menus, tooltips, search and key hints | `keys` (1–4, e.g. `["⌘", "K"]`; ⌘ ⇧ ↵ esc are read by name) · `emphasis` strong (key-cap outline, 24px)·weak (plain, 20px) · only show shortcuts that work; put `aria-keyshortcuts` on the control they trigger |
 | `NavigationBar` + `NavigationBarStart/End/Links/Link` | The app's top bar: menu button, logo, top-level links or Breadcrumbs, then search and icon buttons | `NavigationBar skipToContentId` · `NavigationBarLink href icon active asChild` (5–7 links; hidden below 768px, so pair with a Sidebar or menu) · `Breadcrumbs` in `NavigationBarStart` for Type=Breadcrumbs |
+| `ActionBar` | Floating actions for the selected rows, files or cards | `count` (hides at 0, announced) `countLabel` `onClear` · small Buttons as children · `moreActions` (DropdownMenuItems) · `floating` |
+| `FilterButton` | Toolbar button that opens one filter and shows it's active | `label` `value` ("Status: Open") or `count` ("Filters · 2") `selected` `onClear` · `size` small·medium·large · `prefix` · child of `PopupTrigger`/`DropdownMenuTrigger asChild` |
+| `MediaCard` | A card led by an image or video (clips, templates, articles) | `ratio` 16:9·1:1·21:9 `src` `alt` `media` `overlay` · `title` `titleAs` `meta` `description` `tags` `action` `href` · `container` |
+| `ChartCard` | One chart on a dashboard with its key number, legend and table view | `title` `description` `value` `change` `actions` · `legend` ({label, color, value}) · `table` (adds Chart / Table switch) · chart as children, coloured with `chartColorClass(color)` |
+| `KanbanCard` + `KanbanCardGroup` | One item (task, deal, ticket) on a board column, or a group of them | `title` `owner` `date` `details` `description` `badges` `comments` `attachments` · `onOpen`/`href` (title covers the card) · `menu` (include "Move to…") · group `owner` `age` `moreCount` `onShowMore` |
+| `ProgressTracker` | Progress through a fixed set of stages (a status pipeline) | `label` `stages` `current` (from 1) · `status` in-progress·danger·completed · `hideText` |
+| `Spreadsheet` | Editing many values in place, like a spreadsheet (use Table for read-mostly data) | `aria-label` `columns` ({key, header, type, width, options, validate, readOnly}) `rows` `onCellChange` · `size` small·medium · types text·number·checkbox·switch·status·tags·progress·person·thumbnail·icon·payment-method |
+| `SelectTileGroup` + `SelectTile` | Pick between a few options that need explaining (plans, templates) | group `label` `type` single·multiple `value`/`onValueChange` `columns` · tile `value` `title` `description` `entity` `suffix` `disabled` |
+| `ActionTile` | A large tile that starts an action or opens a place ("Create project") | `title` `description` `entity` · `appearance` border·filled · `onClick` or `href` or `asChild` · `indicator` |
 
 **Choosing** (nothing fits? see "When the answer doesn't exist" below):
 
 - **Actions:** one action → Button; one main action plus related alternatives → SplitButton; three or more actions
-  on one row or object → DropdownMenu behind a "More" IconButton.
+  on one row or object → DropdownMenu behind a "More" IconButton; actions on selected items → ActionBar; a large
+  starting point ("Create project") → ActionTile.
 - **Navigation:** app shell → `AppShell` around a `Sidebar` for many sections, `NavigationBar` for a few (or both: bar on top, sidebar on the left); link → `LinkButton asChild` around `next/link`; a link that must look like a button →
   `Button asChild`; where a page sits → Breadcrumbs; pages of a list → Pagination; steps of a flow →
-  ProgressStepper; collapsible sections → Accordion (Tabs when the sections are peers). Switchers: sections of a page →
+  ProgressStepper; stages of an item's status → ProgressTracker; collapsible sections → Accordion (Tabs when the sections are peers). Switchers: sections of a page →
   underline Tabs, content on the page; filter one list → chips (`Tabs variant="pill"`), content in a Card; inside a
   card or panel, or a view/mode → SegmentedControl. All `size="small"`, no line under them, search on the same row
   (`.agents/rules/screens.md`).
-- **Numbers:** a key number and its change → StatCard (in a grid; the Dashboards recipe in screens.md).
+- **Numbers:** a key number and its change → StatCard (in a grid; the Dashboards recipe in screens.md); a chart → ChartCard.
+- **Cards:** content and actions → Card; led by an image or video → MediaCard; an item on a board → KanbanCard.
+- **Data:** read-mostly rows → Table (`freeze` for a sticky first column); editing in place → Spreadsheet; a table filter → FilterButton.
 - **Labels:** status → Badge; category → Tag; filter toggle or removable value → Chip.
 - **States:** loading → Skeleton in a SkeletonGroup when the shape is known, Spinner when it isn't, Button `loading` for a running action; nothing there yet or no results → EmptyState; failed → Alert.
 - **Messages:** about nearby content → Alert; about the whole app or account → SystemAlert; after an action →
@@ -147,7 +159,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, AppShell, Sideb
 - **Overlays:** jump to a page or run an action by typing → CommandMenu; blocking task → Modal; single result or confirmation → StatusModal; item details or side editing →
   SidePanel; quick form or details anchored to a button → Popup.
 - **Form controls:** setting that applies at once → Switch; on/off or multi-select → Checkbox; pick one of a few
-  visible options → RadioGroup; pick one of many → Select; pick one of a long list by typing → ComboBox; several from a long list → MultiSelect; a date → DatePicker; a start and end date → DateRangePicker.
+  visible options → RadioGroup (SelectTileGroup when each needs a description); pick one of many → Select; pick one of a long list by typing → ComboBox; several from a long list → MultiSelect; a date → DatePicker; a start and end date → DateRangePicker.
 
 **List rows.** Every list panel (Select, ComboBox, MultiSelect, DropdownMenu, CommandMenu) follows one row rule, so one-line and
 two-line lists look the same wherever they appear:

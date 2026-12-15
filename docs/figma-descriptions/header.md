@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `Modal`.
 
 The title area of a **Modal**: title, optional description and close button. Used inside Modal, not on its own.
 
@@ -7,6 +7,11 @@ The title area of a **Modal**: title, optional description and close button. Use
 **Properties**
 - **Divider** — `False` · `True`
 - **Show/hide** — Back Button, Description, Close Button
+
+---
+
+**Usage guidelines**
+- In code: `<ModalHeader title description divider onBack closeButton>` inside ModalContent.
 
 ---
 

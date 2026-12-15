@@ -51,9 +51,9 @@ export function siteComponents(): SiteComponent[] {
   );
 }
 
-/** The components that have live examples in src/site/Examples.tsx. */
+/** The components that have live examples in src/site/Examples.tsx or ExamplesMore.tsx. */
 export function withExamples(): Set<string> {
-  const src = read("src/site/Examples.tsx");
+  const src = read("src/site/Examples.tsx") + read("src/site/ExamplesMore.tsx");
   return new Set([...src.matchAll(/<ComponentSection\s+id="([^"]+)"/g)].map((m) => m[1]));
 }
 

@@ -10,6 +10,9 @@ export const componentGroups: DocGroup[] = [
       { slug: "icon-button", title: "Icon Button" },
       { slug: "link-button", title: "Link Button" },
       { slug: "split-button", title: "Split Button" },
+      { slug: "filter-button", title: "Filter Button" },
+      { slug: "action-tile", title: "Action Tile" },
+      { slug: "action-bar", title: "Action Bar" },
     ],
   },
   {
@@ -32,6 +35,7 @@ export const componentGroups: DocGroup[] = [
       { slug: "date-range-picker", title: "Date Range Picker" },
       { slug: "calendar", title: "Calendar" },
       { slug: "file-upload", title: "File Upload" },
+      { slug: "select-tile", title: "Select Tile" },
     ],
   },
   {
@@ -41,6 +45,7 @@ export const componentGroups: DocGroup[] = [
       { slug: "system-alert", title: "System Alert" },
       { slug: "toast", title: "Toast" },
       { slug: "progress-bar", title: "Progress Bar" },
+      { slug: "progress-tracker", title: "Progress Tracker" },
       { slug: "spinner", title: "Spinner" },
       { slug: "skeleton", title: "Skeleton" },
       { slug: "empty-state", title: "Empty State" },
@@ -79,6 +84,8 @@ export const componentGroups: DocGroup[] = [
       { slug: "tag", title: "Tag" },
       { slug: "typography", title: "Typography" },
       { slug: "table", title: "Table" },
+      { slug: "spreadsheet", title: "Spreadsheet" },
+      { slug: "kanban-card", title: "Kanban Card" },
       { slug: "thumbnail", title: "Thumbnail" },
       { slug: "chip", title: "Chip" },
       { slug: "avatar-group", title: "Avatar Group" },
@@ -91,6 +98,8 @@ export const componentGroups: DocGroup[] = [
     name: "Layout",
     items: [
       { slug: "card", title: "Card" },
+      { slug: "media-card", title: "Media Card" },
+      { slug: "chart-card", title: "Chart Card" },
       { slug: "divider", title: "Divider" },
       { slug: "app-shell", title: "App Shell" },
     ],

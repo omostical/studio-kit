@@ -54,3 +54,27 @@ export const Playground: Story = {
     return <Demo />;
   },
 };
+
+/** Column Divider: the first column is frozen. Scroll sideways; once content passes under it, the divider gets its shadow. */
+export const FrozenColumn: Story = {
+  render: () => (
+    <div className="w-full max-w-xs">
+      <Table size="small">
+        <TableHeader>
+          <TableRow>
+            <TableHead freeze>Customer</TableHead>
+            {["Plan", "Seats", "Country", "Owner", "Renewal"].map((h) => <TableHead key={h} className="whitespace-nowrap">{h}</TableHead>)}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {["Acme Ltd", "Northwind", "Globex"].map((c) => (
+            <TableRow key={c}>
+              <TableCell freeze className="whitespace-nowrap">{c}</TableCell>
+              {["Team", "24", "United Kingdom", "Ana Ruiz", "12 Mar 2027"].map((v) => <TableCell key={v} className="whitespace-nowrap">{v}</TableCell>)}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  ),
+};

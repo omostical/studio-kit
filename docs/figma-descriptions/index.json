@@ -37,7 +37,8 @@
   {
     "id": "9711:2016",
     "name": "Action Bar",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/ActionBar",
     "file": "action-bar.md"
   },
   {
@@ -85,19 +86,22 @@
   {
     "id": "15492:1640",
     "name": "Media Card",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/MediaCard",
     "file": "media-card.md"
   },
   {
     "id": "15489:18838",
     "name": "Chart Card",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/ChartCard",
     "file": "chart-card.md"
   },
   {
     "id": "15478:19922",
     "name": "Kanban Card",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/KanbanCard",
     "file": "kanban-card.md"
   },
   {
@@ -187,7 +191,8 @@
   {
     "id": "557:49476",
     "name": "Filter Button",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/FilterButton",
     "file": "filter-button.md"
   },
   {
@@ -222,13 +227,15 @@
   {
     "id": "13058:13975",
     "name": "Header",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Modal",
     "file": "header.md"
   },
   {
     "id": "13062:16646",
     "name": "Footer",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Modal",
     "file": "footer.md"
   },
   {
@@ -276,7 +283,8 @@
   {
     "id": "2642:14283",
     "name": "Progress Tracker",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/ProgressTracker",
     "file": "progress-tracker.md"
   },
   {
@@ -345,13 +353,15 @@
   {
     "id": "10590:65508",
     "name": "Spreadsheet Column",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Spreadsheet",
     "file": "spreadsheet-column.md"
   },
   {
     "id": "10590:65934",
     "name": "Spreadsheet Cell",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Spreadsheet",
     "file": "spreadsheet-cell.md"
   },
   {
@@ -385,7 +395,8 @@
   {
     "id": "9233:69190",
     "name": "Column Divider",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Table",
     "file": "column-divider.md"
   },
   {
@@ -419,13 +430,15 @@
   {
     "id": "9657:159805",
     "name": "Select Tile",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/SelectTile",
     "file": "select-tile.md"
   },
   {
     "id": "557:85743",
     "name": "Action Tile",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/ActionTile",
     "file": "action-tile.md"
   },
   {

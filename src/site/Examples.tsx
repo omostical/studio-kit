@@ -31,7 +31,9 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@omostical/studio-kit"
 import { Toast, ToastProvider, useToast } from "@omostical/studio-kit";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@omostical/studio-kit";
 import { Search, ArrowRight, BarChart3, Bell, Box, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Info, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sun, Trash2, User, X } from "@omostical/studio-kit/icons";
-import { PreviewFrame, PreviewBare, PreviewBareContext } from "./PreviewFrame";
+import { PreviewFrame } from "./PreviewFrame";
+import { ComponentSection, ExamplesContext, SubBlock } from "./examplesKit";
+import { MoreExamples } from "./ExamplesMore";
 import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSeparator, SidebarSwitcher } from "@omostical/studio-kit";
 import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@omostical/studio-kit";
 import { Search as SearchField } from "@omostical/studio-kit";
@@ -151,32 +153,7 @@ function OnboardingCard() {
   );
 }
 
-function ComponentSection({ id, children }: { id: string; eyebrow: string; title: string; description: string; children: React.ReactNode }) {
-  const { slug, part } = React.useContext(ExamplesContext);
-  if (id !== slug) return null;
-  const items = React.Children.toArray(children);
-  if (part === "hero") return <PreviewBare>{items[0]}</PreviewBare>;
-  return <>{items.slice(1)}</>;
-}
-
-/** One titled example. Inside the hero only its preview shows. */
-function SubBlock({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
-  const bare = React.useContext(PreviewBareContext);
-  if (bare) return <>{children}</>;
-  return (
-    <div className="flex flex-col gap-gap-7">
-      <h3 id={id} className="scroll-mt-gap-16 type-label-strong-medium text-primary">
-        {title}
-      </h3>
-      {children}
-    </div>
-  );
-}
-
 // ─── Page ──────────────────────────────────────────────────────────────────────
-/** Which component's examples to show, and which part: the first example (the big preview) or the rest. */
-const ExamplesContext = React.createContext<{ slug: string; part: "hero" | "rest" }>({ slug: "", part: "rest" });
-
 /**
  * The live examples for one component, from the catalogue of every component's demos below. `hero` renders the first
  * example without its heading, for the preview stage at the top of the page; `rest` renders the others with headings.
@@ -185,6 +162,7 @@ export function Examples({ slug, part }: { slug: string; part: "hero" | "rest" }
   return (
     <ExamplesContext.Provider value={{ slug, part }}>
       <AllExamples />
+      <MoreExamples />
     </ExamplesContext.Provider>
   );
 }

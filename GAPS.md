@@ -15,7 +15,6 @@ line to `CHANGELOG.md`.
 - Text Area character count: a live count against a limit, announced near the limit (catalog usage) — needed by `src/components/TextArea/TextArea.tsx`; not in the Figma component yet
 - Select clear option: reset a filter Select back to "All" without picking a value — needed by the Phase 3 re-test filters
 - Toast warning status: a warning-level confirmation (e.g. "Saved, but 2 rows were skipped") — needed by the Phase 3 re-test
-- Media Card: a card led by a 16:9 video or image preview with title, metadata and tags, for grid views of media (catalog `planned`) — needed by `src/app/prototypes/project-overview/page.tsx` (Clips grid view), `src/app/prototypes/tidewater/clips/page.tsx` (grid view)
 - Multi Select free entry: type several email addresses that each become a removable chip and are validated one by one (Figma Multi Select, Filled=Yes (Tags), allowing free text) — needed by `src/app/prototypes/team-members/page.tsx`; a TextArea with comma-separated addresses is used until then
 - Checkbox error: a single required checkbox (accept the terms) with its own error message, Danger styling and aria-invalid, like Input `error`; today only CheckboxGroup takes `error`, so the terms checkbox sits in an unlabelled CheckboxGroup — needed by `src/app/prototypes/checkout/page.tsx`
 - Code Snippet: a command or a few lines of code in a mono box with a copy button, inline (one line, for a hero) or as a block whose long lines wrap (not in the catalog) — needed by `src/site/CodeSnippet.tsx` (used by `src/app/page.tsx`, the install guide)
@@ -37,7 +36,7 @@ AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRan
 - OTP Input: one box per digit for a verification code, with paste support (not in the catalog) — needed by sign-in and two-factor screens
 - Code Block: monospace code with copy button and optional line numbers (not in the catalog) — needed by developer settings (API keys, install snippets) and AI answers
 - Tree View: an expandable hierarchy (folders, org chart) with keyboard navigation (not in the catalog) — needed by file and folder screens
-- Data Table: Table plus a toolbar (Search, Filter Button, column visibility), row selection with a bulk Action Bar, sorting and Pagination together (catalog `planned`: Filter Button, Action Bar) — needed by `src/app/prototypes/team-members/page.tsx` and list screens
+- Data Table: Table plus a toolbar (Search, Filter Button, column visibility), row selection with a bulk Action Bar, sorting and Pagination together, as one component (Filter Button and Action Bar exist now) — needed by `src/app/prototypes/team-members/page.tsx` and list screens
 
 ### Tier 2: getting the kit into other projects (agentic distribution)
 
@@ -47,11 +46,9 @@ AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRan
 
 ### Tier 3: content between components and screens
 
-- Chart: line, bar, area and donut charts drawn with tokens, with tooltips, a legend and a data-table fallback (catalog `planned`: Chart Card) — needed by analytics and dashboard screens
+- Chart: line, bar, area and donut charts drawn with tokens, with tooltips (Chart Card holds a chart with its legend and table view, but draws none itself) — needed by analytics and dashboard screens
 - Blocks: reusable page sections between a component and a screen (Pricing Plans, KPI Board, Settings section, Team list, Activity feed, Testimonial Wall, Logo Marquee, Task Board) in `src/blocks/` (not in the catalog) — needed by prototypes and marketing pages
 - Loading and Empty screen states: every prototype screen shows Data, Loading and Empty; Skeleton and EmptyState exist now, but only the dashboard template uses them — needed by `src/app/prototypes/*` and `.agents/rules/screens.md`
-- Kanban Card: a card for board columns with title, assignee, tags and status (catalog `planned`) — needed by task board screens
-- Media Card: see the Media Card line above (catalog `planned`)
 
 ### Tier 4: AI product components and assets
 

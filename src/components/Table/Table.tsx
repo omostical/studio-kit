@@ -15,9 +15,22 @@ import { cn } from "@/lib/utils";
  * Cells: Label/Small (Label/Medium when large); the first column in text/body, the others in text/secondary;
  * numbers Number/Small, right-aligned with tabular figures. Single-line rows: size small; rows with a
  * description: medium.
+ * Column Divider (Figma 9233:69190): `freeze` on a column's TableHead and TableCells keeps it in place while the table
+ * scrolls sideways, with the Freeze divider (1px border/default) on its right; once the content scrolls under it,
+ * the divider becomes Freeze (Scrolling): border/strong plus Shadow/Elevation/Low. Freeze the first column only
+ * (a name column); for more, set `style={{ left }}` on the next frozen column.
  */
 type TableSize = "small" | "medium" | "large";
 const TableSizeContext = React.createContext<TableSize>("medium");
+
+// Frozen (sticky) column: opaque so content scrolls under it, keeps the row's hover and selected tint, and draws the
+// Column Divider on its right edge. `data-scrolled` on the scroll box switches it to the Freeze (Scrolling) look.
+const frozenClass = [
+  "sticky left-0 z-[1] bg-surface", // token-lint-ignore: lifts the frozen column above the cells that scroll under it
+  "[tbody_tr:hover_&]:bg-surface-hover [tr[data-selected=true]_&]:bg-surface-selected",
+  "after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:border-r after:border-default after:content-['']",
+  "[[data-scrolled=true]_&]:shadow-elevation-low [[data-scrolled=true]_&]:after:border-strong",
+].join(" ");
 const rowHeight: Record<TableSize, string> = { small: "h-size-16", medium: "h-size-18", large: "h-size-19" };
 
 export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
@@ -26,13 +39,16 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
 }
 
 /** Data table with real <table> markup (Figma Column + Table Cell). Compose with TableHeader, TableBody, TableRow, TableHead and TableCell. */
-const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, size = "medium", ...props }, ref) => (
-  <TableSizeContext.Provider value={size}>
-    <div className="w-full overflow-x-auto">
-      <table ref={ref} className={cn("w-full border-collapse text-left text-body", className)} {...props} />
-    </div>
-  </TableSizeContext.Provider>
-));
+const Table = React.forwardRef<HTMLTableElement, TableProps>(({ className, size = "medium", ...props }, ref) => {
+  const [scrolled, setScrolled] = React.useState(false);
+  return (
+    <TableSizeContext.Provider value={size}>
+      <div className="w-full overflow-x-auto" data-scrolled={scrolled || undefined} onScroll={(e) => setScrolled(e.currentTarget.scrollLeft > 0)}>
+        <table ref={ref} className={cn("w-full border-collapse text-left text-body", className)} {...props} />
+      </div>
+    </TableSizeContext.Provider>
+  );
+});
 Table.displayName = "Table";
 
 const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(({ className, ...props }, ref) => (
@@ -67,16 +83,18 @@ export interface TableHeadProps extends React.ThHTMLAttributes<HTMLTableCellElem
   /** Current sort of this column; makes the header a sort button. */
   sort?: "ascending" | "descending" | "none";
   onSort?: () => void;
+  /** Keeps this column in place while the table scrolls sideways (Figma Column Divider, Freeze). Set it on the column's cells too. */
+  freeze?: boolean;
 }
 
-const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ className, numeric, sort, onSort, children, ...props }, ref) => {
+const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ className, numeric, sort, onSort, freeze, children, ...props }, ref) => {
   const SortIcon = sort === "ascending" ? ArrowUp : sort === "descending" ? ArrowDown : ArrowUpDown;
   return (
     <th
       ref={ref}
       scope="col"
       aria-sort={sort}
-      className={cn("h-size-15 px-gap-9 align-middle type-caption-strong-medium text-secondary", numeric && "text-right", className)}
+      className={cn("h-size-15 px-gap-9 align-middle type-caption-strong-medium text-secondary", numeric && "text-right", freeze && frozenClass, className)}
       {...props}
     >
       {sort ? (
@@ -103,9 +121,11 @@ export interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElem
   numeric?: boolean;
   /** Secondary line under the value (Figma "Description"). */
   description?: React.ReactNode;
+  /** Keeps this cell's column in place while the table scrolls sideways (Figma Column Divider, Freeze). */
+  freeze?: boolean;
 }
 
-const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, numeric, description, children, ...props }, ref) => {
+const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, numeric, description, freeze, children, ...props }, ref) => {
   const size = React.useContext(TableSizeContext);
   return (
     <td
@@ -115,6 +135,7 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ clas
         "px-gap-9 align-middle [&:not(:first-child)]:text-secondary",
         rowHeight[size],
         numeric ? "text-right type-number-small tabular-nums" : size === "large" ? "type-label-medium" : "type-label-small",
+        freeze && frozenClass,
         className
       )}
       {...props}
