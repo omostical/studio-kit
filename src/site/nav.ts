@@ -1,5 +1,6 @@
 // Component nav structure (sidebar + content order)
-export type DocItem = { slug: string; title: string };
+/** `classic`: false for components that have no section on the classic all-in-one page (/components/all). */
+export type DocItem = { slug: string; title: string; classic?: false };
 export type DocGroup = { name: string; items: DocItem[] };
 
 export const componentGroups: DocGroup[] = [
@@ -26,6 +27,12 @@ export const componentGroups: DocGroup[] = [
       { slug: "segmented-control", title: "Segmented Control" },
       { slug: "slider", title: "Slider" },
       { slug: "search", title: "Search" },
+      { slug: "combo-box", title: "Combo Box", classic: false },
+      { slug: "multi-select", title: "Multi Select", classic: false },
+      { slug: "date-picker", title: "Date Picker", classic: false },
+      { slug: "date-range-picker", title: "Date Range Picker", classic: false },
+      { slug: "calendar", title: "Calendar", classic: false },
+      { slug: "file-upload", title: "File Upload", classic: false },
     ],
   },
   {
@@ -35,6 +42,9 @@ export const componentGroups: DocGroup[] = [
       { slug: "system-alert", title: "System Alert" },
       { slug: "toast", title: "Toast" },
       { slug: "progress-bar", title: "Progress Bar" },
+      { slug: "spinner", title: "Spinner", classic: false },
+      { slug: "skeleton", title: "Skeleton", classic: false },
+      { slug: "empty-state", title: "Empty State", classic: false },
     ],
   },
   {
@@ -47,6 +57,7 @@ export const componentGroups: DocGroup[] = [
       { slug: "accordion", title: "Accordion" },
       { slug: "sidebar", title: "Sidebar" },
       { slug: "navigation-bar", title: "Navigation Bar" },
+      { slug: "command-menu", title: "Command Menu", classic: false },
     ],
   },
   {
@@ -72,6 +83,9 @@ export const componentGroups: DocGroup[] = [
       { slug: "thumbnail", title: "Thumbnail" },
       { slug: "chip", title: "Chip" },
       { slug: "avatar-group", title: "Avatar Group" },
+      { slug: "entity", title: "Entity", classic: false },
+      { slug: "stat-card", title: "Stat Card", classic: false },
+      { slug: "shortcut", title: "Shortcut", classic: false },
     ],
   },
   {
@@ -79,6 +93,7 @@ export const componentGroups: DocGroup[] = [
     items: [
       { slug: "card", title: "Card" },
       { slug: "divider", title: "Divider" },
+      { slug: "app-shell", title: "App Shell", classic: false },
     ],
   },
 ];

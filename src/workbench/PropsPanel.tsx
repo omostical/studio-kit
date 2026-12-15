@@ -38,7 +38,10 @@ export function PropsPanel({
   onCanvasThemeChange,
   dots,
   onDotsChange,
+  note = "Properties change only this preview. Style and Tokens change the component.",
 }: {
+  /** The line under Copy code. */
+  note?: string;
   playground: Playground;
   values: PropValues;
   onChange: (values: PropValues) => void;
@@ -130,7 +133,7 @@ export function PropsPanel({
           {copied ? "Copied" : "Copy code"}
         </Button>
       </div>
-      <p className="px-gap-2 type-caption-medium text-secondary">Properties change only this preview. Style and Tokens change the component.</p>
+      <p className="px-gap-2 type-caption-medium text-secondary">{note}</p>
     </PanelCard>
   );
 }

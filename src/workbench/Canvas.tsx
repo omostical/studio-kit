@@ -49,7 +49,10 @@ export function CanvasFrame({
   children,
   dots: dotsProp,
   onDotsChange,
+  className,
 }: {
+  /** Extra classes for the frame, e.g. a fixed height and no outer margin when it sits inside a page. */
+  className?: string;
   toolbarStart?: React.ReactNode;
   /** Fit content to the preview's width (text pages) instead of sizing to the widest item (component grids). */
   fit?: boolean;
@@ -74,11 +77,14 @@ export function CanvasFrame({
   return (
     <div
       data-theme={theme}
-      className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface md:mt-gap-5 md:mr-gap-5 md:mb-gap-5 md:rounded-container-xl md:border md:border-default"
+      className={cn(
+        "relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface md:mt-gap-5 md:mr-gap-5 md:mb-gap-5 md:rounded-container-xl md:border md:border-default",
+        className
+      )}
       style={dots ? { backgroundImage: "radial-gradient(var(--border-default) 1px, transparent 1px)", backgroundSize: "16px 16px" } : undefined}
     >
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-gap-5 p-gap-7">
+      <div className="flex flex-wrap items-center justify-between gap-gap-5 p-gap-7">
         {toolbarStart ?? <span />}
         <div role="toolbar" aria-label="Canvas" className="flex items-center gap-gap-1 rounded-control-xl border border-subtle bg-surface-section p-gap-2 shadow-elevation-low">
           <ToolButton
