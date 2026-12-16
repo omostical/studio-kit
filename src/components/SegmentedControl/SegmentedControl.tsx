@@ -50,13 +50,17 @@ const itemVariants = cva(
         medium: "rounded-control-md type-label-strong-small",
         large: "rounded-control-lg type-label-strong-medium",
       },
-      iconOnly: { true: "aspect-square", false: "" },
+      iconOnly: { true: "", false: "" },
       fullWidth: { true: "flex-1", false: "" },
     },
     compoundVariants: [
       { size: "small", iconOnly: false, className: "px-gap-7" },
       { size: "medium", iconOnly: false, className: "px-gap-9" },
       { size: "large", iconOnly: false, className: "px-gap-11" },
+      // Figma Type=Icon: a 16px icon with 6 / 10 / 14px side padding (28 / 36 / 44px wide), not a square.
+      { size: "small", iconOnly: true, className: "px-gap-4" },
+      { size: "medium", iconOnly: true, className: "px-gap-6" },
+      { size: "large", iconOnly: true, className: "px-gap-8" },
     ],
     defaultVariants: { size: "medium", iconOnly: false, fullWidth: false },
   }

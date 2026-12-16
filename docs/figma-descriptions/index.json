@@ -423,7 +423,7 @@
   {
     "id": "557:82344",
     "name": "Text Area",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/TextArea",
     "file": "text-area.md"
   },
