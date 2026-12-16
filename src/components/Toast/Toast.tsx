@@ -11,6 +11,7 @@ import { IconButton } from "../IconButton/IconButton";
  * A short, temporary message after an action ("Saved"), optionally with one action (Undo).
  * Figma property → prop:  Status → status · Emphasis → emphasis · Message → title · Description → description ·
  * Action → action / actionLabel · Dismiss → dismissible.
+ * Both emphases are at most 400px wide (Figma, 2026-12-16; low was 460px).
  * High emphasis (default): bg/status/<status>, Corner Radius/Container/md, Elevation/Medium,
  *   Label/Strong/Small in text/on-status-<status>, Inverse Border action + Inverse Ghost close.
  * Low emphasis: bg/surface-overlay card, Corner Radius/Container/lg, Elevation/High, icon in text/status-<status>;
@@ -89,12 +90,11 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       <div
         ref={ref}
         className={cn(
-          "pointer-events-auto flex w-full items-start",
+          // token-lint-ignore: Figma Toast max width, 400px for both emphases; no container-width token exists
+          "pointer-events-auto flex w-full max-w-[400px] items-start",
           isHigh
-            // token-lint-ignore: Figma Toast max width, high emphasis 400px; no container-width token exists
-            ? cn("max-w-[400px] gap-gap-7 rounded-container-md py-gap-5 pl-gap-9 pr-gap-5 shadow-elevation-medium", high[status])
-            // token-lint-ignore: Figma Toast max width, low emphasis 460px; no container-width token exists
-            : "max-w-[460px] gap-gap-9 rounded-container-lg bg-surface-overlay py-gap-9 pl-gap-9 pr-gap-5 text-primary shadow-elevation-high",
+            ? cn("gap-gap-7 rounded-container-md py-gap-5 pl-gap-9 pr-gap-5 shadow-elevation-medium", high[status])
+            : "gap-gap-9 rounded-container-lg bg-surface-overlay py-gap-9 pl-gap-9 pr-gap-5 text-primary shadow-elevation-high",
           className
         )}
         {...props}
@@ -169,7 +169,7 @@ export function ToastProvider({ children, label = "Messages" }: { children: Reac
         role="status"
         aria-live="polite"
         // token-lint-ignore: z-60 keeps toasts above an open Modal (z-50); 16px gutters; no z-index or width token
-        className="pointer-events-none fixed bottom-gap-12 left-1/2 z-[60] flex w-[calc(100%-32px)] max-w-[460px] -translate-x-1/2 flex-col items-center gap-gap-5"
+        className="pointer-events-none fixed bottom-gap-12 left-1/2 z-[60] flex w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 flex-col items-center gap-gap-5"
       >
         {items.map((item) => (
           <TimedToast key={item.toastId} item={item} dismiss={dismiss} />
