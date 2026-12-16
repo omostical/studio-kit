@@ -16,9 +16,12 @@ import { cn } from "@/lib/utils";
  * or leave them out. Navigation Bar Page State Active → `active` (adds aria-current="page").
  *
  * Bar: 64 high (Size/20), padding Gap/3 × Gap/12, bottom border border/default, bg/surface-section. Start and end
- * groups gap Gap/9; links gap Gap/3. Link: Components/Forms/Small (32) high, padding Gap/3 × Gap/5, gap Gap/5,
+ * groups gap Gap/9; links gap Gap/3. Link: 32 high (Size/14), padding Gap/3 × Gap/5, gap Gap/5,
  * Corner Radius/Control/lg, Label/Strong/Small in text/body with an 18px icon; hover bg/fill/ghost-hover, pressed
  * bg/fill/ghost-pressed, active bg/fill/tertiary-subtle with text/primary, disabled text/secondary, focus Focus/Base.
+ *
+ * Links that don't fit: the strip scrolls sideways inside itself with faded edges (affectUI's tab pattern) and keeps
+ * the active link in view. More than about 5 sections belong in a Sidebar.
  *
  * Small screens: the links hide below 768px (`md`); give the bar a menu button that opens the Sidebar there. Hide
  * other end items with `hidden sm:flex` when they don't fit at 375px.
@@ -71,11 +74,57 @@ export interface NavigationBarLinksProps extends React.HTMLAttributes<HTMLElemen
   "aria-label"?: string;
 }
 
-/** Figma "Navigation Links": the top-level sections, as a `<nav>`. Keep to about 5–7. Hidden below 768px. */
+/**
+ * Figma "Navigation Links": the top-level sections, as a `<nav>`. Keep to about 5; an app with more sections puts
+ * them in a Sidebar. When the links don't fit beside the end items, the strip scrolls sideways inside itself with
+ * faded edges and keeps the active link in view, so it never runs under the search field. Hidden below 768px.
+ */
 const NavigationBarLinks = React.forwardRef<HTMLElement, NavigationBarLinksProps>(
-  ({ className, "aria-label": label = "Main", ...props }, ref) => (
-    <nav ref={ref} aria-label={label} className={cn("hidden min-w-0 items-center gap-gap-3 md:flex", className)} {...props} />
-  )
+  ({ className, children, "aria-label": label = "Main", ...props }, ref) => {
+    const stripRef = React.useRef<HTMLDivElement>(null);
+    const [edges, setEdges] = React.useState({ start: false, end: false });
+
+    React.useEffect(() => {
+      const strip = stripRef.current;
+      if (!strip) return;
+      const update = () => {
+        const max = strip.scrollWidth - strip.clientWidth;
+        setEdges({ start: strip.scrollLeft > 1, end: strip.scrollLeft < max - 1 });
+      };
+      // Keep the active link in view: centre it if it starts out of sight.
+      const active = strip.querySelector<HTMLElement>('[aria-current="page"]');
+      if (active && (active.offsetLeft < strip.scrollLeft || active.offsetLeft + active.offsetWidth > strip.scrollLeft + strip.clientWidth)) {
+        strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+      }
+      update();
+      strip.addEventListener("scroll", update, { passive: true });
+      const observer = new ResizeObserver(update);
+      observer.observe(strip);
+      Array.from(strip.children).forEach((child) => observer.observe(child));
+      return () => {
+        strip.removeEventListener("scroll", update);
+        observer.disconnect();
+      };
+    }, [children]);
+
+    return (
+      <nav ref={ref} aria-label={label} className={cn("hidden min-w-0 md:flex", className)} {...props}>
+        <div
+          ref={stripRef}
+          className={cn(
+            // The padding (taken back by the negative margin) leaves room for the focus ring inside the scroller.
+            "relative -mx-gap-3 -my-gap-3 flex min-w-0 items-center gap-gap-3 overflow-x-auto px-gap-3 py-gap-3",
+            // Hide the scrollbar: the faded edges show there is more, and trackpads, touch and Tab still scroll it.
+            "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            edges.start && "mask-l-from-90%",
+            edges.end && "mask-r-from-90%"
+          )}
+        >
+          {children}
+        </div>
+      </nav>
+    );
+  }
 );
 NavigationBarLinks.displayName = "NavigationBarLinks";
 

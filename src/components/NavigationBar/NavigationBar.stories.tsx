@@ -79,6 +79,31 @@ export const Navigation: Story = {
   ),
 };
 
+/**
+ * Links that don't fit: in a narrow bar the strip scrolls sideways inside itself with faded edges, and the active
+ * link (Reports here, the sixth) starts in view. Tab through the links to scroll them.
+ */
+export const LinksThatDontFit: Story = {
+  render: () => (
+    <div className="max-w-3xl">
+      <NavigationBar>
+        <NavigationBarStart>
+          <Logo />
+          <NavigationBarLinks>
+            <NavigationBarLink href="#" icon={<Home />}>Dashboard</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<BarChart3 />}>Analytics</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<Box />}>Products</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<CheckCircle2 />}>Tasks</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<Mail />}>Messages</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<BarChart3 />} active>Reports</NavigationBarLink>
+          </NavigationBarLinks>
+        </NavigationBarStart>
+        <End />
+      </NavigationBar>
+    </div>
+  ),
+};
+
 /** Figma Type=Breadcrumbs: where the page sits, instead of top-level links. */
 export const WithBreadcrumbs: Story = {
   render: () => (

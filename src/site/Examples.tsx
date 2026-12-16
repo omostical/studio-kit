@@ -910,7 +910,7 @@ function AllExamples() {
         id="navigation-bar"
         eyebrow="Navigation / 07"
         title="Navigation Bar"
-        description="Figma Navigation Bar: the 64px bar across the top. Start holds the menu button, logo and links (or Breadcrumbs); End holds search, a segmented control and icon buttons. Links hide below 768px. Press Tab inside the frame to see the Skip to content link."
+        description="Figma Navigation Bar: the 64px bar across the top. Start holds the menu button, logo and links (or Breadcrumbs); End holds search, a segmented control and icon buttons. Links that don't fit scroll inside their strip with faded edges; below 768px they hide. Press Tab inside the frame to see the Skip to content link."
       >
         {(["links", "breadcrumbs"] as const).map((type) => (
           <SubBlock key={type} id={`navigation-bar-${type}`} title={type === "links" ? "Type=Navigation" : "Type=Breadcrumbs"}>
