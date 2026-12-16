@@ -51,7 +51,7 @@ type Story = StoryObj<typeof Sidebar>;
 
 /** The account row: avatar, name and email, opening the account menu. Put it last in SidebarFooter. */
 /** The account row and its menu: name and email on top, then preferences, help and Log out last. */
-function AccountMenu({ showEmail = false }: { showEmail?: boolean }) {
+function AccountMenu({ showEmail = true }: { showEmail?: boolean }) {
   const [language, setLanguage] = React.useState("en");
   const [appearance, setAppearance] = React.useState("system");
   return (
@@ -226,7 +226,7 @@ export const Sections: Story = {
   ),
 };
 
-/** Figma Template 1: the product in the header, a bordered workspace switcher (SidebarSwitcher), and the account row with the email (`showEmail`). */
+/** Figma Template 1: the product in the header, a bordered workspace switcher (SidebarSwitcher), and the account row with name and email (the default). */
 export const BorderedSwitcher: Story = {
   render: (args) => (
     <Sidebar {...args}>
@@ -239,7 +239,7 @@ export const BorderedSwitcher: Story = {
         </div>
       </SidebarContent>
       <SidebarFooter>
-        <AccountMenu showEmail />
+        <AccountMenu />
       </SidebarFooter>
     </Sidebar>
   ),

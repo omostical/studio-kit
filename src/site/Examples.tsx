@@ -35,7 +35,7 @@ import { Search, ArrowLeftRight, ArrowRight, BarChart3, Bell, Box, Calendar, Che
 import { PreviewFrame } from "./PreviewFrame";
 import { ComponentSection, ExamplesContext, SubBlock } from "./examplesKit";
 import { MoreExamples } from "./ExamplesMore";
-import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSearch, SidebarSeparator, SidebarSwitcher } from "@omostical/studio-kit";
+import { Sidebar, useSidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSearch, SidebarSeparator, SidebarSwitcher } from "@omostical/studio-kit";
 import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@omostical/studio-kit";
 import { Search as SearchField } from "@omostical/studio-kit";
 import { Slider } from "@omostical/studio-kit";
@@ -162,6 +162,17 @@ function SampleLogo({ tone = "brand" }: { tone?: "brand" | "neutral" }) {
 /** Figma's project thumbnail: a 16px colour tile in front of a Sidebar item. */
 function ProjectTile({ className }: { className: string }) {
   return <span className={cn("block size-size-9 rounded-control-sm", className)} />;
+}
+
+/** Figma's sample account row: Adam Smith, online, with a short account menu. */
+function SampleAccount({ showEmail = true }: { showEmail?: boolean }) {
+  return (
+    <SidebarAccount name="Adam Smith" email="hello@example.com" avatarSrc="/avatars/sample-person.svg" status showEmail={showEmail}>
+      <DropdownMenuItem icon={<Settings />}>Settings</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem>Log out</DropdownMenuItem>
+    </SidebarAccount>
+  );
 }
 
 function OnboardingCard() {
@@ -863,6 +874,7 @@ function AllExamples() {
                   </SidebarContent>
                   <SidebarFooter>
                     <OnboardingCard />
+                    <SampleAccount />
                   </SidebarFooter>
                 </Sidebar>
                 <div className="flex-1 p-gap-12 type-body-medium text-secondary">Page content</div>
@@ -897,9 +909,32 @@ function AllExamples() {
                 <SidebarFooter divider>
                   <SidebarItem label="Settings" icon={<Settings />} href="#sidebar" />
                   <SidebarItem label="Help" icon={<Sparkles />} href="#sidebar" />
+                  <SampleAccount />
                 </SidebarFooter>
               </Sidebar>
               <div className="flex-1 p-gap-12 type-body-medium text-secondary">Page content</div>
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="sidebar-account" title="Account row — name and email (default) or name only (showEmail={false})">
+          <PreviewFrame align="start" className="[&>div]:p-0">
+            <div className="flex w-full flex-wrap gap-gap-12 p-gap-12">
+              {[true, false].map((showEmail) => (
+                <div key={String(showEmail)} className="flex flex-col gap-gap-5">
+                  <span className="type-caption-medium text-secondary">{showEmail ? "Default: name and email" : "showEmail={false}: name only"}</span>
+                  <div className="flex overflow-hidden rounded-container-md border border-default" style={{ height: 168 }}>
+                    <Sidebar divider={false}>
+                      <SidebarContent>
+                        <SidebarItem label="Settings" icon={<Settings />} href="#sidebar" />
+                        <SidebarItem label="Help" icon={<Sparkles />} href="#sidebar" />
+                      </SidebarContent>
+                      <SidebarFooter divider>
+                        <SampleAccount showEmail={showEmail} />
+                      </SidebarFooter>
+                    </Sidebar>
+                  </div>
+                </div>
+              ))}
             </div>
           </PreviewFrame>
         </SubBlock>

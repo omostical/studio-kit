@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Sidebar): `SidebarAccount` shows name and email by default, as in Figma (`showEmail` now defaults to `true`; pass `false` for the one-line row) — team decision on the batch 5 review (#49)
 - refine(NavigationBar): links that don't fit scroll sideways inside their strip with faded edges and keep the active link in view, instead of running under the search field — found on the batch 5 review (#49)
 - refine(NavigationBar): links are 32px tall, the logo's height, as in Figma — team decision on the batch 5 review (#49)
 - refine(Shortcut): the boxed style draws its outline inside, so "⌘ K" is 44px wide as in Figma — team decision on the batch 5 review (#49)

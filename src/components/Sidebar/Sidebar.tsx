@@ -714,7 +714,7 @@ SidebarProgressCard.displayName = "SidebarProgressCard";
 export interface SidebarAccountProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   /** The signed-in person's name. Also the row's label and the tooltip when collapsed. */
   name: string;
-  /** Their email, shown at the top of the menu (and in the row when `showEmail` is on). */
+  /** Their email: the row's second line (unless `showEmail` is off) and the top of the menu. */
   email?: string;
   /** Their photo URL. Without it the Avatar shows initials. */
   avatarSrc?: string;
@@ -722,7 +722,7 @@ export interface SidebarAccountProps extends Omit<React.ButtonHTMLAttributes<HTM
   status?: boolean;
   /** What the presence dot means, for screen readers. Default "Online". */
   statusLabel?: string;
-  /** Show the email as a second line in the row, with a bigger avatar. Default `false`: one line, like affectUI. */
+  /** Show the email as a second line in the row, with a bigger avatar (Figma). Default `true`; `false` keeps one line with the name only. */
   showEmail?: boolean;
   /**
    * The account menu under the name and email: DropdownMenuItems, submenus (Language, Appearance) and separators.
@@ -737,7 +737,9 @@ export interface SidebarAccountProps extends Omit<React.ButtonHTMLAttributes<HTM
  * SidebarFooter.
  */
 const SidebarAccount = React.forwardRef<HTMLButtonElement, SidebarAccountProps>(
-  ({ name, email, avatarSrc, status = false, statusLabel, showEmail = false, children, className, ...props }, ref) => {
+  ({ name, email, avatarSrc, status = false, statusLabel, showEmail = true, children, className, ...props }, ref) => {
+    // Two lines only when there is an email to show.
+    const twoLine = showEmail && email != null;
     const { expanded } = useSidebar();
     const trigger = (
       <DropdownMenuTrigger asChild>
@@ -752,12 +754,12 @@ const SidebarAccount = React.forwardRef<HTMLButtonElement, SidebarAccountProps>(
           )}
           {...props}
         >
-          <Avatar name={name} src={avatarSrc} size={showEmail && expanded ? "medium" : "small"} status={status} statusLabel={statusLabel} alt="" />
+          <Avatar name={name} src={avatarSrc} size={twoLine && expanded ? "medium" : "small"} status={status} statusLabel={statusLabel} alt="" />
           {expanded && (
             <>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className={cn("truncate text-control", showEmail ? "type-label-strong-small" : "type-label-small")}>{name}</span>
-                {showEmail && email != null && <span className="truncate type-label-small text-secondary">{email}</span>}
+                <span className={cn("truncate text-control", twoLine ? "type-label-strong-small" : "type-label-small")}>{name}</span>
+                {twoLine && <span className="truncate type-label-small text-secondary">{email}</span>}
               </span>
               <ChevronDown aria-hidden="true" className="size-size-7 shrink-0 text-secondary" />
             </>
