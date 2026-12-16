@@ -10,6 +10,8 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Sidebar): the sidebar landmark is named ("Sidebar" by default, `aria-label` to change it), and focus returns to the expand button when the panel closes with Escape or the collapse button — stable checklist
+- refine(Sidebar, NavigationBar, Shortcut): promoted to stable after the stable checklist; AppShell, CommandMenu, Skeleton, EmptyState, Spinner and StatCard stay beta until they are designed in Figma
 - refine(SystemAlert): Neutral is 32px tall as in Figma; in dark mode the low Neutral text and the high Warning controls were near-invisible and now pass contrast — stable checklist
 - refine(SegmentedControl): the focus ring shows on the selected item (its own shadow hid it) — stable checklist
 - refine(SegmentedControl): icon-only items are 28 / 36 / 44px wide with 6 / 10 / 14px side padding, as in Figma, not square

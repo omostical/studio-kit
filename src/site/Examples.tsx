@@ -891,9 +891,20 @@ function AllExamples() {
                 <NavigationBar skipToContentId="navigation-bar">
                   <NavigationBarStart>
                     <div className="flex items-center gap-gap-5">
-                      <Tooltip content="Menu">
-                        <IconButton size="small" icon={<Menu />} aria-label="Open menu" />
-                      </Tooltip>
+                      {/* In an app this button opens the Sidebar (see the Tidewater shell); here it lists the links that hide below 768px. */}
+                      <DropdownMenu>
+                        <Tooltip content="Menu">
+                          <DropdownMenuTrigger asChild>
+                            <IconButton size="small" icon={<Menu />} aria-label="Open menu" />
+                          </DropdownMenuTrigger>
+                        </Tooltip>
+                        <DropdownMenuContent align="start">
+                          <DropdownMenuItem icon={<Home />}>Dashboard</DropdownMenuItem>
+                          <DropdownMenuItem icon={<BarChart3 />}>Analytics</DropdownMenuItem>
+                          <DropdownMenuItem icon={<Box />}>Products</DropdownMenuItem>
+                          <DropdownMenuItem icon={<CheckCircle2 />}>Tasks</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                       <Avatar type="square" size="medium" name="Studio Kit" alt="Studio Kit" />
                     </div>
                     {type === "links" ? (

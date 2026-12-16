@@ -60,6 +60,8 @@ function useSidebar() {
 const NARROW = "(max-width: 767px)";
 
 export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
+  /** Names the sidebar landmark for screen readers (default "Sidebar"); use the product or workspace name. */
+  "aria-label"?: string;
   /** Figma "Expanded": full width with labels (`true`), or a 52px rail of icons (`false`). Controlled. */
   expanded?: boolean;
   /** Starting state when `expanded` isn't controlled. Default `true`, but always collapsed below 768px. */
@@ -106,7 +108,8 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
       const onKey = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
           setExpanded(false);
-          toggleRef.current?.focus();
+          // The collapse button gives way to the expand button: focus it once it has rendered.
+          requestAnimationFrame(() => toggleRef.current?.focus());
         }
       };
       const onPointer = (event: PointerEvent) => {
@@ -143,6 +146,8 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
               else if (ref) ref.current = node;
             }}
             data-expanded={expanded}
+            // A complementary landmark needs a name; pass `aria-label` to name it after the product ("Acme").
+            aria-label="Sidebar"
             className={cn(
               "flex h-full flex-col gap-gap-7 overflow-hidden bg-surface-section px-gap-5 py-gap-7",
               // token-lint-ignore: Figma Sidebar widths 260 and 52 (no container-width token, GAPS.md)
@@ -250,7 +255,11 @@ const SidebarHeader = React.forwardRef<HTMLDivElement, SidebarHeaderProps>(
                 icon={<PanelLeft />}
                 aria-label={toggleLabel}
                 aria-expanded={expanded}
-                onClick={() => setExpanded(!expanded)}
+                onClick={(event) => {
+                  setExpanded(!expanded);
+                  // Collapsing swaps in the logo's expand button; after a key press, move focus to it.
+                  if (expanded && logo && event.detail === 0) requestAnimationFrame(() => toggleRef.current?.focus());
+                }}
                 className={cn(!expanded && "mx-auto")}
               />
             )}

@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Sidebar`.
+**Status: stable** — in code as `Sidebar`.
 
 The main side navigation of the app, with sections, items and optional collapse. Use **Navigation Bar** when there are only a few top-level sections.
 

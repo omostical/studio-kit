@@ -1,4 +1,4 @@
-**Status: beta** — in code as `NavigationBar`.
+**Status: stable** — in code as `NavigationBar`.
 
 The top bar of the app: product logo, main navigation, search and account. Use **Sidebar** when there are many sections.
 
