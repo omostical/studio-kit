@@ -173,7 +173,7 @@ One `h1` (the page title), then `h2` per section — `CardTitle` is `h2` by defa
 
 Text stays on one line unless the design says it wraps (`AGENTS.md` rule 7). Cut it off with `truncate` (inside a
 box with a width or `min-w-0`), and show the whole value in a `Tooltip` on hover and keyboard focus, only when it is
-actually cut off. Spreadsheet does this for you; set `truncate: "middle"` on a column whose values differ at the end
+actually cut off. Table and Spreadsheet do this for text given as a string (TableCell `truncate="middle"` / `wrap`); set `truncate: "middle"` on a column whose values differ at the end
 (file names, IDs) and `wrap: true` only on note or description columns. Payment methods always keep `•••• 4444`
 visible. Icons and avatars next to cut-off text get `shrink-0` so the text gives way, not the icon.
 

@@ -2,6 +2,7 @@
 import * as React from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "@/icons";
 import { cn } from "@/lib/utils";
+import { TruncatedText } from "../_shared/TruncatedText";
 
 /**
  * Table — Figma: StudioKIT 2.0 › Table: Column (9234:85146) + Table Cell (9233:69238).
@@ -56,7 +57,9 @@ const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttribut
 ));
 TableHeader.displayName = "TableHeader";
 
-const TableBody = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>((props, ref) => <tbody ref={ref} {...props} />);
+const TableBody = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>((props, ref) => (
+  <tbody ref={ref} {...props} />
+));
 TableBody.displayName = "TableBody";
 
 export interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement> {
@@ -71,7 +74,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(({ classNa
     className={cn(
       "border-b border-default transition-colors [tbody_&]:hover:bg-fill-ghost-hover",
       "data-[selected=true]:bg-fill-brand-subtle",
-      className
+      className,
     )}
     {...props}
   />
@@ -94,7 +97,12 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ clas
       ref={ref}
       scope="col"
       aria-sort={sort}
-      className={cn("h-size-15 px-gap-9 align-middle type-caption-strong-medium text-secondary", numeric && "text-right", freeze && frozenClass, className)}
+      className={cn(
+        "h-size-15 whitespace-nowrap px-gap-9 align-middle type-caption-strong-medium text-secondary",
+        numeric && "text-right",
+        freeze && frozenClass,
+        className,
+      )}
       {...props}
     >
       {sort ? (
@@ -103,7 +111,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(({ clas
           onClick={onSort}
           className={cn(
             "inline-flex items-center gap-gap-3 rounded-control-sm focus-visible:outline-none focus-visible:shadow-focus-base [&_svg]:size-size-9 [&_svg]:text-secondary",
-            numeric && "flex-row-reverse"
+            numeric && "flex-row-reverse",
           )}
         >
           {children}
@@ -123,28 +131,52 @@ export interface TableCellProps extends React.TdHTMLAttributes<HTMLTableCellElem
   description?: React.ReactNode;
   /** Keeps this cell's column in place while the table scrolls sideways (Figma Column Divider, Freeze). */
   freeze?: boolean;
+  /**
+   * Text stays on one line: past 320px (or the column's width in a `table-fixed` table) it is cut off with "…" and the
+   * whole value shows in a tooltip on hover and keyboard focus. `middle` keeps the ending visible (file names, IDs).
+   * Applies to text given as a string, for the value and the description.
+   */
+  truncate?: "end" | "middle";
+  /** Let the text wrap onto a second line (then "…"). Off by default: cells stay on one line unless a design asks for this. */
+  wrap?: boolean;
 }
 
-const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(({ className, numeric, description, freeze, children, ...props }, ref) => {
-  const size = React.useContext(TableSizeContext);
-  return (
-    <td
-      ref={ref}
-      className={cn(
-        // The first column names the row in the body colour; the rest are details in secondary.
-        "px-gap-9 align-middle [&:not(:first-child)]:text-secondary",
-        rowHeight[size],
-        numeric ? "text-right type-number-small tabular-nums" : size === "large" ? "type-label-medium" : "type-label-small",
-        freeze && frozenClass,
-        className
-      )}
-      {...props}
-    >
-      {children}
-      {description != null && <div className="type-body-small text-secondary">{description}</div>}
-    </td>
-  );
-});
+/** Plain text gets the one-line treatment; anything else (badges, buttons, custom layouts) is left as given. */
+const isText = (node: React.ReactNode): node is string | number => typeof node === "string" || typeof node === "number";
+
+const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
+  ({ className, numeric, description, freeze, truncate, wrap = false, children, ...props }, ref) => {
+    const size = React.useContext(TableSizeContext);
+    return (
+      <td
+        ref={ref}
+        className={cn(
+          // The first column names the row in the body colour; the rest are details in secondary.
+          "px-gap-9 align-middle [&:not(:first-child)]:text-secondary",
+          !wrap && "whitespace-nowrap",
+          rowHeight[size],
+          numeric ? "text-right type-number-small tabular-nums" : size === "large" ? "type-label-medium" : "type-label-small",
+          freeze && frozenClass,
+          className,
+        )}
+        {...props}
+      >
+        {isText(children) && !numeric ? <TruncatedText text={String(children)} truncate={truncate} wrap={wrap} className={cn(textCap, wrap && wrapMin)} /> : children}
+        {description != null &&
+          (isText(description) ? (
+            <TruncatedText text={String(description)} truncate={truncate} wrap={wrap} className={cn("type-body-small text-secondary", textCap, wrap && wrapMin)} />
+          ) : (
+            <div className="type-body-small text-secondary">{description}</div>
+          ))}
+      </td>
+    );
+  },
+);
 TableCell.displayName = "TableCell";
+
+// Widest a text cell grows before it is cut off; a `table-fixed` table's column widths cut it sooner.
+const textCap = "max-w-xs";
+// Wrapped text keeps a readable width instead of squeezing to its longest word.
+const wrapMin = "min-w-size-28";
 
 export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell };
