@@ -383,6 +383,62 @@ const PRODUCTS: Product[] = [
   { name: "Wool scarf", sku: "WS-090", price: 35, stock: 8, live: true, status: "archived", tags: ["Winter"], owner: { name: "Chloé Martin" }, card: { brand: "Mastercard", last4: "4444" } },
 ];
 
+// Long values, to try how cells cut text off: hover or arrow onto a cut-off cell to see the whole value.
+type Order = {
+  item: string;
+  invoice: string;
+  note: string;
+  cardKeep: { brand: string; last4: string };
+  cardEnd: { brand: string; last4: string };
+  [key: string]: unknown;
+};
+
+const ORDER_COLUMNS: SpreadsheetColumn<Order>[] = [
+  { key: "item", header: "Item", width: "medium" },
+  { key: "invoice", header: "Invoice file", width: "medium", truncate: "middle", readOnly: true },
+  { key: "cardKeep", header: "Paid with (keeps last 4)", type: "payment-method" },
+  { key: "cardEnd", header: "Paid with (cut at end)", type: "payment-method", truncate: "end" },
+  { key: "note", header: "Note (wraps)", width: "large", wrap: true },
+];
+
+const ORDERS: Order[] = [
+  {
+    item: "Organic cotton oversized hoodie, charcoal",
+    invoice: "invoice-2026-12-0042.pdf",
+    note: "Gift wrap requested. Leave with the concierge if nobody answers.",
+    cardKeep: { brand: "Mastercard", last4: "4444" },
+    cardEnd: { brand: "Mastercard", last4: "4444" },
+  },
+  {
+    item: "Canvas tote",
+    invoice: "invoice-2026-12-0043.pdf",
+    note: "—",
+    cardKeep: { brand: "American Express", last4: "0005" },
+    cardEnd: { brand: "American Express", last4: "0005" },
+  },
+  {
+    item: "Merino wool scarf with tassels, forest green",
+    invoice: "invoice-2026-12-0044.pdf",
+    note: "Customer asked to swap the colour before dispatch.",
+    cardKeep: { brand: "Visa", last4: "4242" },
+    cardEnd: { brand: "Visa", last4: "4242" },
+  },
+];
+
+function LongTextDemo() {
+  const [rows, setRows] = useState(ORDERS);
+  return (
+    <Spreadsheet
+      className="w-full max-w-4xl"
+      aria-label="Orders"
+      columns={ORDER_COLUMNS}
+      rows={rows}
+      getRowKey={(r) => r.invoice}
+      onCellChange={(r, key, value) => setRows((all) => all.map((row, i) => (i === r ? { ...row, [key]: value } : row)))}
+    />
+  );
+}
+
 function SpreadsheetDemo({ size }: { size?: "small" | "medium" }) {
   const [rows, setRows] = useState(PRODUCTS);
   return (
@@ -803,6 +859,11 @@ export function MoreExamples() {
         <SubBlock id="spreadsheet-small" title="Small rows">
           <PreviewFrame>
             <SpreadsheetDemo size="small" />
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="spreadsheet-long-text" title="Long text: one line, cut off, full value in a tooltip">
+          <PreviewFrame>
+            <LongTextDemo />
           </PreviewFrame>
         </SubBlock>
       </ComponentSection>

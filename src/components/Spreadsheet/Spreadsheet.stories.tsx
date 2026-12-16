@@ -65,3 +65,43 @@ type Story = StoryObj<typeof Spreadsheet>;
 /** Click a cell or Tab in, then use the arrow keys. Enter or typing edits; Space toggles Live; Enter on Status opens its options. */
 export const Default: Story = { render: () => <Demo /> };
 export const Small: Story = { render: () => <Demo size="small" /> };
+
+type Order = { item: string; invoice: string; card: { brand: string; last4: string }; cardEnd: { brand: string; last4: string }; note: string };
+const orderColumns: SpreadsheetColumn<Order>[] = [
+  { key: "item", header: "Item" },
+  { key: "invoice", header: "Invoice file", truncate: "middle", readOnly: true },
+  { key: "card", header: "Paid with (keeps last 4)", type: "payment-method" },
+  { key: "cardEnd", header: "Paid with (cut at end)", type: "payment-method", truncate: "end" },
+  { key: "note", header: "Note (wraps)", width: "large", wrap: true },
+];
+const orders: Order[] = [
+  {
+    item: "Organic cotton oversized hoodie, charcoal",
+    invoice: "invoice-2026-12-0042.pdf",
+    card: { brand: "Mastercard", last4: "4444" },
+    cardEnd: { brand: "Mastercard", last4: "4444" },
+    note: "Gift wrap requested. Leave with the concierge if nobody answers.",
+  },
+  {
+    item: "Canvas tote",
+    invoice: "invoice-2026-12-0043.pdf",
+    card: { brand: "American Express", last4: "0005" },
+    cardEnd: { brand: "American Express", last4: "0005" },
+    note: "—",
+  },
+];
+
+/** Cells stay on one line. Long text is cut off with "…"; hover or arrow onto it to see the whole value in a tooltip. */
+export const LongText: Story = {
+  render: function LongTextStory() {
+    const [rows, setRows] = useState(orders);
+    return (
+      <Spreadsheet
+        aria-label="Orders"
+        columns={orderColumns}
+        rows={rows}
+        onCellChange={(r, key, value) => setRows((all) => all.map((row, i) => (i === r ? { ...row, [key]: value } : row)))}
+      />
+    );
+  },
+};

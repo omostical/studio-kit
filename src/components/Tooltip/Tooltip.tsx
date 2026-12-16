@@ -30,14 +30,29 @@ export interface TooltipProps {
   delayDuration?: number;
   /** The element the tooltip describes. Must be focusable (a button, link or input). */
   children: React.ReactElement;
+  /** Controlled open state. Leave unset to open on hover and focus as usual. */
+  open?: boolean;
+  /** Called when hover or focus would open or close it. With `open`, decide here whether it shows (e.g. only when text is cut off). */
+  onOpenChange?: (open: boolean) => void;
 }
 
 /** Short hint on hover and keyboard focus (Figma Tooltip) for icon buttons and truncated text. Never put essential info or interactive content in it. */
-const Tooltip = ({ content, description, variant = "default", size = "medium", side = "top", arrow = true, delayDuration = 300, children }: TooltipProps) => {
+const Tooltip = ({
+  content,
+  description,
+  variant = "default",
+  size = "medium",
+  side = "top",
+  arrow = true,
+  delayDuration = 300,
+  children,
+  open,
+  onOpenChange,
+}: TooltipProps) => {
   const isDefault = variant === "default";
   return (
     <TooltipPrimitive.Provider delayDuration={delayDuration}>
-      <TooltipPrimitive.Root>
+      <TooltipPrimitive.Root open={open} onOpenChange={onOpenChange}>
         <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content

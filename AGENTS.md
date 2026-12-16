@@ -42,6 +42,10 @@ you to everything else; you shouldn't have to read the component source to use t
    npm run lint:tokens && npx eslint src --max-warnings=0 && npm run package:build && npx tsc --noEmit && npm run build` (what CI runs; `main` only merges green
    pull requests), then look at the result in the browser in light **and** dark (`data-theme="dark"` on a parent)
    and at 375px wide.
+7. **Text stays on one line unless stated.** Labels, table and spreadsheet cells, tags, buttons and menu items don't
+   wrap: long text is cut off with "…" and the whole value shows in a `Tooltip` on hover and keyboard focus. Where
+   the end is what people check (card last 4, file names, IDs), cut the middle and keep the end. Text wraps only where
+   a design or prop says so (a description, a note column with `wrap`), and then to two lines at most in a grid.
 
 ## Where to look up a component
 
@@ -105,7 +109,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, AppShell, Sideb
 | `Popup` + `PopupTrigger/Content/Header/Body/Footer/Close` | Small non-modal panel anchored to a trigger: a quick form or extra details | `PopupContent type` action·information · `PopupHeader title closeButton` · `PopupFooter start` (Switch or link) + actions · Escape / click outside closes |
 | `StatusModal` + `StatusModalTrigger/Content/Close` | One result or confirmation with a status icon (delete?, payment received) | `StatusModalContent type` danger·success·info·warning·neutral · `orientation` vertical·horizontal · `title description actions footerStart` · danger defaults to `role="alertdialog"` |
 | `Notifications` + `NotificationsTrigger/Content/Header/Toolbar/Footer`, `NotificationList/Item/GroupLabel` | Activity panel opened from a bell button, read and unread | `NotificationItem avatar title time unread href content actions` · TabsList in `NotificationsToolbar` · bell `aria-label` includes the unread count |
-| `Tooltip` | Hint for icon buttons / truncated text | `content` `description` `variant` default·inverse `side` |
+| `Tooltip` | Hint for icon buttons / truncated text | `content` `description` `variant` default·inverse `side` · `open`/`onOpenChange` (show it only when the text is cut off) |
 | `Table` + `TableHeader/Body/Row/Head/Cell` | Structured data | `Table size` · `TableRow selected` · `TableHead sort onSort numeric freeze` · `TableCell numeric description freeze` (freeze = sticky first column with the Column Divider) |
 | `Typography` | Text in a Figma text style | `variant` e.g. title-small·subtitle-small·label-strong-small·body-medium·caption-medium · `tone` strong·base·subtle · `as` — the tag follows the variant (title → h1/h2, subtitle → h3/h4, body → p, rest → span), so set `as="p"` when a title/subtitle style isn't a heading |
 | `SplitButton` | A main action plus a short menu of related alternatives ("Save" + "Save as draft") | Button props for the main part (`variant` `size` `prefixIcon` `loading` `onClick`) · `appearance` filled·border · `menu` (DropdownMenuItems) · required `menuLabel` for the arrow |
@@ -134,7 +138,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, AppShell, Sideb
 | `ChartCard` | One chart on a dashboard with its key number, legend and table view | `title` `description` `value` `change` `actions` · `legend` ({label, color, value}) · `table` (adds Chart / Table switch) · chart as children, coloured with `chartColorClass(color)` |
 | `KanbanCard` + `KanbanCardGroup` | One item (task, deal, ticket) on a board column, or a group of them | `title` `owner` `date` `details` `description` `badges` `comments` `attachments` · `onOpen`/`href` (title covers the card) · `menu` (include "Move to…") · group `owner` `age` `moreCount` `onShowMore` |
 | `ProgressTracker` | Progress through a fixed set of stages (a status pipeline) | `label` `stages` `current` (from 1) · `status` in-progress·danger·completed · `hideText` |
-| `Spreadsheet` | Editing many values in place, like a spreadsheet (use Table for read-mostly data) | `aria-label` `columns` ({key, header, type, width, options, validate, readOnly}) `rows` `onCellChange` · `size` small·medium · types text·number·checkbox·switch·status·tags·progress·person·thumbnail·icon·payment-method |
+| `Spreadsheet` | Editing many values in place, like a spreadsheet (use Table for read-mostly data) | `aria-label` `columns` ({key, header, type, width, options, validate, readOnly, truncate end·middle, wrap}) `rows` `onCellChange` · `size` small·medium · types text·number·checkbox·switch·status·tags·progress·person·thumbnail·icon·payment-method |
 | `SelectTileGroup` + `SelectTile` | Pick between a few options that need explaining (plans, templates) | group `label` `type` single·multiple `value`/`onValueChange` `columns` · tile `value` `title` `description` `entity` `suffix` `disabled` |
 | `ActionTile` | A large tile that starts an action or opens a place ("Create project") | `title` `description` `entity` · `appearance` border·filled · `onClick` or `href` or `asChild` · `indicator` |
 
