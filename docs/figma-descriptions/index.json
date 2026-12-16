@@ -311,7 +311,7 @@
   {
     "id": "557:61066",
     "name": "Segmented Control",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/SegmentedControl",
     "file": "segmented-control.md"
   },
@@ -381,7 +381,7 @@
   {
     "id": "557:55446",
     "name": "System Alert",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/SystemAlert",
     "file": "system-alert.md"
   },

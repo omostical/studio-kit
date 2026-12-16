@@ -39,7 +39,8 @@ const itemVariants = cva(
     "text-control [&_svg]:size-size-9 [&_svg]:shrink-0",
     "not-aria-checked:bg-fill-ghost not-aria-checked:hover:bg-fill-ghost-hover not-aria-checked:active:bg-fill-ghost-pressed not-aria-checked:[&_svg]:text-body",
     "aria-checked:bg-field aria-checked:shadow-elevation-low",
-    "focus-visible:outline-none focus-visible:shadow-focus-base",
+    // The selected item is the one that takes focus, so its ring must beat its own `aria-checked` shadow.
+    "focus-visible:outline-none focus-visible:shadow-focus-base aria-checked:focus-visible:shadow-focus-base",
     "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-control-disabled disabled:shadow-none disabled:[&_svg]:text-control-disabled",
   ].join(" "),
   {
