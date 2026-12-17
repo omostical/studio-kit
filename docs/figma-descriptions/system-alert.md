@@ -1,4 +1,4 @@
-**Status: beta** — in code as `SystemAlert`.
+**Status: stable** — in code as `SystemAlert`.
 
 A full-width banner for messages about the whole app or account (maintenance, billing, outage). Use **Inline Alert** for messages about one part of the page.
 

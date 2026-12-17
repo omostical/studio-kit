@@ -514,7 +514,7 @@ function AllExamples() {
                 <SegmentedControlItem value="month">Month</SegmentedControlItem>
                 <SegmentedControlItem value="year" disabled>Year</SegmentedControlItem>
               </SegmentedControl>
-              <SegmentedControl aria-label="Period, large" size="large" variant="full-width" defaultValue="month">
+              <SegmentedControl aria-label="Period, large" size="large" variant="full-width" defaultValue="month" className="w-sm max-w-full">
                 <SegmentedControlItem value="day">Day</SegmentedControlItem>
                 <SegmentedControlItem value="week">Week</SegmentedControlItem>
                 <SegmentedControlItem value="month">Month</SegmentedControlItem>

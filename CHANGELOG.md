@@ -10,6 +10,12 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(SystemAlert): Neutral is 32px tall as in Figma; in dark mode the low Neutral text and the high Warning controls were near-invisible and now pass contrast — stable checklist
+- refine(SegmentedControl): the focus ring shows on the selected item (its own shadow hid it) — stable checklist
+- refine(SegmentedControl): icon-only items are 28 / 36 / 44px wide with 6 / 10 / 14px side padding, as in Figma, not square
+- refine(Toast): low emphasis is 400px wide like high emphasis (was 460px), changed in Figma too, so stacked toasts line up
+- refine(Toast): low emphasis puts the action under the text, 8px between title and description and 16px before close; Neutral has no icon by default, as in Figma
+- refine(SegmentedControl, SystemAlert, TextArea): promoted to stable after the stable checklist (TextArea as Figma's Formatting Bar off); Toast stays beta
 - create(ActionBar): Figma Action Bar — a floating toolbar for the current selection with the count (announced politely), clear, 2–5 actions and a More menu; hides at 0; enters as beta (#47)
 - create(MediaCard): Figma Media Card — a card led by an image or video cropped to 16:9, 1:1 or 21:9, with title, meta, description, tags, one action and an optional whole-card link; enters as beta (#47)
 - create(ChartCard): Figma Chart Card — one chart with its title, the key number and change in text, a legend in category colours and a Chart / Table switch for the data as text; enters as beta (#47)

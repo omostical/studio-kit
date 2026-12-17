@@ -52,6 +52,13 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "ticket-reply",
+    title: "Ticket reply",
+    description: "A support ticket for reviewing System Alert, Segmented Control, Text Area and Toast together: banner statuses, view switching, reply validation and toasts with Undo.",
+    status: "draft",
+    updated: "2026-12-16",
+  },
+  {
     path: "command-menu-lab",
     title: "Command menu lab",
     description: "The command menu drawn four ways (today, Calm, Compact, Guided) with switches for search size, row height, second text, headings, shortcuts, icons and footer, to pick a direction before the component changes.",

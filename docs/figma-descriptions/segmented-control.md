@@ -1,4 +1,4 @@
-**Status: beta** — in code as `SegmentedControl`.
+**Status: stable** — in code as `SegmentedControl`.
 
 A row of 2–5 mutually exclusive options for switching sections inside a card or panel, or views and modes of the same content (List / Grid, Day / Week / Month). Use **Tabs** for sections of a page or to filter a list, and **Radio Group** in forms.
 

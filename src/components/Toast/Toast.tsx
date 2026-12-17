@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { CheckCircle2, Info, XCircle, X, Bell } from "@/icons";
+import { CheckCircle2, Info, XCircle, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
@@ -11,9 +11,11 @@ import { IconButton } from "../IconButton/IconButton";
  * A short, temporary message after an action ("Saved"), optionally with one action (Undo).
  * Figma property → prop:  Status → status · Emphasis → emphasis · Message → title · Description → description ·
  * Action → action / actionLabel · Dismiss → dismissible.
+ * Both emphases are at most 400px wide (Figma, 2026-12-16; low was 460px).
  * High emphasis (default): bg/status/<status>, Corner Radius/Container/md, Elevation/Medium,
  *   Label/Strong/Small in text/on-status-<status>, Inverse Border action + Inverse Ghost close.
- * Low emphasis: bg/surface-overlay card, Corner Radius/Container/lg, Elevation/High, icon in text/status-<status>.
+ * Low emphasis: bg/surface-overlay card, Corner Radius/Container/lg, Elevation/High, icon in text/status-<status>;
+ *   title and description 8px apart, the action under them, close at the top right (gap 16px). Neutral has no icon.
  *
  * Use <ToastProvider> once near the root and call `useToast().show({ … })`. Toasts sit in a polite live region,
  * stay at least 5 s, pause while hovered or focused, and can be dismissed by keyboard.
@@ -32,7 +34,8 @@ const lowIcon: Record<ToastStatus, string> = {
   positive: "text-status-success",
   error: "text-status-danger",
 };
-const icons: Record<ToastStatus, React.ComponentType> = { neutral: Bell, info: Info, positive: CheckCircle2, error: XCircle };
+// Figma: Neutral has no icon; pass `icon` to add one.
+const icons: Record<ToastStatus, React.ComponentType | null> = { neutral: null, info: Info, positive: CheckCircle2, error: XCircle };
 
 export interface ToastProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /** Figma Status: neutral · info · positive · error. */
@@ -64,9 +67,10 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
   ({ className, status = "neutral", emphasis = "high", title, description, icon, action, actionLabel, onAction, dismissible = true, dismissLabel = "Dismiss", onDismiss, ...props }, ref) => {
     const isHigh = emphasis === "high";
     const Icon = icons[status];
-    const iconNode = icon === null ? null : (
-      <span aria-hidden className={cn("flex shrink-0 [&_svg]:size-size-11", !isHigh && lowIcon[status])}>{icon ?? <Icon />}</span>
-    );
+    const iconNode =
+      icon === null || (!icon && !Icon) ? null : (
+        <span aria-hidden className={cn("flex shrink-0 [&_svg]:size-size-11", !isHigh && lowIcon[status])}>{icon ?? (Icon && <Icon />)}</span>
+      );
     const actionNode =
       action ??
       (actionLabel ? (
@@ -86,26 +90,28 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
       <div
         ref={ref}
         className={cn(
-          "pointer-events-auto flex w-full items-start gap-gap-7",
+          // token-lint-ignore: Figma Toast max width, 400px for both emphases; no container-width token exists
+          "pointer-events-auto flex w-full max-w-[400px] items-start",
           isHigh
-            // token-lint-ignore: Figma Toast max width, high emphasis 400px; no container-width token exists
-            ? cn("max-w-[400px] rounded-container-md py-gap-5 pl-gap-9 pr-gap-5 shadow-elevation-medium", high[status])
-            // token-lint-ignore: Figma Toast max width, low emphasis 460px; no container-width token exists
-            : "max-w-[460px] rounded-container-lg bg-surface-overlay py-gap-9 pl-gap-9 pr-gap-5 text-primary shadow-elevation-high",
+            ? cn("gap-gap-7 rounded-container-md py-gap-5 pl-gap-9 pr-gap-5 shadow-elevation-medium", high[status])
+            : "gap-gap-9 rounded-container-lg bg-surface-overlay py-gap-9 pl-gap-9 pr-gap-5 text-primary shadow-elevation-high",
           className
         )}
         {...props}
       >
         <div className={cn("flex min-w-0 flex-1 gap-gap-5", isHigh ? "items-center py-gap-3" : "items-start gap-gap-7 py-gap-3")}>
           {iconNode}
-          <div className="flex min-w-0 flex-col gap-gap-3">
-            <p className="m-0 type-label-strong-small">{title}</p>
-            {description != null && <p className={cn("m-0 type-body-medium", !isHigh && "text-secondary")}>{description}</p>}
+          <div className={cn("flex min-w-0 flex-col", isHigh ? "gap-gap-3" : "items-start gap-gap-9")}>
+            <div className={cn("flex flex-col", isHigh ? "gap-gap-3" : "gap-gap-5")}>
+              <p className="m-0 type-label-strong-small">{title}</p>
+              {description != null && <p className={cn("m-0 type-body-medium", !isHigh && "text-secondary")}>{description}</p>}
+            </div>
+            {!isHigh && actionNode}
           </div>
         </div>
-        {(actionNode || dismissible) && (
+        {((isHigh && actionNode) || dismissible) && (
           <div className="flex shrink-0 items-center gap-gap-3">
-            {actionNode}
+            {isHigh && actionNode}
             {dismissible && (
               <IconButton size="small" variant={isHigh ? "inverse" : "secondary"} appearance="ghost" icon={<X />} aria-label={dismissLabel} onClick={onDismiss} />
             )}
@@ -163,7 +169,7 @@ export function ToastProvider({ children, label = "Messages" }: { children: Reac
         role="status"
         aria-live="polite"
         // token-lint-ignore: z-60 keeps toasts above an open Modal (z-50); 16px gutters; no z-index or width token
-        className="pointer-events-none fixed bottom-gap-12 left-1/2 z-[60] flex w-[calc(100%-32px)] max-w-[460px] -translate-x-1/2 flex-col items-center gap-gap-5"
+        className="pointer-events-none fixed bottom-gap-12 left-1/2 z-[60] flex w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 flex-col items-center gap-gap-5"
       >
         {items.map((item) => (
           <TimedToast key={item.toastId} item={item} dismiss={dismiss} />
