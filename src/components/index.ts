@@ -49,6 +49,7 @@ export * from "./StatCard";
 export * from "./ComboBox";
 export * from "./Calendar";
 export * from "./DatePicker";
+export * from "./DateRangePicker";
 export * from "./CommandMenu";
 export * from "./Sidebar";
 export * from "./NavigationBar";

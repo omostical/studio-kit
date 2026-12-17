@@ -77,7 +77,17 @@ import {
   TableRow,
   Tooltip,
   Typography,
+  DateRangePicker,
+  lastDaysPresets,
+  defaultDateRangePresets,
+  type DateRange,
 } from "@omostical/studio-kit";
+
+/** Date range presets: the usual reporting windows first, then calendar periods. */
+const rangePresets = [
+  ...lastDaysPresets(7, 30, 90),
+  ...defaultDateRangePresets.filter((p) => ["This month", "Last month", "This year"].includes(p.label)),
+];
 
 /* ---------- Data ---------- */
 
@@ -152,7 +162,7 @@ type ViewState = "ready" | "loading" | "empty" | "error";
 /* ---------- Page ---------- */
 
 export default function DashboardTemplate() {
-  const [range, setRange] = React.useState("30d");
+  const [range, setRange] = React.useState<DateRange>(() => rangePresets[1].range(new Date(new Date().toDateString())));
   const [state, setState] = React.useState<ViewState>("ready");
   const [sidebarOpen, setSidebarOpen] = React.useState(true);
   // Content area for this project (ask the designer: .agents/rules/screens.md, "Content area"): "inset" (rounded
@@ -351,16 +361,15 @@ export default function DashboardTemplate() {
                   </Typography>
                 </div>
                 <div className="flex flex-wrap items-end gap-gap-5">
-                  <Select
+                  <DateRangePicker
                     label="Date range"
                     value={range}
                     onValueChange={setRange}
-                    wrapperClassName="w-size-28"
-                  >
-                    <SelectItem value="7d">Last 7 days</SelectItem>
-                    <SelectItem value="30d">Last 30 days</SelectItem>
-                    <SelectItem value="90d">Last 90 days</SelectItem>
-                  </Select>
+                    presets={rangePresets}
+                    formatOptions={{ month: "short", day: "numeric", year: "numeric" }}
+                    max={new Date()}
+                    wrapperClassName="w-full max-w-xs"
+                  />
                   <Select
                     label="Preview state"
                     value={state}

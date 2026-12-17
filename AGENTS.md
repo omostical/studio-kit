@@ -63,7 +63,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Shortcut, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, Entity, FileUpload, MultiSelect; every other component in this table is `stable`.
+Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, NavigationBar, CommandMenu, Shortcut, Skeleton, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRangePicker, Entity, FileUpload, MultiSelect; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -79,6 +79,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 | `Entity` | A person or object in a table cell, list or menu: a small graphic, its name and one line of detail | `type` icon-subtle·icon-base·icon-strong·icon-danger·avatar·thumbnail·flag·payment·logo · `size` xsmall·small·medium·large · `title` `description` · `name` `src` `icon` `thumbnailType` · `alt` when shown without a title |
 | `FileUpload` + `FileUploadItem` | Attaching files to a form (receipts, documents) | `label` `helperText` (types and size limit) `error` · `type` button·dropzone · `accept` `multiple` `onFilesSelected` (you keep the list) · item `name size status` uploading·success·danger `description error errorDescription onRemove onCancel onRetry` |
 | `DatePicker` | One date near today in a form (due date, delivery date): typed or picked from a calendar | same field props as Input · `value`/`onValueChange` (`Date \| null`) · `min` `max` `isDateDisabled` · `locale` · `calendarProps` (`weekStartsOn helperText`) · for birth dates use Input |
+| `DateRangePicker` | A start and end date (report period, booking, leave): typed or picked on two calendars with presets | same field props as Input · `value`/`onValueChange` (`{ start, end }`) · `presets` (default Today … This year; `lastDaysPresets(7, 30, 90)`; `false` hides) · `min` `max` `isDateDisabled` · `calendarHelperText` · `formatOptions` |
 | `Calendar` | A month grid on its own, when the calendar is the page's main content (booking) | `value`/`onValueChange` · `min` `max` `isDateDisabled` · `weekStartsOn` `locale` · `helperText` · `container` |
 | `Checkbox` | On/off option, multi-select, row selection | `checked` (true·false·"indeterminate") `label` `description` · `size` small·large |
 | `CheckboxGroup` + `Checkbox` | A labelled list of options where any number can be picked | `label` `helperText` `error` `optional` `disabled` · `orientation` vertical·horizontal |
@@ -141,7 +142,7 @@ Status: `beta` = Toast, TextArea, SegmentedControl, SystemAlert, Sidebar, Naviga
 - **Overlays:** jump to a page or run an action by typing → CommandMenu; blocking task → Modal; single result or confirmation → StatusModal; item details or side editing →
   SidePanel; quick form or details anchored to a button → Popup.
 - **Form controls:** setting that applies at once → Switch; on/off or multi-select → Checkbox; pick one of a few
-  visible options → RadioGroup; pick one of many → Select; pick one of a long list by typing → ComboBox; several from a long list → MultiSelect; a date → DatePicker.
+  visible options → RadioGroup; pick one of many → Select; pick one of a long list by typing → ComboBox; several from a long list → MultiSelect; a date → DatePicker; a start and end date → DateRangePicker.
 
 **List rows.** Every list panel (Select, ComboBox, MultiSelect, DropdownMenu, CommandMenu) follows one row rule, so one-line and
 two-line lists look the same wherever they appear:
