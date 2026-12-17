@@ -1,9 +1,13 @@
 "use client";
 
 /**
- * Toast close lab: where the close (×) button sits and when it shows, to pick a direction before the Toast
- * component changes. A design study, not a component: the toasts are the real Toast, and the lab draws its own close
- * button over them (with `dismissible={false}`) so every option can be switched.
+ * Toast close lab: where the close (×) button sits and when it shows. A design study, not a component: the toasts are
+ * the real Toast, and the lab draws its own close button over them (with `dismissible={false}`) so every option can
+ * be switched.
+ *
+ * Decided (2026-12-17), now in the Toast component: a 20px round × on the top-right corner (Shopify's size, 12px
+ * icon), white with Elevation/Medium, shown on hover or keyboard focus and always on touch screens. The "Your pick"
+ * preset shows the real Toast.
  *
  * References (measured 2026-12-17):
  * - affectUI Toaster: a 22px round button, white with a hairline ring and a soft drop, sitting over the toast's
@@ -68,8 +72,8 @@ const PRESETS: { id: string; name: string; about: string; o: Options }[] = [
  * Medium is the first try: 24px with the 16px icon (a ~9px ×), 8px over the corner.
  */
 const SIZE: Record<Size, { button: string; icon: string; offset: string; side: Record<"top-left" | "top-right", string>; stroke: number }> = {
-  small: { button: "size-size-11", icon: "size-size-7", offset: "-top-gap-4", side: { "top-left": "-left-gap-4", "top-right": "-right-gap-4" }, stroke: 2 },
-  medium: { button: "size-size-12", icon: "size-size-9", offset: "-top-gap-5", side: { "top-left": "-left-gap-5", "top-right": "-right-gap-5" }, stroke: 1.5 },
+  small: { button: "size-size-11", icon: "[&_svg]:size-size-7", offset: "-top-gap-4", side: { "top-left": "-left-gap-4", "top-right": "-right-gap-4" }, stroke: 2 },
+  medium: { button: "size-size-12", icon: "[&_svg]:size-size-9", offset: "-top-gap-5", side: { "top-left": "-left-gap-5", "top-right": "-right-gap-5" }, stroke: 1.5 },
 };
 
 /* ---------- The toast with the lab's close button ---------- */
@@ -109,8 +113,8 @@ const REVEAL: Record<Reveal, string> = {
 function LabToast({ sample, o, onDismiss }: { sample: Sample; o: Options; onDismiss: () => void }) {
   const isHigh = sample.emphasis === "high";
   const inside = o.position === "inside";
-  // Today's look is the real Toast with its own ×.
-  if (inside && o.reveal === "always")
+  // The chosen direction is now the Toast's own ×; the other options are drawn by the lab.
+  if (o.position === "top-right" && o.reveal === "hover" && o.look === "plain" && o.size === "small")
     return (
       // token-lint-ignore: the Toast's own 400px max width, the same box as the other options
       <div className="w-full max-w-[400px]">
@@ -148,26 +152,24 @@ function LabToast({ sample, o, onDismiss }: { sample: Sample; o: Options; onDism
           className={cn("absolute right-gap-5", isHigh ? "top-gap-5" : "top-gap-7", REVEAL[o.reveal])}
         />
       ) : (
-        // stand-in: Toast corner close — the lab draws it so every size and position can be switched.
-        // eslint-disable-next-line no-restricted-syntax -- stand-in: Toast corner close
-        <button
-          type="button"
+        <IconButton
+          size="xsmall"
+          variant="secondary"
+          appearance="ghost"
+          icon={<X strokeWidth={SIZE[o.size].stroke} />}
           aria-label="Dismiss"
           onClick={onDismiss}
           className={cn(
-            "absolute inline-flex items-center justify-center rounded-control-full bg-surface-overlay text-secondary outline-none",
-            "transition-colors hover:text-primary focus-visible:shadow-focus-base",
-            // A bigger invisible hit area than the circle, so the small one is still easy to hit (24px).
+            "absolute rounded-control-full bg-surface-overlay text-secondary hover:bg-surface-overlay hover:text-primary",
             "after:absolute after:-inset-gap-2 after:rounded-control-full",
             SIZE[o.size].button,
+            SIZE[o.size].icon,
             SIZE[o.size].offset,
             SIZE[o.size].side[o.position as "top-left" | "top-right"],
             o.look === "ring" ? "shadow-default" : "shadow-elevation-medium",
             REVEAL[o.reveal]
           )}
-        >
-          <X aria-hidden="true" className={SIZE[o.size].icon} strokeWidth={SIZE[o.size].stroke} />
-        </button>
+        />
       )}
     </div>
   );
