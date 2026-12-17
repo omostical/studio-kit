@@ -1,35 +1,32 @@
-import { SiteShell, type ShellGroup, type ShellLink } from "@/site/SiteShell";
+import { SiteShell, type NavGroup, type SiteNav } from "@/site/SiteShell";
 import { siteComponents } from "@/site/catalog";
 import { componentGroups } from "@/site/nav";
-import { labs, pages, patterns, pageTemplates } from "@/site/work";
+import { DOCS, FOUNDATIONS } from "@/site/sitemap";
+import { workGroups, type WorkSection } from "@/site/work";
+
+const work = (section: WorkSection): NavGroup[] =>
+  workGroups(section).map((g) => ({
+    name: g.name,
+    items: g.items.map((i) => ({ href: `/${section}/${i.slug}`, title: i.title, status: i.status })),
+  }));
 
 /**
- * The docs site's frame for every docs route (/library, /docs, /foundations, /changelog, /components/*, /pages/*,
- * /patterns/*): one sidebar that holds the whole site map, as Studio Kit's own AppShell. Each route's layout.tsx
- * renders this.
+ * The docs site's frame for every docs route (/docs, /foundations, /changelog, /library, /components/*, /playground,
+ * /templates): one sidebar that holds the whole site map. Each route's layout.tsx renders this.
  */
 export function DocsLayout({ children }: { children: React.ReactNode }) {
   const all = siteComponents();
-  const groups: ShellGroup[] = componentGroups.map((g) => ({
-    name: g.name,
-    items: all.filter((c) => c.group === g.name).map((c) => ({ slug: c.slug, title: c.title, status: c.status })),
-  }));
-  const link = (base: string) => (p: { slug: string; title: string; status?: string }): ShellLink => ({
-    href: `${base}/${p.slug}`,
-    title: p.title,
-    status: p.status,
-  });
-  return (
-    <SiteShell
-      groups={groups}
-      work={[
-        { name: "Pages", items: pages().map(link("/pages")) },
-        { name: "Templates", items: pageTemplates().map(link("/pages")) },
-        { name: "Patterns", items: patterns().map(link("/patterns")) },
-        { name: "Labs", items: labs().map(link("/pages")) },
-      ]}
-    >
-      {children}
-    </SiteShell>
-  );
+  const nav: SiteNav = {
+    docs: DOCS.map((d) => ({ href: d.slug ? `/docs/${d.slug}` : "/docs", title: d.title })),
+    foundations: FOUNDATIONS.map((f) => ({ href: `/foundations/${f.slug}`, title: f.title })),
+    library: componentGroups.map((g) => ({
+      name: g.name,
+      items: all
+        .filter((c) => c.group === g.name)
+        .map((c) => ({ href: `/components/${c.slug}`, title: c.title, status: c.status === "beta" ? "beta" : undefined })),
+    })),
+    playground: work("playground"),
+    templates: work("templates"),
+  };
+  return <SiteShell nav={nav}>{children}</SiteShell>;
 }

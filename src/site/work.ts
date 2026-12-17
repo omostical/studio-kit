@@ -2,12 +2,12 @@ import { screens, templates, type PrototypeStatus } from "@/app/prototypes/catal
 import { scenes } from "@/app/showcase/catalog";
 
 /**
- * Everything built from the kit, for the docs sidebar and Library: Pages (whole screens), Templates (starting
- * points), Patterns (one module or component in a product moment) and Labs (options compared side by side). Read from the prototype and showcase
- * catalogs, so adding an entry there adds it here.
+ * Everything built from the kit, for the docs sidebar: the Playground (two or more components working together, and
+ * labs that compare options) and Templates (complete screens). Read from the prototype and showcase catalogs, so
+ * adding an entry there adds it here.
  */
 export interface WorkItem {
-  /** Route under /pages or /patterns (may contain "/", e.g. "tidewater/tabs-lab"). */
+  /** Route under /playground or /templates (may contain "/", e.g. "tidewater/tabs-lab"). */
   slug: string;
   title: string;
   description: string;
@@ -20,36 +20,63 @@ export interface WorkItem {
   source: "prototype" | "template" | "showcase";
 }
 
+export interface WorkGroup {
+  name: string;
+  items: WorkItem[];
+}
+
+export type WorkSection = "playground" | "templates";
+
 export const STATUS_LABEL: Record<PrototypeStatus, string> = { draft: "Draft", review: "Review", approved: "Approved" };
 
-export function pages(): WorkItem[] {
-  return screens
-    .filter((s) => !s.kind || s.kind === "page")
-    .map((s) => ({ ...s, slug: s.path, src: `/prototypes/${s.path}`, source: "prototype" as const }));
-}
+const fromScreen = (s: (typeof screens)[number]): WorkItem => ({ ...s, slug: s.path, src: `/prototypes/${s.path}`, source: "prototype" });
+// Template paths start with "templates/"; drop it so the address reads /templates/dashboard.
+const fromTemplate = (t: (typeof templates)[number]): WorkItem => ({
+  ...t,
+  slug: t.path.replace(/^templates\//, ""),
+  src: `/prototypes/${t.path}`,
+  source: "template",
+});
 
-export function labs(): WorkItem[] {
-  return screens
-    .filter((s) => s.kind === "lab")
-    .map((s) => ({ ...s, slug: s.path, src: `/prototypes/${s.path}`, source: "prototype" as const }));
-}
-
-export function pageTemplates(): WorkItem[] {
-  return templates.map((t) => ({ ...t, slug: t.path, src: `/prototypes/${t.path}`, source: "template" as const }));
-}
-
-export function patterns(): WorkItem[] {
+/** Playground: Patterns (components together in a product moment) and Labs (options side by side). */
+export function playground(): WorkGroup[] {
   return [
-    ...screens
-      .filter((s) => s.kind === "pattern")
-      .map((s) => ({ ...s, slug: s.path, src: `/prototypes/${s.path}`, source: "prototype" as const })),
-    ...scenes.map((s) => ({
-      slug: s.path,
-      title: s.title,
-      description: s.description,
-      updated: s.updated,
-      src: `/showcase/${s.path}`,
-      source: "showcase" as const,
-    })),
+    {
+      name: "Patterns",
+      items: [
+        ...screens.filter((s) => s.kind === "pattern").map(fromScreen),
+        ...scenes.map((s) => ({
+          slug: s.path,
+          title: s.title,
+          description: s.description,
+          updated: s.updated,
+          src: `/showcase/${s.path}`,
+          source: "showcase" as const,
+        })),
+        ...templates.filter((t) => t.path === "templates/component").map(fromTemplate),
+      ],
+    },
+    { name: "Labs", items: screens.filter((s) => s.kind === "lab").map(fromScreen) },
   ];
+}
+
+/** Templates: starting points to copy, and complete screens built from the kit. */
+export function templateGroups(): WorkGroup[] {
+  return [
+    { name: "Starting points", items: templates.filter((t) => t.path !== "templates/component").map(fromTemplate) },
+    { name: "Screens", items: screens.filter((s) => !s.kind || s.kind === "page").map(fromScreen) },
+  ];
+}
+
+export function workGroups(section: WorkSection): WorkGroup[] {
+  return section === "playground" ? playground() : templateGroups();
+}
+
+/** The entry at `/<section>/<slug>`, with the group it sits in. */
+export function findWork(section: WorkSection, slug: string): { item: WorkItem; group: string } | undefined {
+  for (const g of workGroups(section)) {
+    const item = g.items.find((i) => i.slug === slug);
+    if (item) return { item, group: g.name };
+  }
+  return undefined;
 }

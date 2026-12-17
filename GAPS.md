@@ -11,6 +11,7 @@ line to `CHANGELOG.md`.
 
 ## Components
 
+- Sidebar expandable item: a top-level Sidebar Item that opens its own page and has a chevron that shows its sub-pages (and sub-groups) underneath, with a count beside the label, like the affectUI docs sidebar — needed by `src/site/SiteShell.tsx`
 - Text Area formatting bar: the Figma Formatting Bar slot of Text Area (bold, italic, lists, links, undo) — needed by `src/components/TextArea/TextArea.tsx`; rich text needs an editor, not a textarea
 - Text Area character count: a live count against a limit, announced near the limit (catalog usage) — needed by `src/components/TextArea/TextArea.tsx`; not in the Figma component yet
 - Select clear option: reset a filter Select back to "All" without picking a value — needed by the Phase 3 re-test filters

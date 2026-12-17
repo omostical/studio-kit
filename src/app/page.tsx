@@ -46,8 +46,12 @@ import { CodeSnippet } from "@/site/CodeSnippet";
  * Marketing type: title-large for the h1, subtitle-medium for section titles, subtitle-large for key numbers.
  */
 
-// The site map lives in the docs sidebar: the home page links only to Docs.
-const NAV = [{ href: "/docs", label: "Docs" }];
+// The full site map lives in the docs sidebar; the home page links to its three main doors.
+const NAV = [
+  { href: "/docs", label: "Docs" },
+  { href: "/library", label: "Library" },
+  { href: "/templates", label: "Templates" },
+];
 
 const GITHUB = "https://github.com/omostical/studio-kit";
 const STORYBOOK = "https://storybook-static-pi-sable.vercel.app";
@@ -152,17 +156,17 @@ const PARTS = [
   },
   {
     icon: <LayoutGrid />,
-    title: "Pages",
-    description: "Clickable screens built from the kit, from page templates to a full app flow, each with its review status.",
-    href: "/library#pages",
-    action: "See pages",
+    title: "Templates",
+    description: "Complete screens built from the kit, from starting points like a dashboard to a full app flow, each with its review status.",
+    href: "/templates",
+    action: "See templates",
   },
   {
     icon: <PlayCircle />,
-    title: "Patterns",
-    description: "One component in a real product moment on an empty stage, ready to record and share.",
-    href: "/library#patterns",
-    action: "See patterns",
+    title: "Playground",
+    description: "Two or more components working together in a real product moment, and labs that compare options.",
+    href: "/playground",
+    action: "Open the playground",
   },
   {
     icon: <Settings2 />,
@@ -274,7 +278,7 @@ export default function Home() {
                   <Link href="/library">Browse components</Link>
                 </Button>
                 <Button asChild size="large" variant="secondary" appearance="border">
-                  <Link href="/library#pages">See pages</Link>
+                  <Link href="/templates">See templates</Link>
                 </Button>
               </div>
               <div className="flex max-w-full flex-wrap items-center gap-gap-5">
@@ -479,7 +483,7 @@ export default function Home() {
                     </a>
                   </Button>
                   <Button asChild>
-                    <Link href="/library#templates">See templates</Link>
+                    <Link href="/templates">See templates</Link>
                   </Button>
                 </div>
               </CardContent>

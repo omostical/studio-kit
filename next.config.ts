@@ -30,8 +30,8 @@ const nextConfig: NextConfig = {
       { source: "/components/docs", destination: "/docs", permanent: true },
       { source: "/components/foundations", destination: "/foundations", permanent: true },
       { source: "/components/changelog", destination: "/changelog", permanent: true },
-      { source: "/prototypes", destination: "/library#pages", permanent: false },
-      { source: "/showcase", destination: "/library#patterns", permanent: false },
+      { source: "/prototypes", destination: "/templates", permanent: false },
+      { source: "/showcase", destination: "/playground", permanent: false },
     ];
   },
   async headers() {
