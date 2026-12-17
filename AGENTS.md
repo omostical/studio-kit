@@ -71,7 +71,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = Toast, AppShell, CommandMenu, Skeleton, EmptyState, Spinner, StatCard, Calendar, DatePicker, DateRangePicker, Entity, FileUpload, ActionBar, FilterButton, MediaCard, ChartCard, KanbanCard, ProgressTracker, Spreadsheet, SelectTile, ActionTile; every other component in this table is `stable`.
+Status: `beta` = AppShell, CommandMenu, Skeleton, EmptyState, Spinner, StatCard, Calendar, DatePicker, DateRangePicker, Entity, FileUpload, ActionBar, FilterButton, MediaCard, ChartCard, KanbanCard, ProgressTracker, Spreadsheet, SelectTile, ActionTile; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|

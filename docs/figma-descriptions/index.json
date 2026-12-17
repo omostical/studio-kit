@@ -444,7 +444,7 @@
   {
     "id": "4705:89222",
     "name": "Toast",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Toast",
     "file": "toast.md"
   },
