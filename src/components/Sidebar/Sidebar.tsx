@@ -301,7 +301,7 @@ const SidebarSwitcher = React.forwardRef<HTMLButtonElement, SidebarSwitcherProps
           <span className="truncate type-label-strong-small text-control">{title}</span>
           {description != null && <span className="truncate type-label-small text-secondary">{description}</span>}
         </span>
-        <ChevronsUpDown aria-hidden="true" className="size-size-9 shrink-0 text-secondary" />
+        <ChevronsUpDown aria-hidden="true" className="size-size-7 shrink-0 text-secondary" />
       </button>
     );
   }
@@ -400,7 +400,10 @@ export interface SidebarItemProps extends Omit<React.HTMLAttributes<HTMLElement>
    * (`size="medium"`). Hidden when collapsed.
    */
   description?: React.ReactNode;
-  /** Something at the right end, e.g. a `ChevronsUpDown` on an item that opens a menu (the account row). Hidden when collapsed. */
+  /**
+   * Something at the right end, e.g. a `ChevronsUpDown` on an item that opens a menu (the account row), drawn at
+   * 12px like every chevron in the Sidebar. Hidden when collapsed.
+   */
   suffix?: React.ReactNode;
   /** Figma "Nesting": `0` (default) or `1`, an item under another. */
   level?: 0 | 1;
@@ -454,7 +457,7 @@ const SidebarItem = React.forwardRef<HTMLElement, SidebarItemProps>(
         {expanded && badge != null && <span className="ml-auto flex shrink-0">{badge}</span>}
         {expanded && shortcut != null && <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut>}
         {expanded && suffix != null && (
-          <span aria-hidden="true" className="ml-auto flex shrink-0 text-secondary [&_svg]:size-size-9">
+          <span aria-hidden="true" className="ml-auto flex shrink-0 text-secondary [&_svg]:size-size-7">
             {suffix}
           </span>
         )}
@@ -504,7 +507,7 @@ SidebarItem.displayName = "SidebarItem";
 export interface SidebarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Figma Type=Group: the short section label ("Projects"). */
   label: string;
-  /** Figma Type=Folder: the label becomes a button that shows and hides the items. */
+  /** Figma Type=Folder: the label becomes a button that shows and hides the items, with a 12px chevron after it. */
   collapsible?: boolean;
   /** For a collapsible group: open at first. Default `true`. */
   defaultOpen?: boolean;
@@ -522,7 +525,13 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
     return (
       <div ref={ref} role="group" aria-labelledby={`${id}-label`} className={cn("flex flex-col gap-gap-2", className)} {...props}>
         {expanded ? (
-          <div className="flex min-h-size-14 items-center gap-gap-3 px-gap-5">
+          <div
+            className={cn(
+              "flex min-h-size-14 items-center gap-gap-3 px-gap-5",
+              // One surface: the folder button and its count or action share the row's hover fill.
+              collapsible && "rounded-control-lg transition-colors duration-150 hover:bg-fill-ghost-hover"
+            )}
+          >
             {collapsible ? (
               <button
                 type="button"
@@ -530,10 +539,12 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
                 aria-expanded={open}
                 aria-controls={`${id}-items`}
                 onClick={() => setOpen(!open)}
-                className="-mx-gap-3 flex min-w-0 flex-1 items-center gap-gap-3 rounded-control-md px-gap-3 py-gap-2 text-left type-caption-strong-medium text-secondary outline-none hover:bg-fill-ghost-hover focus-visible:shadow-focus-base"
+                className="flex min-h-size-14 min-w-0 flex-1 items-center gap-gap-3 self-stretch rounded-control-md text-left type-caption-strong-medium text-secondary outline-none focus-visible:shadow-focus-base"
               >
-                <ChevronDown aria-hidden="true" className={cn("size-size-10 shrink-0 transition-transform duration-150", !open && "-rotate-90")} />
+                {/* Keeps the label's indent where the 18px chevron used to sit before it. */}
+                <span aria-hidden="true" className="size-size-10 shrink-0" />
                 <span className="truncate">{label}</span>
+                <ChevronDown aria-hidden="true" className={cn("size-size-7 shrink-0 transition-transform duration-150", !open && "-rotate-90")} />
               </button>
             ) : (
               <span id={`${id}-label`} className="min-w-0 flex-1 truncate type-caption-strong-medium text-secondary">

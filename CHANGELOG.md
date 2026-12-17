@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Sidebar): a folder group's chevron sits after its label instead of before it, and every Sidebar chevron (folder, item `suffix`, switcher) is 12px, and a folder label's hover area fills the 32px row with the items' corners and edges — they read as hints, not as icons, and the label starts where item labels do; seen in the Sidebar item lab (#53)
 - extend(DropdownMenu): `suffix` on DropdownMenuItem, Figma Menu Item "Suffix" — an icon on the right, e.g. an arrow on an item that opens another site — needed by the account menu showcase
 - refine(Toast): the close (×) is now a 20px round button on the top-right corner, shown on hover or keyboard focus and always on touch screens, as in Shopify's Banner — team decision in the Toast close lab (#51)
 

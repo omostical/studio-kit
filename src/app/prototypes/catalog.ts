@@ -94,6 +94,14 @@ export const screens: Prototype[] = [
     updated: "2026-12-16",
   },
   {
+    path: "sidebar-item-lab",
+    title: "Sidebar item lab",
+    description: "The Sidebar Item as it works today: icon, count, Badge, shortcut, arrow and the combinations, active, disabled, nested and collapsed, each in a real Sidebar, before reworking it.",
+    status: "draft",
+    updated: "2026-12-17",
+    kind: "lab",
+  },
+  {
     path: "toast-close-lab",
     title: "Toast close lab",
     description: "Where the Toast's × sits (inside, or a round button on the top-right or top-left corner) and whether it shows only on hover, with live toasts to try it.",
