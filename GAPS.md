@@ -15,6 +15,7 @@ line to `CHANGELOG.md`.
 - Text Area character count: a live count against a limit, announced near the limit (catalog usage) — needed by `src/components/TextArea/TextArea.tsx`; not in the Figma component yet
 - Select clear option: reset a filter Select back to "All" without picking a value — needed by the Phase 3 re-test filters
 - System Alert filled icons: Figma draws the status icons as filled circle glyphs; code uses the outline icons Alert uses, because the 100-icon Nucleo budget is full — needed by `src/components/SystemAlert/SystemAlert.tsx`
+- Toast corner close: a small round × (20px, 12px icon) on the toast's top-right corner that shows on hover or keyboard focus and always on touch screens, as in Shopify's Banner — needed by `src/app/prototypes/toast-close-lab/page.tsx`; the Toast's own × is inside and always shown
 - Toast warning status: a warning-level confirmation (e.g. "Saved, but 2 rows were skipped") — needed by the Phase 3 re-test
 - Checkbox error: a single required checkbox (accept the terms) with its own error message, Danger styling and aria-invalid, like Input `error`; today only CheckboxGroup takes `error`, so the terms checkbox sits in an unlabelled CheckboxGroup — needed by `src/app/prototypes/checkout/page.tsx`
 - Code Snippet: a command or a few lines of code in a mono box with a copy button, inline (one line, for a hero) or as a block whose long lines wrap (not in the catalog) — needed by `src/site/CodeSnippet.tsx` (used by `src/app/page.tsx`, the install guide)

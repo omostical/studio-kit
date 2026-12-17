@@ -25,11 +25,13 @@ import { CopyDecisions } from "../tidewater/lab-copy";
 type Position = "inside" | "top-right" | "top-left";
 type Reveal = "always" | "hover";
 type Look = "ring" | "plain";
+type Size = "small" | "medium";
 
 interface Options {
   position: Position;
   reveal: Reveal;
   look: Look;
+  size: Size;
 }
 
 const PRESETS: { id: string; name: string; about: string; o: Options }[] = [
@@ -37,21 +39,38 @@ const PRESETS: { id: string; name: string; about: string; o: Options }[] = [
     id: "today",
     name: "Today",
     about: "The × sits inside the toast, top right, and is always shown.",
-    o: { position: "inside", reveal: "always", look: "plain" },
+    o: { position: "inside", reveal: "always", look: "plain", size: "medium" },
   },
   {
     id: "shopify",
     name: "Corner, top right (Shopify)",
     about: "A round × on the top-right corner, half outside the toast. Shows on hover or focus.",
-    o: { position: "top-right", reveal: "hover", look: "ring" },
+    o: { position: "top-right", reveal: "hover", look: "ring", size: "small" },
   },
   {
     id: "affect",
     name: "Corner, top left (affectUI)",
     about: "A round × over the top-left corner, away from the action. Shows on hover or focus.",
-    o: { position: "top-left", reveal: "hover", look: "ring" },
+    o: { position: "top-left", reveal: "hover", look: "ring", size: "medium" },
+  },
+  {
+    id: "chosen",
+    name: "Your pick (2026-12-17)",
+    about: "Top-right corner like Shopify, at Shopify's size, a white circle with a soft shadow. Shows on hover or focus.",
+    o: { position: "top-right", reveal: "hover", look: "plain", size: "small" },
   },
 ];
+
+/**
+ * Corner button sizes. Shopify's Banner (measured 2026-12-17): a 20px circle, a 2px white ring, a × about 6px across;
+ * it overhangs the corner by about 6px. Small matches that: 20px circle, 12px icon (Nucleo's × fills 10/18 of it,
+ * so ~7px), drawn 2px thick (1.5 at 18px would thin to 1px), 6px over the corner. The hit area is padded to 24px.
+ * Medium is the first try: 24px with the 16px icon (a ~9px ×), 8px over the corner.
+ */
+const SIZE: Record<Size, { button: string; icon: string; offset: string; side: Record<"top-left" | "top-right", string>; stroke: number }> = {
+  small: { button: "size-size-11", icon: "size-size-7", offset: "-top-gap-4", side: { "top-left": "-left-gap-4", "top-right": "-right-gap-4" }, stroke: 2 },
+  medium: { button: "size-size-12", icon: "size-size-9", offset: "-top-gap-5", side: { "top-left": "-left-gap-5", "top-right": "-right-gap-5" }, stroke: 1.5 },
+};
 
 /* ---------- The toast with the lab's close button ---------- */
 
@@ -129,22 +148,26 @@ function LabToast({ sample, o, onDismiss }: { sample: Sample; o: Options; onDism
           className={cn("absolute right-gap-5", isHigh ? "top-gap-5" : "top-gap-7", REVEAL[o.reveal])}
         />
       ) : (
-        <IconButton
-          size="xsmall"
-          variant="secondary"
-          appearance={o.look === "ring" ? "filled" : "ghost"}
-          icon={<X />}
+        // stand-in: Toast corner close — the lab draws it so every size and position can be switched.
+        // eslint-disable-next-line no-restricted-syntax -- stand-in: Toast corner close
+        <button
+          type="button"
           aria-label="Dismiss"
           onClick={onDismiss}
           className={cn(
-            "absolute -top-gap-5 rounded-control-full",
-            o.position === "top-left" ? "-left-gap-5" : "-right-gap-5",
-            o.look === "ring"
-              ? "bg-surface-overlay text-secondary shadow-default hover:bg-surface-overlay hover:text-primary"
-              : "bg-surface-overlay text-secondary shadow-elevation-medium hover:bg-surface-overlay hover:text-primary",
+            "absolute inline-flex items-center justify-center rounded-control-full bg-surface-overlay text-secondary outline-none",
+            "transition-colors hover:text-primary focus-visible:shadow-focus-base",
+            // A bigger invisible hit area than the circle, so the small one is still easy to hit (24px).
+            "after:absolute after:-inset-gap-2 after:rounded-control-full",
+            SIZE[o.size].button,
+            SIZE[o.size].offset,
+            SIZE[o.size].side[o.position as "top-left" | "top-right"],
+            o.look === "ring" ? "shadow-default" : "shadow-elevation-medium",
             REVEAL[o.reveal]
           )}
-        />
+        >
+          <X aria-hidden="true" className={SIZE[o.size].icon} strokeWidth={SIZE[o.size].stroke} />
+        </button>
       )}
     </div>
   );
@@ -202,8 +225,8 @@ const POSITION_TEXT: Record<Position, string> = {
 };
 
 export default function ToastCloseLab() {
-  const [preset, setPreset] = React.useState("affect");
-  const [o, setO] = React.useState<Options>(PRESETS[2].o);
+  const [preset, setPreset] = React.useState("chosen");
+  const [o, setO] = React.useState<Options>(PRESETS[3].o);
   const [dark, setDark] = React.useState(false);
   const [gone, setGone] = React.useState<string[]>([]);
   const [live, setLive] = React.useState<{ key: number; sample: Sample }[]>([]);
@@ -219,7 +242,12 @@ export default function ToastCloseLab() {
     `Toast close button — ${current ? current.name : "custom mix"}`,
     `- Position: ${POSITION_TEXT[o.position]}`,
     `- Shown: ${o.reveal === "always" ? "always" : "on hover or keyboard focus; always on touch screens"}`,
-    ...(o.position === "inside" ? [] : [`- Look: ${o.look === "ring" ? "white circle with a hairline ring (Shadow/default)" : "white circle with a soft shadow (Elevation/Medium)"}`]),
+    ...(o.position === "inside"
+      ? []
+      : [
+          `- Look: ${o.look === "ring" ? "white circle with a hairline ring (Shadow/default)" : "white circle with a soft shadow (Elevation/Medium)"}`,
+          `- Size: ${o.size === "small" ? "20px circle, 12px icon (Shopify), 6px over the corner" : "24px circle, 16px icon, 8px over the corner"}`,
+        ]),
   ].join("\n");
 
   const showLive = () => {
@@ -306,6 +334,13 @@ export default function ToastCloseLab() {
                 value={o.look}
                 options={[["ring", "Hairline ring"], ["plain", "Soft shadow"]]}
                 onChange={set("look")}
+                disabled={o.position === "inside"}
+              />
+              <Choice
+                label="Corner button size"
+                value={o.size}
+                options={[["small", "20px (Shopify)"], ["medium", "24px"]]}
+                onChange={set("size")}
                 disabled={o.position === "inside"}
               />
               <Typography as="p" variant="body-small" tone="subtle">
