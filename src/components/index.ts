@@ -52,6 +52,7 @@ export * from "./DatePicker";
 export * from "./DateRangePicker";
 export * from "./CommandMenu";
 export * from "./Sidebar";
+export * from "./AppShell";
 export * from "./NavigationBar";
 export * from "./Entity";
 export * from "./FileUpload";

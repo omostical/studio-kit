@@ -1,4 +1,7 @@
 /**
+ * Prefer the `AppShell` component, which has both styles built in (`contentArea="inset" | "flat"`). These classes
+ * are for a project that builds its own frame (e.g. Tidewater, which also has a NavigationBar layout).
+ *
  * The content area of an app shell (Sidebar on the left, the page on the right) comes in two styles. Which one a
  * project uses is the designer's call: ask before building the first screen (.agents/rules/screens.md, "Content
  * area"), then write the answer in the project's shell or layout file and use it on every screen.

@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(AppShell): the app-screen frame (Sidebar, page as an `inset` or `flat` content area, header row, skip link, content column, phone drawer with focus moved in and back) as one component; enters as beta — every prototype copied the recipe (#45)
 - create(MultiSelect): Figma Multi Select — type to filter a long list and pick several values, shown as removable Small Chips in the field (Filled Tags) or as "3 selected" (Aggregated); ComboBox options, list rows and keys, Backspace removes the last value.
 - create(Entity): Figma Entity — a person or object as a small graphic (icon in four tones, avatar, thumbnail, flag, payment method or logo) at 16–32px, with an optional name and one line of detail laid out like a list row.
 - create(FileUpload): Figma File Upload, Dropzone and File — an Upload button or a dashed drop area over a real file input, and `FileUploadItem` rows for uploading (spinner, cancel), uploaded (remove) and failed files (the error on the file itself, retry), each action named with the file.
