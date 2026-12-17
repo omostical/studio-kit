@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `Spreadsheet`.
 
 A column of editable **Spreadsheet Cell** items with a header, for grid-style data editing.
 
@@ -11,6 +11,7 @@ A column of editable **Spreadsheet Cell** items with a header, for grid-style da
 ---
 
 **Usage guidelines**
+- In code: a `columns` entry of `<Spreadsheet>`: `{ key, header, type, width, options, validate, readOnly }`.
 - Use for editing many values in place; use **Table** for read-mostly data.
 
 ---

@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "@/icons";
+import { ArrowLeft, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton/IconButton";
 
@@ -62,12 +62,20 @@ export interface ModalHeaderProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   description?: React.ReactNode;
   /** Show the close button (Figma "Close Button"). */
   closeButton?: boolean;
+  /** Accessible name of the close button. Default "Close". */
   closeLabel?: string;
+  /** Figma Header "Divider": the line under the header. Default true; turn it off for short modals without a scrolling body. */
+  divider?: boolean;
+  /** Figma Header "Back Button": shows a back arrow before the title (multi-step modals) and calls this. */
+  onBack?: () => void;
+  /** Accessible name of the back button. Default "Back". */
+  backLabel?: string;
 }
 
-const ModalHeader = ({ className, title, description, closeButton = true, closeLabel = "Close", children, ...props }: ModalHeaderProps) => (
-  <div className={cn("flex items-start justify-between gap-gap-5 border-b border-default px-gap-11 pb-gap-8 pt-gap-9", className)} {...props}>
-    <div className="flex min-w-0 flex-col gap-gap-5 py-gap-2">
+const ModalHeader = ({ className, title, description, closeButton = true, closeLabel = "Close", divider = true, onBack, backLabel = "Back", children, ...props }: ModalHeaderProps) => (
+  <div className={cn("flex items-start justify-between gap-gap-5 px-gap-11 pb-gap-8 pt-gap-9", divider && "border-b border-default", className)} {...props}>
+    {onBack && <IconButton size="small" variant="secondary" appearance="border" icon={<ArrowLeft />} aria-label={backLabel} onClick={onBack} />}
+    <div className="flex min-w-0 flex-1 flex-col gap-gap-5 py-gap-2">
       <DialogPrimitive.Title className="m-0 type-subtitle-small text-primary">{title}</DialogPrimitive.Title>
       {description != null && (
         <DialogPrimitive.Description className="m-0 type-body-medium text-secondary">{description}</DialogPrimitive.Description>
@@ -86,8 +94,13 @@ const ModalBody = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>
   <div className={cn("min-h-0 flex-1 overflow-y-auto p-gap-11 type-body-medium text-body", className)} {...props} />
 );
 
-const ModalFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex items-center justify-end gap-gap-5 border-t border-default px-gap-11 py-gap-9", className)} {...props} />
+export interface ModalFooterProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Figma Footer "Divider": the line above the footer. Default true. */
+  divider?: boolean;
+}
+
+const ModalFooter = ({ className, divider = true, ...props }: ModalFooterProps) => (
+  <div className={cn("flex items-center justify-end gap-gap-5 px-gap-11 py-gap-9", divider && "border-t border-default", className)} {...props} />
 );
 
 export { Modal, ModalTrigger, ModalClose, ModalContent, ModalHeader, ModalBody, ModalFooter };

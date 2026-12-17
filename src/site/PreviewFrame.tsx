@@ -1,5 +1,16 @@
-import * as React from "react";
+"use client";
 
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+/** True inside the preview stage at the top of a component page: frames there drop their own box. */
+export const PreviewBareContext = React.createContext(false);
+
+export function PreviewBare({ children }: { children: React.ReactNode }) {
+  return <PreviewBareContext.Provider value={true}>{children}</PreviewBareContext.Provider>;
+}
+
+/** A box for one live example. `dark` shows it in dark mode whatever the page's mode. */
 export function PreviewFrame({
   children,
   dark = false,
@@ -11,42 +22,20 @@ export function PreviewFrame({
   align?: "center" | "start";
   className?: string;
 }) {
+  const bare = React.useContext(PreviewBareContext);
+  const inner = cn("flex flex-wrap gap-gap-9", align === "center" ? "items-center justify-center" : "items-start justify-start");
+  if (bare) {
+    return (
+      <div className={cn(inner, "max-w-full", dark && "rounded-container-lg bg-canvas p-gap-12", className)} {...(dark ? { "data-theme": "dark" as const } : {})}>
+        {children}
+      </div>
+    );
+  }
   return (
-    <div
-      className={`overflow-hidden ${className}`}
-      style={{
-        border: "1px solid var(--border-default)",
-        borderRadius: "0.75rem",
-      }}
-    >
-      <div
-        className={`p-4 sm:p-8 flex flex-wrap gap-4 items-${align === "center" ? "center" : "start"} ${
-          align === "center" ? "justify-center" : "justify-start"
-        }`}
-        style={{
-          background: "var(--bg-canvas)",
-          minHeight: 140,
-        }}
-        {...(dark ? { "data-theme": "dark" as const } : {})}
-      >
+    <div className={cn("overflow-hidden rounded-container-lg border border-subtle", className)}>
+      <div className={cn(inner, "min-h-size-28 bg-canvas p-gap-9 sm:p-gap-14")} {...(dark ? { "data-theme": "dark" as const } : {})}>
         {children}
       </div>
     </div>
-  );
-}
-
-export function PreviewLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p
-      className="uppercase mb-3"
-      style={{
-        fontFamily: "var(--font-plex-mono), monospace",
-        fontSize: "11px",
-        color: "var(--text-secondary)",
-        letterSpacing: "0.05em",
-      }}
-    >
-      {children}
-    </p>
   );
 }

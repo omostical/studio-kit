@@ -95,6 +95,13 @@ Rows in a list panel come from `src/components/_shared/listRow.ts` (`listPanel`,
 actions uses those classes instead of its own heights, padding and gaps; the rule itself is the "List rows" table in
 `AGENTS.md`. Changing the rule changes it there and in that file, in the same pull request.
 
+## Long text
+
+Component text stays on one line unless a prop says otherwise (`AGENTS.md` rule 7): `truncate` plus `min-w-0` on the
+text, `shrink-0` on the icon or avatar beside it, and the full value in a `Tooltip` (controlled with
+`open`/`onOpenChange`, opened only when `scrollWidth > clientWidth`). A component that allows wrapping says so with a
+prop (`wrap`), off by default. See Spreadsheet for the pattern, including cutting the middle to keep an ending.
+
 ## Values without a token
 
 Component code has no arbitrary values (`max-w-[400px]`, `z-[60]`), except recorded ones. When a Figma value has

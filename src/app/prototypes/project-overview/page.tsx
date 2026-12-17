@@ -58,6 +58,7 @@ import {
   Typography,
   type TagColor,
   useToast,
+  MediaCard,
 } from "@omostical/studio-kit";
 
 /* ---------- Data ---------- */
@@ -472,23 +473,17 @@ function Clips() {
         <ul className="m-0 grid list-none grid-cols-1 gap-gap-12 p-gap-0 sm:grid-cols-2 lg:grid-cols-4">
           {CLIPS.map((c) => (
             <li key={c.id}>
-              {/* stand-in: Media Card */}
-              <Card className="h-full">
-                <div className="flex aspect-video items-center justify-center border-b border-default bg-surface-muted">
-                  <Thumbnail type="video" size="xlarge" />
-                </div>
-                <CardContent className="flex flex-col gap-gap-5">
-                  <div className="flex items-start justify-between gap-gap-5">
-                    <Typography as="h3" variant="label-strong-medium" tone="strong">
-                      {c.name}
-                    </Typography>
-                    <Typography variant="number-small" tone="subtle">
-                      {c.duration}
-                    </Typography>
+              <MediaCard
+                className="h-full"
+                media={
+                  <div className="flex size-full items-center justify-center">
+                    <Thumbnail type="video" size="xlarge" />
                   </div>
-                  <ClipTags tags={c.tags} />
-                </CardContent>
-              </Card>
+                }
+                title={c.name}
+                meta={`Clip · ${c.duration}`}
+                tags={<ClipTags tags={c.tags} />}
+              />
             </li>
           ))}
         </ul>

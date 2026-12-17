@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `MediaCard`.
 
 A card led by an image or video (articles, templates, products). Pick the Ratio that matches the media. Use **Default Card** when there's no image.
 
@@ -12,6 +12,7 @@ A card led by an image or video (articles, templates, products). Pick the Ratio 
 ---
 
 **Usage guidelines**
+- In code: `<MediaCard ratio="16:9" src alt title meta description tags action href>`; `container={false}` on grey backgrounds.
 - Crop images to the chosen ratio; don't stretch them.
 - Keep the title short and put one clear action in the card.
 

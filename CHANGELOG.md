@@ -10,6 +10,19 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(ActionBar): Figma Action Bar — a floating toolbar for the current selection with the count (announced politely), clear, 2–5 actions and a More menu; hides at 0; enters as beta (#47)
+- create(MediaCard): Figma Media Card — a card led by an image or video cropped to 16:9, 1:1 or 21:9, with title, meta, description, tags, one action and an optional whole-card link; enters as beta (#47)
+- create(ChartCard): Figma Chart Card — one chart with its title, the key number and change in text, a legend in category colours and a Chart / Table switch for the data as text; enters as beta (#47)
+- create(KanbanCard): Figma Kanban Card — Single (owner, date, details, description, badges, comments, attachments, a More menu, the title as the card's one button or link) and Group (`KanbanCardGroup`, with "View +N"); enters as beta (#47)
+- create(FilterButton): Figma Filter Button — a toolbar button that opens a filter and shows it's active ("Status: Open", "Filters · 2") in text and colour, with an optional clear button beside it; enters as beta (#47)
+- create(ProgressTracker): Figma Progress Tracker — a segmented bar through fixed stages, in progress, danger (Figma "Error") or completed, with "Stage 2 of 4: In review" as its text; enters as beta (#47)
+- extend(Table): text in `TableCell` stays on one line — past 320px it ends in … with the whole value in a tooltip (hover and keyboard focus); `truncate="middle"` keeps the ending and `wrap` allows two lines; headers don't wrap — for the one-line text rule (#47)
+- extend(Tooltip): `open` and `onOpenChange`, so a tooltip can show only when its text is cut off — for the one-line text rule (#47)
+- create(Spreadsheet): Figma Spreadsheet Column + Spreadsheet Cell — an ARIA grid for editing in place (text, number, checkbox, switch, status; tags, progress, person, thumbnail, icon and payment method shown), arrow keys, Enter/Escape editing and per-cell validation messages; cells stay on one line, cut long text with "…" and show it whole in a tooltip (columns take `truncate` end·middle and `wrap`; payment methods keep the last 4 digits); enters as beta (#47)
+- create(SelectTile): Figma Select Tile — large option cards in a `SelectTileGroup`, built as real radios or checkboxes with a check marker, entity and suffix; enters as beta (#47)
+- create(ActionTile): Figma Action Tile — a large tile that starts an action or opens a page, Border or Filled, as one button or link; enters as beta (#47)
+- extend(Modal): `ModalHeader` `divider` and `onBack` (Figma Header Divider and Back Button) and `ModalFooter` `divider` (Figma Footer Divider) — the Figma Header and Footer parts now map to code (#47)
+- extend(Table): `freeze` on `TableHead` and `TableCell` keeps a column in place while the table scrolls, with the Figma Column Divider (Freeze, and Freeze (Scrolling) with a shadow once content scrolls under it) (#47)
 - create(AppShell): the app-screen frame (Sidebar, page as an `inset` or `flat` content area, header row, skip link, content column, phone drawer with focus moved in and back) as one component; enters as beta — every prototype copied the recipe (#45)
 - create(MultiSelect): Figma Multi Select — type to filter a long list and pick several values, shown as removable Small Chips in the field (Filled Tags) or as "3 selected" (Aggregated); ComboBox options, list rows and keys, Backspace removes the last value.
 - create(Entity): Figma Entity — a person or object as a small graphic (icon in four tones, avatar, thumbnail, flag, payment method or logo) at 16–32px, with an optional name and one line of detail laid out like a list row.

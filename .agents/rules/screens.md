@@ -169,6 +169,14 @@ One `h1` (the page title), then `h2` per section — `CardTitle` is `h2` by defa
 - Forms inside a modal: wrap Header/Body/Footer in one `<form noValidate>` with
   `className="flex min-h-0 flex-1 flex-col"`; on a failed submit, focus the first `[aria-invalid="true"]` field.
 
+## Long text
+
+Text stays on one line unless the design says it wraps (`AGENTS.md` rule 7). Cut it off with `truncate` (inside a
+box with a width or `min-w-0`), and show the whole value in a `Tooltip` on hover and keyboard focus, only when it is
+actually cut off. Table and Spreadsheet do this for text given as a string (TableCell `truncate="middle"` / `wrap`); set `truncate: "middle"` on a column whose values differ at the end
+(file names, IDs) and `wrap: true` only on note or description columns. Payment methods always keep `•••• 4444`
+visible. Icons and avatars next to cut-off text get `shrink-0` so the text gives way, not the icon.
+
 ## Tables at 375px
 
 `Table` scrolls sideways inside its container, which hides the last columns (often the row actions). Keep 3–4
