@@ -44,7 +44,7 @@ export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent;
     <article className="mx-auto flex w-full max-w-5xl flex-col gap-gap-16">
       <header className="flex flex-col gap-gap-7">
         <nav aria-label="Breadcrumb" className="type-body-small text-secondary">
-          <Link href="/components" className="hover:text-primary hover:underline">
+          <Link href="/library" className="hover:text-primary hover:underline">
             Library
           </Link>
           <span aria-hidden="true" className="px-gap-3">
@@ -100,7 +100,7 @@ export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent;
                 {doc?.importLine && <CodeSnippet code={doc.importLine} label={`Copy the ${item.title} import`} />}
                 <p className="max-w-prose type-body-small text-secondary">
                   First time? The{" "}
-                  <Link href="/components/docs" className="text-brand underline underline-offset-2 hover:no-underline">
+                  <Link href="/docs" className="text-brand underline underline-offset-2 hover:no-underline">
                     Docs
                   </Link>{" "}
                   set up the styles, fonts and dark mode.

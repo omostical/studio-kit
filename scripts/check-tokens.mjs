@@ -16,7 +16,7 @@ import { join, relative } from "node:path";
 const ROOT = new URL("..", import.meta.url).pathname;
 
 // Folders held to the rule: the components, the screens built from them, and the docs site (home page,
-// /components, /tokens and the src/site chrome), which uses the same tokens as everything it documents.
+// /library, /docs, /foundations, /components, /pages, /patterns and the src/site chrome), which uses the same tokens as everything it documents.
 const SCOPES = [
   "src/components",
   "src/app/playground",
@@ -24,7 +24,12 @@ const SCOPES = [
   "src/app/showcase",
   "src/app/page.tsx",
   "src/app/components",
-  "src/app/tokens",
+  "src/app/library",
+  "src/app/docs",
+  "src/app/foundations",
+  "src/app/changelog",
+  "src/app/pages",
+  "src/app/patterns",
   "src/site",
   // The workbench (/workbench) and its UI.
   "src/app/workbench",

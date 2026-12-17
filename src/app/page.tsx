@@ -46,13 +46,8 @@ import { CodeSnippet } from "@/site/CodeSnippet";
  * Marketing type: title-large for the h1, subtitle-medium for section titles, subtitle-large for key numbers.
  */
 
-const NAV = [
-  { href: "/#install", label: "Install" },
-  { href: "/tokens", label: "Tokens" },
-  { href: "/components", label: "Components" },
-  { href: "/prototypes", label: "Prototypes" },
-  { href: "/workbench", label: "Workbench" },
-];
+// The site map lives in the docs sidebar: the home page links only to Docs.
+const NAV = [{ href: "/docs", label: "Docs" }];
 
 const GITHUB = "https://github.com/omostical/studio-kit";
 const STORYBOOK = "https://storybook-static-pi-sable.vercel.app";
@@ -143,31 +138,31 @@ const NUMBERS = [
 const PARTS = [
   {
     icon: <Palette />,
-    title: "Tokens",
+    title: "Foundations",
     description: "Every colour, space, radius, shadow and type style from Figma, with its light and dark value and when to use it.",
-    href: "/tokens",
-    action: "Browse tokens",
+    href: "/foundations",
+    action: "Browse foundations",
   },
   {
     icon: <Component />,
     title: "Components",
     description: "Accessible React components whose props mirror Figma: variant, appearance and size.",
-    href: "/components",
+    href: "/library",
     action: "Browse components",
   },
   {
     icon: <LayoutGrid />,
-    title: "Prototypes",
-    description: "Clickable screens built from the kit, from page templates to a full app flow, ready for review.",
-    href: "/prototypes",
-    action: "See prototypes",
+    title: "Pages",
+    description: "Clickable screens built from the kit, from page templates to a full app flow, each with its review status.",
+    href: "/library#pages",
+    action: "See pages",
   },
   {
     icon: <PlayCircle />,
-    title: "Showcase",
+    title: "Patterns",
     description: "One component in a real product moment on an empty stage, ready to record and share.",
-    href: "/showcase",
-    action: "See the showcase",
+    href: "/library#patterns",
+    action: "See patterns",
   },
   {
     icon: <Settings2 />,
@@ -276,10 +271,10 @@ export default function Home() {
               </Typography>
               <div className="flex flex-wrap items-center gap-gap-5 pt-gap-5">
                 <Button asChild size="large" suffixIcon={<ArrowRight />}>
-                  <Link href="/components">Browse components</Link>
+                  <Link href="/library">Browse components</Link>
                 </Button>
                 <Button asChild size="large" variant="secondary" appearance="border">
-                  <Link href="/prototypes">See prototypes</Link>
+                  <Link href="/library#pages">See pages</Link>
                 </Button>
               </div>
               <div className="flex max-w-full flex-wrap items-center gap-gap-5">
@@ -460,7 +455,7 @@ export default function Home() {
                 </CardContent>
                 <CardFooter className="justify-start">
                   <LinkButton asChild size="small" suffixIcon={<ArrowRight />}>
-                    <Link href="/components">See all components</Link>
+                    <Link href="/library">See all components</Link>
                   </LinkButton>
                 </CardFooter>
               </Card>
@@ -484,7 +479,7 @@ export default function Home() {
                     </a>
                   </Button>
                   <Button asChild>
-                    <Link href="/prototypes">See templates</Link>
+                    <Link href="/library#templates">See templates</Link>
                   </Button>
                 </div>
               </CardContent>

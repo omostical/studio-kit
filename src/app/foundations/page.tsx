@@ -6,13 +6,14 @@ export const metadata = { title: "Foundations — Studio Kit" };
 
 /*
  * Foundations: the tokens every component is built from, read from src/tokens/generated.ts (built from the
- * StudioKIT 2.0 Figma variables). Colour swatches show Light | Dark. Edit them in the workbench; the full list with
- * every value is on /tokens.
+ * StudioKIT 2.0 Figma variables). Colour swatches show Light | Dark. Edit them in the workbench. This is the one
+ * token reference: the old /tokens page redirects here.
  */
 
 const light = color.light as Record<string, string>;
 const dark = color.dark as Record<string, string>;
 const m = measurements.desktop as Record<string, string>;
+const mobile = measurements.mobile as Record<string, string>;
 
 const COLOUR_GROUPS: { title: string; prefixes: string[]; exclude?: string[] }[] = [
   { title: "Surfaces", prefixes: ["bg/"], exclude: ["bg/fill/", "bg/status/", "bg/category/"] },
@@ -20,6 +21,7 @@ const COLOUR_GROUPS: { title: string; prefixes: string[]; exclude?: string[] }[]
   { title: "Borders", prefixes: ["border/"], exclude: ["border/category/", "border/status-"] },
   { title: "Buttons and controls", prefixes: ["bg/fill/"] },
   { title: "Status", prefixes: ["bg/status/", "text/status-", "text/on-status-", "border/status-"] },
+  { title: "Categories (Tag and Avatar colours)", prefixes: ["bg/category/", "text/category/", "border/category/"] },
 ];
 
 const kebab = (name: string) => name.replace(/\//g, "-").replace(/\s+/g, "-").toLowerCase();
@@ -53,6 +55,7 @@ function Row({ name, value, children }: { name: string; value: string; children:
 
 export default function FoundationsPage() {
   const radius = Object.keys(m).filter((k) => k.startsWith("Corner Radius/"));
+  const heights = Object.keys(m).filter((k) => k.startsWith("Components/"));
   const gaps = Object.keys(m)
     .filter((k) => k.startsWith("Gap/"))
     .sort((a, b) => parseFloat(m[a]) - parseFloat(m[b]));
@@ -71,11 +74,7 @@ export default function FoundationsPage() {
           <Link href="/workbench" className="text-brand underline underline-offset-2 hover:no-underline">
             workbench
           </Link>
-          ; every value is listed on{" "}
-          <Link href="/tokens" className="text-brand underline underline-offset-2 hover:no-underline">
-            Tokens
-          </Link>
-          .
+. Every token is also a CSS variable (<code className="font-code">{cssVar("bg/fill/brand")}</code>).
         </Typography>
       </header>
 
@@ -85,6 +84,7 @@ export default function FoundationsPage() {
           <TabsTrigger value="type">Type</TabsTrigger>
           <TabsTrigger value="spacing">Spacing</TabsTrigger>
           <TabsTrigger value="radius">Radius</TabsTrigger>
+          <TabsTrigger value="sizes">Sizes</TabsTrigger>
           <TabsTrigger value="elevation">Elevation</TabsTrigger>
         </TabsList>
 
@@ -130,6 +130,16 @@ export default function FoundationsPage() {
           {radius.map((k) => (
             <Row key={k} name={`rounded-${k.split("/").slice(1).join("-").toLowerCase()}`} value={m[k]}>
               <div className="size-size-20 border-2 border-brand-strong bg-fill-brand-subtle" style={{ borderRadius: cssVar(k) }} />
+            </Row>
+          ))}
+        </TabsContent>
+
+        <TabsContent value="sizes" className="pt-gap-12">
+          <h2 className="sr-only">Component sizes</h2>
+          <p className="pb-gap-7 type-body-small text-secondary">Heights of controls and fields: Desktop · Mobile (767px and below).</p>
+          {heights.map((k) => (
+            <Row key={k} name={k.split("/").slice(1).join("-").toLowerCase()} value={`${m[k]} · ${mobile[k]}`}>
+              <div className="w-size-20 rounded-control-sm bg-fill-brand" style={{ height: cssVar(k) }} />
             </Row>
           ))}
         </TabsContent>

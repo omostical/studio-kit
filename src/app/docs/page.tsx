@@ -65,7 +65,7 @@ import { Plus } from "@omostical/studio-kit/icons";
           <code className="font-code">bg-canvas</code>, <code className="font-code">text-primary</code>,{" "}
           <code className="font-code">p-gap-9</code> or <code className="font-code">rounded-control-lg</code>. Don&apos;t use
           hex codes or Tailwind palette classes. See{" "}
-          <Link href="/components/foundations" className={linkClass}>
+          <Link href="/foundations" className={linkClass}>
             Foundations
           </Link>{" "}
           for each one and when to use it.
