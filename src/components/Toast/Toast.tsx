@@ -3,7 +3,6 @@ import * as React from "react";
 import { CheckCircle2, Info, XCircle, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "../Button/Button";
-import { IconButton } from "../IconButton/IconButton";
 
 /**
  * Toast — Figma: StudioKIT 2.0 › Toast (4705:89222). Description: docs/figma-descriptions/toast.md
@@ -15,7 +14,10 @@ import { IconButton } from "../IconButton/IconButton";
  * High emphasis (default): bg/status/<status>, Corner Radius/Container/md, Elevation/Medium,
  *   Label/Strong/Small in text/on-status-<status>, Inverse Border action + Inverse Ghost close.
  * Low emphasis: bg/surface-overlay card, Corner Radius/Container/lg, Elevation/High, icon in text/status-<status>;
- *   title and description 8px apart, the action under them, close at the top right (gap 16px). Neutral has no icon.
+ *   title and description 8px apart, the action under them. Neutral has no icon.
+ * Close (×): a 20px round button on the top-right corner, 6px outside it (white bg/surface-overlay, Elevation/Medium,
+ *   a 12px × drawn 2px thick), as in Shopify's Banner (team decision, Toast close lab 2026-12-17). It shows while the
+ *   toast is hovered or has keyboard focus, and always on touch screens, where there is no hover; its hit area is 24px.
  *
  * Use <ToastProvider> once near the root and call `useToast().show({ … })`. Toasts sit in a polite live region,
  * stay at least 5 s, pause while hovered or focused, and can be dismissed by keyboard.
@@ -54,7 +56,7 @@ export interface ToastProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   actionLabel?: string;
   /** Called when the action button is pressed. */
   onAction?: () => void;
-  /** Show the dismiss (×) button. */
+  /** Show the dismiss (×) button: a small round button on the top-right corner, shown on hover or keyboard focus (always on touch screens). */
   dismissible?: boolean;
   /** Accessible name of the dismiss button (default "Dismiss"). */
   dismissLabel?: string;
@@ -91,10 +93,11 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
         ref={ref}
         className={cn(
           // token-lint-ignore: Figma Toast max width, 400px for both emphases; no container-width token exists
-          "pointer-events-auto flex w-full max-w-[400px] items-start",
+          "group/toast pointer-events-auto relative flex w-full max-w-[400px] items-start",
           isHigh
-            ? cn("gap-gap-7 rounded-container-md py-gap-5 pl-gap-9 pr-gap-5 shadow-elevation-medium", high[status])
-            : "gap-gap-9 rounded-container-lg bg-surface-overlay py-gap-9 pl-gap-9 pr-gap-5 text-primary shadow-elevation-high",
+            ? // The action button keeps 8px to the edge (Figma); text alone keeps 16px, like the left side.
+              cn("gap-gap-7 rounded-container-md py-gap-5 pl-gap-9 shadow-elevation-medium", actionNode ? "pr-gap-5" : "pr-gap-9", high[status])
+            : "gap-gap-9 rounded-container-lg bg-surface-overlay p-gap-9 text-primary shadow-elevation-high",
           className
         )}
         {...props}
@@ -109,13 +112,26 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
             {!isHigh && actionNode}
           </div>
         </div>
-        {((isHigh && actionNode) || dismissible) && (
-          <div className="flex shrink-0 items-center gap-gap-3">
-            {isHigh && actionNode}
-            {dismissible && (
-              <IconButton size="small" variant={isHigh ? "inverse" : "secondary"} appearance="ghost" icon={<X />} aria-label={dismissLabel} onClick={onDismiss} />
+        {isHigh && actionNode && <div className="flex shrink-0 items-center">{actionNode}</div>}
+        {dismissible && (
+          <button
+            type="button"
+            aria-label={dismissLabel}
+            onClick={onDismiss}
+            className={cn(
+              "absolute -right-gap-4 -top-gap-4 inline-flex size-size-11 items-center justify-center rounded-control-full",
+              "bg-surface-overlay text-secondary shadow-elevation-medium outline-none transition-[opacity,transform,color] duration-150 ease-out",
+              "hover:text-primary focus-visible:shadow-focus-base motion-reduce:transition-none",
+              // A 24px hit area around the 20px circle.
+              "after:absolute after:-inset-gap-2 after:rounded-control-full",
+              // Hidden until the toast is hovered or has keyboard focus; always shown on touch screens.
+              "scale-90 opacity-0 group-hover/toast:scale-100 group-hover/toast:opacity-100 group-focus-within/toast:scale-100 group-focus-within/toast:opacity-100",
+              "pointer-coarse:scale-100 pointer-coarse:opacity-100"
             )}
-          </div>
+          >
+            {/* At 12px the × is drawn 2px thick; the 18px icon's 1.5 would thin to 1px. */}
+            <X aria-hidden="true" className="size-size-7" strokeWidth={2} />
+          </button>
         )}
       </div>
     );
