@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
   DropdownMenuItem,
+  Entity,
   IconButton,
   NotificationGroupLabel,
   NotificationItem,
@@ -24,11 +25,11 @@ import {
   NotificationsToolbar,
   NotificationsTrigger,
   Popup,
+  PopupBody,
   PopupClose,
   PopupContent,
   PopupFooter,
   PopupHeader,
-  PopupBody,
   PopupTrigger,
   ProgressBar,
   SegmentedControl,
@@ -50,12 +51,12 @@ import {
   TabsList,
   TabsTrigger,
   Tag,
-  type TagColor,
   TextArea,
   Thumbnail,
   ToastProvider,
   Tooltip,
   Typography,
+  type TagColor,
   useToast,
 } from "@omostical/studio-kit";
 
@@ -451,14 +452,12 @@ function Clips() {
               {CLIPS.map((c) => (
                 <TableRow key={c.id}>
                   <TableCell className="w-full max-w-0">
-                    {/* stand-in: Entity */}
-                    <span className="flex items-center gap-gap-5">
-                      <Thumbnail type="video" size="large" />
-                      <span className="flex min-w-0 flex-col">
-                        <span className="truncate">{c.name}</span>
-                        <span className="truncate type-body-small text-secondary sm:hidden">{c.tags.join(", ")}</span>
-                      </span>
-                    </span>
+                    <Entity
+                      type="thumbnail"
+                      thumbnailType="video"
+                      title={c.name}
+                      description={<span className="sm:hidden">{c.tags.join(", ")}</span>}
+                    />
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
                     <ClipTags tags={c.tags} />

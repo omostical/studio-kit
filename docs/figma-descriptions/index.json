@@ -165,19 +165,22 @@
   {
     "id": "5157:3056",
     "name": "File Upload",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/FileUpload",
     "file": "file-upload.md"
   },
   {
     "id": "5155:3828",
     "name": "Dropzone",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/FileUpload",
     "file": "dropzone.md"
   },
   {
     "id": "557:88402",
     "name": "File",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/FileUpload",
     "file": "file.md"
   },
   {
@@ -440,7 +443,8 @@
   {
     "id": "1699:2520",
     "name": "Entity",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Entity",
     "file": "entity.md"
   },
   {

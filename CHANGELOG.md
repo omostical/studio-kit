@@ -10,6 +10,8 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- create(Entity): Figma Entity — a person or object as a small graphic (icon in four tones, avatar, thumbnail, flag, payment method or logo) at 16–32px, with an optional name and one line of detail laid out like a list row.
+- create(FileUpload): Figma File Upload, Dropzone and File — an Upload button or a dashed drop area over a real file input, and `FileUploadItem` rows for uploading (spinner, cancel), uploaded (remove) and failed files (the error on the file itself, retry), each action named with the file.
 - create(Shortcut): Figma Shortcut — 1 to 4 keys in one box, Emphasis strong (24px, border/default, Control/md) or weak (20px), Caption/Medium in text/secondary; symbols read by name (⌘ "Command", ↵ "Enter") — key caps for the Command Menu, menus and tooltips; was planned in GAPS.md
 - refine(CommandMenu): search 13px like the rows (was 16px), 36px rows with icons in 24px tiles, `description` inline after the label in text/secondary (was a second line), 10px uppercase headings, `esc` cap in the search, result count in the footer — one size and one row height, chosen in /prototypes/command-menu-lab
 - extend(CommandMenu): `shortcut` takes keys (`["⌘", ","]`) and draws them as Shortcut key caps (was any text) — beta API change; the only callers were the stories

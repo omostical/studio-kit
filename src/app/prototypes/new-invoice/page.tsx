@@ -4,6 +4,9 @@ import * as React from "react";
 import { Globe } from "@omostical/studio-kit/icons";
 import {
   Avatar,
+  FileUpload,
+  FileUploadItem,
+  formatFileSize,
   Button,
   Card,
   CardContent,
@@ -69,6 +72,10 @@ const longDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long
 
 /* ---------- Form ---------- */
 
+type Attachment = { id: number; name: string; size: number; status: "uploading" | "success" | "danger"; left?: string };
+const MAX_BYTES = 10 * 1024 * 1024;
+const ACCEPT = /\.(pdf|png|jpe?g)$/i;
+
 type Errors = { customer?: string; country?: string; issue?: string; due?: string; amount?: string };
 
 function InvoiceForm() {
@@ -82,6 +89,39 @@ function InvoiceForm() {
   const [amount, setAmount] = React.useState("");
   const [note, setNote] = React.useState("");
   const [errors, setErrors] = React.useState<Errors>({});
+  const [files, setFiles] = React.useState<Attachment[]>([]);
+  const nextFile = React.useRef(1);
+  const timers = React.useRef(new Map<number, ReturnType<typeof setTimeout>[]>());
+  React.useEffect(() => {
+    const all = timers.current;
+    return () => all.forEach((list) => list.forEach(clearTimeout));
+  }, []);
+
+  // A pretend upload: a few seconds of "uploading", then done. Real code would send the file and report progress.
+  const upload = (id: number) => {
+    const set = (patch: Partial<Attachment>) => setFiles((list) => list.map((f) => (f.id === id ? { ...f, ...patch } : f)));
+    set({ status: "uploading", left: "3 seconds left" });
+    timers.current.set(id, [
+      setTimeout(() => set({ left: "2 seconds left" }), 1000),
+      setTimeout(() => set({ left: "1 second left" }), 2000),
+      setTimeout(() => set({ status: "success", left: undefined }), 3000),
+    ]);
+  };
+  const removeFile = (id: number) => {
+    timers.current.get(id)?.forEach(clearTimeout);
+    timers.current.delete(id);
+    setFiles((list) => list.filter((f) => f.id !== id));
+  };
+  const addFiles = (picked: File[]) => {
+    const added: Attachment[] = picked.map((file) => ({
+      id: nextFile.current++,
+      name: file.name,
+      size: file.size,
+      status: !ACCEPT.test(file.name) || file.size > MAX_BYTES ? "danger" : "uploading",
+    }));
+    setFiles((list) => [...list, ...added]);
+    added.filter((f) => f.status === "uploading").forEach((f) => upload(f.id));
+  };
   const [saving, setSaving] = React.useState(false);
   const [number, setNumber] = React.useState(1042);
 
@@ -129,6 +169,7 @@ function InvoiceForm() {
     setDue(addDays(today(), 30));
     setAmount("");
     setNote("");
+    files.forEach((f) => removeFile(f.id));
     setErrors({});
   }
 
@@ -235,6 +276,36 @@ function InvoiceForm() {
             placeholder="Thanks for your business. Bank details are on page 2."
             wrapperClassName="sm:col-span-2"
           />
+          <FileUpload
+            label="Attachments"
+            optional
+            type="dropzone"
+            accept=".pdf,.png,.jpg,.jpeg"
+            helperText="PDF, PNG or JPG, up to 10 MB each. Customers see them with the invoice."
+            onFilesSelected={addFiles}
+            className="sm:col-span-2"
+          >
+            {files.map((f) => {
+              const wrongType = !ACCEPT.test(f.name);
+              return (
+                <FileUploadItem
+                  key={f.id}
+                  name={f.name}
+                  size={formatFileSize(f.size)}
+                  status={f.status}
+                  description={f.left}
+                  error={wrongType ? "This file type can't be attached" : "File is larger than 10 MB"}
+                  errorDescription={
+                    wrongType
+                      ? "Save it as a PDF, PNG or JPG, then add it again."
+                      : "Compress it or split it into smaller files, then add it again."
+                  }
+                  onCancel={() => removeFile(f.id)}
+                  onRemove={() => removeFile(f.id)}
+                />
+              );
+            })}
+          </FileUpload>
         </CardContent>
         <CardFooter>
           <Button type="button" variant="secondary" appearance="border" onClick={reset}>

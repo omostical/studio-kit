@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `FileUpload`.
 
 A field for attaching files, combining a **Dropzone** with the list of uploaded **File** items.
 
@@ -13,6 +13,7 @@ A field for attaching files, combining a **Dropzone** with the list of uploaded 
 **Usage guidelines**
 - State accepted file types and size limit before people choose a file.
 - Show progress and allow cancelling or removing each file.
+- In code: `FileUpload label helperText error type accept multiple onFilesSelected` (Type `button` or `dropzone`) with one `FileUploadItem` per file. FileUpload keeps no list: hold the files in state, check type and size, and set each item's `status` uploading · success · danger.
 
 ---
 
