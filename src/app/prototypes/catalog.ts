@@ -21,6 +21,13 @@ export interface Prototype {
 
 export const templates: Prototype[] = [
   {
+    path: "templates/component",
+    title: "Component",
+    description: "One component or module on a soft stage, with its title and description underneath. Start here for anything smaller than a page.",
+    status: "review",
+    updated: "2026-12-05",
+  },
+  {
     path: "templates/dashboard",
     title: "Dashboard",
     description: "Key numbers, a table of recent activity and progress towards goals, with loading and error states.",
@@ -51,6 +58,27 @@ export const templates: Prototype[] = [
 ];
 
 export const screens: Prototype[] = [
+  {
+    path: "weekly-usage-report",
+    title: "Weekly usage report",
+    description: "A weekly AI adoption report: summary, this week's numbers, highlights and power users going quiet.",
+    status: "draft",
+    updated: "2026-12-17",
+  },
+  {
+    path: "agent-run-timeline",
+    title: "Agent run timeline",
+    description: "One agent run on a timeline: each step's time and type, a failed test and its retry, live while it runs.",
+    status: "draft",
+    updated: "2026-12-05",
+  },
+  {
+    path: "account-monitoring",
+    title: "Account monitoring",
+    description: "A campaign's enriched company list: pinned columns, AI-filled columns, row selection and export.",
+    status: "draft",
+    updated: "2026-12-14",
+  },
   {
     path: "ticket-reply",
     title: "Ticket reply",

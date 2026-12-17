@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- extend(DropdownMenu): `suffix` on DropdownMenuItem, Figma Menu Item "Suffix" — an icon on the right, e.g. an arrow on an item that opens another site — needed by the account menu showcase
 - refine(Toast): the close (×) is now a 20px round button on the top-right corner, shown on hover or keyboard focus and always on touch screens, as in Shopify's Banner — team decision in the Toast close lab (#51)
 
 - extend(MultiSelect): `allowCustomValues` lets people type values that aren't in the list (Enter, comma, semicolon or a pasted list), and `validateCustomValue` checks each one with a fix-it message — needed by the Team members invite form, team decision on the batch 6 review (#50)

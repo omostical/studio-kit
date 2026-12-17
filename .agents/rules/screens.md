@@ -13,6 +13,11 @@ and when to use each one: `DESIGN.md`.
 
 ## Layout recipes
 
+- **Component prototypes** (one module, not a whole page): wrap it in `<ComponentFrame title description>` from
+  `src/app/prototypes/ComponentFrame.tsx` (white page, bordered box, grey 3:2 stage, caption with the h1 below);
+  centre the module with `mx-auto` and a real-page width (`max-w-3xl` for a wide card, `max-w-md` for a small one).
+  Start from `templates/component`. Everything below applies to the module too; the app shell and content width
+  rules are for product screens only.
 - **Content width (a project setting):** when you set up a project's first page, pick its content width once and
   use it on every page of that project: **896px `max-w-4xl` (default)**, 1024px `max-w-5xl` for data-heavy apps
   (wide tables, dashboards), 768px `max-w-3xl` for reading and single forms. Write the choice in the project's

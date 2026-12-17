@@ -10,8 +10,12 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 
 ## 1. Plan (briefly, in your reply)
 - Name the screen and pick a slug (`billing-settings`).
+- Decide what it is. **A component or module** (one card, panel, menu, timeline: anything that would be one section
+  of a page) starts from the `component` template: it sits in `<ComponentFrame title description>` from
+  `src/app/prototypes/ComponentFrame.tsx`, which gives the h1 and the stage; size the module like a real page
+  section (a card about `max-w-3xl`). **A product screen** (a whole page) uses `AppShell` or the page shell in `.agents/rules/screens.md` instead.
 - Pick the closest template in `src/app/prototypes/templates/` (listed in `src/app/prototypes/catalog.ts`):
-  `dashboard` (key numbers, table, goals), `settings` (tabs, form, switches, danger zone), `sign-in` (auth form),
+  `component` (one module on a stage), `dashboard` (key numbers, table, goals), `settings` (tabs, form, switches, danger zone), `sign-in` (auth form),
   `list-detail` (search, filter, table, details panel). Say which one you start from, or "none" if none fits.
 - List the sections and, for each, which components it uses (see the table in `AGENTS.md`). If a need isn't
   covered by a component, follow "When the answer doesn't exist" in `AGENTS.md`: log it in `GAPS.md`, then leave
@@ -40,7 +44,7 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
   `"use client";` if it has state or handlers.
 - Add the screen to `screens` in `src/app/prototypes/catalog.ts` (`path`, `title`, one-sentence `description`,
   `status: "draft"`, today's date as `updated`), so it shows on the index at `/prototypes`.
-- Import only from `@omostical/studio-kit`, `@omostical/studio-kit/icons` (icons: Nucleo UI outline), and `react`.
+- Import only from `@omostical/studio-kit`, `@omostical/studio-kit/icons` (icons: Nucleo UI outline), and `react` (a component prototype also imports `ComponentFrame` from `src/app/prototypes/ComponentFrame.tsx`).
   An app screen sits in `AppShell` (its `contentArea` and `width` props carry the project's choices). Styling only with token classes
   (`bg-canvas`, `bg-fill-brand`, `text-primary`, `border-default`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
   pick each token by its usage column.
