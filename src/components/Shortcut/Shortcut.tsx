@@ -29,7 +29,7 @@ const SPOKEN: Record<string, string> = {
 export interface ShortcutProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
   /** The keys, in order: `["⌘", "K"]`. One to four (Figma Symbols 1–4). Symbols like ⌘ ⇧ ↵ are read by name. */
   keys: string[];
-  /** Figma "Emphasis". `strong` (default) draws the key-cap outline; `weak` is plain text for tight spots like a menu item. */
+  /** Figma "Emphasis". `strong` (default) draws the key-cap outline inside the box, as in Figma (⌘ K is 44px wide); `weak` is plain text for tight spots like a menu item. */
   emphasis?: "strong" | "weak";
 }
 
@@ -38,7 +38,7 @@ const Shortcut = React.forwardRef<HTMLElement, ShortcutProps>(({ keys, emphasis 
     ref={ref}
     className={cn(
       "inline-flex shrink-0 items-center font-sans type-caption-medium text-secondary",
-      emphasis === "strong" ? "h-size-12 rounded-control-md border border-default px-gap-4" : "h-size-11",
+      emphasis === "strong" ? "h-size-12 rounded-control-md px-gap-4 outline outline-1 -outline-offset-1 outline-border-default" : "h-size-11",
       className
     )}
     {...props}

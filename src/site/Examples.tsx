@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useState } from "react";
+import { cn } from "@/lib/utils";
 import { Button } from "@omostical/studio-kit";
 import { IconButton } from "@omostical/studio-kit";
 import { Avatar } from "@omostical/studio-kit";
@@ -30,11 +31,11 @@ import { Tooltip } from "@omostical/studio-kit";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@omostical/studio-kit";
 import { Toast, ToastProvider, useToast } from "@omostical/studio-kit";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@omostical/studio-kit";
-import { Search, ArrowRight, BarChart3, Bell, Box, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Info, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sun, Trash2, User, X } from "@omostical/studio-kit/icons";
+import { Search, ArrowLeftRight, ArrowRight, BarChart3, Bell, Box, Calendar, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Layers, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sparkles, Sun, Trash2, User, X } from "@omostical/studio-kit/icons";
 import { PreviewFrame } from "./PreviewFrame";
 import { ComponentSection, ExamplesContext, SubBlock } from "./examplesKit";
 import { MoreExamples } from "./ExamplesMore";
-import { Sidebar, useSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSeparator, SidebarSwitcher } from "@omostical/studio-kit";
+import { Sidebar, useSidebar, SidebarAccount, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, SidebarSearch, SidebarSeparator, SidebarSwitcher } from "@omostical/studio-kit";
 import { NavigationBar, NavigationBarEnd, NavigationBarLink, NavigationBarLinks, NavigationBarStart } from "@omostical/studio-kit";
 import { Search as SearchField } from "@omostical/studio-kit";
 import { Slider } from "@omostical/studio-kit";
@@ -143,12 +144,43 @@ function PaginationDemo({ type, pageCount }: { type: PaginationType; pageCount: 
 
 // ─── Reusable doc section header ──────────────────────────────────────────────
 /** Sidebar demo: the onboarding card only fits the expanded sidebar, so it hides on the 52px rail. */
+/** The sample logo from Figma's Sidebar and Navigation Bar: a "W" tile, brand blue (sidebar) or grey (navigation bar). */
+function SampleLogo({ tone = "brand" }: { tone?: "brand" | "neutral" }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "flex size-size-14 shrink-0 items-center justify-center rounded-control-lg type-label-strong-small",
+        tone === "brand" ? "bg-category-brand-strong text-category-brand-on-strong" : "bg-surface-selected text-primary"
+      )}
+    >
+      W
+    </span>
+  );
+}
+
+/** Figma's project thumbnail: a 16px colour tile in front of a Sidebar item. */
+function ProjectTile({ className }: { className: string }) {
+  return <span className={cn("block size-size-9 rounded-control-sm", className)} />;
+}
+
+/** Figma's sample account row: Adam Smith, online, with a short account menu. */
+function SampleAccount({ showEmail = true }: { showEmail?: boolean }) {
+  return (
+    <SidebarAccount name="Adam Smith" email="hello@example.com" avatarSrc="/avatars/sample-person.svg" status showEmail={showEmail}>
+      <DropdownMenuItem icon={<Settings />}>Settings</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem>Log out</DropdownMenuItem>
+    </SidebarAccount>
+  );
+}
+
 function OnboardingCard() {
   const { expanded } = useSidebar();
   if (!expanded) return null;
   return (
     <div className="rounded-container-md border border-default p-gap-9">
-      <ProgressBar label="Onboarding" value={60} valueText="3/5" description="Add your billing details" />
+      <ProgressBar label="Onboarding" value={60} valueText="3/5" description="Fulfill personal information" />
     </div>
   );
 }
@@ -814,15 +846,15 @@ function AllExamples() {
             <PreviewFrame align="start" className="[&>div]:p-0">
               <div className="flex w-full" style={{ height: 560 }}>
                 <Sidebar defaultExpanded={ex.expanded}>
-                  <SidebarHeader logo={<Avatar type="square" size="medium" name="Studio Kit" alt="" />} title="Studio Kit" />
+                  <SidebarHeader logo={<SampleLogo />} title="Studio Kit" />
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <SidebarSwitcher title="Northwind" description="31 seats" aria-label="Switch workspace, Northwind" />
+                      <SidebarSwitcher title="Widelab" description="31 seats" aria-label="Switch workspace, Widelab" />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start">
                       <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
-                      <DropdownMenuItem>Northwind</DropdownMenuItem>
-                      <DropdownMenuItem>Acme Studio</DropdownMenuItem>
+                      <DropdownMenuItem>Widelab</DropdownMenuItem>
+                      <DropdownMenuItem>Studio Kit</DropdownMenuItem>
                       <DropdownMenuItem icon={<Plus />}>Create workspace</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -830,17 +862,19 @@ function AllExamples() {
                     <div className="flex flex-col gap-gap-2">
                       <SidebarItem label="Dashboard" icon={<LayoutGrid />} href="#sidebar" active />
                       <SidebarItem label="Balances" icon={<CreditCard />} href="#sidebar" />
+                      <SidebarItem label="Transactions" icon={<ArrowLeftRight />} href="#sidebar" />
                       <SidebarItem label="Customers" icon={<User />} href="#sidebar" />
                       <SidebarItem label="Products" icon={<Box />} href="#sidebar" />
                     </div>
-                    <SidebarGroup label="Reports">
-                      <SidebarItem label="Revenue" icon={<BarChart3 />} href="#sidebar" />
-                      <SidebarItem label="Invoices" icon={<FileText />} href="#sidebar" />
+                    <SidebarGroup label="Products">
+                      <SidebarItem label="Payments" icon={<CheckCircle2 />} href="#sidebar" />
+                      <SidebarItem label="Billing" icon={<Copy />} href="#sidebar" />
+                      <SidebarItem label="Reporting" icon={<BarChart3 />} href="#sidebar" />
                     </SidebarGroup>
                   </SidebarContent>
                   <SidebarFooter>
                     <OnboardingCard />
-                    <SidebarItem label="Settings" icon={<Settings />} href="#sidebar" />
+                    <SampleAccount />
                   </SidebarFooter>
                 </Sidebar>
                 <div className="flex-1 p-gap-12 type-body-medium text-secondary">Page content</div>
@@ -848,30 +882,59 @@ function AllExamples() {
             </PreviewFrame>
           </SubBlock>
         ))}
-        <SubBlock id="sidebar-template-3" title="Template 3 — shortcuts, collapsible group, nested items, footer divider">
+        <SubBlock id="sidebar-template-3" title="Template 3 — search, shortcuts, group action, project tiles, footer divider">
           <PreviewFrame align="start" className="[&>div]:p-0">
-            <div className="flex w-full" style={{ height: 560 }}>
+            <div className="flex w-full" style={{ height: 640 }}>
               <Sidebar>
-                <SidebarHeader logo={<Avatar type="square" size="medium" name="Studio Kit" alt="" />} title="Studio Kit" description="Team plan" />
+                <SidebarHeader logo={<SampleLogo />} title="Studio Kit" description="Team Plan" />
+                <SidebarSearch label="Search" />
                 <SidebarContent>
                   <div className="flex flex-col gap-gap-2">
-                    <SidebarItem label="Home" icon={<Home />} href="#sidebar" shortcut="⌘1" />
-                    <SidebarItem label="Documents" icon={<FileText />} href="#sidebar" active shortcut="⌘2" />
+                    <SidebarItem label="Inbox" icon={<Mail />} href="#sidebar" shortcut="⌘1" />
+                    <SidebarItem label="Activity" icon={<Bell />} href="#sidebar" shortcut="⌘2" />
+                    <SidebarItem label="Schedule" icon={<Calendar />} href="#sidebar" shortcut="⌘3" />
                   </div>
                   <SidebarSeparator />
-                  <SidebarGroup label="Projects" collapsible action={<IconButton size="xsmall" icon={<Plus />} aria-label="Add project" />}>
-                    <SidebarItem label="Website refresh" icon={<Folder />} href="#sidebar" />
-                    <SidebarItem label="Homepage" level={1} href="#sidebar" />
-                    <SidebarItem label="Pricing page" level={1} href="#sidebar" />
-                    <SidebarItem label="Brand guidelines" icon={<Folder />} href="#sidebar" />
+                  <SidebarGroup label="Shared" action={<IconButton size="xsmall" icon={<Plus />} aria-label="Share a page" />}>
+                    <SidebarItem label="Boosts" icon={<Layers />} href="#sidebar" />
+                    <SidebarItem label="Documents" icon={<FileText />} href="#sidebar" active />
+                  </SidebarGroup>
+                  <SidebarGroup label="Projects" collapsible>
+                    <SidebarItem label="Design" icon={<ProjectTile className="bg-category-blue-subtle" />} href="#sidebar" />
+                    <SidebarItem label="Development Handoff" icon={<ProjectTile className="bg-category-purple-subtle" />} href="#sidebar" />
+                    <SidebarItem label="Feedback & Iteration" icon={<ProjectTile className="bg-category-teal-subtle" />} href="#sidebar" />
+                    <SidebarItem label="Add new project" icon={<Plus />} href="#sidebar" />
                   </SidebarGroup>
                 </SidebarContent>
                 <SidebarFooter divider>
                   <SidebarItem label="Settings" icon={<Settings />} href="#sidebar" />
-                  <SidebarItem label="Help" icon={<Info />} href="#sidebar" />
+                  <SidebarItem label="Help" icon={<Sparkles />} href="#sidebar" />
+                  <SampleAccount />
                 </SidebarFooter>
               </Sidebar>
               <div className="flex-1 p-gap-12 type-body-medium text-secondary">Page content</div>
+            </div>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="sidebar-account" title="Account row — name and email (default) or name only (showEmail={false})">
+          <PreviewFrame align="start" className="[&>div]:p-0">
+            <div className="flex w-full flex-wrap gap-gap-12 p-gap-12">
+              {[true, false].map((showEmail) => (
+                <div key={String(showEmail)} className="flex flex-col gap-gap-5">
+                  <span className="type-caption-medium text-secondary">{showEmail ? "Default: name and email" : "showEmail={false}: name only"}</span>
+                  <div className="flex overflow-hidden rounded-container-md border border-default" style={{ height: 168 }}>
+                    <Sidebar divider={false}>
+                      <SidebarContent>
+                        <SidebarItem label="Settings" icon={<Settings />} href="#sidebar" />
+                        <SidebarItem label="Help" icon={<Sparkles />} href="#sidebar" />
+                      </SidebarContent>
+                      <SidebarFooter divider>
+                        <SampleAccount showEmail={showEmail} />
+                      </SidebarFooter>
+                    </Sidebar>
+                  </div>
+                </div>
+              ))}
             </div>
           </PreviewFrame>
         </SubBlock>
@@ -882,7 +945,7 @@ function AllExamples() {
         id="navigation-bar"
         eyebrow="Navigation / 07"
         title="Navigation Bar"
-        description="Figma Navigation Bar: the 64px bar across the top. Start holds the menu button, logo and links (or Breadcrumbs); End holds search, a segmented control and icon buttons. Links hide below 768px. Press Tab inside the frame to see the Skip to content link."
+        description="Figma Navigation Bar: the 64px bar across the top. Start holds the menu button, logo and links (or Breadcrumbs); End holds search, a segmented control and icon buttons. Links that don't fit scroll inside their strip with faded edges; below 768px they hide. Press Tab inside the frame to see the Skip to content link."
       >
         {(["links", "breadcrumbs"] as const).map((type) => (
           <SubBlock key={type} id={`navigation-bar-${type}`} title={type === "links" ? "Type=Navigation" : "Type=Breadcrumbs"}>
@@ -891,10 +954,21 @@ function AllExamples() {
                 <NavigationBar skipToContentId="navigation-bar">
                   <NavigationBarStart>
                     <div className="flex items-center gap-gap-5">
-                      <Tooltip content="Menu">
-                        <IconButton size="small" icon={<Menu />} aria-label="Open menu" />
-                      </Tooltip>
-                      <Avatar type="square" size="medium" name="Studio Kit" alt="Studio Kit" />
+                      {/* In an app this button opens the Sidebar (see the Tidewater shell); here it lists the links that hide below 768px. */}
+                      <DropdownMenu>
+                        <Tooltip content="Menu">
+                          <DropdownMenuTrigger asChild>
+                            <IconButton size="small" icon={<Menu />} aria-label="Open menu" />
+                          </DropdownMenuTrigger>
+                        </Tooltip>
+                        <DropdownMenuContent align="start">
+                          <DropdownMenuItem icon={<Home />}>Dashboard</DropdownMenuItem>
+                          <DropdownMenuItem icon={<BarChart3 />}>Analytics</DropdownMenuItem>
+                          <DropdownMenuItem icon={<Box />}>Products</DropdownMenuItem>
+                          <DropdownMenuItem icon={<CheckCircle2 />}>Tasks</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                      <SampleLogo tone="neutral" />
                     </div>
                     {type === "links" ? (
                       <NavigationBarLinks>
@@ -906,8 +980,8 @@ function AllExamples() {
                     ) : (
                       <Breadcrumbs className="hidden sm:flex">
                         <BreadcrumbItem href="#navigation-bar" icon={<BarChart3 />}>Analytics</BreadcrumbItem>
-                        <BreadcrumbItem href="#navigation-bar">Reports</BreadcrumbItem>
-                        <BreadcrumbItem>January revenue</BreadcrumbItem>
+                        <BreadcrumbItem href="#navigation-bar">Report</BreadcrumbItem>
+                        <BreadcrumbItem>Adam Smith January</BreadcrumbItem>
                       </Breadcrumbs>
                     )}
                   </NavigationBarStart>
@@ -918,6 +992,7 @@ function AllExamples() {
                       <SegmentedControlItem value="dark" icon={<Moon />} aria-label="Dark" />
                     </SegmentedControl>
                     <div className="flex items-center gap-gap-3">
+                      <Tooltip content="Settings"><IconButton size="small" icon={<Settings />} aria-label="Settings" className="hidden sm:inline-flex" /></Tooltip>
                       <Tooltip content="Inbox"><IconButton size="small" icon={<Mail />} aria-label="Inbox" /></Tooltip>
                       <Tooltip content="Notifications"><IconButton size="small" icon={<Bell />} aria-label="Notifications, 3 unread" /></Tooltip>
                     </div>

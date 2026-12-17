@@ -60,6 +60,8 @@ function useSidebar() {
 const NARROW = "(max-width: 767px)";
 
 export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
+  /** Names the sidebar landmark for screen readers (default "Sidebar"); use the product or workspace name. */
+  "aria-label"?: string;
   /** Figma "Expanded": full width with labels (`true`), or a 52px rail of icons (`false`). Controlled. */
   expanded?: boolean;
   /** Starting state when `expanded` isn't controlled. Default `true`, but always collapsed below 768px. */
@@ -106,7 +108,8 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
       const onKey = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
           setExpanded(false);
-          toggleRef.current?.focus();
+          // The collapse button gives way to the expand button: focus it once it has rendered.
+          requestAnimationFrame(() => toggleRef.current?.focus());
         }
       };
       const onPointer = (event: PointerEvent) => {
@@ -143,6 +146,8 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
               else if (ref) ref.current = node;
             }}
             data-expanded={expanded}
+            // A complementary landmark needs a name; pass `aria-label` to name it after the product ("Acme").
+            aria-label="Sidebar"
             className={cn(
               "flex h-full flex-col gap-gap-7 overflow-hidden bg-surface-section px-gap-5 py-gap-7",
               // token-lint-ignore: Figma Sidebar widths 260 and 52 (no container-width token, GAPS.md)
@@ -250,7 +255,11 @@ const SidebarHeader = React.forwardRef<HTMLDivElement, SidebarHeaderProps>(
                 icon={<PanelLeft />}
                 aria-label={toggleLabel}
                 aria-expanded={expanded}
-                onClick={() => setExpanded(!expanded)}
+                onClick={(event) => {
+                  setExpanded(!expanded);
+                  // Collapsing swaps in the logo's expand button; after a key press, move focus to it.
+                  if (expanded && logo && event.detail === 0) requestAnimationFrame(() => toggleRef.current?.focus());
+                }}
                 className={cn(!expanded && "mx-auto")}
               />
             )}
@@ -705,7 +714,7 @@ SidebarProgressCard.displayName = "SidebarProgressCard";
 export interface SidebarAccountProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   /** The signed-in person's name. Also the row's label and the tooltip when collapsed. */
   name: string;
-  /** Their email, shown at the top of the menu (and in the row when `showEmail` is on). */
+  /** Their email: the row's second line (unless `showEmail` is off) and the top of the menu. */
   email?: string;
   /** Their photo URL. Without it the Avatar shows initials. */
   avatarSrc?: string;
@@ -713,7 +722,7 @@ export interface SidebarAccountProps extends Omit<React.ButtonHTMLAttributes<HTM
   status?: boolean;
   /** What the presence dot means, for screen readers. Default "Online". */
   statusLabel?: string;
-  /** Show the email as a second line in the row, with a bigger avatar. Default `false`: one line, like affectUI. */
+  /** Show the email as a second line in the row, with a bigger avatar (Figma). Default `true`; `false` keeps one line with the name only. */
   showEmail?: boolean;
   /**
    * The account menu under the name and email: DropdownMenuItems, submenus (Language, Appearance) and separators.
@@ -728,7 +737,9 @@ export interface SidebarAccountProps extends Omit<React.ButtonHTMLAttributes<HTM
  * SidebarFooter.
  */
 const SidebarAccount = React.forwardRef<HTMLButtonElement, SidebarAccountProps>(
-  ({ name, email, avatarSrc, status = false, statusLabel, showEmail = false, children, className, ...props }, ref) => {
+  ({ name, email, avatarSrc, status = false, statusLabel, showEmail = true, children, className, ...props }, ref) => {
+    // Two lines only when there is an email to show.
+    const twoLine = showEmail && email != null;
     const { expanded } = useSidebar();
     const trigger = (
       <DropdownMenuTrigger asChild>
@@ -743,12 +754,12 @@ const SidebarAccount = React.forwardRef<HTMLButtonElement, SidebarAccountProps>(
           )}
           {...props}
         >
-          <Avatar name={name} src={avatarSrc} size={showEmail && expanded ? "medium" : "small"} status={status} statusLabel={statusLabel} alt="" />
+          <Avatar name={name} src={avatarSrc} size={twoLine && expanded ? "medium" : "small"} status={status} statusLabel={statusLabel} alt="" />
           {expanded && (
             <>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className={cn("truncate text-control", showEmail ? "type-label-strong-small" : "type-label-small")}>{name}</span>
-                {showEmail && email != null && <span className="truncate type-label-small text-secondary">{email}</span>}
+                <span className={cn("truncate text-control", twoLine ? "type-label-strong-small" : "type-label-small")}>{name}</span>
+                {twoLine && <span className="truncate type-label-small text-secondary">{email}</span>}
               </span>
               <ChevronDown aria-hidden="true" className="size-size-7 shrink-0 text-secondary" />
             </>

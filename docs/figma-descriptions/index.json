@@ -241,7 +241,7 @@
   {
     "id": "5321:9464",
     "name": "Navigation Bar",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/NavigationBar",
     "file": "navigation-bar.md"
   },
@@ -332,7 +332,7 @@
   {
     "id": "5240:20822",
     "name": "Sidebar",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Sidebar",
     "file": "sidebar.md"
   },
@@ -504,7 +504,7 @@
   {
     "id": "938:37191",
     "name": "Shortcut",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Shortcut",
     "file": "shortcut.md"
   },

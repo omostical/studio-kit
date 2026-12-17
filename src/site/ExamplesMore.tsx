@@ -927,7 +927,7 @@ export function MoreExamples() {
           <PreviewFrame>
             <Shortcut keys={["⌘", "K"]} />
             <Shortcut keys={["⌘", "K"]} emphasis="weak" />
-            <Shortcut keys={["Shift", "⌘", "P"]} />
+            <Shortcut keys={["⇧", "⌘", "P"]} />
           </PreviewFrame>
         </SubBlock>
         <SubBlock id="shortcut-hint" title="In a hint">
