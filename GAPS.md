@@ -42,9 +42,7 @@ AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRan
 ### Tier 2: getting the kit into other projects (agentic distribution)
 
 - Component registry: a shadcn-compatible registry (`public/r/<name>.json`) generated from `src/components`, with the tokens CSS as a dependency, so `npx shadcn add <url>/r/button.json` installs a component into a client repo (not a component) — needed by client projects outside this repo
-- llms.txt: a generated `/llms.txt` and `/llms-full.txt` listing every component, its props and usage, for assistants that read the web (not a component) — needed by agents working outside this repo
 - Hosted docs MCP: an MCP server that serves component docs, code and "add a component" / "build a screen" prompts without Storybook running (today only the local Storybook MCP exists) — needed by agents working outside this repo
-- Copy prompt: a button on each `/components` page that copies a ready prompt to use the component in Claude, Cursor or v0 — needed by the docs site
 - Portable agent skill: a Studio Kit skill that installs into another repo (which component fits where, tokens, review checklist) — the current skills only run inside this repo
 
 ### Tier 3: content between components and screens

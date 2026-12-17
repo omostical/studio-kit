@@ -167,6 +167,7 @@ $MARKER
 Build UI only from \`$PACKAGE\` (components) and \`$PACKAGE/icons\` (icons), with its token classes.
 Every token, its light and dark value and when to use it: \`node_modules/$PACKAGE/dist/DESIGN.md\`.
 No hex codes, no Tailwind palette classes (\`bg-blue-500\`), no other icon packages. Dark mode: \`data-theme="dark"\`.
+What each component is for and every prop: $SITE/llms.txt (one page per component, e.g. $SITE/llms/button.md).
 EOF
   ok "Added them to $DOC."
 fi
