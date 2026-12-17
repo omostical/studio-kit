@@ -9,7 +9,7 @@ type Theme = "light" | "dark";
 type Frame = "desktop" | "mobile";
 
 /**
- * The showcase stage: one component, centred on an empty background, with a small control bar for theme and
+ * The showcase stage: one component, centred on a soft inset panel (bg-canvas on a bg-surface-section page), with a small control bar for theme and
  * frame width. "Hide controls" (or the H key) clears the bar for a clean screen recording; H or Escape brings it
  * back. The theme is set on <html> so menus, tooltips and other overlays (portalled to <body>) follow it.
  */
@@ -31,7 +31,7 @@ export function Stage({ title, description, children }: { title: string; descrip
 
   React.useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
+      const target = event.target instanceof Element ? event.target : null;
       if (target?.closest("input, textarea, select, [contenteditable='true'], [role='menu'], [role='dialog']")) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.key === "h" || event.key === "H") setControls((shown) => !shown);
@@ -42,9 +42,9 @@ export function Stage({ title, description, children }: { title: string; descrip
   }, []);
 
   return (
-    <main className="flex min-h-screen flex-col bg-canvas text-body">
+    <main className="flex min-h-screen flex-col bg-surface-section text-body">
       {controls ? (
-        <header className="flex flex-wrap items-center justify-between gap-gap-9 border-b border-default px-gap-9 py-gap-7 sm:px-gap-12">
+        <header className="flex flex-wrap items-center justify-between gap-gap-9 px-gap-9 py-gap-7 sm:px-gap-12">
           <div className="flex min-w-0 items-center gap-gap-9">
             <LinkButton asChild variant="secondary" size="small" prefixIcon={<ArrowLeft />}>
               <Link href="/showcase">Showcase</Link>
@@ -91,13 +91,16 @@ export function Stage({ title, description, children }: { title: string; descrip
           </Button>
         </>
       )}
-      <div className="flex flex-1 items-center justify-center px-gap-9 py-gap-14 sm:px-gap-12">
-        <div
-          className="flex w-full justify-center"
-          // A 375pt phone frame: a device width, not a design value, so no token describes it.
-          style={frame === "mobile" ? { maxWidth: 375 } : undefined}
-        >
-          {children}
+      {/* The stage: a soft, inset panel on the page, so the component sits on a calm surface with room around it. */}
+      <div className={`flex flex-1 px-gap-5 pb-gap-5 sm:px-gap-7 sm:pb-gap-7 ${controls ? "" : "pt-gap-5 sm:pt-gap-7"}`}>
+        <div className="flex flex-1 items-center justify-center rounded-container-xl bg-canvas px-gap-9 py-gap-14 sm:px-gap-12">
+          <div
+            className="flex w-full justify-center"
+            // A 375pt phone frame: a device width, not a design value, so no token describes it.
+            style={frame === "mobile" ? { maxWidth: 375 } : undefined}
+          >
+            {children}
+          </div>
         </div>
       </div>
     </main>
