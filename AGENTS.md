@@ -11,6 +11,7 @@ you to everything else; you shouldn't have to read the component source to use t
 | Writing any UI code | `DESIGN.md` — every token with its light/dark value and when to use it |
 | Building a screen in `src/app/prototypes/` | `.agents/rules/screens.md` — page shell, headings, modals, tables at 375px |
 | Changing `src/components/` or `docs/figma-descriptions/` | `.agents/rules/components.md` — structure, Figma prop names, intent words, catalog status |
+| Adding or changing a transition or animation | `.agents/rules/motion.md` — when to animate, the allowed durations and easing, reduced motion, which animations.dev skills to load |
 
 ## Rules (must)
 
