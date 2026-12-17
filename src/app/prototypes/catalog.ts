@@ -59,6 +59,13 @@ export const screens: Prototype[] = [
     updated: "2026-12-16",
   },
   {
+    path: "toast-close-lab",
+    title: "Toast close lab",
+    description: "Where the Toast's × sits (inside, or a round button on the top-right or top-left corner) and whether it shows only on hover, with live toasts to try it.",
+    status: "draft",
+    updated: "2026-12-17",
+  },
+  {
     path: "command-menu-lab",
     title: "Command menu lab",
     description: "The command menu drawn four ways (today, Calm, Compact, Guided) with switches for search size, row height, second text, headings, shortcuts, icons and footer, to pick a direction before the component changes.",
