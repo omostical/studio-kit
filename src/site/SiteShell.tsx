@@ -21,20 +21,46 @@ import {
   SidebarItem,
   SidebarSearch,
   Tooltip,
+  useSidebar,
 } from "@omostical/studio-kit";
-import { BookOpen, Clock, Component, Github, LayoutGrid, Moon, Palette, Settings2, Sun } from "@omostical/studio-kit/icons";
+import {
+  BookOpen,
+  ChevronRight,
+  Clock,
+  Component,
+  Github,
+  Layers,
+  LayoutGrid,
+  Moon,
+  Palette,
+  Settings2,
+  Sun,
+} from "@omostical/studio-kit/icons";
+import { cn } from "@/lib/utils";
 
-export interface ShellGroup {
-  name: string;
-  items: { slug: string; title: string; status: "stable" | "beta" }[];
+/** A link in the sidebar: where it goes, its name, and an optional status (draft · review · approved, beta). */
+export interface NavLink {
+  href: string;
+  title: string;
+  status?: string;
 }
 
-const PAGES = [
-  { href: "/components", label: "Library", icon: <LayoutGrid /> },
-  { href: "/components/docs", label: "Docs", icon: <BookOpen /> },
-  { href: "/components/foundations", label: "Foundations", icon: <Palette /> },
-  { href: "/components/changelog", label: "Changelog", icon: <Clock /> },
-];
+/** A labelled set of links inside a branch (Actions, Form … in Library; Patterns, Labs in Playground). */
+export interface NavGroup {
+  name: string;
+  items: NavLink[];
+}
+
+/** The whole site map, built on the server by DocsLayout. */
+export interface SiteNav {
+  docs: NavLink[];
+  foundations: NavLink[];
+  library: NavGroup[];
+  playground: NavGroup[];
+  templates: NavGroup[];
+}
+
+const STATUS: Record<string, string> = { draft: "Draft", review: "Review", approved: "Approved", beta: "Beta" };
 
 function ThemeToggle() {
   const [dark, setDark] = React.useState(false);
@@ -68,14 +94,145 @@ function ThemeToggle() {
   );
 }
 
-/**
- * The docs site's frame: Studio Kit's own AppShell and Sidebar. Search (⌘K) opens a CommandMenu over every page and
- * component; the sidebar lists the pages, then the components by group with a count.
+function Count({ n, noun }: { n: number; noun: string }) {
+  return (
+    <span className="type-label-small text-secondary" aria-label={`${n} ${noun}`}>
+      {n}
+    </span>
+  );
+}
+
+function Leaf({ link, pathname, level = 1 }: { link: NavLink; pathname: string; level?: 0 | 1 }) {
+  return (
+    <SidebarItem
+      asChild
+      level={level}
+      label={link.title}
+      active={pathname === link.href}
+      badge={link.status ? <span className="type-label-small text-secondary">{STATUS[link.status] ?? link.status}</span> : undefined}
+    >
+      <Link href={link.href} />
+    </SidebarItem>
+  );
+}
+
+/*
+ * stand-in: Sidebar expandable item
+ * A top-level item that opens its own page and, with the chevron beside it, shows its sub-pages underneath. Built
+ * from SidebarItem and IconButton until the Sidebar has an expandable item (GAPS.md).
  */
-export function SiteShell({ groups, children }: { groups: ShellGroup[]; children: React.ReactNode }) {
+function Branch({
+  label,
+  icon,
+  href,
+  count,
+  noun,
+  pathname,
+  also = [],
+  children,
+}: {
+  /** Other route prefixes whose pages belong to this branch (Library: /components). */
+  also?: string[];
+  label: string;
+  icon: React.ReactNode;
+  href: string;
+  count?: number;
+  noun?: string;
+  pathname: string;
+  children: React.ReactNode;
+}) {
+  const { expanded } = useSidebar();
+  const active = pathname === href;
+  const inside = [href, ...also].some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const [open, setOpen] = React.useState(inside);
+  React.useEffect(() => {
+    if (inside) setOpen(true);
+  }, [inside]);
+  const id = React.useId();
+  return (
+    <div className="flex flex-col gap-gap-2">
+      {/* One surface: the item and its arrow share the row's hover and active fill; each keeps its own focus ring. */}
+      <div
+        className={cn(
+          "flex items-center rounded-control-lg transition-colors duration-150",
+          active ? "bg-fill-tertiary-subtle" : "hover:bg-fill-ghost-hover"
+        )}
+      >
+        <div className="min-w-0 flex-1">
+          <SidebarItem
+            asChild
+            label={label}
+            icon={icon}
+            active={active}
+            className={ROW_PART}
+            badge={count != null && noun ? <Count n={count} noun={noun} /> : undefined}
+          >
+            <Link href={href} />
+          </SidebarItem>
+        </div>
+        {expanded && (
+          <IconButton
+            size="xsmall"
+            className={cn("mr-gap-3 [&_svg]:size-size-7", ROW_PART)}
+            icon={<ChevronRight className={cn("transition-transform duration-150", open && "rotate-90")} />}
+            aria-label={`${open ? "Hide" : "Show"} ${label} pages`}
+            aria-expanded={open}
+            aria-controls={id}
+            onClick={() => setOpen(!open)}
+          />
+        )}
+      </div>
+      <div id={id} hidden={!expanded || !open} className="flex flex-col gap-gap-2">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Groups inside a branch: each a folder that opens when it holds the current page (or always, when `open`). */
+function Groups({ groups, pathname, open = false }: { groups: NavGroup[]; pathname: string; open?: boolean }) {
+  return (
+    <>
+      {groups.map((g) => (
+        <SidebarGroup
+          key={g.name}
+          label={g.name}
+          collapsible
+          defaultOpen={open || g.items.some((i) => i.href === pathname)}
+          action={<Count n={g.items.length} noun={g.name.toLowerCase()} />}
+        >
+          {g.items.map((item) => (
+            <Leaf key={item.href} link={item} pathname={pathname} />
+          ))}
+        </SidebarGroup>
+      ))}
+    </>
+  );
+}
+
+/** The item and the arrow inside an expandable row draw no fill of their own: the row behind them does. */
+const ROW_PART = "bg-transparent hover:bg-transparent active:bg-transparent aria-expanded:bg-transparent";
+
+const total = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
+
+/**
+ * The docs site's frame: Studio Kit's own AppShell and Sidebar, holding the whole site map in two parts. First about
+ * the kit: Docs, Foundations and Changelog. Then what's in it: Library (components), Playground (components together)
+ * and Templates (complete screens). Each opens its page; the chevron shows its sub-pages. Search (⌘K) covers
+ * everything; Workbench sits in the footer.
+ */
+export function SiteShell({ nav, children }: { nav: SiteNav; children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const components = total(nav.library);
+
+  const search: { heading: string; icon: React.ReactNode; items: (NavLink & { group?: string })[] }[] = [
+    { heading: "Docs", icon: <BookOpen />, items: [...nav.docs, { href: "/changelog", title: "Changelog" }] },
+    { heading: "Foundations", icon: <Palette />, items: nav.foundations },
+    { heading: "Library", icon: <Component />, items: nav.library.flatMap((g) => g.items.map((i) => ({ ...i, group: g.name }))) },
+    { heading: "Playground", icon: <Layers />, items: nav.playground.flatMap((g) => g.items.map((i) => ({ ...i, group: g.name }))) },
+    { heading: "Templates", icon: <LayoutGrid />, items: nav.templates.flatMap((g) => g.items.map((i) => ({ ...i, group: g.name }))) },
+  ];
 
   const sidebar = (
     <Sidebar aria-label="Studio Kit docs">
@@ -86,14 +243,14 @@ export function SiteShell({ groups, children }: { groups: ShellGroup[]; children
           </span>
         }
         title="Studio Kit"
-        description={`${total} components`}
+        description={`${components} components`}
       />
       <CommandMenu>
         <CommandMenuTrigger asChild>
-          <SidebarSearch label="Search components" />
+          <SidebarSearch label="Search" />
         </CommandMenuTrigger>
         <CommandMenuContent
-          placeholder="Search pages and components"
+          placeholder="Search docs, components and templates"
           footer={
             <>
               <span className="flex items-center gap-gap-3">
@@ -106,60 +263,53 @@ export function SiteShell({ groups, children }: { groups: ShellGroup[]; children
             </>
           }
         >
-          <CommandMenuGroup heading="Pages">
-            {PAGES.map((p) => (
-              <CommandMenuItem key={p.href} icon={p.icon} onSelect={() => router.push(p.href)}>
-                {p.label}
-              </CommandMenuItem>
-            ))}
-          </CommandMenuGroup>
-          <CommandMenuGroup heading="Components">
-            {groups.flatMap((g) =>
-              g.items.map((c) => (
+          {search.map((s) => (
+            <CommandMenuGroup key={s.heading} heading={s.heading}>
+              {s.items.map((item) => (
                 <CommandMenuItem
-                  key={c.slug}
-                  icon={<Component />}
-                  description={g.name}
-                  keywords={[c.slug]}
-                  onSelect={() => router.push(`/components/${c.slug}`)}
+                  key={item.href}
+                  icon={s.icon}
+                  description={item.group}
+                  keywords={[item.href]}
+                  onSelect={() => router.push(item.href)}
                 >
-                  {c.title}
+                  {item.title}
                 </CommandMenuItem>
-              ))
-            )}
-          </CommandMenuGroup>
+              ))}
+            </CommandMenuGroup>
+          ))}
           <CommandMenuEmpty />
         </CommandMenuContent>
       </CommandMenu>
       <SidebarContent aria-label="Docs">
         <div className="flex flex-col gap-gap-2">
-          {PAGES.map((p) => (
-            <SidebarItem key={p.href} asChild label={p.label} icon={p.icon} active={pathname === p.href}>
-              <Link href={p.href} />
-            </SidebarItem>
-          ))}
+          <Branch label="Docs" icon={<BookOpen />} href="/docs" pathname={pathname}>
+            {nav.docs
+              .filter((d) => d.href !== "/docs")
+              .map((d) => (
+                <Leaf key={d.href} link={d} pathname={pathname} />
+              ))}
+          </Branch>
+          <Branch label="Foundations" icon={<Palette />} href="/foundations" pathname={pathname}>
+            {nav.foundations.map((f) => (
+              <Leaf key={f.href} link={f} pathname={pathname} />
+            ))}
+          </Branch>
+          <SidebarItem asChild label="Changelog" icon={<Clock />} active={pathname === "/changelog"}>
+            <Link href="/changelog" />
+          </SidebarItem>
         </div>
-        {groups.map((g) => (
-          <SidebarGroup
-            key={g.name}
-            label={g.name}
-            collapsible
-            action={
-              <span className="rounded-control-sm border border-default px-gap-3 type-caption-medium text-secondary" aria-label={`${g.items.length} components`}>
-                {g.items.length}
-              </span>
-            }
-          >
-            {g.items.map((c) => {
-              const href = `/components/${c.slug}`;
-              return (
-                <SidebarItem key={c.slug} asChild label={c.title} active={pathname === href} badge={c.status === "beta" ? "Beta" : undefined}>
-                  <Link href={href} />
-                </SidebarItem>
-              );
-            })}
-          </SidebarGroup>
-        ))}
+        <div className="flex flex-col gap-gap-2 pt-gap-9">
+          <Branch label="Library" icon={<Component />} href="/library" also={["/components"]} count={components} noun="components" pathname={pathname}>
+            <Groups groups={nav.library} pathname={pathname} />
+          </Branch>
+          <Branch label="Playground" icon={<Layers />} href="/playground" count={total(nav.playground)} noun="playgrounds" pathname={pathname}>
+            <Groups groups={nav.playground} pathname={pathname} open />
+          </Branch>
+          <Branch label="Templates" icon={<LayoutGrid />} href="/templates" count={total(nav.templates)} noun="templates" pathname={pathname}>
+            <Groups groups={nav.templates} pathname={pathname} open />
+          </Branch>
+        </div>
       </SidebarContent>
       <SidebarFooter>
         <SidebarItem asChild label="Workbench" icon={<Settings2 />}>
