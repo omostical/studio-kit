@@ -36,6 +36,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTrigger,
+  MultiSelect,
   Pagination,
   Popup,
   PopupAnchor,
@@ -723,7 +724,7 @@ function Detail({ term, value }: { term: string; value: string }) {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function InviteForm({ existing, onInvite }: { existing: Member[]; onInvite: (emails: string[], role: Role) => void }) {
-  const [emails, setEmails] = React.useState("");
+  const [emails, setEmails] = React.useState<string[]>([]);
   const [role, setRole] = React.useState<Role>("editor");
   const [message, setMessage] = React.useState("");
   const [error, setError] = React.useState<string | undefined>();
@@ -732,19 +733,11 @@ function InviteForm({ existing, onInvite }: { existing: Member[]; onInvite: (ema
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const list = emails
-      .split(/[\s,;]+/)
-      .map((s) => s.trim().toLowerCase())
-      .filter(Boolean);
-    const bad = list.find((s) => !EMAIL.test(s));
-    const taken = list.find((s) => existing.some((m) => m.email === s));
-    const found = !list.length
-      ? "Enter at least one email address, for example sam@northwind.studio."
-      : bad
-        ? `“${bad}” isn't a full email address. Check it has a name, an @ and a domain.`
-        : taken
-          ? `${taken} is already in this workspace. Remove it from the list to send the rest.`
-          : undefined;
+    const list = emails.map((s) => s.toLowerCase());
+    const found = !list.length ? "Enter at least one email address, for example sam@northwind.studio." : undefined;
+    // An address the field rejected is still in it with its error: fix that before sending.
+    const rejected = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (!found && rejected) return rejected.focus();
     setError(found);
     if (found) {
       requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
@@ -758,17 +751,25 @@ function InviteForm({ existing, onInvite }: { existing: Member[]; onInvite: (ema
     <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
       <ModalHeader title="Invite people" description="They'll get an email with a link to join Northwind Studio." />
       <ModalBody className="grid gap-gap-11">
-        <TextArea
+        <MultiSelect
           label="Email addresses"
-          rows={3}
-          placeholder="sam@northwind.studio, alex@northwind.studio"
+          options={[]}
+          allowCustomValues
+          // Each address is checked as it is added, so a mistake is caught before Send.
+          validateCustomValue={(text) => {
+            const email = text.toLowerCase();
+            if (!EMAIL.test(email)) return `“${text}” isn't a full email address. Check it has a name, an @ and a domain.`;
+            if (existing.some((m) => m.email === email)) return `${email} is already in this workspace. Enter someone new.`;
+            return undefined;
+          }}
+          placeholder="sam@northwind.studio"
           value={emails}
-          onChange={(e) => {
-            setEmails(e.target.value);
+          onValueChange={(next) => {
+            setEmails(next);
             if (error) setError(undefined);
           }}
           error={error}
-          helperText="Separate addresses with commas or new lines."
+          helperText="Press Enter or type a comma after each address."
         />
         <Select label="Role" value={role} onValueChange={(v) => setRole(v as Role)} helperText={ROLES[role].description}>
           {(Object.keys(ROLES) as Role[]).map((r) => (

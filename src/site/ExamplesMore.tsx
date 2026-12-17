@@ -464,11 +464,31 @@ function ComboBoxDemo() {
   );
 }
 
-function MultiSelectDemo({ display }: { display?: "tags" | "count" }) {
-  const [value, setValue] = useState<string[]>(["gh", "ke"]);
+function MultiSelectDemo({ display, many }: { display?: "tags" | "count"; many?: boolean }) {
+  const [value, setValue] = useState<string[]>(many ? COUNTRIES.slice(0, 6).map((c) => c.value) : ["gh", "ke"]);
   return (
     <div className="w-full max-w-sm">
       <MultiSelect label="Shipping countries" placeholder="Search countries" options={COUNTRIES} value={value} onValueChange={setValue} display={display} helperText="We only show products in these countries." />
+    </div>
+  );
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function MultiSelectEmailDemo() {
+  const [value, setValue] = useState<string[]>(["sam@northwind.studio"]);
+  return (
+    <div className="w-full max-w-sm">
+      <MultiSelect
+        label="Invite people"
+        placeholder="Email address"
+        options={[]}
+        allowCustomValues
+        validateCustomValue={(text) => (EMAIL.test(text) ? undefined : `“${text}” isn't a full email address. Check it has a name, an @ and a domain.`)}
+        value={value}
+        onValueChange={setValue}
+        helperText="Press Enter or type a comma after each address."
+      />
     </div>
   );
 }
@@ -680,6 +700,16 @@ export function MoreExamples() {
         <SubBlock id="multi-select-tags" title="Values as chips">
           <PreviewFrame>
             <MultiSelectDemo />
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="multi-select-many" title="Values that don't fit become “+N” — press it to see them all">
+          <PreviewFrame>
+            <MultiSelectDemo many />
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="multi-select-typed" title="Typed values (allowCustomValues), each checked as it's added">
+          <PreviewFrame>
+            <MultiSelectEmailDemo />
           </PreviewFrame>
         </SubBlock>
         <SubBlock id="multi-select-count" title="Values as a count">

@@ -10,6 +10,10 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- extend(MultiSelect): `allowCustomValues` lets people type values that aren't in the list (Enter, comma, semicolon or a pasted list), and `validateCustomValue` checks each one with a fix-it message — needed by the Team members invite form, team decision on the batch 6 review (#50)
+- refine(MultiSelect): chips stay on one line and the field keeps its height; values that don't fit become a "+N" chip that lists them and shows them all when pressed — team decision on the batch 6 review (#50)
+- refine(ComboBox, MultiSelect): promoted to stable; every Figma difference was decided in favour of the code (heights, plain arrow, Clear button, ghost width, soft ring, 24px tags, "2 selected") — batch 6 review (#50)
+
 - refine(Sidebar): `SidebarAccount` shows name and email by default, as in Figma (`showEmail` now defaults to `true`; pass `false` for the one-line row) — team decision on the batch 5 review (#49)
 - refine(NavigationBar): links that don't fit scroll sideways inside their strip with faded edges and keep the active link in view, instead of running under the search field — found on the batch 5 review (#49)
 - refine(NavigationBar): links are 32px tall, the logo's height, as in Figma — team decision on the batch 5 review (#49)

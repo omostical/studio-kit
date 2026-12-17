@@ -54,6 +54,30 @@ export const People: Story = {
   args: { label: "Assignees", options: people, placeholder: "Search people", helperText: undefined, defaultValue: [] },
 };
 
+/** Tags stay on one line: the values that don't fit become a "+N" chip; hover or focus it to see them. */
+export const ManyValues: Story = {
+  args: { defaultValue: ["ghana", "kenya", "united-kingdom", "netherlands", "portugal", "japan"] },
+};
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Free entry: type or paste email addresses; Enter, a comma or a semicolon adds each one. People from the list can
+ * still be picked. An address that fails the check stays in the field with the error.
+ */
+export const TypedValues: Story = {
+  args: {
+    label: "Invite people",
+    options: people,
+    defaultValue: [],
+    placeholder: "Name or email address",
+    helperText: "Separate addresses with commas.",
+    allowCustomValues: true,
+    validateCustomValue: (text) =>
+      EMAIL.test(text) ? undefined : `“${text}” isn't a full email address. Check it has a name, an @ and a domain.`,
+  },
+};
+
 export const WithError: Story = {
   args: { defaultValue: [], error: "Choose at least one country to ship to." },
 };
