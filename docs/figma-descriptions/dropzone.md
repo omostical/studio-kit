@@ -1,4 +1,4 @@
-**Status: beta** — in code as `FileUpload`.
+**Status: stable** — in code as `FileUpload`.
 
 The drag-and-drop area of **File Upload**, with a button to browse files.
 

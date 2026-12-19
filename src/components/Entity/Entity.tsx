@@ -12,8 +12,9 @@ import { Thumbnail, type ThumbnailSize, type ThumbnailType } from "../Thumbnail/
  * icon · Logo Type → src. The graphic alone is the Figma component; `title` and `description` add the text the
  * catalog describes ("avatar, title and secondary text"), laid out like a list row: 8px to the text, 12px after a
  * 32px graphic; title Label/Small, description Caption/Medium in text/secondary.
- * Icons are 16px up to 24, and 24px at 32. Icon tones: strong text/primary, base text/secondary, subtle
- * text/tertiary (an icon beside text that carries the meaning), danger text/danger.
+ * Icons are 16px up to 24, and 24px at 32. Icon tones as in Figma: strong text/primary, base text/body, subtle
+ * text/secondary, danger text/danger. Payment artwork has 4px corners at every size; flags 2px corners and a
+ * border/default hairline, so white flags keep their edge.
  */
 
 export type EntityType =
@@ -35,19 +36,13 @@ const boxSize: Record<EntitySize, string> = {
   large: "size-size-14",
 };
 const iconTone: Record<string, string> = {
-  "icon-subtle": "text-tertiary",
-  "icon-base": "text-secondary",
+  "icon-subtle": "text-secondary",
+  "icon-base": "text-body",
   "icon-strong": "text-primary",
   "icon-danger": "text-danger",
 };
 const avatarSize: Partial<Record<EntitySize, AvatarSize>> = { small: "xsmall", medium: "small", large: "medium" };
 const thumbnailSize: Record<EntitySize, ThumbnailSize> = { xsmall: "xsmall", small: "small", medium: "medium", large: "large" };
-const imageRadius: Record<EntitySize, string> = {
-  xsmall: "rounded-control-sm",
-  small: "rounded-control-sm",
-  medium: "rounded-control-sm",
-  large: "rounded-control-md",
-};
 
 export interface EntityProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "title"> {
   /**
@@ -137,8 +132,10 @@ const Entity = React.forwardRef<HTMLSpanElement, EntityProps>(
               alt={label}
               className={cn(
                 "max-h-full w-full",
-                type === "logo" ? "h-full object-contain" : cn("object-cover", imageRadius[size]),
-                type === "flag" && "border border-default"
+                type === "logo" && "h-full object-contain",
+                type === "payment" && "rounded-control-sm object-cover",
+                // token-lint-ignore: Figma flags have 1px corners; no corner-radius token is below 4px (radius-50 is a primitive)
+                type === "flag" && "rounded-[2px] border border-default object-cover"
               )}
             />
           )}
