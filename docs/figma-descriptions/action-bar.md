@@ -1,4 +1,4 @@
-**Status: beta** — in code as `ActionBar`.
+**Status: stable** — in code as `ActionBar`.
 
 A floating bar of actions that appears when people select items (rows in a table, files, cards) and applies the actions to that selection.
 
@@ -11,7 +11,7 @@ A floating bar of actions that appears when people select items (rows in a table
 ---
 
 **Usage guidelines**
-- In code: `<ActionBar count={n} onClear={…} moreActions={…}>` with small Buttons as children; it hides at 0 and announces the count.
+- In code: `<ActionBar count={n} onClear={…} moreActions={…}>` with small Border Buttons as children (Danger last); it hides at 0 and announces the count.
 - Show the number of selected items and a way to clear the selection.
 - Keep 2–5 actions; put the rest in a "More" menu.
 - Hide it as soon as nothing is selected.
