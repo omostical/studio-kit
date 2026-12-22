@@ -10,6 +10,9 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(ActionBar): Figma's look — 16 / 20px padding, Elevation/Medium, Border × and ··· buttons, 24px of space (no divider) between the count and the actions, the count in text/body — stable batch 8 decisions
+- refine(SelectTile): Figma's edges — 10px corners, 12 / 16px padding, control borders at rest and disabled (no 50% opacity), selected as bg/field + border/brand-strong + Forms/Active, no check marker, entity in text/primary; the card layout and the price or Badge suffix stay — stable batch 8 decisions
+- refine(ActionBar, SelectTile): promoted from beta to stable — every Figma difference decided on the batch 8 review; now used in the Team members and Billing settings prototypes
 - refine(FilterButton): Figma's look — white field with a brand border while selected, the label neutral and the value in brand ("Status Open"), regular-weight labels, the Border Button edge, no icon by default, and the × drawn inside the border (still its own button) in place of the chevron — stable batch 7 decisions
 - refine(Entity): icon tones as in Figma (base text/body, subtle text/secondary), payment artwork 4px corners at every size, flags 2px corners with the hairline — stable batch 7 decisions
 - refine(FileUpload): the drop area uses Figma's tray-arrow upload icon (`Upload`); `CloudUpload` is kept as a deprecated alias of it — stable batch 7 decisions

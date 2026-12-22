@@ -37,7 +37,7 @@
   {
     "id": "9711:2016",
     "name": "Action Bar",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/ActionBar",
     "file": "action-bar.md"
   },
@@ -430,7 +430,7 @@
   {
     "id": "9657:159805",
     "name": "Select Tile",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/SelectTile",
     "file": "select-tile.md"
   },
