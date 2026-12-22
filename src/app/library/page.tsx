@@ -2,9 +2,6 @@ import Link from "next/link";
 import { Badge, Typography } from "@omostical/studio-kit";
 import { siteComponents } from "@/site/catalog";
 import { componentGroups } from "@/site/nav";
-
-export const metadata = { title: "Library — Studio Kit" };
-
 /** Library: every component, by group, as cards that open its page. */
 export default function LibraryPage() {
   const all = siteComponents();
@@ -54,6 +51,7 @@ export default function LibraryPage() {
           </section>
         );
       })}
+
     </div>
   );
 }

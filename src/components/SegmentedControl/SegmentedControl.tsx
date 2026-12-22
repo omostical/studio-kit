@@ -35,7 +35,7 @@ const trackVariants = cva("flex items-stretch bg-surface-hover p-gap-2", {
 
 const itemVariants = cva(
   [
-    "inline-flex min-w-0 items-center justify-center gap-gap-5 whitespace-nowrap transition-[background-color,box-shadow] duration-150",
+    "inline-flex min-w-0 items-center justify-center gap-gap-5 whitespace-nowrap transition-[background-color,box-shadow] duration-fast",
     "text-control [&_svg]:size-size-9 [&_svg]:shrink-0",
     "not-aria-checked:bg-fill-ghost not-aria-checked:hover:bg-fill-ghost-hover not-aria-checked:active:bg-fill-ghost-pressed not-aria-checked:[&_svg]:text-body",
     "aria-checked:bg-field aria-checked:shadow-elevation-low",

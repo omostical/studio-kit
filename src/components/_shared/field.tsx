@@ -16,7 +16,7 @@ export type FieldVariant = "primary" | "danger";
 export type FieldAppearance = "border" | "ghost";
 
 export const fieldBoxVariants = cva(
-  "flex w-full items-center transition-[border-color,box-shadow,background-color] duration-150 text-primary",
+  "flex w-full items-center transition-[border-color,box-shadow,background-color] duration-fast text-primary",
   {
     variants: {
       size: {

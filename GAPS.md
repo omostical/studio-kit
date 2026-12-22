@@ -11,6 +11,7 @@ line to `CHANGELOG.md`.
 
 ## Components
 
+- Sidebar expandable item: a top-level Sidebar Item that opens its own page and has a chevron that shows its sub-pages (and sub-groups) underneath, with a count beside the label, like the affectUI docs sidebar — needed by `src/site/SiteShell.tsx`
 - Text Area formatting bar: the Figma Formatting Bar slot of Text Area (bold, italic, lists, links, undo) — needed by `src/components/TextArea/TextArea.tsx`; rich text needs an editor, not a textarea
 - Text Area character count: a live count against a limit, announced near the limit (catalog usage) — needed by `src/components/TextArea/TextArea.tsx`; not in the Figma component yet
 - Select clear option: reset a filter Select back to "All" without picking a value — needed by the Phase 3 re-test filters
@@ -74,6 +75,5 @@ AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRan
 - Inset shadow: the 1px inner shadow on the Segmented Control track (0 1px 1px, 2% black; no effect style) — needed by `src/components/SegmentedControl/SegmentedControl.tsx`; left out until it is a style
 - Nesting indent: the 34px left padding of a nested Sidebar Item (Figma Nesting=Level 1), which lines its label up under the parent's label; no spacing token is 34 — needed by `src/components/Sidebar/Sidebar.tsx` (recorded as a `token-lint-ignore` exception)
 - Layer order: a z-index scale so toasts sit above modals and the small-screen Sidebar panel sits above the page — needed by `src/components/Toast/Toast.tsx` (`z-[60]` exception), `src/components/Sidebar/Sidebar.tsx` (`z-40`), `src/app/prototypes/account-monitoring/page.tsx` (pinned columns `z-[1]`)
-- Motion: duration and easing tokens (fast, base, slow; standard, enter, exit) so transitions match across components (DESIGN.md has none) — needed by `src/components/Skeleton/Skeleton.tsx` and `src/components/Spinner/Spinner.tsx` (Tailwind's pulse and spin), Sidebar collapse, overlays
 - Chart colours: a categorical palette (6–8 colours) and sequential ramps for data, checked for contrast in light and dark — needed by Chart and the Stat Card sparkline
 - Notifications unread dot colour: Figma binds the 6px unread dot to the primitive `Colors/Light/Blue/600`, not a semantic variable — needed by `src/components/Notifications/Notifications.tsx`; code uses `bg/fill/brand` until Figma binds a semantic token

@@ -6,7 +6,8 @@
     "color": { "light": "tokens/figma/color-tokens.light.tokens.json", "dark": "tokens/figma/color-tokens.dark.tokens.json" },
     "measurements": { "desktop": "tokens/figma/measurements.desktop.tokens.json", "mobile": "tokens/figma/measurements.mobile.tokens.json" },
     "typography": { "desktop": "tokens/figma/typography.desktop.tokens.json", "mobile": "tokens/figma/typography.mobile.tokens.json" },
-    "styles": "tokens/figma/styles.json"
+    "styles": "tokens/figma/styles.json",
+    "motion": "tokens/figma/motion.value.tokens.json"
   },
 
   "outputs": {

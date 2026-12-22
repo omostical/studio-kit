@@ -111,6 +111,10 @@ const formRows = themeNames("spacing-").filter((n) => /^(forms|control)-/.test(n
 const radiusRows = themeNames("radius-").filter((n) => /^(control|container)-/.test(n)).sort()
   .map((n) => [`\`${n}\``, `\`rounded-${n}\``, `\`${valueOf("radius-" + n)}\``, usageFor("radius", n)]);
 const shadowRows = themeNames("shadow-").sort().map((n) => [`\`${n}\``, `\`shadow-${n}\``, usageFor("shadow", n)]);
+const durationRows = [...themeCss.matchAll(/@utility duration-([a-z]+)\s*\{/g)].map(([, n]) =>
+  [`\`${n}\``, `\`duration-${n}\``, `\`${valueOf("duration-" + n)}\``, usageFor("motion", `duration-${n}`)]);
+const easeRows = themeNames("ease-").sort().map((n) =>
+  [`\`${n}\``, `\`ease-${n}\``, `\`${valueOf("ease-" + n)}\``, usageFor("motion", `ease-${n}`)]);
 const typeRows = [...themeCss.matchAll(/@utility type-([a-z0-9-]+)\s*\{([^}]*)\}/g)].map(([, n, body]) => {
   const prop = (p) => resolve(body.match(new RegExp(`${p}:\\s*([^;]+);`))?.[1] ?? "—", base).replace(/,.*$/, "");
   return [`\`type-${n}\``, `${prop("font-size")} / ${prop("line-height")}, weight ${prop("font-weight")}`, usageFor("type", n)];
@@ -118,14 +122,14 @@ const typeRows = [...themeCss.matchAll(/@utility type-([a-z0-9-]+)\s*\{([^}]*)\}
 
 // ─── Rules that matched nothing ──────────────────────────────────────────────
 const unused = [];
-for (const section of ["color", "spacing", "size", "forms", "radius", "shadow", "type"])
+for (const section of ["color", "spacing", "size", "forms", "radius", "shadow", "motion", "type"])
   (usageFile[section] ?? []).forEach((r, i) => ruleHits.has(`${section}#${i}`) || unused.push(`${section}: ${r.match}`));
 
 const drafts = (s) => (s.match(/_\(draft from the name/g) ?? []).length;
 
 // ─── Document ────────────────────────────────────────────────────────────────
 // Rendered before the body is assembled, so count drafts from the rows themselves.
-const draftRows = [...colourSections, ...[gapRows, sizeRows, formRows, radiusRows, shadowRows, typeRows].flat(2)].join(" ");
+const draftRows = [...colourSections, ...[gapRows, sizeRows, formRows, radiusRows, shadowRows, durationRows, easeRows, typeRows].flat(2)].join(" ");
 const DRAFT_NOTE = drafts(draftRows)
   ? "- Rows marked _draft from the name_ describe tokens no component uses yet. Prefer a token with a confirmed usage.\n"
   : "";
@@ -180,6 +184,15 @@ ${table(["Token", "Class example", "Value", "Usage"], radiusRows)}
 
 ${table(["Token", "Class", "Usage"], shadowRows)}
 
+## Motion
+
+A bare \`transition-*\` already uses \`duration-fast\` and \`ease-standard\`. Movement also needs
+\`motion-reduce:transition-none\`; see \`.agents/rules/motion.md\`.
+
+${table(["Token", "Class", "Value", "Usage"], durationRows)}
+
+${table(["Token", "Class", "Value", "Usage"], easeRows)}
+
 ## Typography
 
 Prefer the \`Typography\` component (\`variant="<name>"\`) over the raw class.
@@ -187,7 +200,7 @@ Prefer the \`Typography\` component (\`variant="<name>"\`) over the raw class.
 ${table(["Class", "Size / line height, weight", "Usage"], typeRows)}
 `;
 
-const tokenCount = colourNames.length + gapRows.length + sizeRows.length + formRows.length + radiusRows.length + shadowRows.length + typeRows.length;
+const tokenCount = colourNames.length + gapRows.length + sizeRows.length + formRows.length + radiusRows.length + shadowRows.length + durationRows.length + easeRows.length + typeRows.length;
 const summary = `${tokenCount} tokens, ${drafts(body)} usage drafts from names, ${missing.length} without usage`;
 const target = join(ROOT, "DESIGN.md");
 

@@ -764,6 +764,16 @@
   --font-weight-thin: 100;
 }
 
+/* Motion (one mode) */
+:root {
+  --duration-base: 150ms;
+  --duration-fast: 110ms;
+  --duration-slow: 240ms;
+  --easing-enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --easing-move: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --easing-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
 /* Colour tokens — Light */
 :root, [data-theme="light"] {
   --bg-canvas: var(--colors-light-neutral-50);

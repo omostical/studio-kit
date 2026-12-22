@@ -1,0 +1,130 @@
+{
+  "$extensions": {
+    "figma-console-mcp": {
+      "exportedAt": "2026-12-18T10:39:49.763Z",
+      "figmaFileKey": "4Rian5XWvky57QI46fqqRd",
+      "fileMode": "Value",
+      "mcpVersion": "2.5.2"
+    }
+  },
+  "motion": {
+    "$extensions": {
+      "figma-console-mcp": {
+        "figmaCollectionId": "VariableCollectionId:40000153:19620",
+        "originalName": "Motion"
+      }
+    },
+    "Duration": {
+      "Base": {
+        "$description": "150ms (Carbon moderate-01). Menus, selects and popovers opening, the tab indicator, chevrons, and panels closing.",
+        "$extensions": {
+          "figma-console-mcp": {
+            "collectionId": "VariableCollectionId:40000153:19620",
+            "figmaResolvedType": "FLOAT",
+            "lastSyncedAt": "2026-12-18T10:39:49.762Z",
+            "lastSyncedValue": {
+              "Value": {
+                "literal": 150
+              }
+            },
+            "variableId": "VariableID:40000153:19622"
+          }
+        },
+        "$type": "duration",
+        "$value": 150
+      },
+      "Fast": {
+        "$description": "110ms (Carbon fast-02). Hover, colour, border and shadow changes, button press, tooltips, and every exit from a menu or popover.",
+        "$extensions": {
+          "figma-console-mcp": {
+            "collectionId": "VariableCollectionId:40000153:19620",
+            "figmaResolvedType": "FLOAT",
+            "lastSyncedAt": "2026-12-18T10:39:49.762Z",
+            "lastSyncedValue": {
+              "Value": {
+                "literal": 110
+              }
+            },
+            "variableId": "VariableID:40000153:19621"
+          }
+        },
+        "$type": "duration",
+        "$value": 110
+      },
+      "Slow": {
+        "$description": "240ms (Carbon moderate-02). Modals, side panels and toasts opening, and progress fills.",
+        "$extensions": {
+          "figma-console-mcp": {
+            "collectionId": "VariableCollectionId:40000153:19620",
+            "figmaResolvedType": "FLOAT",
+            "lastSyncedAt": "2026-12-18T10:39:49.762Z",
+            "lastSyncedValue": {
+              "Value": {
+                "literal": 240
+              }
+            },
+            "variableId": "VariableID:40000153:19623"
+          }
+        },
+        "$type": "duration",
+        "$value": 240
+      }
+    },
+    "Easing": {
+      "Enter": {
+        "$description": "Carbon productive entrance. Things that appear or leave: menus, popovers, modals, side panels, toasts.",
+        "$extensions": {
+          "figma-console-mcp": {
+            "collectionId": "VariableCollectionId:40000153:19620",
+            "figmaResolvedType": "STRING",
+            "lastSyncedAt": "2026-12-18T10:39:49.762Z",
+            "lastSyncedValue": {
+              "Value": {
+                "literal": "cubic-bezier(0, 0, 0.38, 0.9)"
+              }
+            },
+            "variableId": "VariableID:40000153:19625"
+          }
+        },
+        "$type": "string",
+        "$value": "cubic-bezier(0, 0, 0.38, 0.9)"
+      },
+      "Move": {
+        "$description": "Carbon productive standard. Things that move while on screen: tab indicator, switch thumb, progress fill, accordion height.",
+        "$extensions": {
+          "figma-console-mcp": {
+            "collectionId": "VariableCollectionId:40000153:19620",
+            "figmaResolvedType": "STRING",
+            "lastSyncedAt": "2026-12-18T10:39:49.763Z",
+            "lastSyncedValue": {
+              "Value": {
+                "literal": "cubic-bezier(0.2, 0, 0.38, 0.9)"
+              }
+            },
+            "variableId": "VariableID:40000153:19626"
+          }
+        },
+        "$type": "string",
+        "$value": "cubic-bezier(0.2, 0, 0.38, 0.9)"
+      },
+      "Standard": {
+        "$description": "Carbon productive standard. Hover and colour changes, and the default for every transition.",
+        "$extensions": {
+          "figma-console-mcp": {
+            "collectionId": "VariableCollectionId:40000153:19620",
+            "figmaResolvedType": "STRING",
+            "lastSyncedAt": "2026-12-18T10:39:49.762Z",
+            "lastSyncedValue": {
+              "Value": {
+                "literal": "cubic-bezier(0.2, 0, 0.38, 0.9)"
+              }
+            },
+            "variableId": "VariableID:40000153:19624"
+          }
+        },
+        "$type": "string",
+        "$value": "cubic-bezier(0.2, 0, 0.38, 0.9)"
+      }
+    }
+  }
+}

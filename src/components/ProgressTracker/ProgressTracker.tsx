@@ -59,7 +59,7 @@ const ProgressTracker = React.forwardRef<HTMLDivElement, ProgressTrackerProps>(
                   : reached
                     ? "bg-fill-brand"
                     : "bg-border-control";
-            return <span key={`${stage}-${i}`} className={cn("h-size-3 min-w-0 flex-1 rounded-control-full transition-colors duration-200", tone)} />;
+            return <span key={`${stage}-${i}`} className={cn("h-size-3 min-w-0 flex-1 rounded-control-full transition-colors duration-base", tone)} />;
           })}
         </div>
         <p aria-hidden="true" className={cn("m-0 type-body-small text-secondary", hideText && "sr-only")}>

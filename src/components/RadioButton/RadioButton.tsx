@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  */
 const controlVariants = cva(
   [
-    "group relative inline-flex shrink-0 items-center justify-center rounded-control-full border transition-colors duration-150",
+    "group relative inline-flex shrink-0 items-center justify-center rounded-control-full border transition-colors duration-fast",
     "shadow-controls-control focus-visible:outline-none disabled:cursor-not-allowed disabled:shadow-none",
     "data-[state=unchecked]:bg-field data-[state=checked]:border-2",
     "disabled:border-control-disabled disabled:data-[state=unchecked]:bg-fill-ghost disabled:data-[state=checked]:bg-fill-ghost",

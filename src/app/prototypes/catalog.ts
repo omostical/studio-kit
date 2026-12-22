@@ -17,6 +17,12 @@ export interface Prototype {
   status: PrototypeStatus;
   /** Last change, ISO date (YYYY-MM-DD). */
   updated: string;
+  /**
+   * `page` (default): a whole screen, listed under Pages in the docs sidebar. `pattern`: one module or section on a
+   * stage (a `ComponentFrame` prototype), listed under Patterns with the showcase scenes. `lab`: options side by
+   * side to pick a design direction, listed under Labs.
+   */
+  kind?: "page" | "pattern" | "lab";
 }
 
 export const templates: Prototype[] = [
@@ -99,6 +105,7 @@ export const screens: Prototype[] = [
     description: "One agent run on a timeline: each step's time and type, a failed test and its retry, live while it runs.",
     status: "draft",
     updated: "2026-12-05",
+    kind: "pattern",
   },
   {
     path: "account-monitoring",
@@ -115,11 +122,28 @@ export const screens: Prototype[] = [
     updated: "2026-12-16",
   },
   {
+    path: "sidebar-item-lab",
+    title: "Sidebar item lab",
+    description: "The Sidebar Item as it works today: icon, count, Badge, shortcut, arrow and the combinations, active, disabled, nested and collapsed, each in a real Sidebar, before reworking it.",
+    status: "draft",
+    updated: "2026-12-17",
+    kind: "lab",
+  },
+  {
+    path: "motion-lab",
+    title: "Motion lab",
+    description: "The motion choices from the animations audit that need a person: instant or fading row hover, a press shrink on buttons, and the kit's motion tokens compared with Material 3 and Carbon, with a 4× slow-down.",
+    status: "approved",
+    updated: "2026-12-18",
+    kind: "lab",
+  },
+  {
     path: "toast-close-lab",
     title: "Toast close lab",
     description: "Where the Toast's × sits (inside, or a round button on the top-right or top-left corner) and whether it shows only on hover, with live toasts to try it.",
     status: "draft",
     updated: "2026-12-17",
+    kind: "lab",
   },
   {
     path: "command-menu-lab",
@@ -127,6 +151,7 @@ export const screens: Prototype[] = [
     description: "The command menu drawn four ways (today, Calm, Compact, Guided) with switches for search size, row height, second text, headings, shortcuts, icons and footer, to pick a direction before the component changes.",
     status: "draft",
     updated: "2026-12-12",
+    kind: "lab",
   },
   {
     path: "new-invoice",
@@ -141,6 +166,7 @@ export const screens: Prototype[] = [
     description: "The grey page, full-height sidebar and white content panel in the affectUI arrangement, with the gap, corners, edge, scrolling and phone sidebar to compare.",
     status: "draft",
     updated: "2026-12-04",
+    kind: "lab",
   },
   {
     path: "tidewater/fields-lab",
@@ -148,6 +174,7 @@ export const screens: Prototype[] = [
     description: "Search, text fields and buttons side by side in a toolbar, a card and a form, plus the breadcrumb above the title, to compare quieter looks.",
     status: "draft",
     updated: "2026-12-04",
+    kind: "lab",
   },
   {
     path: "tidewater/tabs-lab",
@@ -155,6 +182,7 @@ export const screens: Prototype[] = [
     description: "The same screens with chips, underline or segments as the switcher, to compare them before writing the rule.",
     status: "draft",
     updated: "2026-12-04",
+    kind: "lab",
   },
   {
     path: "tidewater",

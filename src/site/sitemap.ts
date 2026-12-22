@@ -1,0 +1,35 @@
+import { color, effectStyles, measurements, textStyles } from "@/tokens/generated";
+
+/*
+ * The docs sidebar's sub-pages as plain data (no components), so the shared layout can list them without loading the
+ * pages themselves. src/site/docs.tsx and src/site/foundations.tsx render them.
+ */
+
+const m = measurements.desktop as Record<string, string>;
+const radius = Object.keys(m).filter((k) => k.startsWith("Corner Radius/"));
+const gaps = Object.keys(m).filter((k) => k.startsWith("Gap/"));
+const names = Object.keys(color.light);
+
+/** The Docs pages in sidebar order. `slug` "" is /docs itself. */
+export const DOCS = [
+  { slug: "", title: "Introduction", summary: "What Studio Kit is and what's inside it." },
+  { slug: "installation", title: "Installation", summary: "Add the kit to a project with one command." },
+  { slug: "usage", title: "Usage", summary: "Import a component and its icons; props mirror Figma." },
+  { slug: "theming", title: "Theming", summary: "Token classes for every value, and dark mode." },
+  { slug: "build-with-ai", title: "Build with AI", summary: "Prompts and llms.txt for Claude, Cursor and v0." },
+  { slug: "figma-and-workbench", title: "Figma and workbench", summary: "Where design changes start and how they reach code." },
+] as const;
+
+export type DocSlug = (typeof DOCS)[number]["slug"];
+
+/** The Foundations sub-pages, in sidebar order: `/foundations/<slug>`. */
+export const FOUNDATIONS = [
+  { slug: "colour", title: "Colour", summary: `${names.length} colour tokens: surfaces, text, borders, controls, status and categories, Light and Dark.` },
+  { slug: "type", title: "Type", summary: `${Object.keys(textStyles).length} text styles, used as type-<style> classes.` },
+  { slug: "spacing", title: "Spacing", summary: `${gaps.length} gap steps for padding and gaps (p-gap-9, gap-gap-5).` },
+  { slug: "radius", title: "Radius", summary: `${radius.length} corner radii for controls and containers.` },
+  { slug: "sizes", title: "Sizes", summary: "Heights of controls and fields, desktop and mobile." },
+  { slug: "elevation", title: "Elevation", summary: `${Object.keys(effectStyles).length} shadows, from a hairline to an overlay.` },
+] as const;
+
+export type FoundationSlug = (typeof FOUNDATIONS)[number]["slug"];

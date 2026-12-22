@@ -143,7 +143,7 @@ export interface NavigationBarLinkProps extends React.AnchorHTMLAttributes<HTMLA
 const NavigationBarLink = React.forwardRef<HTMLAnchorElement, NavigationBarLinkProps>(
   ({ icon, active = false, disabled = false, asChild = false, className, children, ...props }, ref) => {
     const classes = cn(
-      "inline-flex h-size-14 shrink-0 items-center gap-gap-5 rounded-control-lg px-gap-5 py-gap-3 type-label-strong-small outline-none transition-colors duration-150 focus-visible:shadow-focus-base [&_svg]:size-size-10 [&_svg]:shrink-0",
+      "inline-flex h-size-14 shrink-0 items-center gap-gap-5 rounded-control-lg px-gap-5 py-gap-3 type-label-strong-small outline-none transition-colors duration-fast focus-visible:shadow-focus-base [&_svg]:size-size-10 [&_svg]:shrink-0",
       active ? "bg-fill-tertiary-subtle text-primary" : "text-body hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed",
       disabled && "pointer-events-none text-secondary",
       className

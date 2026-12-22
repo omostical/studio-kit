@@ -309,7 +309,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                           onMouseEnter={onDayHover && !isDisabled ? () => onDayHover(d) : undefined}
                           className={cn(
                             "relative mx-auto flex size-size-16 items-center justify-center rounded-full outline-none",
-                            "type-label-small text-secondary transition-colors duration-100 motion-reduce:transition-none",
+                            "type-label-small text-secondary transition-colors duration-fast motion-reduce:transition-none",
                             "focus-visible:shadow-focus-base",
                             isSelected
                               ? "bg-fill-brand type-label-strong-small text-on-brand hover:bg-fill-brand-hover"

@@ -265,7 +265,7 @@ const ComboBox = React.forwardRef<HTMLInputElement, ComboBoxProps>(
               )}
               <ChevronDown
                 aria-hidden="true"
-                className={cn("shrink-0 text-secondary transition-transform duration-150 motion-reduce:transition-none", open && "rotate-180")}
+                className={cn("shrink-0 text-secondary transition-transform duration-base motion-reduce:transition-none", open && "rotate-180")}
                 onMouseDown={(event) => {
                   event.preventDefault();
                   inputRef.current?.focus();

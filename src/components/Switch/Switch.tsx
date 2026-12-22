@@ -36,7 +36,7 @@ const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, S
         disabled={disabled}
         aria-describedby={description != null ? `${switchId}-description` : undefined}
         className={cn(
-          "peer inline-flex shrink-0 cursor-pointer items-center rounded-control-full p-gap-2 transition-colors duration-150",
+          "peer inline-flex shrink-0 cursor-pointer items-center rounded-control-full p-gap-2 transition-colors duration-fast",
           "focus-visible:outline-none focus-visible:shadow-focus-base",
           "data-[state=unchecked]:bg-fill-subtle data-[state=unchecked]:hover:bg-fill-subtle-hover",
           "data-[state=checked]:bg-fill-brand data-[state=checked]:hover:bg-fill-brand-hover",
@@ -48,7 +48,7 @@ const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, S
       >
         <SwitchPrimitive.Thumb
           className={cn(
-            "pointer-events-none block rounded-control-full bg-text-on-brand shadow-elevation-medium transition-transform duration-150",
+            "pointer-events-none block rounded-control-full bg-text-on-brand shadow-elevation-medium transition-transform duration-fast ease-move motion-reduce:transition-none",
             "data-[state=unchecked]:translate-x-0",
             large ? "size-control-small data-[state=checked]:translate-x-3" : "size-control-xsmall data-[state=checked]:translate-x-3"
           )}

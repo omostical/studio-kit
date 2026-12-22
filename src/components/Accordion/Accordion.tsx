@@ -86,7 +86,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
         value={itemValue}
         disabled={disabled}
         className={cn(
-          "transition-[background-color,border-color,box-shadow] duration-150",
+          "transition-[background-color,border-color,box-shadow] duration-fast",
           "has-[.accordion-trigger:focus-visible]:shadow-focus-base",
           contained
             ? "rounded-container-md border border-strong bg-fill-ghost has-[.accordion-trigger:enabled:hover]:bg-fill-ghost-hover has-[.accordion-trigger:enabled:active]:bg-fill-ghost-pressed has-[.accordion-trigger:focus-visible]:border-control data-[disabled]:border-control-disabled"
@@ -111,7 +111,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
               <span className={cn("flex-1 type-label-strong-small", disabled ? "text-secondary" : "text-primary")}>{title}</span>
               <ChevronDown
                 aria-hidden="true"
-                className="size-size-11 shrink-0 text-primary transition-transform duration-150 group-data-[state=open]/trigger:rotate-180"
+                className="size-size-11 shrink-0 text-primary transition-transform duration-base motion-reduce:transition-none group-data-[state=open]/trigger:rotate-180"
               />
             </AccordionPrimitive.Trigger>
           </Heading>
