@@ -20,7 +20,7 @@ import { Modal, ModalTrigger, ModalClose, ModalContent } from "../Modal/Modal";
  * gradient from bg/status/<status>-subtle to transparent (Neutral: none).
  * Vertical: padding Gap/16 × Gap/22 (Gap/11 sides on small screens), centred; icon badge Size/18,
  * Corner Radius/Control/xl, bg/status/<status>-subtle with a 24px icon in text/on-status-<status>-subtle; title
- * Subtitle/Small in text/primary, message Body/Medium in text/body; actions gap Gap/5.
+ * dialog-title role in text/primary, message Body/Medium in text/body; actions gap Gap/5.
  * Horizontal: padding Gap/11; badge Size/13, Corner Radius/Control/md, bg/status/<status> with the
  * icon in text/on-status-<status>; footer padding Gap/9 × Gap/11, top divider border/default, gap Gap/7.
  * Icons follow Alert (one shape per status); Figma uses the same warning icon for Negative and Warning.
@@ -124,7 +124,7 @@ const StatusModalContent = React.forwardRef<React.ElementRef<typeof DialogPrimit
         {icon ?? (Icon && <Icon />)}
       </span>
     ) : null;
-    const titleNode = <DialogPrimitive.Title className="m-0 type-subtitle-small text-primary">{title}</DialogPrimitive.Title>;
+    const titleNode = <DialogPrimitive.Title className="m-0 type-dialog-title text-primary">{title}</DialogPrimitive.Title>;
     const descNode =
       description != null ? (
         <DialogPrimitive.Description className="m-0 type-body-medium text-body">{description}</DialogPrimitive.Description>

@@ -774,7 +774,7 @@ const SidebarAccount = React.forwardRef<HTMLButtonElement, SidebarAccountProps>(
             <>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className={cn("truncate text-control", twoLine ? "type-label-strong-small" : "type-label-small")}>{name}</span>
-                {twoLine && <span className="truncate type-label-small text-secondary">{email}</span>}
+                {twoLine && <span className="truncate type-meta text-secondary">{email}</span>}
               </span>
               <ChevronDown aria-hidden="true" className="size-size-7 shrink-0 text-secondary" />
             </>
@@ -796,7 +796,7 @@ const SidebarAccount = React.forwardRef<HTMLButtonElement, SidebarAccountProps>(
             <Avatar name={name} src={avatarSrc} size="small" alt="" />
             <span className="flex min-w-0 flex-col">
               <span className="truncate type-label-strong-small text-control">{name}</span>
-              {email != null && <span className="truncate type-label-small text-secondary">{email}</span>}
+              {email != null && <span className="truncate type-meta text-secondary">{email}</span>}
             </span>
           </div>
           <DropdownMenuSeparator />

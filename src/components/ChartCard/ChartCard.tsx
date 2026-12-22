@@ -12,7 +12,7 @@ import type { TagColor } from "../Tag/tagColors";
  * Figma property → prop:  Container → container · Header → title + actions · Description → description ·
  * Footer → footer.
  * Boxed like Card (bg/surface, Shadow/Default ring, Corner Radius/Container/lg, 16px padding, 12px between parts).
- * Title Label/Strong/Small (a heading, `titleAs`), description Body/Medium text/secondary, key number Title/Small
+ * Title Label/Strong/Small (a heading, `titleAs`), description Body/Medium text/secondary, key number in the metric role
  * with the change in Label/Small. The chart itself is the children: any SVG or chart library drawn with the
  * category colours. `table` adds a Chart / Table switch, so the data is available as text (WCAG: don't rely on the
  * picture alone). Legend swatches use the Tag category colours and always carry a text label.
@@ -84,7 +84,7 @@ const ChartCard = React.forwardRef<HTMLElement, ChartCardProps>(
         </div>
         {(value != null || change != null) && (
           <div className="flex flex-wrap items-baseline gap-gap-5">
-            {value != null && <p className="m-0 type-title-small text-primary tabular-nums">{value}</p>}
+            {value != null && <p className="m-0 type-metric text-primary tabular-nums">{value}</p>}
             {change != null && <p className="m-0 type-label-small text-secondary">{change}</p>}
           </div>
         )}

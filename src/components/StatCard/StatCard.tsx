@@ -7,7 +7,7 @@ import { Skeleton, SkeletonGroup } from "../Skeleton/Skeleton";
 /**
  * StatCard — one key number with how it changed (Revenue £48,210, ↑ 12% vs last month). Not in Figma yet (GAPS.md, Tier 1).
  *
- * A Card with the label (Caption/Medium, text/secondary), the value (Subtitle/Small) and a change pill in the
+ * A Card with the label (Caption/Medium, text/secondary), the value (role metric) and a change pill in the
  * status-subtle colours (like a low-emphasis Badge). The change never relies on colour: it has an arrow and a sign,
  * and screen readers hear "Up 12% vs last month".
  * Whether a change is good depends on the number: revenue going up is good, refunds going up are not. Set
@@ -67,7 +67,7 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
             </SkeletonGroup>
           ) : (
             <>
-              <p className="m-0 type-subtitle-small text-primary">{value}</p>
+              <p className="m-0 type-metric text-primary">{value}</p>
               {change != null && (
                 <p className="m-0 flex flex-wrap items-center gap-gap-3">
                   <span

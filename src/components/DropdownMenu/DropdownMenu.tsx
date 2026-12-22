@@ -312,7 +312,7 @@ const DropdownMenuRadioItem = React.forwardRef<
 ));
 DropdownMenuRadioItem.displayName = "DropdownMenuRadioItem";
 
-/** Figma "Group": a short heading above a group of items. */
+/** Figma "Group": a short heading above a group of items, in capitals. For a name, wrap it in `<span className="normal-case">`. */
 const DropdownMenuLabel = React.forwardRef<
   React.ElementRef<typeof MenuPrimitive.Label>,
   React.ComponentPropsWithoutRef<typeof MenuPrimitive.Label>
@@ -320,7 +320,7 @@ const DropdownMenuLabel = React.forwardRef<
   <MenuPrimitive.Label
     ref={ref}
     className={cn(
-      "px-gap-5 pb-gap-5 pt-gap-7 type-caption-strong-medium text-secondary",
+      "px-gap-5 pb-gap-5 pt-gap-7 type-group-label text-secondary",
       className,
     )}
     {...props}

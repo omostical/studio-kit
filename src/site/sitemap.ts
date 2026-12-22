@@ -1,4 +1,4 @@
-import { color, effectStyles, measurements, textStyles } from "@/tokens/generated";
+import { color, effectStyles, measurements, typeRoles, typeStyles } from "@/tokens/generated";
 
 /*
  * The docs sidebar's sub-pages as plain data (no components), so the shared layout can list them without loading the
@@ -25,7 +25,7 @@ export type DocSlug = (typeof DOCS)[number]["slug"];
 /** The Foundations sub-pages, in sidebar order: `/foundations/<slug>`. */
 export const FOUNDATIONS = [
   { slug: "colour", title: "Colour", summary: `${names.length} colour tokens: surfaces, text, borders, controls, status and categories, Light and Dark.` },
-  { slug: "type", title: "Type", summary: `${Object.keys(textStyles).length} text styles, used as type-<style> classes.` },
+  { slug: "type", title: "Type", summary: `${Object.keys(typeRoles).length} text roles and the ${Object.keys(typeStyles).length} styles behind them, used as type-<name> classes.` },
   { slug: "spacing", title: "Spacing", summary: `${gaps.length} gap steps for padding and gaps (p-gap-9, gap-gap-5).` },
   { slug: "radius", title: "Radius", summary: `${radius.length} corner radii for controls and containers.` },
   { slug: "sizes", title: "Sizes", summary: "Heights of controls and fields, desktop and mobile." },

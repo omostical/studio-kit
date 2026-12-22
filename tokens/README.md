@@ -18,7 +18,9 @@ Figma variables ──(1) export──▶ tokens/figma/*.tokens.json ──(2) n
    > Export the StudioKIT 2.0 variables with figma_export_tokens: format dtcg, dialect legacy, sizeUnit px,
    > splitByCollection and splitByMode, strategy replace, outputPath `<repo>/tokens/figma/`.
 
-   (Use the absolute repo path: the MCP server's working directory is not the repo.)
+   (Use the absolute repo path: the MCP server's working directory is not the repo.) With more than one Figma file
+   open, the tool may read the wrong one: pass `configPath` to a temporary `tokens.config.json` with
+   `"figmaFile": "<StudioKIT 2.0 file key>"`, and check `source` in the result.
 2. **Build.** `npm run tokens:build`
 3. **Check.** `npm run tokens:check && npm run lint:tokens && npm run build` (CI runs the same in `.github/workflows/tokens.yml`).
 4. Commit `tokens/figma/` and the generated files together.

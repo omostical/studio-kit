@@ -94,7 +94,7 @@
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Medium",
       "fontSize": "Font/Size/400",
-      "lineHeight": "Components/Control/Medium",
+      "lineHeight": "Font/Lineheight/500",
       "letterSpacing": "Font/Spacing/Tight-25"
     },
     {

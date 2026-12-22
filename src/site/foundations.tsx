@@ -2,7 +2,8 @@ import { Typography } from "@omostical/studio-kit";
 import { FOUNDATIONS, type FoundationSlug } from "@/site/sitemap";
 
 export { FOUNDATIONS, type FoundationSlug };
-import { color, cssVar, effectStyles, measurements, textStyles } from "@/tokens/generated";
+import { color, cssVar, effectStyles, measurements, typeRoles, typeStyles } from "@/tokens/generated";
+import usage from "../../tokens/usage.json";
 
 /*
  * Foundations (/foundations/<slug>): the tokens every component is built from, read from src/tokens/generated.ts (built from the
@@ -83,16 +84,49 @@ function Colour() {
   );
 }
 
+/** Helper text for a type name, from tokens/usage.json (the same text as DESIGN.md), without the Markdown backticks. */
+const typeHelp = (name: string) => usage.type.find((r) => new RegExp(r.match).test(name))?.usage.replaceAll("`", "");
+
+function TypeList({ title, about, items }: { title: string; about: string; items: { name: string; className: string; style?: string }[] }) {
+  return (
+    <section aria-labelledby={`type-${kebab(title)}`} className="flex flex-col gap-gap-7">
+      <div className="flex max-w-2xl flex-col gap-gap-2">
+        <Typography variant="section-title" id={`type-${kebab(title)}`}>
+          {title}
+        </Typography>
+        <Typography variant="description">{about}</Typography>
+      </div>
+      <div>
+        {items.map((t) => (
+          <div key={t.name} className="grid gap-gap-3 border-b border-subtle py-gap-7 last:border-0 sm:grid-cols-[14rem_1fr] sm:items-baseline sm:gap-gap-9">
+            <div className="flex flex-col gap-gap-2">
+              <code className="font-code type-text-xs text-primary">{t.className}</code>
+              {t.style && <Typography variant="meta">{t.style}</Typography>}
+            </div>
+            <div className="flex min-w-0 flex-col gap-gap-2">
+              <span className={`${t.className} text-primary`}>Design systems at scale</span>
+              <Typography variant="helper">{typeHelp(t.name)}</Typography>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function TypeStyles() {
   return (
-    <div>
-      <h2 className="sr-only">Text styles</h2>
-      {Object.entries(textStyles).map(([name, utility]) => (
-        <div key={name} className="grid gap-gap-3 border-b border-subtle py-gap-7 last:border-0 sm:grid-cols-[14rem_1fr] sm:items-baseline sm:gap-gap-9">
-          <code className="font-code type-caption-medium text-secondary">{utility}</code>
-          <span className={`${utility} text-primary`}>Design systems at scale</span>
-        </div>
-      ))}
+    <div className="flex flex-col gap-gap-14">
+      <TypeList
+        title="Roles"
+        about="What the text is for. Each role points at one style. Use a role if there is one."
+        items={Object.entries(typeRoles).map(([name, r]) => ({ name, ...r }))}
+      />
+      <TypeList
+        title="Styles"
+        about="Group, size, weight, for text that no role covers. A size word means the same size in every group."
+        items={Object.entries(typeStyles).map(([name, className]) => ({ name, className }))}
+      />
     </div>
   );
 }

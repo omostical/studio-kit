@@ -10,6 +10,14 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(tokens): `md` text is 15px on desktop (was 16px), so large controls, section titles and `md` paragraphs are 1px smaller; phones keep 18px — affectUI's type style, few sizes and small titles
+- refine(Modal, SidePanel, Popup, StatusModal, Notifications, EmptyState): one 15px title (was 18, 20 or 24px) and 13px descriptions everywhere — overlays drew the same job at different sizes
+- refine(StatCard, ChartCard): key numbers are 24px medium (were 20px and 32px semibold) — numbers in one row now match
+- refine(DropdownMenu, Notifications, Sidebar): menu and list group labels are 10px capitals like CommandMenu's, unread notifications and the names in notification titles are medium instead of semibold or bold, and the account email is 12px
+- create(tokens): text roles (`type-page-title`, `type-card-title`, `type-helper` … 12 in all) that say what the text is for, each pointing at one style, with helper text in `tokens/usage.json`
+- create(tokens): new text style names, group-size-weight (`type-text-sm-medium`, `type-heading-2xl`), next to the old ones; a size word now means one size in every group. `tokens:check` fails if an old name and its new one stop matching (`docs/TYPE-NAMES.md`)
+- extend(Typography): `variant` takes the roles and the new names, and `numeric` turns on tabular digits; the old names still work
+- refine(tokens): `type-label-strong-medium` keeps a 20px line on phones (it was 24px, from a control size), and the `type-number-*` classes line up digits by themselves, as DESIGN.md said
 - create(tokens): motion tokens from the new Figma "Motion" collection (Carbon productive): `duration-fast` 110ms, `duration-base` 150ms, `duration-slow` 240ms, `ease-standard`, `ease-enter`, `ease-move`; a bare `transition-*` now uses Duration/Fast and Easing/Standard — chosen in the Motion lab; closes the "Motion" gap (#53)
 - refine(all components): transitions use the motion tokens instead of Tailwind's `duration-150`/`200`/`300` and `ease-out`, so hovers are 110ms and the Tabs indicator, Switch thumb and Progress Bar fill ease in and out (#53)
 - refine(Button, IconButton): shrink to 96% while pressed (not under reduced motion); SplitButton's halves stay still so its joined edge doesn't open — chosen in the Motion lab (#53)

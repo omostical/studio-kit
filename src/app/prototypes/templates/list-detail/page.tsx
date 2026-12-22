@@ -234,7 +234,7 @@ export default function ListDetailTemplate() {
                     <CardTitle as="h3">Budget</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <Typography as="p" variant="subtitle-small">
+                    <Typography as="p" variant="metric">
                       {open.budget}
                     </Typography>
                     <Typography variant="body-small" tone="subtle">

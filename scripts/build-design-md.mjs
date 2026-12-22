@@ -115,10 +115,17 @@ const durationRows = [...themeCss.matchAll(/@utility duration-([a-z]+)\s*\{/g)].
   [`\`${n}\``, `\`duration-${n}\``, `\`${valueOf("duration-" + n)}\``, usageFor("motion", `duration-${n}`)]);
 const easeRows = themeNames("ease-").sort().map((n) =>
   [`\`${n}\``, `\`ease-${n}\``, `\`${valueOf("ease-" + n)}\``, usageFor("motion", `ease-${n}`)]);
-const typeRows = [...themeCss.matchAll(/@utility type-([a-z0-9-]+)\s*\{([^}]*)\}/g)].map(([, n, body]) => {
+const typeUtils = [...themeCss.matchAll(/@utility type-([a-z0-9-]+)\s*\{([^}]*)\}/g)].map(([, n, body]) => {
   const prop = (p) => resolve(body.match(new RegExp(`${p}:\\s*([^;]+);`))?.[1] ?? "—", base).replace(/,.*$/, "");
-  return [`\`type-${n}\``, `${prop("font-size")} / ${prop("line-height")}, weight ${prop("font-weight")}`, usageFor("type", n)];
+  return { n, look: `${prop("font-size")} / ${prop("line-height")}, weight ${prop("font-weight")}` };
 });
+const typeNames = JSON.parse(read("tokens/type-names.json"));
+const looks = new Map(typeUtils.map((t) => [t.n, t.look]));
+const roleRows = Object.entries(typeNames.roles).map(([n, style]) => [`\`type-${n}\``, `\`${style}\``, looks.get(n) ?? "—", usageFor("type", n)]);
+const typeRows = Object.keys(typeNames.styles).map((n) => [`\`type-${n}\``, looks.get(n) ?? "—", usageFor("type", n)]);
+const kebabStyle = (s) => s.toLowerCase().replace(/\//g, "-");
+const oldTypeRows = Object.entries(typeNames.styles).flatMap(([n, from]) =>
+  from.map((f) => [`\`type-${kebabStyle(f)}\``, `\`type-${n}\`${f.startsWith("Number/") ? " + `tabular-nums`" : ""}`]));
 
 // ─── Rules that matched nothing ──────────────────────────────────────────────
 const unused = [];
@@ -129,7 +136,7 @@ const drafts = (s) => (s.match(/_\(draft from the name/g) ?? []).length;
 
 // ─── Document ────────────────────────────────────────────────────────────────
 // Rendered before the body is assembled, so count drafts from the rows themselves.
-const draftRows = [...colourSections, ...[gapRows, sizeRows, formRows, radiusRows, shadowRows, durationRows, easeRows, typeRows].flat(2)].join(" ");
+const draftRows = [...colourSections, ...[gapRows, sizeRows, formRows, radiusRows, shadowRows, durationRows, easeRows, roleRows, typeRows].flat(2)].join(" ");
 const DRAFT_NOTE = drafts(draftRows)
   ? "- Rows marked _draft from the name_ describe tokens no component uses yet. Prefer a token with a confirmed usage.\n"
   : "";
@@ -195,12 +202,30 @@ ${table(["Token", "Class", "Value", "Usage"], easeRows)}
 
 ## Typography
 
-Prefer the \`Typography\` component (\`variant="<name>"\`) over the raw class.
+Prefer the \`Typography\` component (\`variant="<name>"\`, without \`type-\`) over the raw class.
+
+**Use the role if there is one, the style if there isn't.** A role says what the text is for and points at one style.
+
+### Roles
+
+${table(["Class", "Style", "Size / line height, weight", "Usage"], roleRows)}
+
+### Styles
+
+Named group, size, weight. A size word is the same size in every group: \`sm\` is always 13px, and is the default.
+For figures that line up in columns, add \`numeric\` on \`Typography\` or the \`tabular-nums\` class.
 
 ${table(["Class", "Size / line height, weight", "Usage"], typeRows)}
+
+### Old names
+
+These still work and look the same as the new name beside them. Existing screens and components move over in batches
+(\`docs/TYPE-NAMES.md\`); use the new names in new code.
+
+${table(["Old class", "New class"], oldTypeRows)}
 `;
 
-const tokenCount = colourNames.length + gapRows.length + sizeRows.length + formRows.length + radiusRows.length + shadowRows.length + durationRows.length + easeRows.length + typeRows.length;
+const tokenCount = colourNames.length + gapRows.length + sizeRows.length + formRows.length + radiusRows.length + shadowRows.length + durationRows.length + easeRows.length + roleRows.length + typeRows.length;
 const summary = `${tokenCount} tokens, ${drafts(body)} usage drafts from names, ${missing.length} without usage`;
 const target = join(ROOT, "DESIGN.md");
 

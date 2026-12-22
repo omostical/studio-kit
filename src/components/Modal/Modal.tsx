@@ -75,10 +75,10 @@ export interface ModalHeaderProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 const ModalHeader = ({ className, title, description, closeButton = true, closeLabel = "Close", divider = true, onBack, backLabel = "Back", children, ...props }: ModalHeaderProps) => (
   <div className={cn("flex items-start justify-between gap-gap-5 px-gap-11 pb-gap-8 pt-gap-9", divider && "border-b border-default", className)} {...props}>
     {onBack && <IconButton size="small" variant="secondary" appearance="border" icon={<ArrowLeft />} aria-label={backLabel} onClick={onBack} />}
-    <div className="flex min-w-0 flex-1 flex-col gap-gap-5 py-gap-2">
-      <DialogPrimitive.Title className="m-0 type-subtitle-small text-primary">{title}</DialogPrimitive.Title>
+    <div className="flex min-w-0 flex-1 flex-col gap-gap-5 py-gap-3">
+      <DialogPrimitive.Title className="m-0 type-dialog-title text-primary">{title}</DialogPrimitive.Title>
       {description != null && (
-        <DialogPrimitive.Description className="m-0 type-body-medium text-secondary">{description}</DialogPrimitive.Description>
+        <DialogPrimitive.Description className="m-0 type-description text-secondary">{description}</DialogPrimitive.Description>
       )}
       {children}
     </div>

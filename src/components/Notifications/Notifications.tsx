@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
  * Unread → NotificationItem `unread` · Type=Divider → NotificationGroupLabel · Content (Message / Mention / Shift /
  * Actions) → NotificationItem `content` and `actions`.
  * Panel: bg/surface-overlay, border/default border, Corner Radius/Container/md, Elevation/High, width 420 (no
- * container-width token, recorded exception). Header: padding Gap/9 (Gap/5 bottom), Subtitle/XSmall title.
+ * container-width token, recorded exception). Header: padding Gap/9 (Gap/5 bottom), title in the dialog-title role.
  * Toolbar: padding Gap/9 sides, bottom divider border/default. Item: padding Gap/6 × Gap/9, gap Gap/7, Avatar
- * small; title Body/Medium in text/body (Body/Strong/Medium when unread); time Body/Small in
+ * small; title Body/Medium in text/body (medium weight when unread); time Body/Small in
  * text/secondary; hover bg/fill/ghost-hover; unread row bg/fill/brand-subtle
  * with a 6px dot (Figma binds the dot to the primitive Colors/Light/Blue/600; code uses bg/fill/brand)
  * and a visually hidden "Unread" so the state is not colour-only. Content box: bg/surface-muted,
@@ -72,7 +72,7 @@ const NotificationsHeader = ({ className, title = "Notifications", action, ...pr
   const titleId = React.useContext(TitleContext);
   return (
     <div className={cn("flex shrink-0 items-center gap-gap-5 px-gap-9 pb-gap-5 pt-gap-9", className)} {...props}>
-      <p id={titleId || undefined} className="m-0 min-w-0 flex-1 type-subtitle-xsmall text-primary">
+      <p id={titleId || undefined} className="m-0 min-w-0 flex-1 type-dialog-title text-primary">
         {title}
       </p>
       {action}
@@ -93,7 +93,7 @@ const NotificationList = ({ className, ...props }: React.HTMLAttributes<HTMLULis
 export interface NotificationItemProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, "title" | "content"> {
   /** The actor, usually `<Avatar size="small" name="Adam Smith" alt="" />`. */
   avatar?: React.ReactNode;
-  /** What happened, one sentence. Put the actor's name in <strong>. */
+  /** What happened, one sentence. Put the actor's name in <strong>, drawn in medium weight. */
   title: React.ReactNode;
   /** When it happened ("Just now", "Mar 23"). */
   time?: React.ReactNode;
@@ -134,7 +134,7 @@ const NotificationItem = ({ className, avatar, title, time, dateTime, unread = f
       {avatar != null && <div className="shrink-0 pt-gap-2">{avatar}</div>}
       <div className="flex min-w-0 flex-1 flex-col gap-gap-3">
         <div className="flex items-start gap-gap-7 py-gap-2">
-          <p className={cn("m-0 min-w-0 flex-1 text-body", unread ? "type-body-strong-medium" : "type-body-medium")}>
+          <p className={cn("m-0 min-w-0 flex-1 text-body [&_strong]:font-medium", unread ? "type-text-sm-medium" : "type-body-medium")}>
             {href ? (
               <a href={href} className={cn(stretched, "no-underline")}>{label}</a>
             ) : onSelect ? (
@@ -163,7 +163,7 @@ const NotificationItem = ({ className, avatar, title, time, dateTime, unread = f
 
 /** A time group heading inside the list ("Today", "March") — Figma Type=Divider. */
 const NotificationGroupLabel = ({ className, ...props }: React.LiHTMLAttributes<HTMLLIElement>) => (
-  <li className={cn("px-gap-9 pb-gap-3 pt-gap-7 type-caption-strong-medium text-secondary", className)} {...props} />
+  <li className={cn("px-gap-9 pb-gap-3 pt-gap-7 type-group-label text-secondary", className)} {...props} />
 );
 
 /** Bottom row of the panel, e.g. a "Show more" ghost Button (Figma Footer). */

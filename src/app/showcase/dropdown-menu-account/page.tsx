@@ -106,7 +106,7 @@ function AccountMenu() {
           {/* stand-in: Dropdown Menu account header */}
           <DropdownMenuLabel className="flex items-center gap-gap-5 px-gap-5 py-gap-5">
             <Avatar size="medium" name={person.name} alt="" />
-            <span className="flex min-w-0 flex-col">
+            <span className="flex min-w-0 flex-col normal-case">
               <span className="truncate type-label-strong-small text-primary">
                 {person.name}
               </span>

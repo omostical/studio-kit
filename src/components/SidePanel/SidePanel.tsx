@@ -19,8 +19,8 @@ import { Button } from "../Button/Button";
  * Scrim bg/scrim with an 8px inset (Space/200 → gap-5); panel bg/surface,
  * Corner Radius/Container/lg, Elevation/High; widths Small 560 / Medium 704 / Large 960 (no container-width token,
  * recorded exception).
- * Header: padding Space/600 (gap-12), avatar → text gap Gap/9, title Subtitle/Medium in text/primary,
- * description Body/Large in text/secondary, header actions Secondary Border Small icon buttons, bottom divider
+ * Header: padding Space/600 (gap-12), avatar → text gap Gap/9, title in the dialog-title role, text/primary,
+ * description in the description role, text/secondary, header actions Secondary Border Small icon buttons, bottom divider
  * border/default. Body: padding Space/600, gap Gap/7; Details bg/surface-muted, Form bg/surface,
  * Task bg/surface-section. Footer (Form): padding Space/600, bg/surface, top divider border/default,
  * buttons gap Gap/5, start-aligned as in Figma.
@@ -76,9 +76,9 @@ const SidePanelContent = React.forwardRef<React.ElementRef<typeof DialogPrimitiv
 SidePanelContent.displayName = "SidePanelContent";
 
 export interface SidePanelHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
-  /** The panel title (Subtitle/Medium). Wired to the dialog's aria-labelledby. */
+  /** The panel title (role dialog-title). Wired to the dialog's aria-labelledby. */
   title: React.ReactNode;
-  /** Supporting line under the title (Body/Large), e.g. an email or "Step 1 of 4". Wired to aria-describedby. */
+  /** Supporting line under the title (role description), e.g. an email or "Step 1 of 4". Wired to aria-describedby. */
   description?: React.ReactNode;
   /** Optional leading visual, e.g. an `<Avatar size="xlarge" alt="" />` in the Details type. */
   avatar?: React.ReactNode;
@@ -110,7 +110,7 @@ const SidePanelHeader = ({
       {avatar != null && <div className="shrink-0">{avatar}</div>}
       <div className="flex min-w-0 flex-1 flex-col gap-gap-3">
         <div className="flex items-start gap-gap-5">
-          <DialogPrimitive.Title className="m-0 min-w-0 flex-1 type-subtitle-medium text-primary">{title}</DialogPrimitive.Title>
+          <DialogPrimitive.Title className="m-0 min-w-0 flex-1 py-gap-3 type-dialog-title text-primary">{title}</DialogPrimitive.Title>
           {actions}
           {closeButton && (
             <DialogPrimitive.Close asChild>
@@ -119,7 +119,7 @@ const SidePanelHeader = ({
           )}
         </div>
         {description != null && (
-          <DialogPrimitive.Description className="m-0 type-body-large text-secondary">{description}</DialogPrimitive.Description>
+          <DialogPrimitive.Description className="m-0 type-description text-secondary">{description}</DialogPrimitive.Description>
         )}
       </div>
     </div>

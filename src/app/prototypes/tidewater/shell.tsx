@@ -603,7 +603,9 @@ function ProjectSwitcher() {
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
-        <DropdownMenuLabel>{WORKSPACE.name}</DropdownMenuLabel>
+        <DropdownMenuLabel>
+          <span className="type-text-xs-medium normal-case">{WORKSPACE.name}</span>
+        </DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={PROJECT.name}
           onValueChange={(p) =>
@@ -675,7 +677,9 @@ function AccountMenu() {
       </Tooltip>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>
-          {ME.name} · {ME.role}
+          <span className="type-text-xs-medium normal-case">
+            {ME.name} · {ME.role}
+          </span>
         </DropdownMenuLabel>
         <DropdownMenuItem icon={<User />}>Profile</DropdownMenuItem>
         <DropdownMenuItem icon={<Settings />} asChild>
