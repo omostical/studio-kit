@@ -8,7 +8,8 @@ import Link from "next/link";
  * the files reaches the page.
  */
 
-function inline(text: string, key = "i"): React.ReactNode[] {
+/** Inline **bold**, `code` and [links](url) as React elements. */
+export function inline(text: string, key = "i"): React.ReactNode[] {
   const out: React.ReactNode[] = [];
   const re = /(\*\*([^*]+)\*\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\))/g;
   let last = 0;

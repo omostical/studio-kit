@@ -41,7 +41,7 @@ export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent;
   ].filter(Boolean) as { id: string; label: string; title: string; intro: string }[];
 
   return (
-    <article className="mx-auto flex w-full max-w-5xl flex-col gap-gap-16">
+    <article className="flex w-full flex-col gap-gap-16">
       <header className="flex flex-col gap-gap-7">
         <nav aria-label="Breadcrumb" className="type-body-small text-secondary">
           <Link href="/library" className="hover:text-primary hover:underline">

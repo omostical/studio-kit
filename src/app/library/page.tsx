@@ -7,7 +7,7 @@ export default function LibraryPage() {
   const all = siteComponents();
   const beta = all.filter((c) => c.status === "beta").length;
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-gap-16">
+    <div className="flex w-full flex-col gap-gap-16">
       <header className="flex flex-col gap-gap-3">
         <Typography as="h1" variant="subtitle-medium" tone="strong">
           Library

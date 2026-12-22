@@ -194,7 +194,7 @@ export function DocPage({ slug }: { slug: DocSlug }) {
   const doc = DOCS.find((d) => d.slug === slug)!;
   const Body = BODIES[slug];
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-gap-14">
+    <div className="flex w-full flex-col gap-gap-14">
       <header className="flex flex-col gap-gap-3">
         <span className="type-body-small text-secondary">Docs</span>
         <Typography as="h1" variant="subtitle-medium" tone="strong">

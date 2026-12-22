@@ -326,7 +326,8 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
   return (
     <AppShell
       contentArea="inset"
-      width="full"
+      // Every docs page shares this one column, so their left edges line up. Pages set no width of their own.
+      width="4xl"
       sidebar={sidebar}
       header={
         <div className="ml-auto flex items-center gap-gap-3">

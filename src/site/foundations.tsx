@@ -201,7 +201,7 @@ export function FoundationPage({ slug }: { slug: FoundationSlug }) {
   const f = FOUNDATIONS.find((x) => x.slug === slug)!;
   const Section = SECTIONS[slug];
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-gap-14">
+    <div className="flex w-full flex-col gap-gap-14">
       <header className="flex flex-col gap-gap-3">
         <span className="type-body-small text-secondary">Foundations</span>
         <Typography as="h1" variant="subtitle-medium" tone="strong">

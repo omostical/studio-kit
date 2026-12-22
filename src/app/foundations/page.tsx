@@ -10,7 +10,7 @@ const linkClass = "text-brand underline underline-offset-2 hover:no-underline";
 /** Foundations overview: what the tokens are, then a card per sub-page (Colour, Type, Spacing …). */
 export default function FoundationsPage() {
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-gap-14">
+    <div className="flex w-full flex-col gap-gap-14">
       <header className="flex flex-col gap-gap-3">
         <Typography as="h1" variant="subtitle-medium" tone="strong">
           Foundations

@@ -23,7 +23,7 @@ export function WorkIndex({ section }: { section: WorkSection }) {
   const info = SECTION_INFO[section];
   const groups = workGroups(section);
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-gap-16">
+    <div className="flex w-full flex-col gap-gap-16">
       <header className="flex flex-col gap-gap-3">
         <Typography as="h1" variant="subtitle-medium" tone="strong">
           {info.title}
@@ -72,7 +72,7 @@ export function WorkIndex({ section }: { section: WorkSection }) {
  */
 export function WorkPage({ item, section, group }: { item: WorkItem; section: WorkSection; group: string }) {
   return (
-    <article className="mx-auto flex w-full max-w-6xl flex-col gap-gap-12">
+    <article className="flex w-full flex-col gap-gap-12">
       <header className="flex flex-col gap-gap-7">
         <nav aria-label="Breadcrumb" className="type-body-small text-secondary">
           <Link href={`/${section}`} className="hover:text-primary hover:underline">
