@@ -3,6 +3,7 @@ import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import { useSelectedRect } from "../_shared/useSelectedRect";
 
 /**
  * Tabs — Figma: StudioKIT 2.0 › Tabs (2014:13749) with .Assets / Tab Items. Description: docs/figma-descriptions/tabs.md
@@ -25,14 +26,12 @@ const TabsContext = React.createContext<{ variant: TabsVariant; size: TabsSize; 
 /** Whether the list's sliding indicator is showing the selection, so triggers drop their own selected style. */
 const TabsIndicatorContext = React.createContext(false);
 
-const useIsomorphicLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
-
 /**
  * Trigger classes. `size` is the size map the workbench (/workbench) reads and saves: heights are scoped to the
  * variant with `data-[variant=…]:` because Regular and Pill tabs have different heights at the same size.
  */
 export const tabsTriggerVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap transition-[border-color,color,box-shadow] duration-fast focus-visible:outline-none focus-visible:shadow-focus-base disabled:pointer-events-none disabled:text-secondary",
+  "inline-flex items-center justify-center whitespace-nowrap transition-[border-color,color] duration-fast focus-visible:outline-none focus-visible:shadow-focus-base disabled:pointer-events-none disabled:text-secondary",
   {
     variants: {
       variant: {
@@ -93,51 +92,6 @@ export interface TabsListProps extends React.ComponentPropsWithoutRef<typeof Tab
   divider?: boolean;
 }
 
-interface IndicatorRect {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-/** Measures the selected tab inside `list` and keeps the measurement current (selection, resize, tabs added). */
-function useSelectedTabRect(list: React.RefObject<HTMLDivElement | null>) {
-  const [rect, setRect] = React.useState<IndicatorRect | null>(null);
-
-  useIsomorphicLayoutEffect(() => {
-    const el = list.current;
-    if (!el) return;
-    const measure = () => {
-      const tab = el.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
-      // No selection, or the list is hidden (0 wide): let the tab draw its own selected style.
-      if (!tab || tab.offsetWidth === 0) return setRect(null);
-      const next = { x: tab.offsetLeft, y: tab.offsetTop, width: tab.offsetWidth, height: tab.offsetHeight };
-      setRect((prev) =>
-        prev && prev.x === next.x && prev.y === next.y && prev.width === next.width && prev.height === next.height ? prev : next
-      );
-    };
-    const resize = new ResizeObserver(measure);
-    const observeTabs = () => {
-      resize.disconnect();
-      resize.observe(el);
-      el.querySelectorAll('[role="tab"]').forEach((tab) => resize.observe(tab));
-    };
-    const mutations = new MutationObserver((records) => {
-      if (records.some((r) => r.type === "childList")) observeTabs();
-      measure();
-    });
-    observeTabs();
-    mutations.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-state"] });
-    measure();
-    return () => {
-      resize.disconnect();
-      mutations.disconnect();
-    };
-  }, [list]);
-
-  return rect;
-}
-
 const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, TabsListProps>(({ className, divider = true, children, ...props }, ref) => {
   const { variant, size, fullWidth } = React.useContext(TabsContext);
   const listRef = React.useRef<HTMLDivElement | null>(null);
@@ -149,7 +103,7 @@ const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, T
     },
     [ref]
   );
-  const rect = useSelectedTabRect(listRef);
+  const rect = useSelectedRect(listRef, '[role="tab"]', '[data-state="active"]');
 
   return (
     <TabsPrimitive.List

@@ -3,6 +3,7 @@ import * as React from "react";
 import { CheckCircle2, Info, XCircle, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "../Button/Button";
+import { useExitMotion } from "../_shared/overlayMotion";
 
 /**
  * Toast — Figma: StudioKIT 2.0 › Toast (4705:89222). Description: docs/figma-descriptions/toast.md
@@ -125,7 +126,7 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
               // A 24px hit area around the 20px circle.
               "after:absolute after:-inset-gap-2 after:rounded-control-full",
               // Hidden until the toast is hovered or has keyboard focus; always shown on touch screens.
-              "scale-90 opacity-0 group-hover/toast:scale-100 group-hover/toast:opacity-100 group-focus-within/toast:scale-100 group-focus-within/toast:opacity-100",
+              "scale-95 opacity-0 group-hover/toast:scale-100 group-hover/toast:opacity-100 group-focus-within/toast:scale-100 group-focus-within/toast:opacity-100",
               "pointer-coarse:scale-100 pointer-coarse:opacity-100"
             )}
           >
@@ -141,22 +142,29 @@ Toast.displayName = "Toast";
 
 // ─── Provider + hook ─────────────────────────────────────────────────────────
 type ToastInput = Omit<ToastProps, "onDismiss"> & { duration?: number };
-type ToastItem = ToastInput & { toastId: number };
+type ToastItem = ToastInput & { toastId: number; leaving?: boolean };
 const ToastContext = React.createContext<{ show: (t: ToastInput) => number; dismiss: (id: number) => void } | null>(null);
 
-function TimedToast({ item, dismiss }: { item: ToastItem; dismiss: (id: number) => void }) {
+function TimedToast({ item, dismiss, remove }: { item: ToastItem; dismiss: (id: number) => void; remove: (id: number) => void }) {
   const onDone = React.useCallback(() => dismiss(item.toastId), [dismiss, item.toastId]);
-  const { duration = 5000, toastId: _toastId, ...props } = item;
-  void _toastId;
+  const { duration = 5000, toastId, leaving = false, className, ...props } = item;
+  const { mounted, state, ref } = useExitMotion<HTMLDivElement>(!leaving);
+  React.useEffect(() => {
+    if (!mounted) remove(toastId);
+  }, [mounted, remove, toastId]);
   const [paused, setPaused] = React.useState(false);
   React.useEffect(() => {
-    if (paused) return;
+    if (paused || leaving) return;
     const t = setTimeout(onDone, Math.max(duration, 5000));
     return () => clearTimeout(t);
-  }, [paused, duration, onDone]);
+  }, [paused, leaving, duration, onDone]);
   return (
     <Toast
       {...props}
+      ref={ref}
+      data-state={state}
+      inert={leaving}
+      className={cn("motion-rise", className)}
       onDismiss={onDone}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -170,7 +178,9 @@ function TimedToast({ item, dismiss }: { item: ToastItem; dismiss: (id: number) 
 export function ToastProvider({ children, label = "Messages" }: { children: React.ReactNode; label?: string }) {
   const [items, setItems] = React.useState<ToastItem[]>([]);
   const nextId = React.useRef(1);
-  const dismiss = React.useCallback((id: number) => setItems((all) => all.filter((t) => t.toastId !== id)), []);
+  // Dismissing plays the exit; the toast then removes itself.
+  const dismiss = React.useCallback((id: number) => setItems((all) => all.map((t) => (t.toastId === id ? { ...t, leaving: true } : t))), []);
+  const remove = React.useCallback((id: number) => setItems((all) => all.filter((t) => t.toastId !== id)), []);
   const show = React.useCallback((t: ToastInput) => {
     const id = nextId.current++;
     setItems((all) => [...all, { ...t, toastId: id }]);
@@ -188,7 +198,7 @@ export function ToastProvider({ children, label = "Messages" }: { children: Reac
         className="pointer-events-none fixed bottom-gap-12 left-1/2 z-[60] flex w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 flex-col items-center gap-gap-5"
       >
         {items.map((item) => (
-          <TimedToast key={item.toastId} item={item} dismiss={dismiss} />
+          <TimedToast key={item.toastId} item={item} dismiss={dismiss} remove={remove} />
         ))}
       </section>
     </ToastContext.Provider>

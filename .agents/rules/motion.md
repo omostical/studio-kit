@@ -54,7 +54,7 @@ folder to `variants` in `~/.claude/skills`, `~/.cursor/skills` and `~/.codex/ski
 
    | Use | Duration | Easing |
    |---|---|---|
-   | Hover, colour, border, shadow, press, tooltips; every exit from a menu or popover | `duration-fast` (110ms) | `ease-standard` (default) |
+   | Hover, colour, border, press, check marks, tooltips; every exit from a menu or popover | `duration-fast` (110ms) | `ease-standard` (default) |
    | Menus, selects, popovers opening; tab indicator; chevrons; panels closing | `duration-base` (150ms) | `ease-enter` to appear, `ease-move` to move |
    | Modals, side panels, toasts opening; progress fills | `duration-slow` (240ms) | `ease-enter`, or `ease-move` for a fill |
 
@@ -72,5 +72,15 @@ folder to `variants` in `~/.claude/skills`, `~/.cursor/skills` and `~/.codex/ski
    entrances; never lift the hovered element itself.
 8. **Check it.** Look at the motion in the browser in light and dark, at 375px, and with reduced motion turned on
    (DevTools → Rendering → `prefers-reduced-motion: reduce`).
-9. **Rows keep a fade.** Table, Sidebar and Notification rows fade their hover over `duration-fast`; the team tried
+9. **Overlays use the classes in `src/styles/motion.css`:** `motion-dialog`, `motion-drawer`, `motion-menu`,
+   `motion-tooltip`, `motion-rise` and `motion-scrim`. They read the tokens, play the exit under Radix (which only waits
+   for keyframes) and fade without moving under reduced motion. A part that isn't a Radix overlay stays mounted for its
+   exit with `useExitMotion` (`src/components/_shared/overlayMotion.tsx`). In a screen, keep the content component
+   rendered and control `open`: `{item && <ModalContent>}` removes it before the exit can play.
+10. **Focus rings are instant.** Leave `box-shadow` out of a control's transition; where the same shadow also fades on
+   hover (fields, MediaCard), add `focus-visible:transition-none` or its `has-`/`focus-within` form.
+11. **Small state changes:** a sliding selection uses `useSelectedRect` (Tabs, SegmentedControl; its width may animate,
+   the one exception to rule 4); content that opens in place fades with `motion-reveal`, never its height; a check or dot
+   uses `motion-mark`. None of them plays on page load.
+12. **Rows keep a fade.** Table, Sidebar and Notification rows fade their hover over `duration-fast`; the team tried
    instant and kept the fade (Motion lab, 2026-12-18). Don't flag it again.

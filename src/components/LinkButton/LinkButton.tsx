@@ -49,7 +49,7 @@ export interface LinkButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
 const LinkButton = React.forwardRef<HTMLButtonElement, LinkButtonProps>(
   ({ className, variant = "primary", size = "small", prefixIcon, suffixIcon, asChild = false, disabled, children, ...props }, ref) => {
     const classes = cn(
-      "inline-flex w-fit items-center gap-gap-5 whitespace-nowrap rounded-control-sm px-gap-5 py-gap-3 transition-[color,background-color,box-shadow] duration-fast focus-visible:outline-none disabled:pointer-events-none aria-disabled:pointer-events-none [&_svg]:size-size-9 [&_svg]:shrink-0",
+      "inline-flex w-fit items-center gap-gap-5 whitespace-nowrap rounded-control-sm px-gap-5 py-gap-3 transition-[color,background-color] duration-fast focus-visible:outline-none disabled:pointer-events-none aria-disabled:pointer-events-none [&_svg]:size-size-9 [&_svg]:shrink-0",
       size === "large" ? "type-label-strong-medium" : "type-label-strong-small",
       text[variant],
       controlFocus[variant],

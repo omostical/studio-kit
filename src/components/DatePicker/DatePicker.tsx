@@ -289,7 +289,7 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
                 event.preventDefault();
                 inputRef.current?.focus();
               }}
-              className="z-50 outline-none"
+              className="motion-menu z-50 outline-none"
             >
               <Calendar
                 container

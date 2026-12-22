@@ -16,7 +16,8 @@ export type FieldVariant = "primary" | "danger";
 export type FieldAppearance = "border" | "ghost";
 
 export const fieldBoxVariants = cva(
-  "flex w-full items-center transition-[border-color,box-shadow,background-color] duration-fast text-primary",
+  // Hover fades; the focus ring shows at once.
+  "flex w-full items-center transition-[border-color,box-shadow,background-color] duration-fast focus-within:transition-none text-primary",
   {
     variants: {
       size: {

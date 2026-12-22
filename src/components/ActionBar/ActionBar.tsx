@@ -4,6 +4,7 @@ import * as React from "react";
 import { MoreHorizontal, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton";
+import { useExitMotion } from "../_shared/overlayMotion";
 import { Tooltip } from "../Tooltip";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "../DropdownMenu";
 
@@ -44,20 +45,36 @@ const ActionBar = React.forwardRef<HTMLDivElement, ActionBarProps>(
     { className, count, countLabel, onClear, clearLabel = "Clear selection", children, moreActions, floating = true, label = "Selection actions", ...props },
     ref
   ) => {
-    const text = countLabel ? countLabel(count) : `${count} selected`;
+    const visible = count > 0;
+    const { mounted, state, ref: barRef } = useExitMotion<HTMLDivElement>(visible);
+    // While it closes, the bar keeps the last count instead of flashing "0 selected".
+    const [lastCount, setLastCount] = React.useState(count);
+    if (visible && lastCount !== count) setLastCount(count);
+    const shownCount = visible ? count : lastCount;
+    const text = countLabel ? countLabel(shownCount) : `${shownCount} selected`;
+    const setBar = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        barRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      },
+      [barRef, ref]
+    );
     return (
       <>
         {/* Announce selection changes even while the bar is hidden (count 0). */}
         <span role="status" aria-live="polite" className="sr-only">
-          {count > 0 ? text : ""}
+          {visible ? text : ""}
         </span>
-        {count > 0 && (
+        {mounted && (
           <div
-            ref={ref}
+            ref={setBar}
+            data-state={state}
+            inert={!visible}
             role="toolbar"
             aria-label={label}
             className={cn(
-              "flex w-fit max-w-full items-center gap-gap-12 overflow-x-auto rounded-container-lg bg-surface-overlay px-gap-11 py-gap-9 text-primary shadow-elevation-medium",
+              "motion-rise motion-rise-fast flex w-fit max-w-full items-center gap-gap-12 overflow-x-auto rounded-container-lg bg-surface-overlay px-gap-11 py-gap-9 text-primary shadow-elevation-medium",
               floating && "fixed bottom-gap-12 left-1/2 z-40 -translate-x-1/2",
               className
             )}

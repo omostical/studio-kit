@@ -51,7 +51,7 @@ const DropdownMenuRadioGroup = MenuPrimitive.RadioGroup;
 
 const panel =
   // token-lint-ignore: Figma menu width 320 (no container-width token, GAPS.md) and the Radix available-height variable
-  "z-50 min-w-[320px] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-container-lg bg-surface-overlay p-gap-3 text-primary shadow-elevation-medium outline-none";
+  "motion-menu z-50 min-w-[320px] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-container-lg bg-surface-overlay p-gap-3 text-primary shadow-elevation-medium outline-none";
 
 const DropdownMenuContent = React.forwardRef<
   React.ElementRef<typeof MenuPrimitive.Content>,

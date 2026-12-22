@@ -133,7 +133,7 @@ const SelectTile = React.forwardRef<HTMLLabelElement, SelectTileProps>(
           "relative flex cursor-pointer flex-col gap-gap-7 rounded-container-md border px-gap-9 py-gap-7 text-primary transition-[border-color,box-shadow,background-color] duration-fast",
           selected ? "border-brand-strong bg-field shadow-forms-active" : "bg-surface",
           !selected && (isDisabled ? "border-control-disabled" : "border-control hover:border-control-hover"),
-          "has-[input:focus-visible]:shadow-focus-base",
+          "has-[input:focus-visible]:shadow-focus-base has-[input:focus-visible]:transition-none",
           isDisabled && "pointer-events-none",
           className
         )}

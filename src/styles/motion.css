@@ -1,0 +1,91 @@
+/* Open and close motion for everything that appears over the page. Hand-written; the durations and curves are the
+ * motion tokens (DESIGN.md → Motion, .agents/rules/motion.md). Shipped in the package next to theme.css.
+ *
+ * Keyframes, not transitions: Radix keeps a closing part mounted only while a CSS animation runs, so a transition on
+ * [data-state="closed"] would never be seen. Movement uses `transform` and `scale`, so it adds to a component's own
+ * `translate` (centring) instead of replacing it. Enters fill backwards only: a finished animation that kept filling
+ * would make the overlay a containing block for fixed children.
+ *
+ *   motion-scrim    the dimmed page behind a Modal, SidePanel or the phone sidebar
+ *   motion-dialog   Modal, StatusModal: from the centre
+ *   motion-drawer   SidePanel (right); add motion-drawer-left for the phone sidebar
+ *   motion-menu     menus, selects, popovers: out of their trigger
+ *   motion-tooltip  hover hints: opens after the delay, closes at once
+ *   motion-rise     Toast (slow in); add motion-rise-fast for the ActionBar
+ *   motion-reveal   content that opens in place (Accordion, Sidebar folder): fades in, never animates height
+ *   motion-mark     the check or dot of a Checkbox or RadioButton
+ *
+ * CommandMenu has none on purpose: it opens and closes instantly (motion.md, rule 6). */
+@layer components {
+  .motion-scrim,
+  .motion-dialog,
+  .motion-drawer,
+  .motion-rise {
+    --motion-in: var(--duration-slow);
+    --motion-out: var(--duration-base);
+  }
+  .motion-menu,
+  .motion-rise-fast {
+    --motion-in: var(--duration-base);
+    --motion-out: var(--duration-fast);
+  }
+
+  .motion-dialog { --motion-scale: 0.96; }
+  .motion-menu { --motion-scale: 0.97; }
+  .motion-drawer { --motion-shift: translateX(calc(100% + var(--gap-5))); }
+  .motion-drawer-left { --motion-shift: translateX(-100%); }
+  .motion-rise { --motion-shift: translateY(var(--gap-9)); }
+
+  .motion-menu {
+    transform-origin: var(
+      --radix-dropdown-menu-content-transform-origin,
+      var(--radix-popover-content-transform-origin, var(--radix-select-content-transform-origin, center))
+    );
+  }
+
+  :is(.motion-scrim, .motion-dialog, .motion-drawer, .motion-menu, .motion-rise)[data-state="open"] {
+    animation: var(--motion-name-in) var(--motion-in) var(--easing-enter) backwards;
+  }
+  :is(.motion-scrim, .motion-dialog, .motion-drawer, .motion-menu, .motion-rise)[data-state="closed"] {
+    animation: var(--motion-name-out) var(--motion-out) var(--easing-enter) forwards;
+    /* Radix sets pointer-events inline; a second click must not land on a button that is on its way out. */
+    pointer-events: none !important;
+  }
+
+  .motion-scrim { --motion-name-in: motion-fade-in; --motion-name-out: motion-fade-out; }
+  .motion-dialog, .motion-menu { --motion-name-in: motion-scale-in; --motion-name-out: motion-scale-out; }
+  .motion-drawer { --motion-name-in: motion-slide-in; --motion-name-out: motion-slide-out; }
+  .motion-rise { --motion-name-in: motion-rise-in; --motion-name-out: motion-rise-out; }
+
+  /* Only after the hover delay: keyboard focus and moving between triggers show it at once. */
+  .motion-tooltip[data-state="delayed-open"] {
+    --motion-scale: 0.98;
+    transform-origin: var(--radix-tooltip-content-transform-origin, center);
+    animation: motion-scale-in var(--duration-fast) var(--easing-enter) backwards;
+  }
+
+  /* Both close at once. */
+  .motion-reveal:not([data-state="closed"]) {
+    animation: motion-fade-in var(--duration-base) var(--easing-enter) backwards;
+  }
+  .motion-mark:not([data-state="unchecked"]) {
+    --motion-scale: 0.95;
+    animation: motion-scale-in var(--duration-fast) var(--easing-enter) backwards;
+  }
+
+  /* Reduced motion: everything still fades, nothing moves. */
+  @media (prefers-reduced-motion: reduce) {
+    .motion-dialog, .motion-drawer, .motion-menu, .motion-rise { --motion-name-in: motion-fade-in; --motion-name-out: motion-fade-out; }
+    .motion-tooltip[data-state="delayed-open"] { animation-name: motion-fade-in; }
+    .motion-mark:not([data-state="unchecked"]) { animation-name: motion-fade-in; }
+  }
+}
+
+@keyframes motion-fade-in { from { opacity: 0; } }
+@keyframes motion-fade-out { to { opacity: 0; } }
+@keyframes motion-scale-in { from { opacity: 0; scale: var(--motion-scale); } }
+@keyframes motion-scale-out { to { opacity: 0; scale: var(--motion-scale); } }
+@keyframes motion-slide-in { from { transform: var(--motion-shift); } }
+@keyframes motion-slide-out { to { transform: var(--motion-shift); } }
+@keyframes motion-rise-in { from { opacity: 0; transform: var(--motion-shift); } }
+@keyframes motion-rise-out { to { opacity: 0; transform: var(--motion-shift); } }

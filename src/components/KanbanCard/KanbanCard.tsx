@@ -199,7 +199,7 @@ const KanbanCardGroup = React.forwardRef<HTMLElement, KanbanCardGroupProps>(
         <button
           type="button"
           onClick={onShowMore}
-          className="w-fit cursor-pointer rounded-control-sm px-gap-3 pb-gap-2 type-caption-strong-medium text-secondary hover:text-primary focus-visible:shadow-focus-base focus-visible:outline-none"
+          className="w-fit cursor-pointer rounded-control-sm px-gap-3 pb-gap-2 type-caption-strong-medium text-secondary transition-colors hover:text-primary focus-visible:shadow-focus-base focus-visible:outline-none"
         >
           View +{moreCount}
         </button>

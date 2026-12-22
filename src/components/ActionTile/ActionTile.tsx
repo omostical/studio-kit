@@ -44,7 +44,7 @@ const tones: Record<ActionTileAppearance, string> = {
 const ActionTile = React.forwardRef<HTMLButtonElement, ActionTileProps>(
   ({ className, title, description, entity, appearance = "border", indicator = true, href, asChild, disabled, children, ...props }, ref) => {
     const classes = cn(
-      "group flex w-full items-center gap-gap-7 rounded-container-lg p-gap-9 text-left text-primary transition-[background-color,box-shadow] duration-fast",
+      "group flex w-full items-center gap-gap-7 rounded-container-lg p-gap-9 text-left text-primary transition-[background-color] duration-fast",
       "cursor-pointer focus-visible:shadow-focus-base focus-visible:outline-none",
       disabled ? "pointer-events-none border border-default bg-surface opacity-50" : tones[appearance],
       className

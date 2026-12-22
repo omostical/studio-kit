@@ -524,6 +524,8 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
   ({ label, collapsible = false, defaultOpen = true, action, className, children, ...props }, ref) => {
     const { expanded } = useSidebar();
     const [open, setOpen] = React.useState(defaultOpen);
+    // Items fade in when the person opens the folder, not on page load.
+    const [toggled, setToggled] = React.useState(false);
     const id = React.useId();
     const showItems = !expanded || !collapsible || open;
     return (
@@ -542,7 +544,10 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
                 id={`${id}-label`}
                 aria-expanded={open}
                 aria-controls={`${id}-items`}
-                onClick={() => setOpen(!open)}
+                onClick={() => {
+                  setOpen(!open);
+                  setToggled(true);
+                }}
                 className="flex min-h-size-14 min-w-0 flex-1 items-center gap-gap-3 self-stretch rounded-control-md text-left type-caption-strong-medium text-secondary outline-none focus-visible:shadow-focus-base"
               >
                 {/* Puts the folder label in the same column as the item labels (8 padding + 24 + 4 gap = 36). */}
@@ -565,7 +570,7 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
             <div aria-hidden="true" className="mx-gap-3 my-gap-3 h-px bg-border-subtle" />
           </>
         )}
-        <div id={`${id}-items`} hidden={!showItems} className="flex flex-col gap-gap-2">
+        <div id={`${id}-items`} hidden={!showItems} className={cn("flex flex-col gap-gap-2", toggled && "motion-reveal")}>
           {children}
         </div>
       </div>

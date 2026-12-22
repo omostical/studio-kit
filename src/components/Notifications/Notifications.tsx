@@ -48,7 +48,7 @@ const NotificationsContent = React.forwardRef<
         className={cn(
           // token-lint-ignore: Figma Notifications width 420 (no container-width token) and the Radix available-height variable
           "z-50 flex max-h-[var(--radix-popover-content-available-height)] w-[420px] max-w-[calc(100vw-16px)] flex-col overflow-hidden",
-          "rounded-container-md border border-default bg-surface-overlay text-primary shadow-elevation-high outline-none",
+          "motion-menu rounded-container-md border border-default bg-surface-overlay text-primary shadow-elevation-high outline-none",
           className
         )}
         {...props}

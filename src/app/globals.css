@@ -9,6 +9,8 @@
  * .storybook/preview.ts — so the dev server reloads it when `npm run tokens:build` or the workbench rewrites it.
  * Pulled in here with @import, it isn't watched and stays stale until a restart. */
 @import "../styles/generated/theme.css";
+/* Open and close motion for overlays (hand-written). */
+@import "../styles/motion.css";
 
 /* ─── Fonts ───────────────────────────────────────────────────────────────
  * The tokens name the families as Figma does ("Inter", "Geist Mono"), so the font files are registered under

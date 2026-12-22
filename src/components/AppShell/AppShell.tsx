@@ -5,6 +5,7 @@ import { Menu } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "@/components/IconButton/IconButton";
 import { Tooltip } from "@/components/Tooltip/Tooltip";
+import { useExitMotion } from "@/components/_shared/overlayMotion";
 import type { SidebarProps } from "@/components/Sidebar/Sidebar";
 
 /**
@@ -107,6 +108,10 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
     const menuRef = React.useRef<HTMLButtonElement>(null);
     const drawerRef = React.useRef<HTMLDivElement>(null);
     const wasOpen = React.useRef(false);
+    // Phones: the drawer stays on screen, and the sidebar stays expanded, until both have animated out.
+    const { mounted: drawerMounted, state: drawerState, ref: scrimRef } = useExitMotion<HTMLDivElement>(narrow && expanded);
+    const drawerShown = narrow && drawerMounted;
+    const shown = expanded || drawerShown;
 
     const setExpanded = (next: boolean) => {
       if (sidebarExpanded === undefined) setUncontrolled(next);
@@ -122,16 +127,17 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
       return () => query.removeEventListener("change", apply);
     }, []);
 
-    // Phones: opening the drawer moves focus into it; closing it (Escape, a click outside, a link) brings focus back
-    // to the "Open sidebar" button when focus was in the drawer or got lost.
+    // Phones: opening the drawer moves focus to the sidebar itself, not its first button, whose tooltip would open and
+    // cover the title; Tab goes to that button next. Closing it (Escape, a click outside, a link) brings
+    // focus back to the "Open sidebar" button when focus was in the drawer or got lost.
     React.useEffect(() => {
       if (!narrow) {
         wasOpen.current = false;
         return;
       }
       if (expanded && !wasOpen.current) {
-        const first = drawerRef.current?.querySelector<HTMLElement>("a[href], button:not([disabled]), [tabindex='0']");
-        requestAnimationFrame(() => first?.focus());
+        // Not by id: after hydration, useId can differ from the id in server-rendered HTML.
+        requestAnimationFrame(() => drawerRef.current?.querySelector<HTMLElement>("aside")?.focus());
       } else if (!expanded && wasOpen.current) {
         const active = document.activeElement;
         if (!active || active === document.body || drawerRef.current?.contains(active)) {
@@ -144,8 +150,9 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
     const sidebarElement = React.cloneElement(sidebar, {
       id: sidebarId,
       divider: area.divider,
-      className: cn(area.sidebar, sidebar.props.className),
-      expanded,
+      className: cn(area.sidebar, drawerShown && "motion-drawer motion-drawer-left outline-none", sidebar.props.className),
+      ...(drawerShown && { "data-state": drawerState, tabIndex: -1 }),
+      expanded: shown,
       onExpandedChange: setExpanded,
     });
 
@@ -158,14 +165,21 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
           {skipLinkLabel}
         </a>
         {/* Phones: closed, the sidebar is gone and the page goes edge to edge; open, it lies over the dimmed page. */}
-        {narrow && expanded && (
-          <div aria-hidden="true" className="fixed inset-0 z-40 bg-scrim md:hidden" onClick={() => setExpanded(false)} />
+        {drawerShown && (
+          <div
+            ref={scrimRef}
+            data-state={drawerState}
+            aria-hidden="true"
+            className="motion-scrim fixed inset-0 z-40 bg-scrim md:hidden"
+            onClick={() => setExpanded(false)}
+          />
         )}
         <div
           ref={drawerRef}
+          inert={drawerShown && !expanded}
           className={cn(
             "h-full shrink-0",
-            expanded ? "max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50" : "max-md:hidden"
+            shown ? "max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50" : "max-md:hidden"
           )}
         >
           {sidebarElement}

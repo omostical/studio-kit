@@ -71,6 +71,12 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
     const checked = checkedProp ?? internal;
     const state = checked === "indeterminate" ? "indeterminate" : checked ? "checked" : "unchecked";
 
+    // The mark animates when the state changes, not on the first render (a table full of checked rows).
+    const [initial] = React.useState(state);
+    const [changed, setChanged] = React.useState(false);
+    if (!changed && state !== initial) setChanged(true);
+    const mark = changed ? "motion-mark" : undefined;
+
     const toggle = () => {
       if (disabled) return;
       const next = checked === "indeterminate" ? true : !checked;
@@ -94,12 +100,12 @@ const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
           {...props}
         >
           {state === "checked" && (
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={mark}>
               <path d="M13 4.5 6.5 11 3 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
           {state === "indeterminate" && (
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={mark}>
               <path d="M3.5 8h9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           )}

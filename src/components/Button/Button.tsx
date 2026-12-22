@@ -17,7 +17,7 @@ import { Spinner } from "@/components/Spinner/Spinner";
  * Heights use Components/Forms/*, so they grow on mobile (touch targets) like the Figma Mobile mode.
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow,scale] duration-fast motion-safe:active:scale-96 focus-visible:outline-none disabled:pointer-events-none",
+  "inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,scale] duration-fast motion-safe:active:scale-96 focus-visible:outline-none disabled:pointer-events-none",
   {
     variants: {
       size: {

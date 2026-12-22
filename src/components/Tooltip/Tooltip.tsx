@@ -60,7 +60,7 @@ const Tooltip = ({
             sideOffset={6}
             collisionPadding={8}
             className={cn(
-              "z-50 flex max-w-64 flex-col rounded-control-md",
+              "motion-tooltip z-50 flex max-w-64 flex-col rounded-control-md",
               size === "medium" ? "px-gap-5 py-gap-4" : "px-gap-4 py-gap-3",
               isDefault ? "bg-surface-inverse shadow-controls-tooltip" : "bg-surface-overlay shadow-elevation-medium"
             )}
