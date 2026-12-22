@@ -65,6 +65,27 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "stable-batch-9",
+    title: "Stable batch 9 review",
+    description: "Command Menu and App Shell, the code-only components already in use: the choices the code made without a Figma design, every option rendered live, with the decision for each (both promoted to stable).",
+    status: "approved",
+    updated: "2026-12-21",
+  },
+  {
+    path: "stable-batch-8",
+    title: "Stable batch 8 review",
+    description: "Code vs Figma for Action Bar and Select Tile, every option rendered live side by side, with the decision for each difference (both promoted to stable).",
+    status: "approved",
+    updated: "2026-12-20",
+  },
+  {
+    path: "stable-batch-7",
+    title: "Stable batch 7 review",
+    description: "Code vs Figma for Entity, File Upload, Filter Button, the date pickers, Calendar and Media Card, with the decision for each difference (all seven promoted to stable).",
+    status: "approved",
+    updated: "2026-12-19",
+  },
+  {
     path: "weekly-usage-report",
     title: "Weekly usage report",
     description: "A weekly AI adoption report: summary, this week's numbers, highlights and power users going quiet.",

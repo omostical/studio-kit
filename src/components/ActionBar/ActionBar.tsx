@@ -12,9 +12,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "../Dropd
  *
  * A floating bar of actions for the items people have selected (table rows, files, cards).
  * Figma property → prop:  Type=Default · Show/hide More Actions → moreActions.
- * Anatomy: clear button (×) · "3 selected" count · 2–5 actions (Buttons, small) · optional "More actions" menu.
- * Surface bg/surface-overlay, Shadow/Elevation/High, Corner Radius/Container/lg, 4px (Gap/3) padding on every side,
- * 4px between items. `floating` (default) pins it to the bottom centre of the viewport, above the content.
+ * Anatomy: clear button (×) · "3 selected" count · 2–5 actions (Buttons, small, Border) · optional "More actions" menu.
+ * Surface bg/surface-overlay, Elevation/Medium, Corner Radius/Container/lg, 16px above and below and 20px at the
+ * sides (Gap/9, Gap/11). The × and ··· are Border Icon Buttons like the actions. 16px (Gap/9) between × and the count,
+ * 24px (Gap/12) before the actions (space, no divider), 8px (Gap/5) between actions. Count Label/Strong/Small in
+ * text/body. `floating` (default) pins it to the bottom centre of the viewport, above the content.
  * Not rendered while `count` is 0. The count is a polite live region, so selection changes are announced.
  */
 export interface ActionBarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
@@ -55,37 +57,38 @@ const ActionBar = React.forwardRef<HTMLDivElement, ActionBarProps>(
             role="toolbar"
             aria-label={label}
             className={cn(
-              "flex w-fit max-w-full items-center gap-gap-3 overflow-x-auto rounded-container-lg bg-surface-overlay p-gap-3 text-primary shadow-elevation-high",
+              "flex w-fit max-w-full items-center gap-gap-12 overflow-x-auto rounded-container-lg bg-surface-overlay px-gap-11 py-gap-9 text-primary shadow-elevation-medium",
               floating && "fixed bottom-gap-12 left-1/2 z-40 -translate-x-1/2",
               className
             )}
             {...props}
           >
-            {onClear && (
-              <Tooltip content={clearLabel}>
-                <IconButton size="small" icon={<X />} aria-label={clearLabel} onClick={onClear} />
-              </Tooltip>
-            )}
-            <span aria-hidden="true" className="shrink-0 whitespace-nowrap px-gap-3 type-label-strong-small text-primary">
-              {text}
-            </span>
-            {children != null && (
-              <>
-                <span aria-hidden="true" className="mx-gap-2 h-size-11 shrink-0 border-l border-default" />
-                <div className="flex shrink-0 items-center gap-gap-3">{children}</div>
-              </>
-            )}
-            {moreActions != null && (
-              <DropdownMenu>
-                <Tooltip content="More actions">
-                  <DropdownMenuTrigger asChild>
-                    <IconButton size="small" icon={<MoreHorizontal />} aria-label="More actions" />
-                  </DropdownMenuTrigger>
+            <div className="flex shrink-0 items-center gap-gap-9">
+              {onClear && (
+                <Tooltip content={clearLabel}>
+                  <IconButton size="small" appearance="border" icon={<X />} aria-label={clearLabel} onClick={onClear} />
                 </Tooltip>
-                <DropdownMenuContent align="end" side="top">
-                  {moreActions}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              )}
+              <span aria-hidden="true" className="whitespace-nowrap type-label-strong-small text-body">
+                {text}
+              </span>
+            </div>
+            {(children != null || moreActions != null) && (
+              <div className="flex shrink-0 items-center gap-gap-5">
+                {children}
+                {moreActions != null && (
+                  <DropdownMenu>
+                    <Tooltip content="More actions">
+                      <DropdownMenuTrigger asChild>
+                        <IconButton size="small" appearance="border" icon={<MoreHorizontal />} aria-label="More actions" />
+                      </DropdownMenuTrigger>
+                    </Tooltip>
+                    <DropdownMenuContent align="end" side="top">
+                      {moreActions}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+              </div>
             )}
           </div>
         )}

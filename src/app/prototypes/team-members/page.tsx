@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "@omostical/studio-kit/icons";
+import { Download, Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "@omostical/studio-kit/icons";
 import {
+  ActionBar,
   Entity,
   Avatar,
   AvatarGroup,
@@ -16,6 +17,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Checkbox,
   Chip,
   DropdownMenu,
   DropdownMenuContent,
@@ -165,6 +167,7 @@ function TeamMembers() {
   const [panelId, setPanelId] = React.useState<string | null>(null);
   const [removeId, setRemoveId] = React.useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = React.useState(false);
+  const [selected, setSelected] = React.useState<string[]>([]);
 
   const titleRef = React.useRef<HTMLHeadingElement>(null);
   const nameButtons = React.useRef(new Map<string, HTMLButtonElement>());
@@ -180,6 +183,43 @@ function TeamMembers() {
   const online = members.filter((m) => m.online);
   const panelMember = members.find((m) => m.id === panelId) ?? null;
   const removeMember = members.find((m) => m.id === removeId) ?? null;
+
+  // Row selection covers the rows on this page; members filtered or paged away stay selected.
+  const pageSelected = rows.filter((m) => selected.includes(m.id)).length;
+  const allOnPage = rows.length > 0 && pageSelected === rows.length;
+  const toggleRow = (id: string, on: boolean) => setSelected((all) => (on ? [...all, id] : all.filter((x) => x !== id)));
+  const togglePage = (on: boolean) =>
+    setSelected((all) => (on ? [...new Set([...all, ...rows.map((m) => m.id)])] : all.filter((id) => !rows.some((m) => m.id === id))));
+  const chosen = members.filter((m) => selected.includes(m.id));
+  const bulkSuspend = () => {
+    const before = chosen.map((m) => ({ id: m.id, status: m.status, online: m.online }));
+    setMembers((all) => all.map((m) => (selected.includes(m.id) ? { ...m, status: "suspended", online: false } : m)));
+    setSelected([]);
+    show({
+      status: "neutral",
+      title: `${before.length} ${before.length === 1 ? "member is" : "members are"} suspended`,
+      actionLabel: "Undo",
+      onAction: () => setMembers((all) => all.map((m) => ({ ...m, ...before.find((b) => b.id === m.id) }))),
+    });
+  };
+  const bulkRole = (role: Role) => {
+    setMembers((all) => all.map((m) => (selected.includes(m.id) ? { ...m, role } : m)));
+    show({ status: "positive", title: `${chosen.length} ${chosen.length === 1 ? "member is" : "members are"} now ${ROLES[role].label}s` });
+    setSelected([]);
+  };
+  const bulkRemove = () => {
+    const snapshot = members;
+    setMembers((all) => all.filter((m) => !selected.includes(m.id)));
+    show({
+      status: "neutral",
+      title: `${chosen.length} ${chosen.length === 1 ? "member was" : "members were"} removed from Northwind Studio`,
+      actionLabel: "Undo",
+      onAction: () => setMembers(snapshot),
+    });
+    setSelected([]);
+    titleRef.current?.focus();
+  };
+  const exportCsv = () => show({ status: "positive", title: `Exported ${chosen.length} ${chosen.length === 1 ? "member" : "members"} to CSV` });
 
   const update = (id: string, patch: Partial<Member>) => setMembers((all) => all.map((m) => (m.id === id ? { ...m, ...patch } : m)));
 
@@ -333,6 +373,14 @@ function TeamMembers() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-0">
+                    <Checkbox
+                      size="small"
+                      aria-label="Select all members on this page"
+                      checked={allOnPage ? true : pageSelected > 0 ? "indeterminate" : false}
+                      onCheckedChange={(v) => togglePage(v === true)}
+                    />
+                  </TableHead>
                   <TableHead>Person</TableHead>
                   <TableHead className="hidden sm:table-cell">Role</TableHead>
                   <TableHead className="hidden sm:table-cell">Status</TableHead>
@@ -344,7 +392,15 @@ function TeamMembers() {
               </TableHeader>
               <TableBody>
                 {rows.map((m) => (
-                  <TableRow key={m.id} selected={m.id === panelId}>
+                  <TableRow key={m.id} selected={m.id === panelId || selected.includes(m.id)}>
+                    <TableCell>
+                      <Checkbox
+                        size="small"
+                        aria-label={`Select ${m.name}`}
+                        checked={selected.includes(m.id)}
+                        onCheckedChange={(v) => toggleRow(m.id, v === true)}
+                      />
+                    </TableCell>
                     <TableCell>
                       <Entity
                         type="avatar"
@@ -422,6 +478,31 @@ function TeamMembers() {
           )}
         </Card>
       </div>
+
+      <ActionBar
+        count={selected.length}
+        countLabel={(n) => `${n} ${n === 1 ? "member" : "members"} selected`}
+        onClear={() => setSelected([])}
+        moreActions={
+          <>
+            {(Object.keys(ROLES) as Role[]).map((r) => (
+              <DropdownMenuItem key={r} icon={<UserCog />} onSelect={() => bulkRole(r)}>
+                Make {ROLES[r].label}
+              </DropdownMenuItem>
+            ))}
+          </>
+        }
+      >
+        <Button size="small" variant="secondary" appearance="border" prefixIcon={<Download />} onClick={exportCsv}>
+          Export
+        </Button>
+        <Button size="small" variant="secondary" appearance="border" prefixIcon={<PauseCircle />} onClick={bulkSuspend}>
+          Suspend
+        </Button>
+        <Button size="small" variant="danger" appearance="border" prefixIcon={<Trash2 />} onClick={bulkRemove}>
+          Remove
+        </Button>
+      </ActionBar>
 
       <MemberPanel
         member={panelMember}

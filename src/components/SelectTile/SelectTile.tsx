@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { Check } from "@/icons";
 import { cn } from "@/lib/utils";
 
 /**
@@ -13,10 +12,12 @@ import { cn } from "@/lib/utils";
  * description · Entity → entity · Suffix → suffix (a price, "Recommended" Badge).
  * Each tile is a real radio (`type="single"`) or checkbox (`type="multiple"`) input inside its label, so arrow keys,
  * Space and screen readers work as for any radio group, and the whole tile is the label.
- * Tile: bg/surface, border/default, Corner Radius/Container/lg, 16px (Gap/9) padding, 12px (Gap/7) between parts.
- * Hover border/control-hover; selected border/brand-strong with a 1px inner ring and a filled check marker (so the
- * state isn't colour alone); focus Focus/Base; disabled 50% opacity. Title Label/Strong/Small, description
- * Body/Small text/secondary. Keep tiles the same size and structure so they're easy to compare.
+ * Tile: bg/surface, border/control, Corner Radius/Container/md, 12px above and below and 16px at the sides (Gap/7,
+ * Gap/9), 12px (Gap/7) between the entity and the text. Hover border/control-hover; selected bg/field,
+ * border/brand-strong and Forms/Active (as in Figma, no check marker: the edge carries the state, and the radio or
+ * checkbox announces it); focus Focus/Base; disabled border/control-disabled with text/control-disabled. Entity in
+ * text/primary (Icon - Strong). Title Label/Strong/Small, description Body/Small text/secondary. Keep tiles the same
+ * size and structure so they're easy to compare.
  */
 type SelectTileContextValue = {
   type: "single" | "multiple";
@@ -129,10 +130,11 @@ const SelectTile = React.forwardRef<HTMLLabelElement, SelectTileProps>(
         ref={ref}
         data-selected={selected || undefined}
         className={cn(
-          "relative flex cursor-pointer flex-col gap-gap-7 rounded-container-lg border bg-surface p-gap-9 text-primary transition-[border-color,box-shadow,background-color] duration-150",
+          "relative flex cursor-pointer flex-col gap-gap-7 rounded-container-md border px-gap-9 py-gap-7 text-primary transition-[border-color,box-shadow,background-color] duration-150",
+          selected ? "border-brand-strong bg-field shadow-forms-active" : "bg-surface",
+          !selected && (isDisabled ? "border-control-disabled" : "border-control hover:border-control-hover"),
           "has-[input:focus-visible]:shadow-focus-base",
-          selected ? "border-brand-strong ring-1 ring-inset ring-border-brand-strong" : "border-default hover:border-control-hover",
-          isDisabled && "pointer-events-none opacity-50",
+          isDisabled && "pointer-events-none",
           className
         )}
         {...props}
@@ -146,27 +148,24 @@ const SelectTile = React.forwardRef<HTMLLabelElement, SelectTileProps>(
           onChange={(e) => ctx.toggle(value, e.target.checked)}
           className="peer sr-only"
         />
-        {(
-          <span className="flex items-start justify-between gap-gap-5">
-            {entity != null ? <span aria-hidden="true" className="inline-flex text-secondary [&_svg]:size-size-11">{entity}</span> : <span />}
-            <span
-              aria-hidden="true"
-              className={cn(
-                "inline-flex size-size-11 shrink-0 items-center justify-center border transition-colors [&_svg]:size-size-7",
-                multiple ? "rounded-control-sm" : "rounded-control-full",
-                selected ? "border-transparent bg-fill-brand text-on-brand" : "border-control bg-field text-transparent"
-              )}
-            >
-              <Check strokeWidth={2} />
-            </span>
+        {entity != null && (
+          <span
+            aria-hidden="true"
+            className={cn("inline-flex [&_svg]:size-size-11", isDisabled ? "text-control-disabled" : "text-primary")}
+          >
+            {entity}
           </span>
         )}
         <span className="flex flex-col gap-gap-2">
           <span className="flex items-start justify-between gap-gap-5">
-            <span className="type-label-strong-small text-primary">{title}</span>
-            {suffix != null && <span className="shrink-0 type-label-small text-secondary">{suffix}</span>}
+            <span className={cn("type-label-strong-small", isDisabled ? "text-control-disabled" : "text-primary")}>{title}</span>
+            {suffix != null && (
+              <span className={cn("shrink-0 type-label-small", isDisabled ? "text-control-disabled" : "text-secondary")}>{suffix}</span>
+            )}
           </span>
-          {description != null && <span className="type-body-small text-secondary">{description}</span>}
+          {description != null && (
+            <span className={cn("type-body-small", isDisabled ? "text-control-disabled" : "text-secondary")}>{description}</span>
+          )}
         </span>
         {children}
       </label>

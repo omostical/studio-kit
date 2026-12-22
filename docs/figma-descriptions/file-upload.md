@@ -1,4 +1,4 @@
-**Status: beta** — in code as `FileUpload`.
+**Status: stable** — in code as `FileUpload`.
 
 A field for attaching files, combining a **Dropzone** with the list of uploaded **File** items.
 

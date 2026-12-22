@@ -74,12 +74,17 @@ The team chose one word pair for failure and success (`design-system-audit.md`, 
 A `beta` component becomes `stable` when:
 
 1. **Matches Figma:** sizes, spacing, colours and states checked against the Figma spec in the browser.
+   A component with no Figma design yet (`"code"` in `components.json`, no node id) passes this point through a
+   decided review instead: a page under `src/app/prototypes/stable-batch-*` that lists the choices the code made on
+   its own, renders each option live, and records the team's decision (team decision, 2026-12-21). Check it against
+   Figma again once it's designed, and log the differences like any other.
 2. **Light, dark and 375px:** looks right in all three.
 3. **Accessible:** keyboard works, focus is visible, screen-reader names are correct, contrast passes.
 4. **Used for real:** in at least one prototype or template without hitting a gap or needing a workaround.
 5. **Props final:** the team is happy with the prop names, so they won't change.
 
-Points 1–4 can be checked by anyone (or an agent) and are recorded in the pull request that promotes the
+Review one or two components per batch, on a page that renders every option live side by side (a Figma crop next
+to today's code isn't enough to decide on). Points 1–4 can be checked by anyone (or an agent) and are recorded in the pull request that promotes the
 component. Point 5 is the team's call: an agent proposes, a person confirms. Promotion is one pull request per
 batch: set `status` to `stable` in `docs/figma-descriptions/components.json`, run `npm run descriptions:build`,
 update the beta list in `AGENTS.md`, and add a `CHANGELOG.md` line.

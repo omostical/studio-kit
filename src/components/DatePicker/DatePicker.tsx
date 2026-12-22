@@ -46,7 +46,7 @@ export interface DatePickerProps
   size?: FieldSize;
   /** `danger` marks the value invalid; passing `error` does this for you. */
   variant?: FieldVariant;
-  /** Figma Style: `border` (default) or `ghost`. */
+  /** Figma Style: `border` (default), or `ghost`: no border, the calendar icon first and the field as wide as the date, for toolbars and headers. */
   appearance?: FieldAppearance;
   /** Visible label above the field. Every field needs one. */
   label?: React.ReactNode;
@@ -211,6 +211,21 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
     const shownError = typingError ?? error;
     const resolvedVariant = shownError != null ? "danger" : (variant ?? "primary");
 
+    const ghost = appearance === "ghost";
+    // Border: the calendar button ends the field. Ghost (Figma): it comes first and the field hugs the date, like a toolbar button.
+    const calendarButton = (
+      <PopoverPrimitive.Trigger asChild>
+        <IconButton
+          size={size === "large" ? "small" : "xsmall"}
+          icon={<CalendarIcon />}
+          aria-label={value ? `${calendarLabel}, ${formatted}` : calendarLabel}
+          disabled={disabled}
+          onPointerDown={() => readText()}
+          className={ghost ? "-ml-gap-5" : "-mr-gap-3"}
+        />
+      </PopoverPrimitive.Trigger>
+    );
+
     return (
       <FieldShell
         id={inputId}
@@ -224,7 +239,8 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
       >
         <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
           <PopoverPrimitive.Anchor asChild>
-            <div className={cn(fieldBoxVariants({ size, appearance, variant: resolvedVariant, disabled: !!disabled }), className)}>
+            <div className={cn(fieldBoxVariants({ size, appearance, variant: resolvedVariant, disabled: !!disabled }), ghost && "w-fit", className)}>
+              {ghost && calendarButton}
               <input
                 ref={inputRef}
                 id={inputId}
@@ -253,21 +269,13 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
                     if (readText()) setOpen(true);
                   }
                 }}
-                className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-secondary disabled:cursor-not-allowed"
+                size={ghost ? Math.max((text ?? formatted ?? "").length || 15, 1) : undefined}
+                className={cn("min-w-0 bg-transparent outline-none placeholder:text-secondary disabled:cursor-not-allowed", ghost ? "flex-none" : "flex-1")}
                 {...fieldAriaProps(inputId, { error: shownError ?? undefined, helperText })}
                 {...props}
               />
               {name != null && <input type="hidden" name={name} value={value ? toISO(value) : ""} />}
-              <PopoverPrimitive.Trigger asChild>
-                <IconButton
-                  size={size === "large" ? "small" : "xsmall"}
-                  icon={<CalendarIcon />}
-                  aria-label={value ? `${calendarLabel}, ${formatted}` : calendarLabel}
-                  disabled={disabled}
-                  onPointerDown={() => readText()}
-                  className="-mr-gap-3"
-                />
-              </PopoverPrimitive.Trigger>
+              {!ghost && calendarButton}
             </div>
           </PopoverPrimitive.Anchor>
           <PopoverPrimitive.Portal>

@@ -24,6 +24,8 @@ import {
   ModalTrigger,
   Select,
   SelectItem,
+  SelectTile,
+  SelectTileGroup,
   Table,
   TableBody,
   TableCell,
@@ -147,6 +149,9 @@ function CurrentPlanCard({ planKey, onUpgraded }: { planKey: "team" | "business"
   const next = PLANS.business;
   const [open, setOpen] = React.useState(false);
   const [upgrading, setUpgrading] = React.useState(false);
+  const [period, setPeriod] = React.useState<"monthly" | "yearly">("monthly");
+  // Yearly is 10 months' price; today's charge is prorated against the unused Team month either way.
+  const dueToday = period === "monthly" ? 27.2 : next.price * 10 - 20.8;
   const seatsUsed = 6;
   const planNameRef = React.useRef<HTMLDivElement>(null);
 
@@ -211,10 +216,24 @@ function CurrentPlanCard({ planKey, onUpgraded }: { planKey: "team" | "business"
             >
               <ModalHeader title={`Upgrade to ${next.name}?`} description="Your new price applies straight away." />
               <ModalBody className="flex flex-col gap-gap-9">
+                <SelectTileGroup
+                  label="Billing period"
+                  columns={2}
+                  value={period}
+                  onValueChange={(v) => setPeriod(v as "monthly" | "yearly")}
+                >
+                  <SelectTile value="monthly" title="Monthly" description="Cancel or change any time." suffix={`${usd(next.price)} / mo`} />
+                  <SelectTile
+                    value="yearly"
+                    title="Yearly"
+                    description={`${usd(next.price * 10)} a year: two months free.`}
+                    suffix={<Badge status="positive" size="small">Save 17%</Badge>}
+                  />
+                </SelectTileGroup>
                 <dl className="flex flex-col gap-gap-7">
-                  <SummaryRow term="New price" value={`${usd(next.price)} / month`} />
+                  <SummaryRow term="New price" value={period === "monthly" ? `${usd(next.price)} / month` : `${usd(next.price * 10)} / year`} />
                   <SummaryRow term="Seats" value={`Up to ${next.seats}`} />
-                  <SummaryRow term="Due today (prorated)" value={usd(27.2)} strong />
+                  <SummaryRow term="Due today (prorated)" value={usd(dueToday)} strong />
                 </dl>
                 <Typography variant="body-small" tone="subtle">
                   Charged to the card on file. You can downgrade at any time from this page.
@@ -227,7 +246,7 @@ function CurrentPlanCard({ planKey, onUpgraded }: { planKey: "team" | "business"
                   </Button>
                 </ModalClose>
                 <Button loading={upgrading} onClick={upgrade}>
-                  Upgrade and pay {usd(27.2)}
+                  Upgrade and pay {usd(dueToday)}
                 </Button>
               </ModalFooter>
             </ModalContent>

@@ -10,13 +10,15 @@ import type { SidebarProps } from "@/components/Sidebar/Sidebar";
 /**
  * AppShell — the frame of an app screen: a full-height Sidebar on the left and the page on the right, with the
  * "Skip to content" link, a header row inside the page and, below 768px, the sidebar as a drawer behind an
- * "Open sidebar" button. It replaces the recipe each screen used to copy (.agents/rules/screens.md, "App shell").
+ * "Open sidebar" button, over the page dimmed by the scrim (a tap on it closes the drawer). It replaces the recipe
+ * each screen used to copy (.agents/rules/screens.md, "App shell").
  *
  * Content area (the designer picks one per project, ask before the first screen):
  * - `inset`: grey canvas; the Sidebar sits on it with no divider; from 768px the page is a white panel 8px in from
  *   the top, right and bottom, with Corner Radius/Container/xl and a border/default edge (affectUI "App Shell Inset").
  * - `flat`: the page fills the rest of the window with straight edges; the Sidebar keeps its background and divider.
- * Below 768px both go edge to edge, and the header sticks to the top of the page.
+ * Below 768px both go edge to edge. The header row stays at the top of the page while it scrolls, at every size,
+ * with a border/subtle line under it.
  *
  * The page scrolls inside itself. Children go in a centred column (`width`, default 896px) with the screen gutters
  * (16px on phones, 28px from 640px) and Gap/14 between sections, so put the page header and sections straight in.
@@ -155,7 +157,10 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
         >
           {skipLinkLabel}
         </a>
-        {/* Phones: closed, the sidebar is gone and the page goes edge to edge; open, it lies over the page. */}
+        {/* Phones: closed, the sidebar is gone and the page goes edge to edge; open, it lies over the dimmed page. */}
+        {narrow && expanded && (
+          <div aria-hidden="true" className="fixed inset-0 z-40 bg-scrim md:hidden" onClick={() => setExpanded(false)} />
+        )}
         <div
           ref={drawerRef}
           className={cn(
@@ -174,7 +179,7 @@ const AppShell = React.forwardRef<HTMLDivElement, AppShellProps>(
           >
             <header
               className={cn(
-                "sticky top-0 z-30 flex items-center gap-gap-5 bg-surface px-gap-9 py-gap-5 sm:px-gap-13 md:static md:pt-gap-7",
+                "sticky top-0 z-30 flex items-center gap-gap-5 border-b border-subtle bg-surface px-gap-9 py-gap-5 sm:px-gap-13 md:pt-gap-7",
                 !header && "md:hidden"
               )}
             >

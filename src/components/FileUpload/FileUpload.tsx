@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CircleAlert, CloudUpload, Plus, RotateCcw, Trash2, X } from "@/icons";
+import { CircleAlert, Upload, Plus, RotateCcw, Trash2, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
@@ -149,7 +149,7 @@ const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
                 error != null && "border-status-danger"
               )}
             >
-              <CloudUpload aria-hidden="true" className={cn("size-size-12", disabled ? "text-secondary" : "text-primary")} />
+              <Upload aria-hidden="true" className={cn("size-size-12", disabled ? "text-secondary" : "text-primary")} />
               <span id={textId} className={cn("type-label-small", disabled ? "text-secondary" : "text-body")}>
                 {dropzoneLabel}
               </span>
@@ -237,8 +237,13 @@ const FileUploadItem = React.forwardRef<HTMLLIElement, FileUploadItemProps>(
     },
     ref
   ) => {
+    // Names the file, so with several uploads people hear which one changed.
     const spoken =
-      status === "uploading" ? "Uploading" : status === "danger" ? `Upload failed${typeof error === "string" ? `: ${error}` : ""}` : "Uploaded";
+      status === "uploading"
+        ? `${name} uploading`
+        : status === "danger"
+          ? `${name} upload failed${typeof error === "string" ? `: ${error}` : ""}`
+          : `${name} uploaded`;
     const action = (tip: string, icon: React.ReactNode, onClick: () => void) => (
       <Tooltip content={tip}>
         <IconButton aria-label={`${tip} ${name}`} icon={icon} size="small" onClick={onClick} />
