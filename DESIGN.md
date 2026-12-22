@@ -59,7 +59,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `text-inverse-body` | `#D9DBDF` | `#111111` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-inverse-secondary` | `#ABADB3` | `#48484A` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-primary` | `#0E0F11` | `#FFFFFF` | Headings, key values, emphasised labels. |
-| `text-secondary` | `#0000009C` | `#8E8E93` | Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control. |
+| `text-secondary` | `#0000008F` | `#8E8E93` | Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control. |
 | `text-tertiary` | `#00000073` | `#FFFFFF73` | Icons and hints beside text that already carries the meaning (nav icons, a count after a label, a keyboard hint). Under 4.5:1, so never the only place information appears and never for text people must read. |
 
 ### Borders and dividers — border-*

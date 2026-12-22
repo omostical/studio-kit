@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(tokens): `text-secondary` is lighter in light mode, black at 56% (`#707070` on white, was 61%, `#636363`); dark is unchanged — closer to affectUI's grey, and still at least 4.5:1 on every neutral background
 - refine(tokens): `md` text is 15px on desktop (was 16px), so large controls, section titles and `md` paragraphs are 1px smaller; phones keep 18px — affectUI's type style, few sizes and small titles
 - refine(Modal, SidePanel, Popup, StatusModal, Notifications, EmptyState): one 15px title (was 18, 20 or 24px) and 13px descriptions everywhere — overlays drew the same job at different sizes
 - refine(StatCard, ChartCard): key numbers are 24px medium (were 20px and 32px semibold) — numbers in one row now match
