@@ -220,7 +220,7 @@ const ROW_PART = "bg-transparent hover:bg-transparent active:bg-transparent aria
 const total = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
 
 /**
- * The docs site's frame: Studio Kit's own AppShell and Sidebar, holding the whole site map in two parts. First about
+ * The docs site's frame: Canter's own AppShell and Sidebar, holding the whole site map in two parts. First about
  * the kit: Docs, Foundations and Changelog. Then what's in it: Library (components), Playground (components together)
  * and Templates (complete screens). Each opens its page; the chevron shows its sub-pages. Search (⌘K) covers
  * everything; Workbench sits in the footer.
@@ -239,14 +239,14 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
   ];
 
   const sidebar = (
-    <Sidebar aria-label="Studio Kit docs">
+    <Sidebar aria-label="Canter docs">
       <SidebarHeader
         logo={
           <span className="flex size-size-16 items-center justify-center rounded-control-lg bg-surface-inverse type-caption-strong-medium text-inverse">
-            SK
+            C
           </span>
         }
-        title="Studio Kit"
+        title="Canter"
         description={`${components} components`}
       />
       <CommandMenu>
@@ -332,11 +332,11 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
       header={
         <div className="ml-auto flex items-center gap-gap-3">
           <ThemeToggle />
-          <Tooltip content="Studio Kit on GitHub">
+          <Tooltip content="Canter on GitHub">
             <IconButton
               size="small"
               icon={<Github />}
-              aria-label="Studio Kit on GitHub"
+              aria-label="Canter on GitHub"
               onClick={() => window.open("https://github.com/omostical/studio-kit", "_blank", "noopener")}
             />
           </Tooltip>

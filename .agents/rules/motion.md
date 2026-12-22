@@ -1,5 +1,5 @@
 ---
-description: Motion rules for Studio Kit — when to animate, which values to use, and which animations.dev skills to load.
+description: Motion rules for Canter — when to animate, which values to use, and which animations.dev skills to load.
 paths:
   - "src/components/**"
   - "src/app/**"

@@ -10,7 +10,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }) {
   const found = findWork("templates", (await params).slug.join("/"));
-  return { title: found ? `${found.item.title} — Studio Kit` : "Studio Kit", description: found?.item.description };
+  return { title: found ? `${found.item.title} — Canter` : "Canter", description: found?.item.description };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {

@@ -1,5 +1,5 @@
 /**
- * Studio Kit icons — Nucleo UI, Outline, 18px (the team's licensed set), plus the Nucleo social-media GitHub logo.
+ * Canter icons — Nucleo UI, Outline, 18px (the team's licensed set), plus the Nucleo social-media GitHub logo.
  *
  * Import icons from "@/icons", never from an icon package. Each export keeps the kit's name (`Check`, `ChevronDown`,
  * `Settings` …) and points at a Nucleo component in ./nucleo. Icons take `currentColor` and are sized by the

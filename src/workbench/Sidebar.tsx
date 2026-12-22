@@ -58,10 +58,10 @@ export function Sidebar({
       <SidebarHeader
         logo={
           <span aria-hidden="true" className="flex size-size-14 items-center justify-center rounded-control-lg bg-surface-inverse type-label-strong-small text-inverse">
-            SK
+            C
           </span>
         }
-        title="Studio Kit"
+        title="Canter"
         description="Workbench"
       />
 

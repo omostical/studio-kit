@@ -1,5 +1,5 @@
 ---
-description: Recipes for building screens and prototypes from Studio Kit components (consumer agents).
+description: Recipes for building screens and prototypes from Canter components (consumer agents).
 paths:
   - "src/app/prototypes/**"
 globs: src/app/prototypes/**

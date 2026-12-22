@@ -1,5 +1,5 @@
 ---
-description: Rules for editing Studio Kit components and their Figma descriptions (contributor agents).
+description: Rules for editing Canter components and their Figma descriptions (contributor agents).
 paths:
   - "src/components/**"
   - "docs/figma-descriptions/**"

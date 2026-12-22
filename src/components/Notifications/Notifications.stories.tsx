@@ -43,7 +43,7 @@ export const Panel: Story = {
           </NotificationsToolbar>
           <TabsContent value="all" className="min-h-0 overflow-y-auto">
             <NotificationList>
-              <NotificationItem unread href="#" avatar={<Avatar size="small" name="Studio Kit" alt="" />} title={<><strong>Studio Kit</strong> launched a new feature in Projects</>} time="Just now" />
+              <NotificationItem unread href="#" avatar={<Avatar size="small" name="Canter" alt="" />} title={<><strong>Canter</strong> launched a new feature in Projects</>} time="Just now" />
               <NotificationItem href="#" avatar={<Avatar size="small" name="Darya Lee" alt="" />} title={<><strong>Darya Lee</strong> sent a message</>} time="13 min ago" content="Hi all, sharing the diagram we talked about." />
               <NotificationGroupLabel>March</NotificationGroupLabel>
               <NotificationItem href="#" avatar={<Avatar size="small" name="Ralph Ito" alt="" />} title={<><strong>Ralph Ito</strong> asked to update the shift</>} time="Mar 4"
@@ -52,7 +52,7 @@ export const Panel: Story = {
           </TabsContent>
           <TabsContent value="unread">
             <NotificationList>
-              <NotificationItem unread href="#" avatar={<Avatar size="small" name="Studio Kit" alt="" />} title={<><strong>Studio Kit</strong> launched a new feature in Projects</>} time="Just now" />
+              <NotificationItem unread href="#" avatar={<Avatar size="small" name="Canter" alt="" />} title={<><strong>Canter</strong> launched a new feature in Projects</>} time="Just now" />
             </NotificationList>
           </TabsContent>
           <NotificationsFooter><Button size="small" variant="secondary" appearance="ghost">Show more</Button></NotificationsFooter>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Card, CardDescription, CardHeader, CardTitle, CardContent, Tag, Typography } from "@omostical/studio-kit";
 import { scenes } from "./catalog";
 
-export const metadata = { title: "Showcase — Studio Kit" };
+export const metadata = { title: "Showcase — Canter" };
 
 /** /showcase — every scene in `catalog.ts`: one component on an empty stage, ready to record. */
 export default function ShowcaseIndex() {

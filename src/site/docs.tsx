@@ -25,21 +25,25 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 
 function Introduction() {
   const parts = [
-    { href: "/foundations", title: "Foundations", text: "The tokens: colour, type, spacing, radius, sizes and shadows." },
-    { href: "/library", title: "Library", text: "The components, by group: actions, forms, feedback, navigation and more." },
-    { href: "/playground", title: "Playground", text: "Two or more components working together, and labs that compare options." },
-    { href: "/templates", title: "Templates", text: "Complete screens built from the kit, such as a dashboard or settings." },
+    { href: "/foundations", title: "Foundations", text: "The colours, type, spacing and shadows behind every component, in light and dark." },
+    { href: "/library", title: "Library", text: "Every component, with live examples, usage advice and props." },
+    { href: "/playground", title: "Playground", text: "Components working together, and labs that compare design options." },
+    { href: "/templates", title: "Templates", text: "Full screens to start from, such as a dashboard or settings page." },
   ];
   return (
     <>
       <Prose>
         <p>
-          Studio Kit is a design system: the StudioKIT 2.0 Figma library turned into design tokens and accessible React
-          components, then put to work in playgrounds and templates your team can review.
+          Canter is an interface kit for data-heavy apps: the kind where people spend the day in tables, boards and
+          records. It gives you the parts to build those screens, and templates to start from.
         </p>
         <p>
-          It flows one way: <strong className="font-semibold text-primary">Figma → tokens → components → templates</strong>.
-          A design change starts in Figma and reaches every screen through the tokens.
+          Everything shares one set of colours, type and spacing, so the pieces look right together in light and dark.
+          The first full example is a sales CRM, which you can try on the{" "}
+          <Link href="/" className={linkClass}>
+            homepage
+          </Link>
+          .
         </p>
       </Prose>
       <section aria-labelledby="whats-inside" className="flex flex-col gap-gap-9">
@@ -60,7 +64,7 @@ function Introduction() {
       </section>
       <Prose>
         <p>
-          New here? Start with{" "}
+          Ready to build? Start with{" "}
           <Link href="/docs/installation" className={linkClass}>
             Installation
           </Link>
@@ -68,9 +72,9 @@ function Introduction() {
           <Link href="/docs/usage" className={linkClass}>
             Usage
           </Link>
-          . What changed lately is in the{" "}
+          . To see what&apos;s new, read the{" "}
           <Link href="/changelog" className={linkClass}>
-            Changelog
+            changelog
           </Link>
           .
         </p>
@@ -83,11 +87,47 @@ function Installation() {
   return (
     <Prose>
       <p>
-        In a React 19 project with Tailwind CSS v4, run this in the project folder. It adds the package, imports its
-        styles into your global CSS, and adds the kit&apos;s rules for AI assistants to AGENTS.md.
+        You need a project with React 19 and Tailwind CSS v4. Run this command in the project folder. It adds the package,
+        imports its styles into your global CSS, and adds the kit&apos;s rules for AI assistants to{" "}
+        <code className="font-code">AGENTS.md</code>.
       </p>
       <CodeSnippet code={`curl -fsSL ${SITE}/install | sh`} label="Copy the install command" prompt />
-      <p>The package is private on GitHub Packages, so the script asks for a token that can read it and never prints it.</p>
+      <p>
+        The package is private, so the script asks for a GitHub token that can read it. It never prints the token, and it
+        skips any step you&apos;ve already done. Deploying on Vercel? Add <code className="font-code">NPM_TOKEN</code> to the
+        project&apos;s environment variables too.
+      </p>
+
+      <H2 id="by-hand">Set it up by hand</H2>
+      {/* Mirrors packages/ui/README.md: change both together. */}
+      <p>
+        1. Create a GitHub token (classic) with only the <code className="font-code">read:packages</code> scope, and save it
+        in your shell.
+      </p>
+      <CodeSnippet code="export NPM_TOKEN=your-token" label="the token line" prompt />
+      <p>
+        2. Add an <code className="font-code">.npmrc</code> file at the project&apos;s root. It holds no secret, so commit it.
+      </p>
+      <CodeSnippet
+        code={"@omostical:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${NPM_TOKEN}"}
+        label="the .npmrc lines"
+      />
+      <p>
+        3. Install Canter. Its package still has the kit&apos;s first name, <code className="font-code">studio-kit</code>.
+      </p>
+      <CodeSnippet code="npm install @omostical/studio-kit" label="the install command" prompt />
+      <p>4. In your global CSS, add the styles after Tailwind. This brings the tokens, in light and dark, and the fonts.</p>
+      <CodeSnippet code={'@import "tailwindcss";\n@import "@omostical/studio-kit/styles.css";'} label="the CSS imports" />
+      <p>
+        5. Tell your AI assistants: add this to the project&apos;s <code className="font-code">AGENTS.md</code> or{" "}
+        <code className="font-code">CLAUDE.md</code>.
+      </p>
+      <CodeSnippet
+        code={
+          "Build UI only from @omostical/studio-kit and its token classes. Every token, its light and dark value and when to use it:\nnode_modules/@omostical/studio-kit/dist/DESIGN.md. No hex codes, no Tailwind palette classes, no other icon packages."
+        }
+        label="the assistant instructions"
+      />
     </Prose>
   );
 }
@@ -96,9 +136,7 @@ function Usage() {
   return (
     <Prose>
       <p>
-        Import components from the package and icons from its <code className="font-code">/icons</code> entry. Props mirror
-        Figma: Variant is <code className="font-code">variant</code>, Style is <code className="font-code">appearance</code>
-        , Size is <code className="font-code">size</code>.
+        Import components from the package, and icons from <code className="font-code">/icons</code>.
       </p>
       <CodeSnippet
         label="Copy the example"
@@ -106,13 +144,22 @@ function Usage() {
 import { Plus } from "@omostical/studio-kit/icons";
 
 <Button variant="primary" appearance="filled" size="medium" prefixIcon={<Plus />}>
-  New project
+  Add record
 </Button>`}
       />
       <p>
-        Every component, its props and live examples are in the{" "}
+        Three props come up again and again: <code className="font-code">variant</code> says what an action means,{" "}
+        <code className="font-code">appearance</code> how much it stands out, and <code className="font-code">size</code>{" "}
+        how much room it takes. In Figma they are called Variant, Style and Size.
+      </p>
+      <p>
+        To see what each component takes, open its page in the{" "}
         <Link href="/library" className={linkClass}>
           Library
+        </Link>
+        . To start from a full screen instead, pick a{" "}
+        <Link href="/templates" className={linkClass}>
+          template
         </Link>
         .
       </p>
@@ -124,18 +171,18 @@ function Theming() {
   return (
     <Prose>
       <p>
-        Every colour, space, radius, type style and shadow is a token class, such as{" "}
+        Style your screens with the kit&apos;s token classes, such as{" "}
         <code className="font-code">bg-canvas</code>, <code className="font-code">text-primary</code>,{" "}
-        <code className="font-code">p-gap-9</code> or <code className="font-code">rounded-control-lg</code>. Don&apos;t use
-        hex codes or Tailwind palette classes. See{" "}
+        <code className="font-code">p-gap-9</code> or <code className="font-code">rounded-control-lg</code>. They keep
+        your own layouts in step with the components, which hex codes and Tailwind palette classes can&apos;t. See{" "}
         <Link href="/foundations" className={linkClass}>
           Foundations
         </Link>{" "}
         for each one and when to use it.
       </p>
       <p>
-        Dark mode: put <code className="font-code">data-theme=&quot;dark&quot;</code> on a parent element. Every token
-        switches; components need nothing else.
+        For dark mode, put <code className="font-code">data-theme=&quot;dark&quot;</code> on a parent element. Everything
+        inside it switches, with no changes to the components.
       </p>
     </Prose>
   );
@@ -145,19 +192,20 @@ function BuildWithAi() {
   return (
     <Prose>
       <p>
-        Each component page has a <strong className="font-semibold text-primary">Copy prompt</strong> button: it copies a
-        ready prompt for Claude, Cursor or v0 with that component&apos;s usage and every prop.
+        Give your assistant the real props, so it can look them up instead of guessing. Every component page has a{" "}
+        <strong className="font-semibold text-primary">Copy prompt</strong> button. It copies the component&apos;s usage
+        advice and props as a prompt for Claude, Cursor or v0, and leaves a line for your task.
       </p>
       <p>
-        Assistants that read the web can start at{" "}
+        If your assistant can read web pages, point it to{" "}
         <a href="/llms.txt" className={linkClass}>
           /llms.txt
         </a>{" "}
-        (the rules and one line per component, each linking to its page) or{" "}
+        for the rules and a list of components, or{" "}
         <a href="/llms-full.txt" className={linkClass}>
           /llms-full.txt
         </a>{" "}
-        (everything in one file).
+        for everything in one file.
       </p>
     </Prose>
   );
@@ -167,12 +215,16 @@ function FigmaAndWorkbench() {
   return (
     <Prose>
       <p>
-        Design changes start in Figma: tokens are exported from the StudioKIT 2.0 variables and rebuilt into code. The{" "}
+        This page is for people who change the kit itself. You don&apos;t need Figma to build with it.
+      </p>
+      <p>
+        Colours, type and spacing are set in Figma, exported as tokens and rebuilt into code, so one change reaches every
+        component. The{" "}
         <Link href="/workbench" className={linkClass}>
           workbench
         </Link>{" "}
-        is where a designer tunes a component&apos;s sizes and colours on a canvas and saves them to the code; it saves
-        only when it runs on your own computer.
+        lets you adjust a component&apos;s sizes and colours on a canvas. Saving those changes to the code only works when
+        you run the kit on your own computer.
       </p>
     </Prose>
   );

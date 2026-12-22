@@ -1,4 +1,4 @@
-// Studio Kit component library — one export per component.
+// Canter component library — one export per component.
 // Each component lives in its own folder: Component.tsx, Component.stories.tsx, index.ts
 export * from "./Alert";
 export * from "./Avatar";

@@ -846,7 +846,7 @@ function AllExamples() {
             <PreviewFrame align="start" className="[&>div]:p-0">
               <div className="flex w-full" style={{ height: 560 }}>
                 <Sidebar defaultExpanded={ex.expanded}>
-                  <SidebarHeader logo={<SampleLogo />} title="Studio Kit" />
+                  <SidebarHeader logo={<SampleLogo />} title="Canter" />
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <SidebarSwitcher title="Widelab" description="31 seats" aria-label="Switch workspace, Widelab" />
@@ -854,7 +854,7 @@ function AllExamples() {
                     <DropdownMenuContent align="start">
                       <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
                       <DropdownMenuItem>Widelab</DropdownMenuItem>
-                      <DropdownMenuItem>Studio Kit</DropdownMenuItem>
+                      <DropdownMenuItem>Canter</DropdownMenuItem>
                       <DropdownMenuItem icon={<Plus />}>Create workspace</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -886,7 +886,7 @@ function AllExamples() {
           <PreviewFrame align="start" className="[&>div]:p-0">
             <div className="flex w-full" style={{ height: 640 }}>
               <Sidebar>
-                <SidebarHeader logo={<SampleLogo />} title="Studio Kit" description="Team Plan" />
+                <SidebarHeader logo={<SampleLogo />} title="Canter" description="Team Plan" />
                 <SidebarSearch label="Search" />
                 <SidebarContent>
                   <div className="flex flex-col gap-gap-2">
@@ -1019,7 +1019,7 @@ function AllExamples() {
               <ModalContent>
                 <ModalHeader title="Edit project" description="Changes are visible to everyone on the team." />
                 <ModalBody className="grid gap-gap-11">
-                  <Input label="Project name" defaultValue="Studio Kit 2.0" />
+                  <Input label="Project name" defaultValue="Canter 2.0" />
                   <Input label="Description" optional />
                 </ModalBody>
                 <ModalFooter>
@@ -1244,7 +1244,7 @@ function AllExamples() {
                   </NotificationsToolbar>
                   <TabsContent value="all" className="min-h-0 overflow-y-auto">
                     <NotificationList>
-                      <NotificationItem unread href="#notifications" avatar={<Avatar size="small" name="Studio Kit" alt="" />} title={<><strong>Studio Kit</strong> launched a new feature in Projects</>} time="Just now" />
+                      <NotificationItem unread href="#notifications" avatar={<Avatar size="small" name="Canter" alt="" />} title={<><strong>Canter</strong> launched a new feature in Projects</>} time="Just now" />
                       <NotificationItem href="#notifications" avatar={<Avatar size="small" name="Darya Lee" alt="" />} title={<><strong>Darya Lee</strong> sent a message</>} time="13 min ago" content="Hi all, sharing the diagram we talked about yesterday." />
                       <NotificationGroupLabel>March</NotificationGroupLabel>
                       <NotificationItem
@@ -1258,7 +1258,7 @@ function AllExamples() {
                   </TabsContent>
                   <TabsContent value="unread" className="min-h-0 overflow-y-auto">
                     <NotificationList>
-                      <NotificationItem unread href="#notifications" avatar={<Avatar size="small" name="Studio Kit" alt="" />} title={<><strong>Studio Kit</strong> launched a new feature in Projects</>} time="Just now" />
+                      <NotificationItem unread href="#notifications" avatar={<Avatar size="small" name="Canter" alt="" />} title={<><strong>Canter</strong> launched a new feature in Projects</>} time="Just now" />
                     </NotificationList>
                   </TabsContent>
                   <NotificationsFooter><Button size="small" variant="secondary" appearance="ghost">Show more</Button></NotificationsFooter>

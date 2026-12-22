@@ -3,7 +3,7 @@
 
 # DESIGN.md
 
-**Agents: read this file before writing any UI code.** It lists every design token of Studio Kit with its value in
+**Agents: read this file before writing any UI code.** It lists every design token of Canter with its value in
 each theme and when to use it. A value without a usage is a palette; a value with a usage is a decision.
 
 ## Quick rules

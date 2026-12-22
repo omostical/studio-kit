@@ -1,10 +1,10 @@
 ---
 name: new-client
-description: Re-brand Studio Kit for a new client — Figma copy, brand colour ramp, fonts and radius, token export and build, contrast and visual checks. Use when someone asks to set up the kit for a new client, brand or product.
+description: Re-brand Canter for a new client — Figma copy, brand colour ramp, fonts and radius, token export and build, contrast and visual checks. Use when someone asks to set up the kit for a new client, brand or product.
 argument-hint: "<client name> [brand hex] [font] [radius feel]"
 ---
 
-# /new-client — re-brand Studio Kit for a client
+# /new-client — re-brand Canter for a client
 
 Input: $ARGUMENTS — client name, and if known: primary brand colour (hex), typeface(s), corner-radius feel
 (sharp / default / round), logo. Ask for anything missing that you can't sensibly default (the brand colour

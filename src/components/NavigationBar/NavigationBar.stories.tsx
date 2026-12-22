@@ -48,7 +48,7 @@ function Logo() {
       <Tooltip content="Menu">
         <IconButton size="small" icon={<Menu />} aria-label="Open menu" />
       </Tooltip>
-      <Avatar type="square" size="medium" name="Studio Kit" alt="Studio Kit" />
+      <Avatar type="square" size="medium" name="Canter" alt="Canter" />
     </div>
   );
 }

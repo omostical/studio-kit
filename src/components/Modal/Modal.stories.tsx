@@ -22,7 +22,7 @@ export const Form: Story = {
       <ModalContent {...args}>
         <ModalHeader title="Edit project" description="Changes are visible to everyone on the team." />
         <ModalBody className="grid gap-gap-11">
-          <Input label="Project name" defaultValue="Studio Kit 2.0" />
+          <Input label="Project name" defaultValue="Canter 2.0" />
           <Input label="Description" optional />
         </ModalBody>
         <ModalFooter>

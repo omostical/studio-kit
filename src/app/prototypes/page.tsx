@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Badge, type BadgeStatus, Card, CardContent, CardDescription, CardHeader, CardTitle, Typography } from "@omostical/studio-kit";
 import { type Prototype, type PrototypeStatus, screens, templates } from "./catalog";
 
-export const metadata = { title: "Prototypes — Studio Kit" };
+export const metadata = { title: "Prototypes — Canter" };
 
 const statusBadge: Record<PrototypeStatus, { label: string; status: BadgeStatus }> = {
   draft: { label: "Draft", status: "neutral" },
@@ -77,7 +77,7 @@ export default function PrototypesIndex() {
             Prototypes
           </Typography>
           <Typography variant="body-large" tone="subtle" className="mt-gap-5">
-            Screens built from the Studio Kit components. Every pull request gets its own preview link, so you can share
+            Screens built from the Canter components. Every pull request gets its own preview link, so you can share
             a screen while it&rsquo;s in review.
           </Typography>
         </header>

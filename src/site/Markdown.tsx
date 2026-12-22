@@ -4,7 +4,7 @@ import Link from "next/link";
 /*
  * A small Markdown renderer for the docs site's own files (docs/figma-descriptions, CHANGELOG.md, the generated
  * llms pages): headings, paragraphs, bullet lists (one level of nesting), tables, rules, fenced code, and inline
- * **bold**, `code` and [links](url). Everything renders as React elements in Studio Kit text styles, so no HTML from
+ * **bold**, `code` and [links](url). Everything renders as React elements in Canter text styles, so no HTML from
  * the files reaches the page.
  */
 

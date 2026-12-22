@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to Studio Kit components and tokens, newest first. One line per change:
+Changes to Canter (Studio Kit until 22 December 2026) components and tokens, newest first. One line per change:
 
 `- <type>(<Component or token>): <what changed> — <why> (#<PR>)`
 

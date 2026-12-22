@@ -12,12 +12,12 @@ const names = Object.keys(color.light);
 
 /** The Docs pages in sidebar order. `slug` "" is /docs itself. */
 export const DOCS = [
-  { slug: "", title: "Introduction", summary: "What Studio Kit is and what's inside it." },
+  { slug: "", title: "Introduction", summary: "What Canter is, and where to find each part." },
   { slug: "installation", title: "Installation", summary: "Add the kit to a project with one command." },
-  { slug: "usage", title: "Usage", summary: "Import a component and its icons; props mirror Figma." },
-  { slug: "theming", title: "Theming", summary: "Token classes for every value, and dark mode." },
-  { slug: "build-with-ai", title: "Build with AI", summary: "Prompts and llms.txt for Claude, Cursor and v0." },
-  { slug: "figma-and-workbench", title: "Figma and workbench", summary: "Where design changes start and how they reach code." },
+  { slug: "usage", title: "Usage", summary: "Import a component, add an icon and set its props." },
+  { slug: "theming", title: "Theming", summary: "Match your own layouts to the kit, and turn on dark mode." },
+  { slug: "build-with-ai", title: "Build with AI", summary: "Give Claude, Cursor or v0 what they need to use the kit correctly." },
+  { slug: "figma-and-workbench", title: "Figma and workbench", summary: "How a design change reaches the code." },
 ] as const;
 
 export type DocSlug = (typeof DOCS)[number]["slug"];

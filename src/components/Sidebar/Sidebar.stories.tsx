@@ -86,7 +86,7 @@ function AccountMenu({ showEmail = true }: { showEmail?: boolean }) {
   );
 }
 
-const logo = <Avatar type="square" size="medium" name="Studio Kit" alt="" />;
+const logo = <Avatar type="square" size="medium" name="Canter" alt="" />;
 
 /** The workspace menu behind the header name ("Acme ▾"): workspace actions, then a submenu to switch. */
 function WorkspaceMenu() {
@@ -200,7 +200,7 @@ export const Collapsed: Story = { ...Default, args: { defaultExpanded: false } }
 export const Sections: Story = {
   render: () => (
     <Sidebar>
-      <SidebarHeader logo={logo} title="Studio Kit" description="Team plan" />
+      <SidebarHeader logo={logo} title="Canter" description="Team plan" />
       <SidebarContent>
         <div className="flex flex-col gap-gap-2">
           <SidebarItem label="Home" icon={<Home />} href="#" shortcut="⌘1" />
@@ -230,7 +230,7 @@ export const Sections: Story = {
 export const BorderedSwitcher: Story = {
   render: (args) => (
     <Sidebar {...args}>
-      <SidebarHeader logo={logo} title="Studio Kit" />
+      <SidebarHeader logo={logo} title="Canter" />
       <Workspace />
       <SidebarContent>
         <div className="flex flex-col gap-gap-2">

@@ -32,12 +32,12 @@ function Section({ n, id, title, intro, children }: { n: number; id: string; tit
  */
 export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent; doc: ComponentDoc | null; hasExamples: boolean }) {
   const sections = [
-    hasExamples && { id: "examples", label: "Examples", title: "Examples", intro: "Every variant, size and state, live." },
-    { id: "install", label: "Install", title: "Install", intro: "Import it from the package." },
-    doc?.about && { id: "about", label: "About", title: "About", intro: "What it is for, and its properties as they are named in Figma." },
-    doc?.usage && { id: "usage", label: "Usage", title: "Usage", intro: "How to use it well." },
-    doc?.props && { id: "props", label: "Props", title: "Props", intro: "Everything it takes, read from the code." },
-    (doc?.accessibility || doc?.knownIssues) && { id: "accessibility", label: "Accessibility", title: "Accessibility", intro: "Keyboard, screen readers and contrast." },
+    hasExamples && { id: "examples", label: "Examples", title: "Examples", intro: "Live examples you can try here." },
+    { id: "install", label: "Install", title: "Install", intro: "Add the package, then import what you need." },
+    doc?.about && { id: "about", label: "About", title: "About", intro: "What it does, when to choose it and the options it has." },
+    doc?.usage && { id: "usage", label: "Usage", title: "Usage", intro: "What to do, and what to avoid." },
+    doc?.props && { id: "props", label: "Props", title: "Props", intro: "Every prop, with its type and default." },
+    (doc?.accessibility || doc?.knownIssues) && { id: "accessibility", label: "Accessibility", title: "Accessibility", intro: "How it works with a keyboard and a screen reader, and what you need to add." },
   ].filter(Boolean) as { id: string; label: string; title: string; intro: string }[];
 
   return (
@@ -79,7 +79,7 @@ export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent;
           <Examples slug={item.slug} part="hero" />
         ) : (
           <p className="max-w-sm text-center type-body-small text-secondary">
-            No live preview yet. Its usage and props are below; it&apos;s used in the prototypes.
+            There&apos;s no live preview yet. Usage and props are below.
           </p>
         )}
       </PreviewStage>
@@ -99,11 +99,11 @@ export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent;
                 <CodeSnippet code="npm install @omostical/studio-kit" label="Copy the install command" prompt />
                 {doc?.importLine && <CodeSnippet code={doc.importLine} label={`Copy the ${item.title} import`} />}
                 <p className="max-w-prose type-body-small text-secondary">
-                  First time? The{" "}
-                  <Link href="/docs" className="text-brand underline underline-offset-2 hover:no-underline">
-                    Docs
+                  First time using the kit? Follow the{" "}
+                  <Link href="/docs/installation" className="text-brand underline underline-offset-2 hover:no-underline">
+                    installation guide
                   </Link>{" "}
-                  set up the styles, fonts and dark mode.
+                  to get access and add the styles.
                 </p>
               </div>
             )}

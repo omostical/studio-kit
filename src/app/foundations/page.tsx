@@ -3,7 +3,7 @@ import { Typography } from "@omostical/studio-kit";
 import { cssVar } from "@/tokens/generated";
 import { FOUNDATIONS } from "@/site/foundations";
 
-export const metadata = { title: "Foundations — Studio Kit" };
+export const metadata = { title: "Foundations — Canter" };
 
 const linkClass = "text-brand underline underline-offset-2 hover:no-underline";
 
@@ -16,8 +16,8 @@ export default function FoundationsPage() {
           Foundations
         </Typography>
         <Typography variant="body-medium" tone="subtle" className="max-w-prose">
-          The tokens every component is built from, read from the StudioKIT 2.0 Figma variables. Use them as classes; each
-          is also a CSS variable (<code className="font-code">{cssVar("bg/fill/brand")}</code>). To change one, open it in
+          The colours, type, spacing and shadows behind every component. Use them as classes in your own layouts; each is
+          also a CSS variable (<code className="font-code">{cssVar("bg/fill/brand")}</code>). To try other values, open
           the{" "}
           <Link href="/workbench" className={linkClass}>
             workbench

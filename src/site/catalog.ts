@@ -45,7 +45,7 @@ export function siteComponents(): SiteComponent[] {
       const code = pascal(item.slug);
       const entries = catalog.filter((c) => c.code === `src/components/${code}`);
       const status = entries.some((e) => e.status === "stable") ? "stable" : "beta";
-      const summary = lead(entries.find((e) => e.file)?.file) || rows.get(code) || "";
+      const summary = item.summary || lead(entries.find((e) => e.file)?.file) || rows.get(code) || "";
       return { ...item, group: g.name, status, summary, code };
     })
   );
@@ -95,7 +95,12 @@ export function componentDoc(slug: string): ComponentDoc | null {
   }
   // The first paragraph is the page's lead line already; About starts after it.
   const first = about[0]?.split(/\n\s*\n/) ?? [];
-  if (about.length && first.length && !first[0].startsWith("**") && !first[0].startsWith("-")) about[0] = first.slice(1).join("\n\n");
+  if (about.length && first.length && !/^(\*\*|-|#)/.test(first[0])) {
+    // The lead line is only the first sentence, so keep the rest ("Use Combo Box for long lists"). Paragraphs that open
+    // with the component's name come from the code's header comment, whose notes are for people working on the kit.
+    const rest = /^\w+ — /.test(first[0]) ? "" : first[0].replace(/^[\s\S]*?[.!?](\s+|$)/, "").trim();
+    about[0] = [rest, ...first.slice(1)].filter(Boolean).join("\n\n");
+  }
   doc.about = about.filter((c) => c.trim()).join("\n\n");
   return doc;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Text size review, round two: Studio Kit's text next to affectUI's typography style, on the real components
+ * Text size review, round two: Canter's text next to affectUI's typography style, on the real components
  * (docs/TYPE-NAMES.md, "Roles"). The recommended choices are applied in the components (2026-12-22); this page is the
  * record. A wrapper swaps the text style, so "before" and the options not chosen still show.
  *
@@ -412,7 +412,7 @@ export default function TextSizeReview() {
                 <TableRow>
                   <TableHead>Job</TableHead>
                   <TableHead>affectUI</TableHead>
-                  <TableHead>Studio Kit before</TableHead>
+                  <TableHead>Canter before</TableHead>
                   <TableHead>With your choices</TableHead>
                 </TableRow>
               </TableHeader>
