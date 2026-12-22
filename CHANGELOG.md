@@ -10,6 +10,8 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(AppShell): the header row stays at the top while the page scrolls at every size (it scrolled away from 768px), with a border/subtle line under it; on phones the open sidebar drawer dims the page with the scrim, and a tap on it closes the drawer — stable batch 9 decisions
+- refine(AppShell, CommandMenu): promoted from beta to stable without a Figma design — the batch 9 review confirmed the choices the code made (from the command menu lab and the affectUI App Shell reference); checked against Figma once they're designed
 - refine(ActionBar): Figma's look — 16 / 20px padding, Elevation/Medium, Border × and ··· buttons, 24px of space (no divider) between the count and the actions, the count in text/body — stable batch 8 decisions
 - refine(SelectTile): Figma's edges — 10px corners, 12 / 16px padding, control borders at rest and disabled (no 50% opacity), selected as bg/field + border/brand-strong + Forms/Active, no check marker, entity in text/primary; the card layout and the price or Badge suffix stay — stable batch 8 decisions
 - refine(ActionBar, SelectTile): promoted from beta to stable — every Figma difference decided on the batch 8 review; now used in the Team members and Billing settings prototypes

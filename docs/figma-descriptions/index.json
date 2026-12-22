@@ -553,16 +553,16 @@
   {
     "id": "code:AppShell",
     "name": "App Shell",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/AppShell",
-    "via": "Not in Figma yet; the app-shell recipe (Sidebar, page panel, header, skip link, mobile drawer) made into one component"
+    "via": "Not in Figma yet; the app-shell recipe (Sidebar, page panel, header, skip link, mobile drawer) made into one component; stable through the batch 9 review (2026-12-21) until it is designed"
   },
   {
     "id": "code:CommandMenu",
     "name": "Command Menu",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/CommandMenu",
-    "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows"
+    "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows; stable through the command menu lab and the batch 9 review (2026-12-21) until it is designed"
   },
   {
     "id": "code:Typography",
