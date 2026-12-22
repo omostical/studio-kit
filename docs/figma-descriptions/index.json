@@ -525,16 +525,16 @@
   {
     "id": "code:Skeleton",
     "name": "Skeleton",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Skeleton",
-    "via": "Not in Figma yet; bg/surface-muted shapes (DESIGN.md: skeleton blocks)"
+    "via": "Not in Figma yet; bg/surface-hover shapes (DESIGN.md: skeleton blocks); stable through the batch 10 review (2026-12-22) until it is designed"
   },
   {
     "id": "code:EmptyState",
     "name": "Empty State",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/EmptyState",
-    "via": "Not in Figma yet; composed from text styles and an icon tile"
+    "via": "Not in Figma yet; composed from text styles and an icon tile; stable through the batch 10 review (2026-12-22) until it is designed"
   },
   {
     "id": "code:Spinner",

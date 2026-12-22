@@ -5,8 +5,10 @@ import { cn } from "@/lib/utils";
 /**
  * Skeleton — grey placeholder shapes that hold the layout while content loads. Not in Figma yet (GAPS.md, Tier 1).
  *
- * Shapes are `bg-surface-muted` (DESIGN.md: "skeleton blocks") and pulse gently; with reduced motion on they stay
- * still. Shapes are hidden from screen readers: wrap them in a `SkeletonGroup label="Loading orders"`, which says
+ * Shapes are `bg-surface-hover` (one step stronger than icon tiles, so they stay visible on a white Card at the low
+ * point of the pulse) and pulse gently; with reduced motion on they stay still. Each text line is a 12px bar in a
+ * 20px line, the height of 13/20 text, so a paragraph keeps its height when it loads. Rows whose second line is 12/16
+ * (a person with an email) are 4px shorter once loaded: give those rows a set height, as a Table row has. Shapes are hidden from screen readers: wrap them in a `SkeletonGroup label="Loading orders"`, which says
  * "Loading orders" once (role="status", aria-busy) instead of reading every shape.
  * Shape the skeleton like the content it stands in for (same rows, same avatar size), so nothing jumps when it loads.
  */
@@ -24,13 +26,13 @@ export type SkeletonSize = keyof typeof sizes;
 export interface SkeletonProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** `text`: lines of text (see `lines`) · `circle`: an avatar or round icon (see `size`) · `rect`: anything else; give it a height and width with `className` (`h-size-14 w-1/2`). Default `text`. */
   shape?: "text" | "circle" | "rect";
-  /** Number of text lines (`shape="text"`). The last of several lines is shorter, like a paragraph. Default 1. */
+  /** Number of text lines (`shape="text"`), each 20px high like 13/20 text. The last of several lines is shorter, like a paragraph. Default 1. */
   lines?: number;
   /** Size of a `circle`, matching Avatar sizes: xsmall 20 · small 24 · medium 32 (default) · large 40 · xlarge 48. */
   size?: SkeletonSize;
 }
 
-const block = "block shrink-0 bg-surface-muted motion-safe:animate-pulse";
+const block = "block shrink-0 bg-surface-hover motion-safe:animate-pulse";
 
 /** A placeholder shape. Put several in a `SkeletonGroup` that names what is loading. */
 const Skeleton = React.forwardRef<HTMLSpanElement, SkeletonProps>(
@@ -42,9 +44,11 @@ const Skeleton = React.forwardRef<HTMLSpanElement, SkeletonProps>(
       return <span ref={ref} aria-hidden="true" className={cn(block, "rounded-control-lg", className)} {...props} />;
     }
     return (
-      <span ref={ref} aria-hidden="true" className={cn("flex w-full flex-col gap-gap-5", className)} {...props}>
+      <span ref={ref} aria-hidden="true" className={cn("flex w-full flex-col", className)} {...props}>
         {Array.from({ length: Math.max(1, lines) }, (_, i) => (
-          <span key={i} className={cn(block, "h-size-7 rounded-control-sm", lines > 1 && i === lines - 1 ? "w-3/5" : "w-full")} />
+          <span key={i} className="flex h-size-11 items-center">
+            <span className={cn(block, "h-size-7 rounded-control-sm", lines > 1 && i === lines - 1 ? "w-3/5" : "w-full")} />
+          </span>
         ))}
       </span>
     );

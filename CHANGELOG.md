@@ -10,6 +10,9 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Skeleton): shapes are bg/surface-hover (8% in light, was 4%) so they stay visible at the low point of the pulse, and each text line is a 12px bar in a 20px line, so a paragraph keeps its height when it loads — stable batch 10 decisions
+- refine(EmptyState): the small size has a 13px title, the same as a Card title, and 40px (Gap/16) above and below; guidance: Primary button for nothing yet, Border for no results — stable batch 10 decisions
+- refine(Skeleton, EmptyState): promoted from beta to stable without a Figma design — every choice decided on the batch 10 review; now used in the Team members and Billing settings prototypes
 - refine(AppShell): the header row stays at the top while the page scrolls at every size (it scrolled away from 768px), with a border/subtle line under it; on phones the open sidebar drawer dims the page with the scrim, and a tap on it closes the drawer — stable batch 9 decisions
 - refine(AppShell, CommandMenu): promoted from beta to stable without a Figma design — the batch 9 review confirmed the choices the code made (from the command menu lab and the affectUI App Shell reference); checked against Figma once they're designed
 - refine(ActionBar): Figma's look — 16 / 20px padding, Elevation/Medium, Border × and ··· buttons, 24px of space (no divider) between the count and the actions, the count in text/body — stable batch 8 decisions

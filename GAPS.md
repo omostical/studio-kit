@@ -32,8 +32,8 @@ line to `CHANGELOG.md`.
 ### From the affectUI gap analysis (2026-12-10)
 
 Pieces a full kit needs that Studio Kit doesn't have yet, found by comparing it with affectUI. Tier 1 (foundation)
-comes first. Tiers 2–4 are listed under their own headings below. Already built from this list (beta, not in Figma
-yet): the Sidebar header switcher, announcements, Getting started card and account row, CommandMenu, Skeleton,
+comes first. Tiers 2–4 are listed under their own headings below. Already built from this list (`index.json` has
+each status): the Sidebar header switcher, announcements, Getting started card and account row, CommandMenu, Skeleton,
 AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRangePicker, Entity, FileUpload and MultiSelect.
 
 - Context Menu: the DropdownMenu content opened by right-click or long-press on a row or card (not in the catalog) — needed by tables, file lists and boards
@@ -54,7 +54,7 @@ AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRan
 
 - Chart: line, bar, area and donut charts drawn with tokens, with tooltips (Chart Card holds a chart with its legend and table view, but draws none itself) — needed by analytics and dashboard screens
 - Blocks: reusable page sections between a component and a screen (Pricing Plans, KPI Board, Settings section, Team list, Activity feed, Testimonial Wall, Logo Marquee, Task Board) in `src/blocks/` (not in the catalog) — needed by prototypes and marketing pages
-- Loading and Empty screen states: every prototype screen shows Data, Loading and Empty; Skeleton and EmptyState exist now, but only the dashboard template uses them — needed by `src/app/prototypes/*` and `.agents/rules/screens.md`
+- Loading and Empty screen states: every prototype screen shows Data, Loading and Empty; the dashboard template, Team members and Billing settings do, the other screens don't yet — needed by `src/app/prototypes/*` and `.agents/rules/screens.md`
 
 ### Tier 4: AI product components and assets
 

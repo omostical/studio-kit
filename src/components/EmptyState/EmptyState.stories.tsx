@@ -34,7 +34,7 @@ export const InCard: Story = {
         icon={<Box />}
         title="No orders yet"
         description="Orders show up here as soon as a customer checks out."
-        action={<Button variant="secondary" appearance="border">Share your shop link</Button>}
+        action={<Button>Share your shop link</Button>}
       />
     </Card>
   ),

@@ -37,7 +37,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `bg-field-inverse` | `#FFFFFF1F` | `#FFFFFF14` | Field or bordered-control background on an inverse surface. |
 | `bg-scrim` | `#0000007A` | `#0000008F` | Dimmed backdrop behind modals. |
 | `bg-surface` | `#FFFFFF` | `#111111` | Cards and boxed panels (`Card`). Never for the page canvas. |
-| `bg-surface-hover` | `#00000014` | `#FFFFFF1F` | Neutral tint one step stronger than `bg-surface-muted`: hover on neutral rows and list items. |
+| `bg-surface-hover` | `#00000014` | `#FFFFFF1F` | Neutral tint one step stronger than `bg-surface-muted`: hover on neutral rows and list items, and skeleton blocks. |
 | `bg-surface-inverse` | `#0E0F11` | `#FFFFFF` | Inverse surface (dark in the light theme): tooltips, code blocks. |
 | `bg-surface-inverse-hover` | `#FFFFFF14` | `#00000014` | The `bg-surface-hover` tint inside an inverse surface. |
 | `bg-surface-inverse-muted` | `#FFFFFF0A` | `#0000000A` | The `bg-surface-muted` tint inside an inverse surface. |
@@ -45,7 +45,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `bg-surface-inverse-raised` | `#2C2E32` | `#FFFFFF` | Surface roles inside an inverse surface: full-width section, raised card or overlay (raised). |
 | `bg-surface-inverse-section` | `#191A1D` | `#E8E8E8` | Surface roles inside an inverse surface: full-width section, raised card or overlay (section). |
 | `bg-surface-inverse-selected` | `#FFFFFF1F` | `#0000001F` | The `bg-surface-selected` tint inside an inverse surface. |
-| `bg-surface-muted` | `#0000000A` | `#FFFFFF14` | Quiet neutral fill on any surface: icon tiles, skeleton blocks, the unchecked Switch track. |
+| `bg-surface-muted` | `#0000000A` | `#FFFFFF14` | Quiet neutral fill on any surface: icon tiles, the unchecked Switch track. |
 | `bg-surface-overlay` | `#FFFFFF` | `#1C1C1E` | Floating layers: modals, menus, select lists, popovers. Never for in-page cards. |
 | `bg-surface-section` | `#FFFFFF` | `#0A0A0A` | Full-width content sections placed directly on the page canvas. Cards use `bg-surface`. |
 | `bg-surface-selected` | `#0000001F` | `#FFFFFF29` | Strongest neutral tint: pressed or selected neutral rows and list items. |
