@@ -289,7 +289,9 @@ export default function DashboardTemplate() {
                 />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Mira Patel · Owner</DropdownMenuLabel>
+                <DropdownMenuLabel>
+                  <span className="type-text-xs-medium normal-case">Mira Patel · Owner</span>
+                </DropdownMenuLabel>
                 <DropdownMenuItem icon={<User />}>Profile</DropdownMenuItem>
                 <DropdownMenuItem icon={<Settings />}>
                   Settings

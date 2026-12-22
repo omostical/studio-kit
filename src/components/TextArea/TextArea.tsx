@@ -19,7 +19,7 @@ import {
  * Active → Forms/Active (a neutral 1px ring), Danger → border/danger-strong.
  * Box: Corner Radius/Container/sm. Padding matches Input so text lines up in a form: small and medium Gap/7 × Gap/4
  * (12 × 6), large Gap/9 × Gap/6 (16 × 10).
- * Text: Body/Medium (small, medium) or Body/Large (large, 16px so iOS doesn't zoom).
+ * Text: Body/Medium (small, medium) or Body/Large (large, 15px; 18px on phones so iOS doesn't zoom).
  * Height comes from `rows` (default 3 ≈ the Figma 76px area); people can drag it taller.
  * Not built: the Formatting Bar slot (see GAPS.md). The Scroll Bar is the browser's own.
  */

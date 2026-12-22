@@ -25,8 +25,8 @@ and when to use each one: `DESIGN.md`.
 - **Page shell:** content padding sits outside the width cap, so the text column gets the full width:
   `<div className="px-gap-9 py-gap-12 sm:px-gap-13 sm:py-gap-16"><div className="mx-auto flex max-w-4xl flex-col
   gap-gap-14">…</div></div>` (16px gutter on phones, 28px from `sm`). Standalone pages (no app shell) put that in
-  `<main className="min-h-screen bg-canvas">` (white Cards on the grey page). Header: page title `Typography as="h1" variant="subtitle-medium" tone="strong"` (24px; keep
-  `title-small`, 32px, for marketing and empty hero screens), description `body-medium` + `tone="subtle"` 4px
+  `<main className="min-h-screen bg-canvas">` (white Cards on the grey page). Header: page title `Typography as="h1" variant="page-title"` (24px; keep
+  `title-small`, 32px, for marketing and empty hero screens), description `description` 4px
   below (`flex flex-col gap-gap-3`); header to first section `gap-gap-14`, sections `gap-gap-14`.
 - **Content area (ask first):** an app shell's page comes in two styles, and the designer picks one per project.
   Before building the first screen of a project with an app shell, ask: "Rounded content area (a white panel inset
@@ -89,22 +89,24 @@ and when to use each one: `DESIGN.md`.
 
 ## Type and spacing rhythm (app screens)
 
-Learned from calm product screens (files, integrations, members settings; Dec 2026). Hierarchy comes from a few
+Learned from calm product screens and affectUI's type style (Dec 2026). Hierarchy comes from a few
 clear size steps and from space that grows with distance between ideas, not from many weights or lines.
 
-**Type ladder: four steps, each clearly smaller than the one above.**
+**Type ladder: five steps, each clearly smaller than the one above.**
 
 | Role | Token | Size |
 |---|---|---|
-| Page title (one `h1`) | `subtitle-medium`, `tone="strong"` | 24/32, medium |
-| Section heading (`h2` outside a card), key number | `label-strong-medium` / `subtitle-small` | 16/20 medium / 20/28 |
-| Card title, row name, body, controls, tabs | `label-strong-small` / `body-medium` | 13/20 |
-| Meta: helper text, dates, counts, stat labels | `caption-medium` / `body-small`, `tone="subtle"` | 12/16 |
+| Page title (one `h1`), key number | `page-title`, `metric` | 24/32 medium |
+| Section heading (`h2` outside a card), overlay title | `section-title`, `dialog-title` | 15/20 medium |
+| Card title, field label; description, cell, body, controls, tabs | `card-title`, `field-label`; `description`, `cell`, `text-sm` | 13/20, titles medium |
+| Meta: helper text, dates, counts, stat labels | `helper`, `meta` | 12/16 |
+| Group heading in a menu or list | `group-label` | 10/16 medium, capitals |
 
-- Don't put a 16px description under a 24px title: the description is body text (13px), told apart by colour.
+- The description under any title is body text (13px), told apart by colour.
+- No 18, 20 or 32px text in app screens: a size between 15 and 24 makes titles look inconsistent.
 - Weight carries the second level, size the first: a 13px medium title over 13px regular secondary text is enough
-  inside a card. Never bump a card title to 16 or 20 to make it "feel like a heading".
-- One display size per screen. If a stat, a card title and the h1 are all big, nothing is.
+  inside a card. Never bump a card title to 15 or 20 to make it "feel like a heading".
+- One display size per screen, 24px: the page title and key numbers share it. Card, section and overlay titles never do.
 - `title-*` and `subtitle-large` (32px) are for marketing pages, empty-state heroes and showcases, not app screens.
 
 **Spacing grows with the distance between ideas.** Pick the gap by the relationship, never by eye:

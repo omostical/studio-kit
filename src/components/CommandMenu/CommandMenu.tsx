@@ -224,7 +224,7 @@ const CommandMenuGroup = React.forwardRef<HTMLDivElement, CommandMenuGroupProps>
   const headingId = React.useId();
   return (
     <div ref={ref} role="group" aria-labelledby={headingId} className={cn("hidden flex-col has-[[role=option]]:flex", className)} {...props}>
-      <div id={headingId} className="px-gap-6 pb-gap-3 pt-gap-7 type-caption-strong-small uppercase text-secondary">
+      <div id={headingId} className="px-gap-6 pb-gap-3 pt-gap-7 type-group-label text-secondary">
         {heading}
       </div>
       {children}

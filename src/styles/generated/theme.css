@@ -1513,7 +1513,266 @@
   color: var(--text-tertiary);
 }
 
-/* Text styles: one utility per Figma text style, e.g. type-label-strong-small, type-body-medium, type-title-large */
+/* Text roles, named for what the text is for: type-page-title, type-card-title, type-helper */
+@utility type-page-title {
+  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-600);
+  line-height: var(--font-lineheight-800);
+  letter-spacing: var(--font-spacing-tight-100);
+}
+
+@utility type-dialog-title {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-400);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-metric {
+  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-600);
+  line-height: var(--font-lineheight-800);
+  letter-spacing: var(--font-spacing-tight-100);
+}
+
+@utility type-section-title {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-400);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-card-title {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-325);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-field-label {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-325);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-description {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-325);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-cell {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-325);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-table-head {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-normal);
+}
+
+@utility type-group-label {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-250);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-wide-25);
+  text-transform: uppercase;
+}
+
+@utility type-helper {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-normal);
+}
+
+@utility type-meta {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-normal);
+}
+
+/* Text styles, named group-size-weight: type-heading-2xl, type-text-sm-medium, type-paragraph-md */
+@utility type-heading-5xl {
+  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-1400);
+  line-height: var(--font-lineheight-1400);
+  letter-spacing: var(--font-spacing-tight-200);
+}
+
+@utility type-heading-4xl {
+  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-1000);
+  line-height: var(--font-lineheight-1200);
+  letter-spacing: var(--font-spacing-tight-200);
+}
+
+@utility type-heading-3xl {
+  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-800);
+  line-height: var(--font-lineheight-1000);
+  letter-spacing: var(--font-spacing-tight-100);
+}
+
+@utility type-heading-3xl-medium {
+  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-800);
+  line-height: var(--font-lineheight-1000);
+  letter-spacing: var(--font-spacing-tight-200);
+}
+
+@utility type-heading-2xl {
+  font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-600);
+  line-height: var(--font-lineheight-800);
+  letter-spacing: var(--font-spacing-tight-100);
+}
+
+@utility type-heading-xl {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-500);
+  line-height: var(--font-lineheight-700);
+  letter-spacing: var(--font-spacing-tight-100);
+}
+
+@utility type-text-lg {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-450);
+  line-height: var(--font-lineheight-600);
+  letter-spacing: var(--font-spacing-tight-50);
+}
+
+@utility type-text-lg-medium {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-450);
+  line-height: var(--font-lineheight-600);
+  letter-spacing: var(--font-spacing-tight-50);
+}
+
+@utility type-text-md {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-400);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-text-md-medium {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-400);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-text-sm {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-325);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-text-sm-medium {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-325);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-text-sm-semibold {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-325);
+  line-height: var(--font-lineheight-500);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-text-xs {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-normal);
+}
+
+@utility type-text-xs-medium {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-normal);
+}
+
+@utility type-text-xs-semibold {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-300);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-normal);
+}
+
+@utility type-text-2xs {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-250);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-wide-25);
+}
+
+@utility type-text-2xs-medium {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-250);
+  line-height: var(--font-lineheight-400);
+  letter-spacing: var(--font-spacing-wide-25);
+}
+
+@utility type-paragraph-md {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--font-size-400);
+  line-height: var(--font-lineheight-600);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+@utility type-paragraph-md-semibold {
+  font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-400);
+  line-height: var(--font-lineheight-600);
+  letter-spacing: var(--font-spacing-tight-25);
+}
+
+/* Old text style names, one per Figma text style, kept while the code moves to the names above (docs/TYPE-NAMES.md) */
 @utility type-title-large {
   font-family: var(--font-family-display), ui-sans-serif, system-ui, sans-serif;
   font-weight: var(--font-weight-semibold);
@@ -1606,7 +1865,7 @@
   font-family: var(--font-family-body), ui-sans-serif, system-ui, sans-serif;
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-400);
-  line-height: var(--components-control-medium);
+  line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
 }
 
@@ -1672,6 +1931,7 @@
   font-size: var(--font-size-450);
   line-height: var(--font-lineheight-600);
   letter-spacing: var(--font-spacing-tight-50);
+  font-variant-numeric: tabular-nums;
 }
 
 @utility type-number-medium {
@@ -1680,6 +1940,7 @@
   font-size: var(--font-size-400);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
+  font-variant-numeric: tabular-nums;
 }
 
 @utility type-number-small {
@@ -1688,6 +1949,7 @@
   font-size: var(--font-size-325);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
+  font-variant-numeric: tabular-nums;
 }
 
 @utility type-number-xsmall {
@@ -1696,6 +1958,7 @@
   font-size: var(--font-size-300);
   line-height: var(--font-lineheight-400);
   letter-spacing: var(--font-spacing-normal);
+  font-variant-numeric: tabular-nums;
 }
 
 @utility type-number-strong-large {
@@ -1704,6 +1967,7 @@
   font-size: var(--font-size-450);
   line-height: var(--font-lineheight-600);
   letter-spacing: var(--font-spacing-tight-50);
+  font-variant-numeric: tabular-nums;
 }
 
 @utility type-number-strong-medium {
@@ -1712,6 +1976,7 @@
   font-size: var(--font-size-400);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
+  font-variant-numeric: tabular-nums;
 }
 
 @utility type-number-strong-small {
@@ -1720,6 +1985,7 @@
   font-size: var(--font-size-325);
   line-height: var(--font-lineheight-500);
   letter-spacing: var(--font-spacing-tight-25);
+  font-variant-numeric: tabular-nums;
 }
 
 @utility type-number-strong-xsmall {
@@ -1728,6 +1994,7 @@
   font-size: var(--font-size-300);
   line-height: var(--font-lineheight-400);
   letter-spacing: var(--font-spacing-normal);
+  font-variant-numeric: tabular-nums;
 }
 
 @utility type-caption-medium {

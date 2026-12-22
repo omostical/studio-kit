@@ -65,6 +65,22 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "text-size-review",
+    title: "Text size review",
+    description: "The change to affectUI's text style, before and after, on one screen and component by component: titles, key numbers and group labels.",
+    status: "review",
+    updated: "2026-12-22",
+    kind: "lab",
+  },
+  {
+    path: "typography-lab",
+    title: "Typography lab",
+    description: "Today's text style names next to a simpler set (group, size, weight), on their own and on real screens, with three naming choices to settle before anything is renamed.",
+    status: "review",
+    updated: "2026-12-22",
+    kind: "lab",
+  },
+  {
     path: "stable-batch-10",
     title: "Stable batch 10 review",
     description: "Skeleton and Empty State: the choices the code made without a Figma design, every option rendered live side by side, with the decision for each (both promoted to stable).",

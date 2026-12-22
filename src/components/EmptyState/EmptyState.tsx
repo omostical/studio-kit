@@ -56,9 +56,9 @@ const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
           </span>
         )}
         <div className="flex max-w-sm flex-col gap-gap-3">
-          <Title className={cn("m-0 text-primary", large ? "type-subtitle-small" : "type-label-strong-small")}>{title}</Title>
+          <Title className={cn("m-0 text-primary", large ? "type-dialog-title" : "type-card-title")}>{title}</Title>
           {description != null && (
-            <p className={cn("m-0 text-secondary", large ? "type-body-large" : "type-body-medium")}>{description}</p>
+            <p className={"m-0 type-description text-secondary"}>{description}</p>
           )}
         </div>
         {action != null && <div className="flex flex-wrap items-center justify-center gap-gap-5">{action}</div>}

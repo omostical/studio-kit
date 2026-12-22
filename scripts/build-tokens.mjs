@@ -75,12 +75,13 @@ const motionDecl = motion.map((t) => `  --${slug(t.path)}: ${motionValue(t)};`).
 
 // Values Figma's Starter plan can't hold (it edits one mode per collection). Each replaces the exported value
 // of one token in one mode; drop it once the value is set in Figma.
-const planSets = { dark: sets.colorDark, mobile: [...sets.measMobile, ...sets.typoMobile] };
-for (const [mode, values] of Object.entries(cfg.planOverrides ?? {})) {
+const planSets = { dark: sets.colorDark, mobile: [...sets.measMobile, ...sets.typoMobile], desktop: [...sets.measDesktop, ...sets.typoDesktop] };
+const overrides = ["planOverrides", "pendingFigma"].flatMap((key) => Object.entries(cfg[key] ?? {}).map(([mode, values]) => [key, mode, values]));
+for (const [key, mode, values] of overrides) {
   for (const [tokenName, value] of Object.entries(values)) {
     if (tokenName.startsWith("_")) continue;
     const t = planSets[mode]?.find((x) => x.path.join("/") === tokenName);
-    if (!t) throw new Error(`build.config.json planOverrides.${mode}: no token ${tokenName}`);
+    if (!t) throw new Error(`build.config.json ${key}.${mode}: no token ${tokenName}`);
     t.value = value;
   }
 }
@@ -222,16 +223,45 @@ const shadowValue = (s) =>
     .join(", ");
 const shadowName = (n) => slug(n.replace(/^Shadow\//, "").split("/"));
 const twShadow = styles.effects.map((s) => `  --shadow-${shadowName(s.name)}: ${shadowValue(s)};`);
-const typeUtilities = styles.text.map((s) => {
+const typeUtility = (className, s, tabular, uppercase) => {
   const v = (k) => tokenVar(s[k], `text style ${s.name}`);
-  return `@utility type-${slug(s.name.split("/"))} {
+  return `@utility type-${className} {
   font-family: ${v("fontFamily")}, ui-sans-serif, system-ui, sans-serif;
   font-weight: ${v("fontWeight")};
   font-size: ${v("fontSize")};
   line-height: ${v("lineHeight")};
-  letter-spacing: ${v("letterSpacing")};
+  letter-spacing: ${v("letterSpacing")};${tabular ? "\n  font-variant-numeric: tabular-nums;" : ""}${uppercase ? "\n  text-transform: uppercase;" : ""}
 }`;
-});
+};
+const styleSlug = (s) => slug(s.name.split("/"));
+const typeUtilities = styles.text.map((s) => typeUtility(styleSlug(s), s, s.name.startsWith("Number/")));
+
+// Type names (docs/TYPE-NAMES.md): new names next to the old ones, plus roles that point at a new name. A name takes
+// its values from the first Figma style it replaces; the others must match it, or the rename would change how text looks.
+const typeNames = cfg.sources.typeNames ? load(cfg.sources.typeNames) : { styles: {}, roles: {} };
+const styleByName = new Map(styles.text.map((s) => [s.name, s]));
+const typeSource = new Map();
+const typeRenames = new Map();
+for (const [n, from] of Object.entries(typeNames.styles)) {
+  const [first, ...rest] = from.map((f) => styleByName.get(f) ?? void problems.push(`type name ${n}: no Figma text style ${f}`));
+  if (!first) continue;
+  for (const s of rest.filter(Boolean))
+    for (const k of ["fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing"])
+      if (s[k] !== first[k]) problems.push(`type name ${n}: ${s.name} and ${first.name} differ in ${k} (${s[k]}, ${first[k]})`);
+  typeSource.set(n, first);
+  for (const f of from) {
+    if (typeRenames.has(f)) problems.push(`type name ${n}: ${f} is already replaced by ${typeRenames.get(f)}`);
+    typeRenames.set(f, n);
+  }
+}
+if (typeSource.size) for (const s of styles.text) if (!typeRenames.has(s.name)) problems.push(`text style ${s.name} has no new name in ${cfg.sources.typeNames}`);
+for (const [role, target] of Object.entries(typeNames.roles)) {
+  if (!typeSource.has(target)) { problems.push(`type role ${role}: no type name ${target}`); continue; }
+  if (typeSource.has(role)) problems.push(`type role ${role} is also a type name`);
+}
+for (const r of typeNames.uppercase ?? []) if (!typeNames.roles[r]) problems.push(`uppercase: no type role ${r}`);
+const typeNameUtilities = [...typeSource].map(([n, s]) => typeUtility(n, s));
+const typeRoleUtilities = Object.entries(typeNames.roles).filter(([, t]) => typeSource.has(t)).map(([r, t]) => typeUtility(r, typeSource.get(t), false, typeNames.uppercase?.includes(r)));
 
 // Motion: ease-standard / ease-enter / ease-move go in Tailwind's ease namespace; durations get their own utilities
 // (Tailwind's duration-* is numeric). Duration/Fast and Easing/Standard become the default for every transition-*.
@@ -280,7 +310,13 @@ ${durationUtilities.join("\n\n")}
    border-default. Variants work as usual: hover:bg-fill-brand-hover, placeholder:text-secondary. */
 ${colorUtilities.join("\n\n")}
 
-/* Text styles: one utility per Figma text style, e.g. type-label-strong-small, type-body-medium, type-title-large */
+/* Text roles, named for what the text is for: type-page-title, type-card-title, type-helper */
+${typeRoleUtilities.join("\n\n")}
+
+/* Text styles, named group-size-weight: type-heading-2xl, type-text-sm-medium, type-paragraph-md */
+${typeNameUtilities.join("\n\n")}
+
+/* Old text style names, one per Figma text style, kept while the code moves to the names above (docs/TYPE-NAMES.md) */
 ${typeUtilities.join("\n\n")}
 `;
 
@@ -300,6 +336,15 @@ export const typography = ${JSON.stringify({ desktop: obj(sets.typoDesktop, "typ
 
 /** Figma text styles → the Tailwind utility that applies them. */
 export const textStyles = ${JSON.stringify(Object.fromEntries(styles.text.map((s) => [s.name, `type-${slug(s.name.split("/"))}`])), null, 2)} as const;
+
+/** Text styles by their new name (group-size-weight) → the Tailwind utility. */
+export const typeStyles = ${JSON.stringify(Object.fromEntries([...typeSource.keys()].map((n) => [n, `type-${n}`])), null, 2)} as const;
+
+/** Text roles (what the text is for) → the Tailwind utility and the text style the role points at. */
+export const typeRoles = ${JSON.stringify(Object.fromEntries(Object.entries(typeNames.roles).map(([r, t]) => [r, { className: `type-${r}`, style: t }])), null, 2)} as const;
+
+/** Old text style name → new name. Number styles also need tabular digits (tabular-nums). */
+export const typeRenames = ${JSON.stringify(Object.fromEntries(styles.text.filter((s) => typeRenames.has(s.name)).map((s) => [styleSlug(s), typeRenames.get(s.name)])), null, 2)} as const;
 
 /** Figma effect styles → the Tailwind shadow utility. */
 export const effectStyles = ${JSON.stringify(Object.fromEntries(styles.effects.map((s) => [s.name, `shadow-${shadowName(s.name)}`])), null, 2)} as const;

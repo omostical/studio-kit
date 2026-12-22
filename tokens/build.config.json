@@ -7,6 +7,7 @@
     "measurements": { "desktop": "tokens/figma/measurements.desktop.tokens.json", "mobile": "tokens/figma/measurements.mobile.tokens.json" },
     "typography": { "desktop": "tokens/figma/typography.desktop.tokens.json", "mobile": "tokens/figma/typography.mobile.tokens.json" },
     "styles": "tokens/figma/styles.json",
+    "typeNames": "tokens/type-names.json",
     "motion": "tokens/figma/motion.value.tokens.json"
   },
 
@@ -38,6 +39,9 @@
     },
     "mobile": { "Font/Size/325": 16 }
   },
+
+  "_pendingFigma": "Values the export in tokens/figma does not have yet. Each replaces one token's exported value in that mode. Once Figma has the value and tokens/figma is re-exported, delete the entry here. Empty when Figma and the export agree. Shape: { \"desktop\": { \"Font/Size/400\": 15 } }.",
+  "pendingFigma": {},
 
   "_ignoreMobile": "Mobile-mode values that are only Wideset leftovers (blocked by the Starter plan). They fall back to Desktop. Font/Weight/* and Corner Radius/Container/* are the Studio foundation (Dec 2026), set in Desktop only.",
   "ignoreMobile": ["Font/Family/*", "Font/Weight/*", "Corner Radius/Control/xl", "Corner Radius/Container/*"]

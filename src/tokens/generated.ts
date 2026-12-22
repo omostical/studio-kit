@@ -740,7 +740,7 @@ export const typography = {
     "Font/Size/300": "12px",
     "Font/Size/325": "13px",
     "Font/Size/350": "14px",
-    "Font/Size/400": "16px",
+    "Font/Size/400": "15px",
     "Font/Size/450": "18px",
     "Font/Size/500": "20px",
     "Font/Size/600": "24px",
@@ -861,6 +861,117 @@ export const textStyles = {
   "Caption/Small": "type-caption-small",
   "Caption/Strong/Medium": "type-caption-strong-medium",
   "Caption/Strong/Small": "type-caption-strong-small"
+} as const;
+
+/** Text styles by their new name (group-size-weight) → the Tailwind utility. */
+export const typeStyles = {
+  "heading-5xl": "type-heading-5xl",
+  "heading-4xl": "type-heading-4xl",
+  "heading-3xl": "type-heading-3xl",
+  "heading-3xl-medium": "type-heading-3xl-medium",
+  "heading-2xl": "type-heading-2xl",
+  "heading-xl": "type-heading-xl",
+  "text-lg": "type-text-lg",
+  "text-lg-medium": "type-text-lg-medium",
+  "text-md": "type-text-md",
+  "text-md-medium": "type-text-md-medium",
+  "text-sm": "type-text-sm",
+  "text-sm-medium": "type-text-sm-medium",
+  "text-sm-semibold": "type-text-sm-semibold",
+  "text-xs": "type-text-xs",
+  "text-xs-medium": "type-text-xs-medium",
+  "text-xs-semibold": "type-text-xs-semibold",
+  "text-2xs": "type-text-2xs",
+  "text-2xs-medium": "type-text-2xs-medium",
+  "paragraph-md": "type-paragraph-md",
+  "paragraph-md-semibold": "type-paragraph-md-semibold"
+} as const;
+
+/** Text roles (what the text is for) → the Tailwind utility and the text style the role points at. */
+export const typeRoles = {
+  "page-title": {
+    "className": "type-page-title",
+    "style": "heading-2xl"
+  },
+  "dialog-title": {
+    "className": "type-dialog-title",
+    "style": "text-md-medium"
+  },
+  "metric": {
+    "className": "type-metric",
+    "style": "heading-2xl"
+  },
+  "section-title": {
+    "className": "type-section-title",
+    "style": "text-md-medium"
+  },
+  "card-title": {
+    "className": "type-card-title",
+    "style": "text-sm-medium"
+  },
+  "field-label": {
+    "className": "type-field-label",
+    "style": "text-sm-medium"
+  },
+  "description": {
+    "className": "type-description",
+    "style": "text-sm"
+  },
+  "cell": {
+    "className": "type-cell",
+    "style": "text-sm"
+  },
+  "table-head": {
+    "className": "type-table-head",
+    "style": "text-xs-medium"
+  },
+  "group-label": {
+    "className": "type-group-label",
+    "style": "text-2xs-medium"
+  },
+  "helper": {
+    "className": "type-helper",
+    "style": "text-xs"
+  },
+  "meta": {
+    "className": "type-meta",
+    "style": "text-xs"
+  }
+} as const;
+
+/** Old text style name → new name. Number styles also need tabular digits (tabular-nums). */
+export const typeRenames = {
+  "title-large": "heading-5xl",
+  "title-medium": "heading-4xl",
+  "title-small": "heading-3xl",
+  "subtitle-large": "heading-3xl-medium",
+  "subtitle-medium": "heading-2xl",
+  "subtitle-small": "heading-xl",
+  "subtitle-xsmall": "text-lg-medium",
+  "label-large": "text-lg",
+  "label-medium": "text-md",
+  "label-small": "text-sm",
+  "label-strong-large": "text-lg-medium",
+  "label-strong-medium": "text-md-medium",
+  "label-strong-small": "text-sm-medium",
+  "body-large": "paragraph-md",
+  "body-medium": "text-sm",
+  "body-small": "text-xs",
+  "body-strong-large": "paragraph-md-semibold",
+  "body-strong-medium": "text-sm-semibold",
+  "body-strong-small": "text-xs-semibold",
+  "number-large": "text-lg",
+  "number-medium": "text-md",
+  "number-small": "text-sm",
+  "number-xsmall": "text-xs",
+  "number-strong-large": "text-lg-medium",
+  "number-strong-medium": "text-md-medium",
+  "number-strong-small": "text-sm-medium",
+  "number-strong-xsmall": "text-xs-medium",
+  "caption-medium": "text-xs",
+  "caption-small": "text-2xs",
+  "caption-strong-medium": "text-xs-medium",
+  "caption-strong-small": "text-2xs-medium"
 } as const;
 
 /** Figma effect styles → the Tailwind shadow utility. */
