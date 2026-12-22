@@ -1,4 +1,4 @@
-**Status: beta** — in code as `DateRangePicker`.
+**Status: stable** — in code as `DateRangePicker`.
 
 A field for a start and end date, with a two-month **Calendar** popover and optional preset ranges ("Last 7 days").
 

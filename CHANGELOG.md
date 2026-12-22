@@ -10,6 +10,12 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(FilterButton): Figma's look — white field with a brand border while selected, the label neutral and the value in brand ("Status Open"), regular-weight labels, the Border Button edge, no icon by default, and the × drawn inside the border (still its own button) in place of the chevron — stable batch 7 decisions
+- refine(Entity): icon tones as in Figma (base text/body, subtle text/secondary), payment artwork 4px corners at every size, flags 2px corners with the hairline — stable batch 7 decisions
+- refine(FileUpload): the drop area uses Figma's tray-arrow upload icon (`Upload`); `CloudUpload` is kept as a deprecated alias of it — stable batch 7 decisions
+- refine(DatePicker): `appearance="ghost"` puts the calendar icon first and fits the field to the date, as in Figma — stable batch 7 decisions
+- refine(Entity, FileUpload, FilterButton, DatePicker, DateRangePicker, Calendar, MediaCard): promoted from beta to stable — every Figma difference decided on the batch 7 review; Calendar's Month and Year types are logged in GAPS
+- refine(FileUpload): each file's spoken status names the file ("document.png uploaded"), so with several uploads people hear which one changed — stable batch 7 accessibility check
 - extend(DropdownMenu): `suffix` on DropdownMenuItem, Figma Menu Item "Suffix" — an icon on the right, e.g. an arrow on an item that opens another site — needed by the account menu showcase
 - refine(Toast): the close (×) is now a 20px round button on the top-right corner, shown on hover or keyboard focus and always on touch screens, as in Shopify's Banner — team decision in the Toast close lab (#51)
 

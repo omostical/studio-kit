@@ -71,7 +71,7 @@ you to everything else; you shouldn't have to read the component source to use t
 
 ## Components
 
-Status: `beta` = AppShell, CommandMenu, Skeleton, EmptyState, Spinner, StatCard, Calendar, DatePicker, DateRangePicker, Entity, FileUpload, ActionBar, FilterButton, MediaCard, ChartCard, KanbanCard, ProgressTracker, Spreadsheet, SelectTile, ActionTile; every other component in this table is `stable`.
+Status: `beta` = AppShell, CommandMenu, Skeleton, EmptyState, Spinner, StatCard, ActionBar, ChartCard, KanbanCard, ProgressTracker, Spreadsheet, SelectTile, ActionTile; every other component in this table is `stable`.
 
 | Component | Use it for | Key props |
 |---|---|---|
@@ -133,7 +133,7 @@ Status: `beta` = AppShell, CommandMenu, Skeleton, EmptyState, Spinner, StatCard,
 | `Shortcut` | The keys of a keyboard shortcut (⌘ K) in menus, tooltips, search and key hints | `keys` (1–4, e.g. `["⌘", "K"]`; ⌘ ⇧ ↵ esc are read by name) · `emphasis` strong (key-cap outline, 24px)·weak (plain, 20px) · only show shortcuts that work; put `aria-keyshortcuts` on the control they trigger |
 | `NavigationBar` + `NavigationBarStart/End/Links/Link` | The app's top bar: menu button, logo, top-level links or Breadcrumbs, then search and icon buttons | `NavigationBar skipToContentId` · `NavigationBarLink href icon active asChild` (5–7 links; hidden below 768px, so pair with a Sidebar or menu) · `Breadcrumbs` in `NavigationBarStart` for Type=Breadcrumbs |
 | `ActionBar` | Floating actions for the selected rows, files or cards | `count` (hides at 0, announced) `countLabel` `onClear` · small Buttons as children · `moreActions` (DropdownMenuItems) · `floating` |
-| `FilterButton` | Toolbar button that opens one filter and shows it's active | `label` `value` ("Status: Open") or `count` ("Filters · 2") `selected` `onClear` · `size` small·medium·large · `prefix` · child of `PopupTrigger`/`DropdownMenuTrigger asChild` |
+| `FilterButton` | Toolbar button that opens one filter and shows it's active | `label` `value` ("Status Open") or `count` ("Filters 2") `selected` `onClear` (× inside the border) · `size` small·medium·large · `prefix` · child of `PopupTrigger`/`DropdownMenuTrigger asChild` |
 | `MediaCard` | A card led by an image or video (clips, templates, articles) | `ratio` 16:9·1:1·21:9 `src` `alt` `media` `overlay` · `title` `titleAs` `meta` `description` `tags` `action` `href` · `container` |
 | `ChartCard` | One chart on a dashboard with its key number, legend and table view | `title` `description` `value` `change` `actions` · `legend` ({label, color, value}) · `table` (adds Chart / Table switch) · chart as children, coloured with `chartColorClass(color)` |
 | `KanbanCard` + `KanbanCardGroup` | One item (task, deal, ticket) on a board column, or a group of them | `title` `owner` `date` `details` `description` `badges` `comments` `attachments` · `onOpen`/`href` (title covers the card) · `menu` (include "Move to…") · group `owner` `age` `moreCount` `onShowMore` |

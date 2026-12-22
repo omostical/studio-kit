@@ -72,7 +72,7 @@
   {
     "id": "557:17399",
     "name": "Calendar",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Calendar",
     "file": "calendar.md"
   },
@@ -86,7 +86,7 @@
   {
     "id": "15492:1640",
     "name": "Media Card",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/MediaCard",
     "file": "media-card.md"
   },
@@ -135,14 +135,14 @@
   {
     "id": "4209:13875",
     "name": "Date picker (Single date)",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/DatePicker",
     "file": "date-picker-single-date.md"
   },
   {
     "id": "4209:18675",
     "name": "Date picker (Date range)",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/DateRangePicker",
     "file": "date-picker-date-range.md"
   },
@@ -170,28 +170,28 @@
   {
     "id": "5157:3056",
     "name": "File Upload",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/FileUpload",
     "file": "file-upload.md"
   },
   {
     "id": "5155:3828",
     "name": "Dropzone",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/FileUpload",
     "file": "dropzone.md"
   },
   {
     "id": "557:88402",
     "name": "File",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/FileUpload",
     "file": "file.md"
   },
   {
     "id": "557:49476",
     "name": "Filter Button",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/FilterButton",
     "file": "filter-button.md"
   },
@@ -458,7 +458,7 @@
   {
     "id": "1699:2520",
     "name": "Entity",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Entity",
     "file": "entity.md"
   },

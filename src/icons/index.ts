@@ -40,7 +40,8 @@ export { ChevronExpandYOutline18 as ChevronsUpDown } from "./nucleo/ChevronExpan
 export { RecordOutline18 as Circle } from "./nucleo/RecordOutline18";
 export { CircleWarningOutline18 as CircleAlert } from "./nucleo/CircleWarningOutline18";
 export { ClockOutline18 as Clock } from "./nucleo/ClockOutline18";
-export { CloudUploadOutline18 as CloudUpload } from "./nucleo/CloudUploadOutline18";
+/** @deprecated Use `Upload`: the cloud icon was replaced by Figma's tray arrow (stable batch 7). */
+export { UploadOutline18 as CloudUpload } from "./nucleo/UploadOutline18";
 export { ShapesOutline18 as Component } from "./nucleo/ShapesOutline18";
 export { CopyOutline18 as Copy } from "./nucleo/CopyOutline18";
 export { CreditCardOutline18 as CreditCard } from "./nucleo/CreditCardOutline18";
@@ -104,6 +105,7 @@ export { CornerRadiusOutline18 as SquareRoundCorner } from "./nucleo/CornerRadiu
 export { SunOutline18 as Sun } from "./nucleo/SunOutline18";
 export { TrashOutline18 as Trash2 } from "./nucleo/TrashOutline18";
 export { TextOutline18 as Type } from "./nucleo/TextOutline18";
+export { UploadOutline18 as Upload } from "./nucleo/UploadOutline18";
 export { UserOutline18 as User } from "./nucleo/UserOutline18";
 export { UserSettingsOutline18 as UserCog } from "./nucleo/UserSettingsOutline18";
 export { UserPlusOutline18 as UserPlus } from "./nucleo/UserPlusOutline18";

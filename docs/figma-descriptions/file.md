@@ -1,4 +1,4 @@
-**Status: beta** — in code as `FileUpload`.
+**Status: stable** — in code as `FileUpload`.
 
 One uploaded or uploading file in **File Upload**: name, size, progress or status, and actions.
 

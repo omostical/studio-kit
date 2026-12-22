@@ -27,6 +27,7 @@ line to `CHANGELOG.md`.
 - Run Timeline: a step timeline (Gantt) for an agent or workflow run: one row per step with an icon, name and status, a bar on a shared time axis, a playhead at the current time, a link from a retry to the step that failed, and legend colours per step type (not in the catalog) — needed by `src/app/prototypes/agent-run-timeline/page.tsx`
 - Sparkline: a tiny inline trend line for a table cell (48×14, coloured by direction next to the signed figure); related to the Stat Card sparkline above — needed by `src/app/prototypes/account-monitoring/page.tsx` (Headcount, 12 mo column)
 - Table pinned and AI columns: a read-mostly Table whose first columns stay pinned (with a 2px edge) while the rest scroll, header icons, and a violet tint on AI-filled columns; Spreadsheet has grid lines but is for editing — needed by `src/app/prototypes/account-monitoring/page.tsx`
+- Calendar Month and Year types: Figma Calendar Type Month (pick a month) and Type Year (pick a year) grids; Calendar is stable with Single Date and the range types only — needed by `src/components/Calendar/Calendar.tsx` (month and year pickers for reports)
 
 ### From the affectUI gap analysis (2026-12-10)
 

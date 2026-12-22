@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
-import { CloudUpload, LayoutGrid, List, PlayCircle } from "@omostical/studio-kit/icons";
+import { Upload, LayoutGrid, List, PlayCircle } from "@omostical/studio-kit/icons";
 import {
   Avatar,
   Badge,
@@ -113,7 +113,7 @@ function Clips() {
       title="Clips"
       description="Everything shot, recorded or licensed for the film. Open a clip to watch it, comment or approve it."
       actions={
-        <Button prefixIcon={<CloudUpload />} onClick={() => show({ status: "info", title: "File picker would open here" })}>
+        <Button prefixIcon={<Upload />} onClick={() => show({ status: "info", title: "File picker would open here" })}>
           Upload clips
         </Button>
       }

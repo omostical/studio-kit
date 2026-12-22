@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Entity`.
+**Status: stable** — in code as `Entity`.
 
 A building block that shows a person or object with an avatar or thumbnail, title and secondary text, used in lists, tables and menus.
 

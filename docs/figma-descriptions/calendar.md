@@ -1,4 +1,4 @@
-**Status: beta** — in code as `Calendar`.
+**Status: stable** — in code as `Calendar`.
 
 A month grid for picking a date or date range. Usually used inside **Date picker**; place it on its own only when the calendar is the main content.
 

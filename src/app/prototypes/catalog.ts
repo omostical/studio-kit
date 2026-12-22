@@ -59,6 +59,13 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "stable-batch-7",
+    title: "Stable batch 7 review",
+    description: "Code vs Figma for Entity, File Upload, Filter Button, the date pickers, Calendar and Media Card, with the decision for each difference (all seven promoted to stable).",
+    status: "approved",
+    updated: "2026-12-19",
+  },
+  {
     path: "weekly-usage-report",
     title: "Weekly usage report",
     description: "A weekly AI adoption report: summary, this week's numbers, highlights and power users going quiet.",
