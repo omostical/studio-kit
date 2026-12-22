@@ -83,7 +83,7 @@ and when to use each one: `DESIGN.md`.
   `min-w-0`, or it grows to its content and the whole page scrolls sideways.
 - **Empty / loading / error states:** every screen that has one shows it — empty: `EmptyState` (icon, title, one
   line of help, one action; `titleAs="h3"` inside a titled Card; the same component for a search with no
-  results); error: `Alert status="error"` with a retry; loading: `Skeleton` shapes in a `SkeletonGroup` that names
+  results, where the action is a secondary border Button such as "Clear filters"); error: `Alert status="error"` with a retry; loading: `Skeleton` shapes in a `SkeletonGroup` that names
   what is loading, shaped like the real content; `Spinner` when the shape isn't known; `Button loading` while an
   action runs.
 

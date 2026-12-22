@@ -65,6 +65,13 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "stable-batch-10",
+    title: "Stable batch 10 review",
+    description: "Skeleton and Empty State: the choices the code made without a Figma design, every option rendered live side by side, with the decision for each (both promoted to stable).",
+    status: "approved",
+    updated: "2026-12-22",
+  },
+  {
     path: "stable-batch-9",
     title: "Stable batch 9 review",
     description: "Command Menu and App Shell, the code-only components already in use: the choices the code made without a Figma design, every option rendered live, with the decision for each (both promoted to stable).",

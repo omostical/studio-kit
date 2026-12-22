@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Download, Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "@omostical/studio-kit/icons";
+import { Download, Mail, MoreHorizontal, PauseCircle, PlayCircle, Search as SearchIcon, Settings, Trash2, UserCog, UserPlus, Users } from "@omostical/studio-kit/icons";
 import {
   ActionBar,
   Entity,
@@ -29,6 +29,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  EmptyState,
   IconButton,
   LinkButton,
   Modal,
@@ -54,6 +55,8 @@ import {
   SidePanelContent,
   SidePanelFooter,
   SidePanelHeader,
+  Skeleton,
+  SkeletonGroup,
   StatusModal,
   StatusModalClose,
   StatusModalContent,
@@ -157,9 +160,14 @@ export default function TeamMembersPage() {
   );
 }
 
+/** Which state of the screen to preview: the prototype has no server, so nothing loads or is empty by itself. */
+type ViewState = "ready" | "loading" | "empty";
+
 function TeamMembers() {
   const { show } = useToast();
-  const [members, setMembers] = React.useState<Member[]>(seedMembers);
+  const [view, setView] = React.useState<ViewState>("ready");
+  const [everyone, setMembers] = React.useState<Member[]>(seedMembers);
+  const members = React.useMemo(() => (view === "ready" ? everyone : []), [view, everyone]);
   const [query, setQuery] = React.useState("");
   const [roles, setRoles] = React.useState<Role[]>([]);
   const [page, setPage] = React.useState(1);
@@ -271,7 +279,8 @@ function TeamMembers() {
       joined: "Invited Nov 27, 2026",
       groups: [],
     }));
-    setMembers((all) => [...added, ...all]);
+    setMembers((all) => (view === "empty" ? added : [...added, ...all]));
+    setView("ready");
     setPage(1);
     setInviteOpen(false);
     show({
@@ -291,6 +300,23 @@ function TeamMembers() {
             </BreadcrumbItem>
             <BreadcrumbItem>Team members</BreadcrumbItem>
           </Breadcrumbs>
+          <Select
+            label="Preview state"
+            size="small"
+            value={view}
+            onValueChange={(v) => {
+              setView(v as ViewState);
+              setSelected([]);
+              setPanelId(null);
+              setPage(1);
+              if (v === "ready") setMembers(seedMembers());
+            }}
+            wrapperClassName="w-size-28"
+          >
+            <SelectItem value="ready">Data</SelectItem>
+            <SelectItem value="loading">Loading</SelectItem>
+            <SelectItem value="empty">Empty</SelectItem>
+          </Select>
           <div className="flex flex-col gap-gap-11 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-gap-5">
               <Typography as="h1" variant="title-small" tone="strong">
@@ -319,7 +345,9 @@ function TeamMembers() {
                 Members
               </CardTitle>
               <CardDescription>
-                {members.length} people · {members.filter((m) => m.status === "invited").length} invites pending
+                {view === "loading"
+                  ? "People who can open this workspace"
+                  : `${members.length} people · ${members.filter((m) => m.status === "invited").length} invites pending`}
               </CardDescription>
             </div>
             <div className="flex w-full flex-col gap-gap-5 sm:flex-row sm:items-center">
@@ -348,27 +376,41 @@ function TeamMembers() {
             </div>
           </CardHeader>
 
-          {rows.length === 0 ? (
-            <CardContent className="flex flex-col items-center gap-gap-7 py-gap-16 text-center">
-              <Typography as="p" variant="label-strong-medium" tone="strong">
-                No members match {q ? `“${query.trim()}”` : "these roles"}
-              </Typography>
-              <Typography variant="body-medium" tone="subtle">
-                Check the spelling, or clear the search and role filters to see everyone.
-              </Typography>
-              <Button
-                variant="secondary"
-                appearance="border"
-                size="small"
-                onClick={() => {
-                  setQuery("");
-                  setRoles([]);
-                  setPage(1);
-                }}
-              >
-                Clear filters
-              </Button>
-            </CardContent>
+          {view === "loading" ? (
+            <MembersSkeleton />
+          ) : view === "empty" ? (
+            <EmptyState
+              titleAs="h3"
+              icon={<Users />}
+              title="No members yet"
+              description="Invite the people you work with. They show up here as soon as the invite is sent."
+              action={
+                <Button variant="secondary" appearance="border" size="small" onClick={() => setInviteOpen(true)}>
+                  Invite people
+                </Button>
+              }
+            />
+          ) : rows.length === 0 ? (
+            <EmptyState
+              titleAs="h3"
+              icon={<SearchIcon />}
+              title={<>No members match {q ? `“${query.trim()}”` : "these roles"}</>}
+              description="Check the spelling, or clear the search and role filters to see everyone."
+              action={
+                <Button
+                  variant="secondary"
+                  appearance="border"
+                  size="small"
+                  onClick={() => {
+                    setQuery("");
+                    setRoles([]);
+                    setPage(1);
+                  }}
+                >
+                  Clear filters
+                </Button>
+              }
+            />
           ) : (
             <Table>
               <TableHeader>
@@ -543,6 +585,30 @@ function TeamMembers() {
 }
 
 /* ---------- Online now ---------- */
+
+/** The table while it loads: a header row and ten rows at the real heights, so nothing jumps when members arrive. */
+function MembersSkeleton() {
+  return (
+    <SkeletonGroup label="Loading members">
+      <div className="flex h-size-15 items-center border-b border-default px-gap-9">
+        <Skeleton className="w-size-20" />
+      </div>
+      {Array.from({ length: 10 }, (_, i) => (
+        <div key={i} className="flex h-size-18 items-center gap-gap-9 border-b border-default px-gap-9">
+          <Skeleton className="max-w-size-9" />
+          <Skeleton shape="circle" size="medium" />
+          <Skeleton className={i % 3 === 1 ? "max-w-size-26" : "max-w-size-28"} />
+          <Skeleton className="ml-auto hidden max-w-size-20 sm:flex" />
+          <Skeleton shape="rect" className="hidden h-size-11 w-size-20 sm:block" />
+        </div>
+      ))}
+      <div className="mt-gap-7 flex items-center justify-between border-t border-default px-gap-12 py-gap-9">
+        <Skeleton shape="rect" className="h-size-13 w-size-26" />
+        <Skeleton shape="rect" className="h-size-13 w-size-26" />
+      </div>
+    </SkeletonGroup>
+  );
+}
 
 function OnlineNow({ people }: { people: Member[] }) {
   const [open, setOpen] = React.useState(false);
