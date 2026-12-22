@@ -13,7 +13,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 - refine(tokens): `md` text is 15px on desktop (was 16px), so large controls, section titles and `md` paragraphs are 1px smaller; phones keep 18px — affectUI's type style, few sizes and small titles
 - refine(Modal, SidePanel, Popup, StatusModal, Notifications, EmptyState): one 15px title (was 18, 20 or 24px) and 13px descriptions everywhere — overlays drew the same job at different sizes
 - refine(StatCard, ChartCard): key numbers are 24px medium (were 20px and 32px semibold) — numbers in one row now match
-- refine(DropdownMenu, Notifications, Sidebar): menu and list group labels are 10px capitals like CommandMenu's, unread notifications are medium instead of semibold, and the account email is 12px
+- refine(DropdownMenu, Notifications, Sidebar): menu and list group labels are 10px capitals like CommandMenu's, unread notifications and the names in notification titles are medium instead of semibold or bold, and the account email is 12px
 - create(tokens): text roles (`type-page-title`, `type-card-title`, `type-helper` … 12 in all) that say what the text is for, each pointing at one style, with helper text in `tokens/usage.json`
 - create(tokens): new text style names, group-size-weight (`type-text-sm-medium`, `type-heading-2xl`), next to the old ones; a size word now means one size in every group. `tokens:check` fails if an old name and its new one stop matching (`docs/TYPE-NAMES.md`)
 - extend(Typography): `variant` takes the roles and the new names, and `numeric` turns on tabular digits; the old names still work

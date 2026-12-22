@@ -93,7 +93,7 @@ const NotificationList = ({ className, ...props }: React.HTMLAttributes<HTMLULis
 export interface NotificationItemProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, "title" | "content"> {
   /** The actor, usually `<Avatar size="small" name="Adam Smith" alt="" />`. */
   avatar?: React.ReactNode;
-  /** What happened, one sentence. Put the actor's name in <strong>. */
+  /** What happened, one sentence. Put the actor's name in <strong>, drawn in medium weight. */
   title: React.ReactNode;
   /** When it happened ("Just now", "Mar 23"). */
   time?: React.ReactNode;
@@ -134,7 +134,7 @@ const NotificationItem = ({ className, avatar, title, time, dateTime, unread = f
       {avatar != null && <div className="shrink-0 pt-gap-2">{avatar}</div>}
       <div className="flex min-w-0 flex-1 flex-col gap-gap-3">
         <div className="flex items-start gap-gap-7 py-gap-2">
-          <p className={cn("m-0 min-w-0 flex-1 text-body", unread ? "type-text-sm-medium" : "type-body-medium")}>
+          <p className={cn("m-0 min-w-0 flex-1 text-body [&_strong]:font-medium", unread ? "type-text-sm-medium" : "type-body-medium")}>
             {href ? (
               <a href={href} className={cn(stretched, "no-underline")}>{label}</a>
             ) : onSelect ? (

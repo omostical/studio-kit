@@ -170,6 +170,6 @@ desktop; `metric` → `heading-2xl`; `group-label` → `text-2xs-medium` in capi
 
 **In Figma and exported (2026-12-22):** `Font/Size/400` (Desktop) is 15. The titles, descriptions and group labels of
 Modal, Status Modal, Pop-up, Side Panel, Notifications and Dropdown Menu match the code, as do the Side Panel form
-headings, unread notification titles and the Chart Card and Media Card titles (13px medium). The two capital group
+headings, notification titles and names, and the Chart Card and Media Card titles (13px medium). The two capital group
 labels have no text style, because capitals detach it; they follow the same variables until the `group-label` style
 exists.
