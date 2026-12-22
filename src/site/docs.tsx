@@ -49,7 +49,7 @@ function Introduction() {
             <li key={p.href}>
               <Link
                 href={p.href}
-                className="flex h-full flex-col gap-gap-3 rounded-container-lg border border-default bg-surface p-gap-9 outline-none transition-colors duration-150 hover:border-strong hover:bg-surface-section focus-visible:shadow-focus-base"
+                className="flex h-full flex-col gap-gap-3 rounded-container-lg border border-default bg-surface p-gap-9 outline-none transition-colors duration-fast hover:border-strong hover:bg-surface-section focus-visible:shadow-focus-base"
               >
                 <span className="type-label-strong-medium text-primary">{p.title}</span>
                 <span className="type-body-small text-secondary">{p.text}</span>

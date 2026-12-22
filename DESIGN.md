@@ -487,6 +487,23 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `sm` | `shadow-sm` | Deprecated (Studio foundation): Tailwind-style shadow step sm. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `xl` | `shadow-xl` | Deprecated (Studio foundation): Tailwind-style shadow step xl. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 
+## Motion
+
+A bare `transition-*` already uses `duration-fast` and `ease-standard`. Movement also needs
+`motion-reduce:transition-none`; see `.agents/rules/motion.md`.
+
+| Token | Class | Value | Usage |
+| --- | --- | --- | --- |
+| `base` | `duration-base` | `150ms` | Menus, selects and popovers opening, the tab indicator, chevrons turning, and panels closing. |
+| `fast` | `duration-fast` | `110ms` | Hover, colour, border and shadow changes, button press, tooltips, and every exit from a menu or popover. The default for a bare `transition-*`. |
+| `slow` | `duration-slow` | `240ms` | Modals, side panels and toasts opening, and progress fills. |
+
+| Token | Class | Value | Usage |
+| --- | --- | --- | --- |
+| `enter` | `ease-enter` | `cubic-bezier(0, 0, 0.38, 0.9)` | Things that appear or leave: menus, popovers, modals, side panels, toasts, the toast close button. |
+| `move` | `ease-move` | `cubic-bezier(0.2, 0, 0.38, 0.9)` | Things that move while on screen: the tab indicator, switch thumb, progress fill. |
+| `standard` | `ease-standard` | `cubic-bezier(0.2, 0, 0.38, 0.9)` | Hover and colour changes. The default for a bare `transition-*`. |
+
 ## Typography
 
 Prefer the `Typography` component (`variant="<name>"`) over the raw class.

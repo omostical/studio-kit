@@ -130,7 +130,7 @@ DropdownMenuContent.displayName = "DropdownMenuContent";
 const row = (twoLine: boolean) =>
   cn(
     listRow(twoLine),
-    "transition-colors duration-150 focus-visible:shadow-focus-base data-[disabled]:pointer-events-none data-[disabled]:text-control-disabled [&_svg]:shrink-0",
+    "focus-visible:shadow-focus-base data-[disabled]:pointer-events-none data-[disabled]:text-control-disabled [&_svg]:shrink-0",
   );
 
 const tone = {

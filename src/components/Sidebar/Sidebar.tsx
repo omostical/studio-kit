@@ -210,7 +210,7 @@ const SidebarHeader = React.forwardRef<HTMLDivElement, SidebarHeaderProps>(
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="-ml-gap-3 flex min-w-0 items-center gap-gap-5 rounded-control-lg px-gap-3 py-gap-2 outline-none transition-colors duration-150 hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base"
+                    className="-ml-gap-3 flex min-w-0 items-center gap-gap-5 rounded-control-lg px-gap-3 py-gap-2 outline-none transition-colors duration-fast hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base"
                   >
                     {logo && <span className="flex shrink-0">{logo}</span>}
                     {name}
@@ -241,7 +241,7 @@ const SidebarHeader = React.forwardRef<HTMLDivElement, SidebarHeaderProps>(
                   // toggle; after a click or tap, don't, or its tooltip would cover the name.
                   if (event.detail === 0) requestAnimationFrame(() => toggleRef.current?.focus());
                 }}
-                className="group mx-auto flex size-forms-small shrink-0 items-center justify-center rounded-control-lg text-body outline-none transition-colors duration-150 hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base"
+                className="group mx-auto flex size-forms-small shrink-0 items-center justify-center rounded-control-lg text-body outline-none transition-colors duration-fast hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base"
               >
                 <span aria-hidden="true" className="flex group-hover:hidden group-focus-visible:hidden">
                   {logo}
@@ -291,7 +291,7 @@ const SidebarSwitcher = React.forwardRef<HTMLButtonElement, SidebarSwitcherProps
         ref={ref}
         type="button"
         className={cn(
-          "flex shrink-0 items-center rounded-control-lg border border-control bg-field text-left shadow-forms-base outline-none transition-colors duration-150 hover:bg-fill-ghost-hover focus-visible:shadow-focus-base",
+          "flex shrink-0 items-center rounded-control-lg border border-control bg-field text-left shadow-forms-base outline-none transition-colors duration-fast hover:bg-fill-ghost-hover focus-visible:shadow-focus-base",
           expanded ? "min-h-size-19 w-full gap-gap-5 px-gap-7 py-gap-5" : "mx-auto size-size-15 justify-center",
           className
         )}
@@ -334,7 +334,7 @@ const SidebarSearch = React.forwardRef<HTMLButtonElement, SidebarSearchProps>(
         aria-label={expanded ? undefined : label}
         aria-keyshortcuts={shortcut === undefined ? (mac ? "Meta+K" : "Control+K") : undefined}
         className={cn(
-          "flex shrink-0 items-center rounded-control-lg text-left outline-none transition-colors duration-150 hover:bg-fill-ghost-hover focus-visible:shadow-focus-base",
+          "flex shrink-0 items-center rounded-control-lg text-left outline-none transition-colors duration-fast hover:bg-fill-ghost-hover focus-visible:shadow-focus-base",
           expanded
             ? "h-forms-small w-full gap-gap-5 border border-control bg-field px-gap-5 shadow-forms-base"
             : "mx-auto size-forms-small justify-center",
@@ -423,13 +423,17 @@ const SidebarItem = React.forwardRef<HTMLElement, SidebarItemProps>(
       if (!event.defaultPrevented && narrow && expanded && (href || asChild)) setExpanded(false);
     };
     const classes = cn(
-      "flex min-h-size-14 w-full shrink-0 items-center gap-gap-5 rounded-control-lg px-gap-5 py-gap-3 text-left outline-none transition-colors duration-150 focus-visible:shadow-focus-base",
+      "flex min-h-size-14 w-full shrink-0 items-center gap-gap-5 rounded-control-lg px-gap-5 py-gap-3 text-left outline-none transition-colors duration-fast focus-visible:shadow-focus-base",
+      // Nested (level 1) items are quieter than their parent: grey at rest, dark on hover and when active, never bold.
       active
-        ? "bg-fill-tertiary-subtle type-label-strong-small text-primary"
-        : "type-label-small text-body hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed",
+        ? cn("bg-fill-tertiary-subtle text-primary", level === 1 ? "type-label-small" : "type-label-strong-small")
+        : cn(
+            "type-label-small hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed",
+            level === 1 ? "text-secondary hover:text-body" : "text-body"
+          ),
       disabled && "pointer-events-none text-secondary",
-      // token-lint-ignore: Figma Nesting=Level 1 left padding 34 (lines the label up under the parent's label)
-      level === 1 && expanded && "pl-[34px]",
+      // token-lint-ignore: Nesting=Level 1 left padding 36 = 8 padding + 20 icon + 8 gap, so the label sits under the parent's label (Figma has 34)
+      level === 1 && expanded && "pl-[36px]",
       className
     );
     const inner = (
@@ -529,7 +533,7 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
             className={cn(
               "flex min-h-size-14 items-center gap-gap-3 px-gap-5",
               // One surface: the folder button and its count or action share the row's hover fill.
-              collapsible && "rounded-control-lg transition-colors duration-150 hover:bg-fill-ghost-hover"
+              collapsible && "rounded-control-lg transition-colors duration-fast hover:bg-fill-ghost-hover"
             )}
           >
             {collapsible ? (
@@ -541,10 +545,10 @@ const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
                 onClick={() => setOpen(!open)}
                 className="flex min-h-size-14 min-w-0 flex-1 items-center gap-gap-3 self-stretch rounded-control-md text-left type-caption-strong-medium text-secondary outline-none focus-visible:shadow-focus-base"
               >
-                {/* Keeps the label's indent where the 18px chevron used to sit before it. */}
-                <span aria-hidden="true" className="size-size-10 shrink-0" />
+                {/* Puts the folder label in the same column as the item labels (8 padding + 24 + 4 gap = 36). */}
+                <span aria-hidden="true" className="size-size-12 shrink-0" />
                 <span className="truncate">{label}</span>
-                <ChevronDown aria-hidden="true" className={cn("size-size-7 shrink-0 transition-transform duration-150", !open && "-rotate-90")} />
+                <ChevronDown aria-hidden="true" className={cn("size-size-7 shrink-0 transition-transform duration-base motion-reduce:transition-none", !open && "-rotate-90")} />
               </button>
             ) : (
               <span id={`${id}-label`} className="min-w-0 flex-1 truncate type-caption-strong-medium text-secondary">
@@ -665,7 +669,7 @@ const SidebarAnnouncements = React.forwardRef<HTMLElement, SidebarAnnouncementsP
           {href && (
             <a
               href={href}
-              className="flex items-center gap-gap-3 rounded-b-container-md border-t border-default px-gap-7 py-gap-5 type-label-small text-secondary outline-none transition-colors duration-150 hover:bg-fill-ghost-hover hover:text-body focus-visible:shadow-focus-base"
+              className="flex items-center gap-gap-3 rounded-b-container-md border-t border-default px-gap-7 py-gap-5 type-label-small text-secondary outline-none transition-colors duration-fast hover:bg-fill-ghost-hover hover:text-body focus-visible:shadow-focus-base"
             >
               <span className="min-w-0 flex-1 truncate">{linkLabel}</span>
               <ChevronRight aria-hidden="true" className="size-size-7 shrink-0" />
@@ -701,7 +705,7 @@ const SidebarProgressCard = React.forwardRef<HTMLAnchorElement, SidebarProgressC
     if (!expanded) return null;
     const pct = Math.round(Math.max(0, Math.min(100, value)));
     const classes = cn(
-      "flex w-full shrink-0 flex-col gap-gap-5 rounded-container-md border border-default bg-surface-section px-gap-7 py-gap-5 text-left shadow-default outline-none transition-colors duration-150 hover:bg-fill-ghost-hover focus-visible:shadow-focus-base",
+      "flex w-full shrink-0 flex-col gap-gap-5 rounded-container-md border border-default bg-surface-section px-gap-7 py-gap-5 text-left shadow-default outline-none transition-colors duration-fast hover:bg-fill-ghost-hover focus-visible:shadow-focus-base",
       className
     );
     const inner = (
@@ -759,7 +763,7 @@ const SidebarAccount = React.forwardRef<HTMLButtonElement, SidebarAccountProps>(
           type="button"
           aria-label={expanded ? undefined : name}
           className={cn(
-            "flex min-h-size-14 w-full shrink-0 items-center gap-gap-5 rounded-control-lg px-gap-5 py-gap-3 text-left outline-none transition-colors duration-150 hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base data-[state=open]:bg-fill-ghost-pressed",
+            "flex min-h-size-14 w-full shrink-0 items-center gap-gap-5 rounded-control-lg px-gap-5 py-gap-3 text-left outline-none transition-colors duration-fast hover:bg-fill-ghost-hover active:bg-fill-ghost-pressed focus-visible:shadow-focus-base data-[state=open]:bg-fill-ghost-pressed",
             !expanded && "justify-center px-gap-0",
             className
           )}

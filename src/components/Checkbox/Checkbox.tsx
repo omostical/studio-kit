@@ -15,7 +15,7 @@ type CheckedState = boolean | "indeterminate";
 
 const boxVariants = cva(
   [
-    "relative inline-flex shrink-0 items-center justify-center border transition-colors duration-150",
+    "relative inline-flex shrink-0 items-center justify-center border transition-colors duration-fast",
     "focus-visible:outline-none focus-visible:shadow-focus-base disabled:cursor-not-allowed",
     "data-[state=unchecked]:bg-field data-[state=unchecked]:border-control data-[state=unchecked]:hover:border-control-hover",
     "data-[state=unchecked]:disabled:bg-surface-muted data-[state=unchecked]:disabled:border-control-disabled",

@@ -32,7 +32,7 @@ const useIsomorphicLayoutEffect = typeof window === "undefined" ? React.useEffec
  * variant with `data-[variant=…]:` because Regular and Pill tabs have different heights at the same size.
  */
 export const tabsTriggerVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap transition-[border-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:shadow-focus-base disabled:pointer-events-none disabled:text-secondary",
+  "inline-flex items-center justify-center whitespace-nowrap transition-[border-color,color,box-shadow] duration-fast focus-visible:outline-none focus-visible:shadow-focus-base disabled:pointer-events-none disabled:text-secondary",
   {
     variants: {
       variant: {
@@ -58,7 +58,7 @@ const triggerSelected: Record<TabsVariant, string> = {
 };
 
 const indicatorVariants = cva(
-  "pointer-events-none absolute left-0 transition-[transform,width,height] duration-200 ease-out motion-reduce:transition-none",
+  "pointer-events-none absolute left-0 transition-[transform,width,height] duration-base ease-move motion-reduce:transition-none",
   {
     variants: {
       variant: {

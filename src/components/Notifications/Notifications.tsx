@@ -124,7 +124,7 @@ const NotificationItem = ({ className, avatar, title, time, dateTime, unread = f
   return (
     <li
       className={cn(
-        "relative flex gap-gap-7 px-gap-9 py-gap-6 transition-colors duration-150",
+        "relative flex gap-gap-7 px-gap-9 py-gap-6 transition-colors duration-fast",
         (href || onSelect) && "hover:bg-fill-ghost-hover",
         unread && "bg-fill-brand-subtle",
         className

@@ -22,7 +22,7 @@ import {
   Typography,
   useSidebar,
 } from "@omostical/studio-kit";
-import { Bell, ChevronRight, ChevronsUpDown, FileText, Folder, Home, Layers, Moon, Settings, Sun, Users } from "@omostical/studio-kit/icons";
+import { Bell, ChevronDown, ChevronRight, ChevronsUpDown, FileText, Folder, Home, Layers, Moon, Settings, Sun, Users } from "@omostical/studio-kit/icons";
 import { cn } from "@/lib/utils";
 
 /** The count as the docs sidebar shows it: plain secondary text. */
@@ -45,7 +45,7 @@ const ROW_PART = "bg-transparent hover:bg-transparent active:bg-transparent aria
  * stand-in: Sidebar expandable item
  * The docs site's version (src/site/SiteShell.tsx): the item opens its page, the chevron beside it shows sub-pages.
  */
-function ExpandableStandIn() {
+function ExpandableStandIn({ inline = false }: { inline?: boolean }) {
   const { expanded } = useSidebar();
   const [open, setOpen] = React.useState(true);
   const id = React.useId();
@@ -53,10 +53,29 @@ function ExpandableStandIn() {
     <div className="flex flex-col gap-gap-2">
       {/* One surface: the item and its arrow share the row's hover fill; each keeps its own focus ring. */}
       <div className="flex items-center rounded-control-lg transition-colors duration-150 hover:bg-fill-ghost-hover">
-        <div className="min-w-0 flex-1">
-          <SidebarItem label="Library" icon={<Layers />} href="#" badge={count(66)} className={ROW_PART} onClick={(e) => e.preventDefault()} />
-        </div>
-        {expanded && (
+        {inline ? (
+          <>
+            <SidebarItem label="Library" icon={<Layers />} href="#" badge={count(66)} className={cn("w-auto min-w-0", ROW_PART)} onClick={(e) => e.preventDefault()} />
+            {expanded && (
+              // eslint-disable-next-line no-restricted-syntax -- stand-in: Sidebar expandable item
+              <button
+                type="button"
+                aria-label={`${open ? "Hide" : "Show"} Library pages`}
+                aria-expanded={open}
+                aria-controls={id}
+                onClick={() => setOpen(!open)}
+                className="flex min-h-size-14 flex-1 items-center self-stretch rounded-control-lg pr-gap-5 text-secondary outline-none focus-visible:shadow-focus-base"
+              >
+                <ChevronDown aria-hidden="true" className={cn("size-size-7 shrink-0 transition-transform duration-150", !open && "-rotate-90")} />
+              </button>
+            )}
+          </>
+        ) : (
+          <div className="min-w-0 flex-1">
+            <SidebarItem label="Library" icon={<Layers />} href="#" badge={count(66)} className={ROW_PART} onClick={(e) => e.preventDefault()} />
+          </div>
+        )}
+        {!inline && expanded && (
           <IconButton
             size="xsmall"
             className={cn("mr-gap-3 [&_svg]:size-size-7", ROW_PART)}
@@ -193,10 +212,16 @@ const SPECIMENS: Specimen[] = [
     ),
   },
   {
-    title: "Expandable item (docs site)",
+    title: "Expandable, arrow at the edge (before)",
     code: `SidebarItem + IconButton (not in the kit)`,
-    note: "The item opens its page; a separate chevron button shows the sub-pages.",
+    note: "The item opens its page; a chevron at the far right shows the sub-pages.",
     items: <ExpandableStandIn />,
+  },
+  {
+    title: "Expandable, count and chevron inline (docs site now)",
+    code: `SidebarItem + chevron button (not in the kit)`,
+    note: "As in affectUI: the count and chevron follow the label. The name opens the page; anywhere after it opens the list.",
+    items: <ExpandableStandIn inline />,
   },
 ];
 

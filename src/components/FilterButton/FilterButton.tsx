@@ -84,7 +84,7 @@ const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProps>(
         aria-label={accessibleName}
         data-active={active || undefined}
         className={cn(
-          "inline-flex w-fit shrink-0 cursor-pointer items-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150",
+          "inline-flex w-fit shrink-0 cursor-pointer items-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-fast",
           "focus-visible:shadow-focus-base focus-visible:outline-none disabled:pointer-events-none [&_svg]:size-size-9 [&_svg]:shrink-0",
           sizeClass[size],
           disabled ? "text-control-disabled" : "text-body",
@@ -108,7 +108,7 @@ const FilterButton = React.forwardRef<HTMLButtonElement, FilterButtonProps>(
     );
     if (!withClear) return button;
     return (
-      <span className={cn("inline-flex w-fit shrink-0 items-center pr-gap-2 transition-[border-color] duration-150", height[size], edge)}>
+      <span className={cn("inline-flex w-fit shrink-0 items-center pr-gap-2 transition-[border-color] duration-fast", height[size], edge)}>
         {button}
         <IconButton
           icon={<X />}

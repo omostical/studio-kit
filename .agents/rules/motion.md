@@ -48,18 +48,18 @@ folder to `variants` in `~/.claude/skills`, `~/.cursor/skills` and `~/.codex/ski
    `pick-ui-library` will suggest Sonner, Vaul, Base UI or Motion. The kit already has Toast, SidePanel, Modal and
    DropdownMenu, so use those. Adding `motion` or any other animation dependency is a team decision: log it in
    `GAPS.md` first and don't install it in the same change.
-3. **Values, until motion tokens exist.** There are no duration or easing tokens yet (see "Motion" in
-   `GAPS.md`). Use only these Tailwind classes:
+3. **Use the motion tokens** (Figma "Motion" collection, Carbon productive, chosen 2026-12-18 in
+   `/prototypes/motion-lab`; values and usage in `DESIGN.md` → Motion). A bare `transition-*` already uses
+   `duration-fast` and `ease-standard`.
 
    | Use | Duration | Easing |
    |---|---|---|
-   | Hover, colour, border, shadow, press | `duration-150` | default (`ease`) |
-   | Small popovers, tooltips, menus, chevrons | `duration-150` to `duration-200` | `ease-out` |
-   | Modals, side panels, larger surfaces | `duration-200` to `duration-300` | `ease-out` |
+   | Hover, colour, border, shadow, press, tooltips; every exit from a menu or popover | `duration-fast` (110ms) | `ease-standard` (default) |
+   | Menus, selects, popovers opening; tab indicator; chevrons; panels closing | `duration-base` (150ms) | `ease-enter` to appear, `ease-move` to move |
+   | Modals, side panels, toasts opening; progress fills | `duration-slow` (240ms) | `ease-enter`, or `ease-move` for a fill |
 
-   A custom `cubic-bezier()` or another duration is an arbitrary value: `npm run lint:tokens` fails on it in
-   `src/components` and `src/app/prototypes`. If the skill's curve is really needed, keep it with
-   `token-lint-ignore: no easing token yet` and add the file to the "Motion" line in `GAPS.md`.
+   Never use Tailwind's numeric durations (`duration-150`) or built-in curves (`ease-out`, `ease-in-out`) in
+   components. A value the tokens don't cover is a gap: log it in `GAPS.md`, don't write a `cubic-bezier()`.
 4. **Name the properties.** `transition-colors`, `transition-transform`, `transition-opacity`, `transition-shadow`,
    never `transition-all`. Animate `transform` and `opacity`; never width, height, top or margin.
 5. **Reduced motion is part of done.** Every movement (transform, slide, spin, pulse, scroll) has
@@ -67,8 +67,10 @@ folder to `variants` in `~/.claude/skills`, `~/.cursor/skills` and `~/.codex/ski
 6. **No motion on frequent keyboard actions.** CommandMenu open and close, arrow-key movement through lists and
    menus, and the keyboard highlight in a list are instant.
 7. **Craft basics from the skills, enforced in review:** no `ease-in` on UI; no entrance from `scale(0)` (start at
-   0.95 or more with opacity 0); press feedback is at most `scale(0.97)`; popovers scale from their trigger
+   0.95 or more with opacity 0); press feedback is the kit's 96% (`motion-safe:active:scale-96` on Button and IconButton, chosen in the Motion lab); popovers scale from their trigger
    (Radix's `--radix-<part>-content-transform-origin` variable), modals from the centre; exits are shorter than
    entrances; never lift the hovered element itself.
 8. **Check it.** Look at the motion in the browser in light and dark, at 375px, and with reduced motion turned on
    (DevTools → Rendering → `prefers-reduced-motion: reduce`).
+9. **Rows keep a fade.** Table, Sidebar and Notification rows fade their hover over `duration-fast`; the team tried
+   instant and kept the fade (Motion lab, 2026-12-18). Don't flag it again.

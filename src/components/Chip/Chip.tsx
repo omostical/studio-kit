@@ -60,7 +60,7 @@ const tones: Record<ChipVariant, Record<ChipAppearance, Tone>> = {
 };
 
 const root =
-  "inline-flex w-fit shrink-0 items-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none [&_svg]:shrink-0";
+  "inline-flex w-fit shrink-0 items-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-fast focus-visible:outline-none [&_svg]:shrink-0";
 
 interface ChipBaseProps {
   /** Figma "Variant": `secondary` (default, neutral) or `primary`. A toggle chip shows Primary while pressed. */
@@ -121,7 +121,7 @@ const Chip = React.forwardRef<HTMLElement, ChipProps>(
             disabled={disabled}
             onClick={onRemove}
             className={cn(
-              "inline-flex items-center justify-center rounded-control-sm transition-shadow duration-150 focus-visible:shadow-focus-base focus-visible:outline-none disabled:pointer-events-none",
+              "inline-flex items-center justify-center rounded-control-sm transition-shadow duration-fast focus-visible:shadow-focus-base focus-visible:outline-none disabled:pointer-events-none",
               size === "large" ? "size-size-11" : "size-size-9"
             )}
           >

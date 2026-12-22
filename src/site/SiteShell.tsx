@@ -25,7 +25,7 @@ import {
 } from "@omostical/studio-kit";
 import {
   BookOpen,
-  ChevronRight,
+  ChevronDown,
   Clock,
   Component,
   Github,
@@ -119,7 +119,8 @@ function Leaf({ link, pathname, level = 1 }: { link: NavLink; pathname: string; 
 /*
  * stand-in: Sidebar expandable item
  * A top-level item that opens its own page and, with the chevron beside it, shows its sub-pages underneath. Built
- * from SidebarItem and IconButton until the Sidebar has an expandable item (GAPS.md).
+ * from SidebarItem and a chevron button until the Sidebar has an expandable item (GAPS.md). Count and chevron sit
+ * right after the label, as in the affectUI docs sidebar.
  */
 function Branch({
   label,
@@ -154,32 +155,32 @@ function Branch({
       {/* One surface: the item and its arrow share the row's hover and active fill; each keeps its own focus ring. */}
       <div
         className={cn(
-          "flex items-center rounded-control-lg transition-colors duration-150",
+          "flex items-center rounded-control-lg transition-colors duration-fast",
           active ? "bg-fill-tertiary-subtle" : "hover:bg-fill-ghost-hover"
         )}
       >
-        <div className="min-w-0 flex-1">
-          <SidebarItem
-            asChild
-            label={label}
-            icon={icon}
-            active={active}
-            className={ROW_PART}
-            badge={count != null && noun ? <Count n={count} noun={noun} /> : undefined}
-          >
-            <Link href={href} />
-          </SidebarItem>
-        </div>
+        {/* The item hugs its label and count; the chevron button after it fills the rest of the row. */}
+        <SidebarItem
+          asChild
+          label={label}
+          icon={icon}
+          active={active}
+          className={cn("w-auto min-w-0", TOP, ROW_PART)}
+          badge={count != null && noun ? <Count n={count} noun={noun} /> : undefined}
+        >
+          <Link href={href} />
+        </SidebarItem>
         {expanded && (
-          <IconButton
-            size="xsmall"
-            className={cn("mr-gap-3 [&_svg]:size-size-7", ROW_PART)}
-            icon={<ChevronRight className={cn("transition-transform duration-150", open && "rotate-90")} />}
+          <button
+            type="button"
             aria-label={`${open ? "Hide" : "Show"} ${label} pages`}
             aria-expanded={open}
             aria-controls={id}
             onClick={() => setOpen(!open)}
-          />
+            className="flex min-h-size-14 flex-1 items-center self-stretch rounded-control-lg pr-gap-5 text-secondary outline-none focus-visible:shadow-focus-base"
+          >
+            <ChevronDown aria-hidden="true" className={cn("size-size-7 shrink-0 transition-transform duration-base motion-reduce:transition-none", !open && "-rotate-90")} />
+          </button>
         )}
       </div>
       <div id={id} hidden={!expanded || !open} className="flex flex-col gap-gap-2">
@@ -209,6 +210,9 @@ function Groups({ groups, pathname, open = false }: { groups: NavGroup[]; pathna
     </>
   );
 }
+
+/** Top-level items are the one bold, dark level, as in the affectUI docs sidebar; their sub-pages stay grey. */
+const TOP = "type-label-strong-small text-primary";
 
 /** The item and the arrow inside an expandable row draw no fill of their own: the row behind them does. */
 const ROW_PART = "bg-transparent hover:bg-transparent active:bg-transparent aria-expanded:bg-transparent";
@@ -295,7 +299,7 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
               <Leaf key={f.href} link={f} pathname={pathname} />
             ))}
           </Branch>
-          <SidebarItem asChild label="Changelog" icon={<Clock />} active={pathname === "/changelog"}>
+          <SidebarItem asChild label="Changelog" icon={<Clock />} active={pathname === "/changelog"} className={TOP}>
             <Link href="/changelog" />
           </SidebarItem>
         </div>

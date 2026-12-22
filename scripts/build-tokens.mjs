@@ -13,6 +13,7 @@
  * Naming: the Figma path, lower-cased, "/" and spaces → "-", "%" → "pct", "," → "-".
  *   bg/fill/brand → --bg-fill-brand → Tailwind bg-fill-brand
  *   Corner Radius/Control/lg     → --corner-radius-control-lg     → Tailwind rounded-control-lg
+ *   Duration/Fast → --duration-fast → Tailwind duration-fast;  Easing/Enter → --easing-enter → Tailwind ease-enter
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -51,6 +52,26 @@ const sets = {
   typoDesktop: flatten(load(cfg.sources.typography.desktop)),
   typoMobile: flatten(load(cfg.sources.typography.mobile)),
 };
+
+// Motion (one mode): durations are numbers in ms, easings are strings (cubic-bezier), so they're read without
+// flatten()'s string filter. Duration/Fast and Easing/Standard are also every transition's default.
+const motion = (() => {
+  if (!cfg.sources.motion) return [];
+  const out = [];
+  const walk = (node, path) => {
+    if (!node || typeof node !== "object") return;
+    if ("$value" in node) return out.push({ path, type: node.$type, value: node.$value });
+    for (const [k, v] of Object.entries(node)) if (!k.startsWith("$")) walk(v, [...path, k]);
+  };
+  for (const [k, v] of Object.entries(load(cfg.sources.motion))) if (!k.startsWith("$")) walk(v, []);
+  for (const t of out) {
+    const ok = t.path[0] === "Duration" ? typeof t.value === "number" : t.path[0] === "Easing" && /^cubic-bezier\(/.test(t.value);
+    if (!ok) throw new Error(`motion token ${t.path.join("/")}: expected Duration/* in ms or Easing/* as cubic-bezier(), got ${JSON.stringify(t.value)}`);
+  }
+  return out;
+})();
+const motionValue = (t) => (t.path[0] === "Duration" ? `${t.value}ms` : String(t.value));
+const motionDecl = motion.map((t) => `  --${slug(t.path)}: ${motionValue(t)};`).join("\n");
 
 // Values Figma's Starter plan can't hold (it edits one mode per collection). Each replaces the exported value
 // of one token in one mode; drop it once the value is set in Figma.
@@ -131,6 +152,11 @@ ${decl(sets.measDesktop, "measurements")}
 ${decl(sets.typoDesktop, "typography")}
 }
 
+/* Motion (one mode) */
+:root {
+${motionDecl}
+}
+
 /* Colour tokens — Light */
 ${cfg.themeSelectors.light} {
 ${decl(sets.colorLight, "light")}
@@ -207,6 +233,18 @@ const typeUtilities = styles.text.map((s) => {
 }`;
 });
 
+// Motion: ease-standard / ease-enter / ease-move go in Tailwind's ease namespace; durations get their own utilities
+// (Tailwind's duration-* is numeric). Duration/Fast and Easing/Standard become the default for every transition-*.
+const has = (p) => motion.some((t) => name(t.path) === p);
+const twEase = motion.filter((t) => t.path[0] === "Easing").map((t) => `  --ease-${slug(t.path.slice(1))}: var(--${slug(t.path)});`);
+const twMotionDefaults = [
+  ...(has("Duration/Fast") ? ["  --default-transition-duration: var(--duration-fast);"] : []),
+  ...(has("Easing/Standard") ? ["  --default-transition-timing-function: var(--easing-standard);"] : []),
+];
+const durationUtilities = motion
+  .filter((t) => t.path[0] === "Duration")
+  .map((t) => `@utility ${slug(t.path)} {\n  --tw-duration: var(--${slug(t.path)});\n  transition-duration: var(--${slug(t.path)});\n}`);
+
 const theme = `${header("Tailwind v4 theme — maps design tokens to utility classes")}
 @theme inline {
   /* Colour, full names for any colour utility: outline-border-brand, fill-bg-surface-overlay, from-bg-status-info-subtle.
@@ -228,7 +266,15 @@ ${twTracking.join("\n")}
 
   /* Effect styles: shadow-focus-base, shadow-forms-active, shadow-elevation-low, shadow-default … */
 ${twShadow.join("\n")}
+
+  /* Motion: ease-standard (hover, colour), ease-enter (appear and leave), ease-move (move on screen); a bare
+     transition-* uses Duration/Fast and Easing/Standard */
+${twEase.join("\n")}
+${twMotionDefaults.join("\n")}
 }
+
+/* Motion durations: duration-fast, duration-base, duration-slow */
+${durationUtilities.join("\n\n")}
 
 /* Colour utilities in StudioKIT v1 style: one per colour token, e.g. bg-canvas, bg-fill-brand-hover, text-secondary,
    border-default. Variants work as usual: hover:bg-fill-brand-hover, placeholder:text-secondary. */
@@ -258,6 +304,9 @@ export const textStyles = ${JSON.stringify(Object.fromEntries(styles.text.map((s
 /** Figma effect styles → the Tailwind shadow utility. */
 export const effectStyles = ${JSON.stringify(Object.fromEntries(styles.effects.map((s) => [s.name, `shadow-${shadowName(s.name)}`])), null, 2)} as const;
 
+/** Motion: durations (ms) and easings (cubic-bezier). */
+export const motion = ${JSON.stringify(Object.fromEntries(motion.map((t) => [name(t.path), motionValue(t)])), null, 2)} as const;
+
 export const primitives =${JSON.stringify(obj(prim, "primitives"), null, 2)} as const;
 
 /** CSS custom property name for a Figma token path, e.g. cssVar("bg/fill/brand"). */
@@ -268,7 +317,7 @@ export const cssVar = (figmaPath: string) =>
 // ─── Write / check ───────────────────────────────────────────────────────────
 // Unique names across everything we emit in :root (a clash would silently override).
 const seen = new Map();
-for (const t of [...prim, ...sets.measDesktop, ...sets.typoDesktop, ...sets.colorLight]) {
+for (const t of [...prim, ...sets.measDesktop, ...sets.typoDesktop, ...sets.colorLight, ...motion]) {
   const s = slug(t.path);
   if (seen.has(s) && seen.get(s) !== name(t.path)) problems.push(`name clash: --${s} (${seen.get(s)} vs ${name(t.path)})`);
   seen.set(s, name(t.path));
@@ -293,5 +342,5 @@ for (const [rel, content] of outputs) {
 if (CHECK && stale) process.exit(1);
 console.log(
   `${CHECK ? "✓ generated token files are up to date" : "done"} — ${prim.length} primitives, ${sets.colorLight.length} colour tokens (light/dark), ` +
-    `${sets.measDesktop.length} measurements, ${sets.typoDesktop.length} typography; mobile overrides: ${measMobile.length + typoMobile.length}`
+    `${sets.measDesktop.length} measurements, ${sets.typoDesktop.length} typography, ${motion.length} motion; mobile overrides: ${measMobile.length + typoMobile.length}`
 );

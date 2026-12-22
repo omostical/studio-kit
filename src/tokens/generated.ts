@@ -887,6 +887,16 @@ export const effectStyles = {
   "Focus/Success": "shadow-focus-success"
 } as const;
 
+/** Motion: durations (ms) and easings (cubic-bezier). */
+export const motion = {
+  "Duration/Base": "150ms",
+  "Duration/Fast": "110ms",
+  "Duration/Slow": "240ms",
+  "Easing/Enter": "cubic-bezier(0, 0, 0.38, 0.9)",
+  "Easing/Move": "cubic-bezier(0.2, 0, 0.38, 0.9)",
+  "Easing/Standard": "cubic-bezier(0.2, 0, 0.38, 0.9)"
+} as const;
+
 export const primitives ={
   "Border/0": "0",
   "Border/25": "1px",

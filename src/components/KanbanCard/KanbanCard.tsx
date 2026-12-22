@@ -71,7 +71,7 @@ const KanbanCard = React.forwardRef<HTMLElement, KanbanCardProps>(
       <article
         ref={ref}
         className={cn(
-          "relative flex flex-col gap-gap-5 rounded-container-md bg-surface text-primary shadow-default transition-shadow duration-150",
+          "relative flex flex-col gap-gap-5 rounded-container-md bg-surface text-primary shadow-default transition-shadow duration-fast",
           compact ? "p-gap-5" : "p-gap-7",
           (onOpen || href) && "hover:shadow-elevation-low",
           className

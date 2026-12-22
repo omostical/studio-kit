@@ -10,7 +10,7 @@ import { controlColors, controlFocus, type ControlAppearance, type ControlVarian
  * Icons are 16px (xsmall, small) and 20px (medium, large).
  */
 const iconButtonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none disabled:pointer-events-none",
+  "inline-flex shrink-0 items-center justify-center transition-[background-color,border-color,color,box-shadow,scale] duration-fast motion-safe:active:scale-96 focus-visible:outline-none disabled:pointer-events-none",
   {
     variants: {
       size: {

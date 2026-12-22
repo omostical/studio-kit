@@ -47,7 +47,7 @@ export interface SliderProps
 }
 
 const thumbClass = cn(
-  "group relative flex h-control-xsmall items-center gap-gap-2 rounded-control-md border-2 px-gap-3 transition-[border-color,box-shadow] duration-150",
+  "group relative flex h-control-xsmall items-center gap-gap-2 rounded-control-md border-2 px-gap-3 transition-[border-color,box-shadow] duration-fast",
   "border-brand bg-surface-section shadow-controls-control",
   "hover:border-brand-hover active:border-brand-strong",
   "focus-visible:outline-none focus-visible:border-brand-strong focus-visible:shadow-focus-base",

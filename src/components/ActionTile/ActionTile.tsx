@@ -44,7 +44,7 @@ const tones: Record<ActionTileAppearance, string> = {
 const ActionTile = React.forwardRef<HTMLButtonElement, ActionTileProps>(
   ({ className, title, description, entity, appearance = "border", indicator = true, href, asChild, disabled, children, ...props }, ref) => {
     const classes = cn(
-      "group flex w-full items-center gap-gap-7 rounded-container-lg p-gap-9 text-left text-primary transition-[background-color,box-shadow] duration-150",
+      "group flex w-full items-center gap-gap-7 rounded-container-lg p-gap-9 text-left text-primary transition-[background-color,box-shadow] duration-fast",
       "cursor-pointer focus-visible:shadow-focus-base focus-visible:outline-none",
       disabled ? "pointer-events-none border border-default bg-surface opacity-50" : tones[appearance],
       className
@@ -59,7 +59,7 @@ const ActionTile = React.forwardRef<HTMLButtonElement, ActionTileProps>(
         {indicator && (
           <span
             aria-hidden="true"
-            className="inline-flex size-forms-xsmall shrink-0 items-center justify-center rounded-control-md text-secondary transition-transform duration-150 group-hover:translate-x-gap-2 [&_svg]:size-size-9"
+            className="inline-flex size-forms-xsmall shrink-0 items-center justify-center rounded-control-md text-secondary transition-transform duration-fast motion-reduce:transition-none motion-safe:group-hover:translate-x-gap-2 [&_svg]:size-size-9"
           >
             <ArrowRight />
           </span>

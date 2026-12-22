@@ -10,7 +10,14 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
-- refine(Sidebar): a folder group's chevron sits after its label instead of before it, and every Sidebar chevron (folder, item `suffix`, switcher) is 12px, and a folder label's hover area fills the 32px row with the items' corners and edges — they read as hints, not as icons, and the label starts where item labels do; seen in the Sidebar item lab (#53)
+- create(tokens): motion tokens from the new Figma "Motion" collection (Carbon productive): `duration-fast` 110ms, `duration-base` 150ms, `duration-slow` 240ms, `ease-standard`, `ease-enter`, `ease-move`; a bare `transition-*` now uses Duration/Fast and Easing/Standard — chosen in the Motion lab; closes the "Motion" gap (#53)
+- refine(all components): transitions use the motion tokens instead of Tailwind's `duration-150`/`200`/`300` and `ease-out`, so hovers are 110ms and the Tabs indicator, Switch thumb and Progress Bar fill ease in and out (#53)
+- refine(Button, IconButton): shrink to 96% while pressed (not under reduced motion); SplitButton's halves stay still so its joined edge doesn't open — chosen in the Motion lab (#53)
+- refine(DropdownMenu): the row highlight follows the pointer and arrow keys instantly instead of fading — a fading highlight trails the keyboard; matches Select and ComboBox (#53)
+- refine(Switch, Sidebar, Accordion, ActionTile): no movement under reduced motion — the thumb and chevrons change without travelling and the tile arrow stays put (#53)
+- refactor(ProgressBar): the line fill moves with transform instead of width, and stays still under reduced motion — same look, no layout work while the page is busy (#53)
+- refine(Button): the loading spinner is the kit Spinner in the button's text colour, so it matches Spinner and stops under reduced motion (#53)
+- refine(Sidebar): a folder group's chevron sits after its label instead of before it, and every Sidebar chevron (folder, item `suffix`, switcher) is 12px, a folder row lights up as one surface (label, chevron and count) at 32px, and folder labels and level 1 items line up with the top-level item labels (level 1 indent 34 → 36px); level 1 items are grey (`text-secondary`) at rest, dark on hover and when active, and never bold, so only the parent level is bold — they read as hints, not as icons, and the label starts where item labels do; seen in the Sidebar item lab (#53)
 - refine(Skeleton): shapes are bg/surface-hover (8% in light, was 4%) so they stay visible at the low point of the pulse, and each text line is a 12px bar in a 20px line, so a paragraph keeps its height when it loads — stable batch 10 decisions
 - refine(EmptyState): the small size has a 13px title, the same as a Card title, and 40px (Gap/16) above and below; guidance: Primary button for nothing yet, Border for no results — stable batch 10 decisions
 - refine(Skeleton, EmptyState): promoted from beta to stable without a Figma design — every choice decided on the batch 10 review; now used in the Team members and Billing settings prototypes

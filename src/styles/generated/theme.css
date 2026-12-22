@@ -421,6 +421,30 @@
   --shadow-focus-inversed: 0 0 0 2px var(--bg-fill-brand), 0 0 0 4px var(--bg-fill-inverse);
   --shadow-focus-danger: 0 0 0 2px var(--bg-surface-section), 0 0 0 4px var(--bg-fill-danger);
   --shadow-focus-success: 0 0 0 2px var(--bg-surface-section), 0 0 0 4px var(--bg-fill-success);
+
+  /* Motion: ease-standard (hover, colour), ease-enter (appear and leave), ease-move (move on screen); a bare
+     transition-* uses Duration/Fast and Easing/Standard */
+  --ease-enter: var(--easing-enter);
+  --ease-move: var(--easing-move);
+  --ease-standard: var(--easing-standard);
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--easing-standard);
+}
+
+/* Motion durations: duration-fast, duration-base, duration-slow */
+@utility duration-base {
+  --tw-duration: var(--duration-base);
+  transition-duration: var(--duration-base);
+}
+
+@utility duration-fast {
+  --tw-duration: var(--duration-fast);
+  transition-duration: var(--duration-fast);
+}
+
+@utility duration-slow {
+  --tw-duration: var(--duration-slow);
+  transition-duration: var(--duration-slow);
 }
 
 /* Colour utilities in StudioKIT v1 style: one per colour token, e.g. bg-canvas, bg-fill-brand-hover, text-secondary,

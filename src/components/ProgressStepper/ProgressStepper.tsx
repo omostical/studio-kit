@@ -69,7 +69,7 @@ const ProgressStep = React.forwardRef<HTMLLIElement, ProgressStepProps>(
     const isDanger = type === "danger";
 
     const circle = cn(
-      "flex shrink-0 items-center justify-center rounded-control-full type-label-strong-small transition-[background-color,border-color,box-shadow] duration-150",
+      "flex shrink-0 items-center justify-center rounded-control-full type-label-strong-small transition-[background-color,border-color,box-shadow] duration-fast",
       vertical ? "size-size-12 [&_svg]:size-size-9" : "size-size-14 [&_svg]:size-size-11",
       type === "completed" &&
         (disabled
@@ -112,7 +112,7 @@ const ProgressStep = React.forwardRef<HTMLLIElement, ProgressStepProps>(
 
     const row = vertical
       ? cn(
-          "flex w-full items-center gap-gap-7 rounded-control-lg px-gap-7 py-gap-5 text-left no-underline outline-none transition-[background-color,box-shadow] duration-150",
+          "flex w-full items-center gap-gap-7 rounded-control-lg px-gap-7 py-gap-5 text-left no-underline outline-none transition-[background-color,box-shadow] duration-fast",
           type === "active" && "bg-fill-tertiary-subtle",
           type === "active" && interactive && "hover:bg-fill-tertiary-subtle-hover active:bg-fill-tertiary-subtle-pressed",
           type === "incomplete" && "bg-fill-ghost",

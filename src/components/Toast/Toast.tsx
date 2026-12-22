@@ -120,7 +120,7 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
             onClick={onDismiss}
             className={cn(
               "absolute -right-gap-4 -top-gap-4 inline-flex size-size-11 items-center justify-center rounded-control-full",
-              "bg-surface-overlay text-secondary shadow-elevation-medium outline-none transition-[opacity,transform,color] duration-150 ease-out",
+              "bg-surface-overlay text-secondary shadow-elevation-medium outline-none transition-[opacity,transform,color] duration-fast ease-enter",
               "hover:text-primary focus-visible:shadow-focus-base motion-reduce:transition-none",
               // A 24px hit area around the 20px circle.
               "after:absolute after:-inset-gap-2 after:rounded-control-full",

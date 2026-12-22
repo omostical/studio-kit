@@ -130,6 +130,14 @@ export const screens: Prototype[] = [
     kind: "lab",
   },
   {
+    path: "motion-lab",
+    title: "Motion lab",
+    description: "The motion choices from the animations audit that need a person: instant or fading row hover, a press shrink on buttons, and the kit's motion tokens compared with Material 3 and Carbon, with a 4× slow-down.",
+    status: "approved",
+    updated: "2026-12-18",
+    kind: "lab",
+  },
+  {
     path: "toast-close-lab",
     title: "Toast close lab",
     description: "Where the Toast's × sits (inside, or a round button on the top-right or top-left corner) and whether it shows only on hover, with live toasts to try it.",
