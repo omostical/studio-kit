@@ -23,6 +23,8 @@ export interface Prototype {
    * side to pick a design direction, listed under Labs.
    */
   kind?: "page" | "pattern" | "lab";
+  /** A themed set of patterns with its own group in the Playground. `sales-crm`: docs/CRM-BLOCKS.md. */
+  series?: "sales-crm";
 }
 
 export const templates: Prototype[] = [
@@ -64,6 +66,15 @@ export const templates: Prototype[] = [
 ];
 
 export const screens: Prototype[] = [
+  {
+    path: "crm/enrichment-waterfall",
+    title: "Enrichment waterfall",
+    description: "Six leads looked up in four data sources, one after another, stopping at the first verified email; switch the source order to see the bill change.",
+    status: "review",
+    updated: "2026-12-22",
+    kind: "pattern",
+    series: "sales-crm",
+  },
   {
     path: "text-size-review",
     title: "Text size review",

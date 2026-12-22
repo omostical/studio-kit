@@ -38,13 +38,14 @@ const fromTemplate = (t: (typeof templates)[number]): WorkItem => ({
   source: "template",
 });
 
-/** Playground: Patterns (components together in a product moment) and Labs (options side by side). */
+/** Playground: Sales CRM (the series in docs/CRM-BLOCKS.md), Patterns (components together in a product moment) and Labs (options side by side). */
 export function playground(): WorkGroup[] {
   return [
+    { name: "Sales CRM", items: screens.filter((s) => s.series === "sales-crm").map(fromScreen) },
     {
       name: "Patterns",
       items: [
-        ...screens.filter((s) => s.kind === "pattern").map(fromScreen),
+        ...screens.filter((s) => s.kind === "pattern" && !s.series).map(fromScreen),
         ...scenes.map((s) => ({
           slug: s.path,
           title: s.title,
