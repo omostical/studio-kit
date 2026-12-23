@@ -1,6 +1,6 @@
 # Design system gaps
 
-What Studio Kit doesn't have yet, written down when someone needed it. Agents add lines here; the team closes them
+What Canter doesn't have yet, written down when someone needed it. Agents add lines here; the team closes them
 by building the component or token (in Figma first, then code).
 
 One line per gap: `- <Name>: <what it must do> — needed by <file or screen>`. The name is what a stand-in in code
@@ -32,7 +32,7 @@ line to `CHANGELOG.md`.
 
 ### From the affectUI gap analysis (2026-12-10)
 
-Pieces a full kit needs that Studio Kit doesn't have yet, found by comparing it with affectUI. Tier 1 (foundation)
+Pieces a full kit needs that Canter doesn't have yet, found by comparing it with affectUI. Tier 1 (foundation)
 comes first. Tiers 2–4 are listed under their own headings below. Already built from this list (`index.json` has
 each status): the Sidebar header switcher, announcements, Getting started card and account row, CommandMenu, Skeleton,
 AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRangePicker, Entity, FileUpload and MultiSelect.
@@ -49,7 +49,7 @@ AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRan
 
 - Component registry: a shadcn-compatible registry (`public/r/<name>.json`) generated from `src/components`, with the tokens CSS as a dependency, so `npx shadcn add <url>/r/button.json` installs a component into a client repo (not a component) — needed by client projects outside this repo
 - Hosted docs MCP: an MCP server that serves component docs, code and "add a component" / "build a screen" prompts without Storybook running (today only the local Storybook MCP exists) — needed by agents working outside this repo
-- Portable agent skill: a Studio Kit skill that installs into another repo (which component fits where, tokens, review checklist) — the current skills only run inside this repo
+- Portable agent skill: a Canter skill that installs into another repo (which component fits where, tokens, review checklist) — the current skills only run inside this repo
 
 ### Tier 3: content between components and screens
 
@@ -70,6 +70,7 @@ AppShell, EmptyState, Spinner, StatCard, ComboBox, Calendar, DatePicker, DateRan
 
 ## Tokens
 
+- Faint panel fill: a neutral fill about half as strong as `bg-surface-muted` (2% black in light, 4% white in dark) for large boxes on a white page, such as a marketing bento — needed by `src/site/home/Workflow.tsx`, which uses `bg-bg-surface-muted/50`
 - Container widths: fixed widths for Modal (400, 600, 800), Toast (400), Dropdown Menu (320), Side Panel (560, 704, 960), Pop-up (492), Notifications (420), Command Menu (600, like Modal Medium) and Sidebar (260, collapsed 52) — needed by `src/components/Modal/Modal.tsx`, `src/components/Toast/Toast.tsx`, `src/components/DropdownMenu/DropdownMenu.tsx`, `src/components/SidePanel/SidePanel.tsx`, `src/components/Popup/Popup.tsx`, `src/components/Notifications/Notifications.tsx`, `src/components/CommandMenu/CommandMenu.tsx`, `src/components/Sidebar/Sidebar.tsx` (recorded as `token-lint-ignore` exceptions)
 - Success fill contrast in dark mode: white `text-on-status-success` on dark `bg-status-success` (#299138) is 4.0:1, under the 4.5:1 AA needs for 14px text; it hits high-emphasis System Alert, Toast and Badge — needed by `src/components/SystemAlert/SystemAlert.tsx`, `src/components/Toast/Toast.tsx`; fix the dark value in Figma
 - Inset shadow: the 1px inner shadow on the Segmented Control track (0 1px 1px, 2% black; no effect style) — needed by `src/components/SegmentedControl/SegmentedControl.tsx`; left out until it is a style

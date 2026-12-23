@@ -60,7 +60,7 @@ const PopupContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive.C
           className={cn(
             // token-lint-ignore: Figma Pop-up width 492 (no container-width token), capped to the screen minus 8px each side
             "z-50 flex w-[492px] max-w-[calc(100vw-16px)] flex-col overflow-hidden",
-            "rounded-container-lg bg-surface-overlay text-primary shadow-elevation-high outline-none",
+            "motion-menu rounded-container-lg bg-surface-overlay text-primary shadow-elevation-high outline-none",
             className
           )}
           {...props}

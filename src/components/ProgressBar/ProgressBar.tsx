@@ -69,7 +69,10 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
                   <circle cx="10" cy="10" r={r} fill="none" strokeWidth="2.5" className="stroke-border-control" />
                   <circle
                     cx="10" cy="10" r={r} fill="none" strokeWidth="2.5" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)}
-                    className={status === "success" ? "stroke-bg-fill-success" : "stroke-bg-fill-brand"}
+                    className={cn(
+                      "transition-[stroke-dashoffset] duration-slow ease-move motion-reduce:transition-none",
+                      status === "success" ? "stroke-bg-fill-success" : "stroke-bg-fill-brand"
+                    )}
                   />
                 </svg>
                 {status === "success" && <Check aria-hidden="true" className="absolute size-size-7 text-success" />}

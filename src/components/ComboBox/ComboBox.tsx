@@ -4,6 +4,7 @@ import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Check, ChevronDown, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { listCheck, listDescription, listLabel, listLeading, listRow, listText, listTrailing } from "../_shared/listRow";
+import { FreezeWhileClosing } from "../_shared/overlayMotion";
 import { IconButton } from "../IconButton";
 import {
   FieldAffix,
@@ -286,54 +287,57 @@ const ComboBox = React.forwardRef<HTMLInputElement, ComboBoxProps>(
                 if (event.target instanceof Node && inputRef.current?.parentElement?.contains(event.target)) event.preventDefault();
               }}
               // token-lint-ignore: Radix runtime variables, so the list is as wide as the field and fits the screen height
-              className="z-50 max-h-[min(20rem,var(--radix-popover-content-available-height))] w-[var(--radix-popover-trigger-width)] overflow-y-auto rounded-container-lg bg-surface-overlay p-gap-3 shadow-elevation-medium outline-none"
+              className="motion-menu z-50 max-h-[min(20rem,var(--radix-popover-content-available-height))] w-[var(--radix-popover-trigger-width)] overflow-y-auto rounded-container-lg bg-surface-overlay p-gap-3 shadow-elevation-medium outline-none"
             >
-              <div id={listId} role="listbox" aria-label={typeof label === "string" ? label : undefined}>
-                {filtered.map((option) => {
-                  const isActive = option.value === active;
-                  const isSelected = option.value === value;
-                  return (
-                    <div
-                      key={option.value}
-                      id={optionId(option.value)}
-                      role="option"
-                      aria-selected={isSelected}
-                      aria-disabled={option.disabled || undefined}
-                      data-active={isActive || undefined}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onPointerMove={() => !option.disabled && !isActive && setActive(option.value)}
-                      onClick={() => !option.disabled && pick(option)}
-                      className={cn(
-                        listRow(option.description != null),
-                        "text-primary data-[active]:bg-fill-ghost-hover",
-                        option.disabled && "pointer-events-none text-control-disabled"
-                      )}
-                    >
-                      {option.icon != null && (
-                        <span aria-hidden="true" className={listLeading}>
-                          {option.icon}
-                        </span>
-                      )}
-                      <span className={listText}>
-                        <span className={cn("truncate", listLabel)}>
-                          <Highlight text={option.label} query={query ?? ""} />
-                        </span>
-                        {option.description != null && (
-                          <span className={cn("truncate", listDescription)}>{option.description}</span>
+              {/* Picking clears the typed text; the list keeps its matches while it closes. */}
+              <FreezeWhileClosing closing={!open}>
+                <div id={listId} role="listbox" aria-label={typeof label === "string" ? label : undefined}>
+                  {filtered.map((option) => {
+                    const isActive = option.value === active;
+                    const isSelected = option.value === value;
+                    return (
+                      <div
+                        key={option.value}
+                        id={optionId(option.value)}
+                        role="option"
+                        aria-selected={isSelected}
+                        aria-disabled={option.disabled || undefined}
+                        data-active={isActive || undefined}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onPointerMove={() => !option.disabled && !isActive && setActive(option.value)}
+                        onClick={() => !option.disabled && pick(option)}
+                        className={cn(
+                          listRow(option.description != null),
+                          "text-primary data-[active]:bg-fill-ghost-hover",
+                          option.disabled && "pointer-events-none text-control-disabled"
                         )}
-                      </span>
-                      {isSelected && (
-                        <span className={listTrailing}>
-                          <Check aria-hidden="true" className={listCheck} />
+                      >
+                        {option.icon != null && (
+                          <span aria-hidden="true" className={listLeading}>
+                            {option.icon}
+                          </span>
+                        )}
+                        <span className={listText}>
+                          <span className={cn("truncate", listLabel)}>
+                            <Highlight text={option.label} query={query ?? ""} />
+                          </span>
+                          {option.description != null && (
+                            <span className={cn("truncate", listDescription)}>{option.description}</span>
+                          )}
                         </span>
-                      )}
-                    </div>
-                  );
-                })}
-                {filtered.length === 0 && (
-                  <p className="m-0 px-gap-5 py-gap-7 type-body-medium text-secondary">{emptyMessage(query ?? "")}</p>
-                )}
-              </div>
+                        {isSelected && (
+                          <span className={listTrailing}>
+                            <Check aria-hidden="true" className={listCheck} />
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {filtered.length === 0 && (
+                    <p className="m-0 px-gap-5 py-gap-7 type-body-medium text-secondary">{emptyMessage(query ?? "")}</p>
+                  )}
+                </div>
+              </FreezeWhileClosing>
             </PopoverPrimitive.Content>
           </PopoverPrimitive.Portal>
         </PopoverPrimitive.Root>

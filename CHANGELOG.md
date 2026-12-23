@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to Studio Kit components and tokens, newest first. One line per change:
+Changes to Canter (Studio Kit until 22 December 2026) components and tokens, newest first. One line per change:
 
 `- <type>(<Component or token>): <what changed> — <why> (#<PR>)`
 
@@ -10,6 +10,16 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Modal, StatusModal, SidePanel): open in 240ms and close in 150ms — dialogs grow from 96%, the panel slides in from the right, the scrim fades — and keep their content while closing; they appeared and vanished at once
+- refine(DropdownMenu, Select, ComboBox, MultiSelect, DatePicker, DateRangePicker, Popup, Notifications): grow out of their trigger in 150ms and close in 110ms; only a fade under reduced motion
+- refine(Tooltip): fades in over 110ms after the hover delay; keyboard focus still shows it at once, and it closes at once
+- refine(Toast, ActionBar, AppShell): toasts and the action bar rise in and drop out, and the phone sidebar slides in from the left and takes focus itself, so its collapse button no longer opens a tooltip over the title; the toast's close button grows from 95% (was 90%)
+- refine(all controls and fields): focus rings show at once instead of fading in over 110ms — keyboard users see where they are without waiting; hover colours still fade
+- refine(SegmentedControl): the selected fill slides between items in 150ms, as in Tabs; still under reduced motion
+- refine(Accordion, Sidebar): opened content fades in over 150ms (it appeared at once); height still doesn't animate and closing is instant
+- refine(Checkbox, RadioButton): the mark fades in with a slight scale when it changes, not on page load
+- refine(ProgressBar, KanbanCard): the circle fills smoothly like the line, and "show more" fades its hover colour like every other text button
+- refine(tokens): `text-secondary` is lighter in light mode, black at 56% (`#707070` on white, was 61%, `#636363`); dark is unchanged — closer to affectUI's grey, and still at least 4.5:1 on every neutral background
 - refine(tokens): `md` text is 15px on desktop (was 16px), so large controls, section titles and `md` paragraphs are 1px smaller; phones keep 18px — affectUI's type style, few sizes and small titles
 - refine(Modal, SidePanel, Popup, StatusModal, Notifications, EmptyState): one 15px title (was 18, 20 or 24px) and 13px descriptions everywhere — overlays drew the same job at different sizes
 - refine(StatCard, ChartCard): key numbers are 24px medium (were 20px and 32px semibold) — numbers in one row now match

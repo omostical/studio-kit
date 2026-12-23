@@ -65,7 +65,7 @@ const PRESETS: { id: string; name: string; about: string; o: Options }[] = [
   {
     id: "calm",
     name: "A · Calm",
-    about: "The references' lessons in Studio Kit's voice: one 13px size, even 36px rows, detail inline, key caps on the right, sentence-case headings in tertiary grey.",
+    about: "The references' lessons in Canter's voice: one 13px size, even 36px rows, detail inline, key caps on the right, sentence-case headings in tertiary grey.",
     o: { row: "36", search: "13", detail: "inline", headings: "sentence", shortcuts: "keycaps", leading: "icon", footer: "keycaps" },
   },
   {

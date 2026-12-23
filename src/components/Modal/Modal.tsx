@@ -4,6 +4,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton/IconButton";
+import { FreezeWhileClosing, OverlayOpenContext } from "../_shared/overlayMotion";
 
 /**
  * Modal — Figma: StudioKIT 2.0 › Modal (9855:38649) with Header (13058:13975) and Footer (13062:16646).
@@ -22,7 +23,14 @@ import { IconButton } from "../IconButton/IconButton";
  *     </ModalContent>
  *   </Modal>
  */
-const Modal = DialogPrimitive.Root;
+
+/** Holds the open state of a Modal. Controlled with `open` and `onOpenChange`, or left to its trigger. */
+const Modal = (props: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>) => (
+  <OverlayOpenContext.Provider value={props.open}>
+    <DialogPrimitive.Root {...props} />
+  </OverlayOpenContext.Provider>
+);
+Modal.displayName = "Modal";
 const ModalTrigger = DialogPrimitive.Trigger;
 const ModalClose = DialogPrimitive.Close;
 
@@ -38,19 +46,19 @@ export interface ModalContentProps extends React.ComponentPropsWithoutRef<typeof
 const ModalContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, ModalContentProps>(
   ({ className, size = "medium", children, ...props }, ref) => (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />
+      <DialogPrimitive.Overlay className="motion-scrim fixed inset-0 z-50 bg-scrim" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
           // token-lint-ignore: viewport-relative limits (90% of the screen height, 16px gutter each side at 375px)
           "fixed left-1/2 top-1/2 z-50 flex max-h-[90vh] w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden",
-          "rounded-container-lg bg-surface-overlay text-primary shadow-elevation-high focus:outline-none",
+          "motion-dialog rounded-container-lg bg-surface-overlay text-primary shadow-elevation-high focus:outline-none",
           widths[size],
           className
         )}
         {...props}
       >
-        {children}
+        <FreezeWhileClosing closing={React.useContext(OverlayOpenContext) === false}>{children}</FreezeWhileClosing>
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   )

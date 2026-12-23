@@ -10,7 +10,7 @@ export interface Scene {
   /** Route under /showcase, e.g. "segmented-control". */
   path: string;
   title: string;
-  /** The Studio Kit components the scene shows, by their code name. */
+  /** The Canter components the scene shows, by their code name. */
   components: string[];
   /** One sentence: the product moment it shows. */
   description: string;

@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const item = siteComponents().find((c) => c.slug === slug);
-  return { title: item ? `${item.title} — Studio Kit` : "Studio Kit", description: item?.summary };
+  return { title: item ? `${item.title} — Canter` : "Canter", description: item?.summary };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

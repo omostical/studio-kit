@@ -360,7 +360,7 @@ const DateRangePicker = React.forwardRef<HTMLInputElement, DateRangePickerProps>
                 e.preventDefault();
                 startRef.current?.focus();
               }}
-              className="z-50 flex w-min flex-col overflow-hidden rounded-container-md bg-surface-overlay shadow-elevation-medium outline-none sm:w-auto sm:flex-row"
+              className="motion-menu z-50 flex w-min flex-col overflow-hidden rounded-container-md bg-surface-overlay shadow-elevation-medium outline-none sm:w-auto sm:flex-row"
             >
               {presets && presets.length > 0 && (
                 <div

@@ -191,6 +191,7 @@ function TeamMembers() {
   const online = members.filter((m) => m.online);
   const panelMember = members.find((m) => m.id === panelId) ?? null;
   const removeMember = members.find((m) => m.id === removeId) ?? null;
+  const shownRemove = useLastShown(removeMember);
 
   // Row selection covers the rows on this page; members filtered or paged away stay selected.
   const pageSelected = rows.filter((m) => selected.includes(m.id)).length;
@@ -549,19 +550,19 @@ function TeamMembers() {
       <MemberPanel
         member={panelMember}
         onOpenChange={(open) => !open && setPanelId(null)}
-        returnFocus={() => panelId && nameButtons.current.get(panelId)?.focus()}
+        returnFocus={(id) => nameButtons.current.get(id)?.focus()}
         onSaveRole={(m, r) => changeRole(m, r)}
       />
 
       <StatusModal open={removeMember != null} onOpenChange={(open) => !open && setRemoveId(null)}>
-        {removeMember && (
+        {shownRemove && (
           <StatusModalContent
             type="danger"
-            title={`Remove ${removeMember.name}?`}
-            description={`They lose access to Northwind Studio and its ${removeMember.groups.length || "no"} group${removeMember.groups.length === 1 ? "" : "s"} right away. Their files stay in the workspace. To bring them back, invite them again.`}
+            title={`Remove ${shownRemove.name}?`}
+            description={`They lose access to Northwind Studio and its ${shownRemove.groups.length || "no"} group${shownRemove.groups.length === 1 ? "" : "s"} right away. Their files stay in the workspace. To bring them back, invite them again.`}
             onCloseAutoFocus={(e) => {
               e.preventDefault();
-              const target = removeFocusTarget.current ?? moreButtons.current.get(removeMember.id) ?? titleRef.current;
+              const target = removeFocusTarget.current ?? moreButtons.current.get(shownRemove.id) ?? titleRef.current;
               removeFocusTarget.current = null;
               target?.focus();
             }}
@@ -720,17 +721,25 @@ function RowActions({
 
 /* ---------- Member details ---------- */
 
+/** The last item shown, so an overlay keeps its content while it closes. */
+function useLastShown<T>(item: T | null) {
+  const [last, setLast] = React.useState(item);
+  if (item !== null && item !== last) setLast(item);
+  return item ?? last;
+}
+
 function MemberPanel({
-  member,
+  member: openMember,
   onOpenChange,
   returnFocus,
   onSaveRole,
 }: {
   member: Member | null;
   onOpenChange: (open: boolean) => void;
-  returnFocus: () => void;
+  returnFocus: (id: string) => void;
   onSaveRole: (m: Member, role: Role) => void;
 }) {
+  const member = useLastShown(openMember);
   const [role, setRole] = React.useState<Role>("viewer");
   const [shownId, setShownId] = React.useState<string | null>(null);
   // Reset the role field each time a different member opens.
@@ -740,14 +749,14 @@ function MemberPanel({
   }
 
   return (
-    <SidePanel open={member != null} onOpenChange={onOpenChange}>
+    <SidePanel open={openMember != null} onOpenChange={onOpenChange}>
       {member && (
         <SidePanelContent
           size="small"
           onCloseAutoFocus={(e) => {
             // Opened from the row's name button, which isn't a SidePanelTrigger.
             e.preventDefault();
-            returnFocus();
+            returnFocus(member.id);
           }}
         >
           <SidePanelHeader

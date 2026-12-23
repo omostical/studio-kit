@@ -62,7 +62,7 @@ const MediaCard = React.forwardRef<HTMLElement, MediaCardProps>(
       className={cn(
         "relative flex flex-col text-primary",
         container ? "overflow-hidden rounded-container-lg bg-surface shadow-default" : "gap-gap-7",
-        href && "transition-shadow duration-fast has-[a:focus-visible]:shadow-focus-base hover:shadow-elevation-medium",
+        href && "transition-shadow duration-fast has-[a:focus-visible]:transition-none has-[a:focus-visible]:shadow-focus-base hover:shadow-elevation-medium",
         className
       )}
       {...props}

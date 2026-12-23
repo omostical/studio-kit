@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const doc = DOCS.find((d) => d.slug === slug);
-  return { title: doc ? `${doc.title} — Docs — Studio Kit` : "Studio Kit", description: doc?.summary };
+  return { title: doc ? `${doc.title} — Docs — Canter` : "Canter", description: doc?.summary };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

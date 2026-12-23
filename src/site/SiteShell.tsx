@@ -37,6 +37,7 @@ import {
   Sun,
 } from "@omostical/studio-kit/icons";
 import { cn } from "@/lib/utils";
+import { SidebarLogo } from "@/site/SidebarLogo";
 
 /** A link in the sidebar: where it goes, its name, and an optional status (draft · review · approved, beta). */
 export interface NavLink {
@@ -219,8 +220,15 @@ const ROW_PART = "bg-transparent hover:bg-transparent active:bg-transparent aria
 
 const total = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
 
+/** The logo row. Collapsed, only the mark stays and becomes the expand button. */
+function LogoHeader() {
+  const { expanded } = useSidebar();
+  // pl-gap-6 lines the mark up with the icons below it.
+  return <SidebarHeader logo={<SidebarLogo expanded={expanded} />} title={null} className={expanded ? "pl-gap-6" : undefined} />;
+}
+
 /**
- * The docs site's frame: Studio Kit's own AppShell and Sidebar, holding the whole site map in two parts. First about
+ * The docs site's frame: Canter's own AppShell and Sidebar, holding the whole site map in two parts. First about
  * the kit: Docs, Foundations and Changelog. Then what's in it: Library (components), Playground (components together)
  * and Templates (complete screens). Each opens its page; the chevron shows its sub-pages. Search (⌘K) covers
  * everything; Workbench sits in the footer.
@@ -239,16 +247,8 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
   ];
 
   const sidebar = (
-    <Sidebar aria-label="Studio Kit docs">
-      <SidebarHeader
-        logo={
-          <span className="flex size-size-16 items-center justify-center rounded-control-lg bg-surface-inverse type-caption-strong-medium text-inverse">
-            SK
-          </span>
-        }
-        title="Studio Kit"
-        description={`${components} components`}
-      />
+    <Sidebar aria-label="Canter docs">
+      <LogoHeader />
       <CommandMenu>
         <CommandMenuTrigger asChild>
           <SidebarSearch label="Search" />
@@ -326,16 +326,17 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
   return (
     <AppShell
       contentArea="inset"
-      width="full"
+      // Every docs page shares this one column, so their left edges line up. Pages set no width of their own.
+      width="4xl"
       sidebar={sidebar}
       header={
         <div className="ml-auto flex items-center gap-gap-3">
           <ThemeToggle />
-          <Tooltip content="Studio Kit on GitHub">
+          <Tooltip content="Canter on GitHub">
             <IconButton
               size="small"
               icon={<Github />}
-              aria-label="Studio Kit on GitHub"
+              aria-label="Canter on GitHub"
               onClick={() => window.open("https://github.com/omostical/studio-kit", "_blank", "noopener")}
             />
           </Tooltip>

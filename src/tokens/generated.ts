@@ -262,7 +262,7 @@ export const color = {
     "text/on-success-hover": "#FFFFFF",
     "text/on-success-pressed": "#FFFFFF",
     "text/primary": "#0E0F11",
-    "text/secondary": "#0000009C",
+    "text/secondary": "#0000008F",
     "text/status-danger": "#A11C2A",
     "text/status-info": "#1B56E0",
     "text/status-neutral": "#191A1D",

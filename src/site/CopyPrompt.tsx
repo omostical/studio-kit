@@ -4,14 +4,14 @@ import * as React from "react";
 import { Button, Tooltip } from "@omostical/studio-kit";
 import { Check, Copy } from "@omostical/studio-kit/icons";
 
-const SITE = "https://studio-kit-xi.vercel.app";
+const SITE = "https://canter-ui.vercel.app";
 
 /** Builds the prompt: what to do, where the docs live, then the component's whole page (props included). */
 function prompt(title: string, slug: string, page: string) {
-  return `Use the Studio Kit ${title} component in this project (package @omostical/studio-kit, installed with \`curl -fsSL ${SITE}/install | sh\`).
+  return `Use the Canter ${title} component in this project (package @omostical/studio-kit, installed with \`curl -fsSL ${SITE}/install | sh\`).
 
 Follow the kit's rules: ${SITE}/llms.txt
-Use only the props listed below; build with Studio Kit components and token classes, no hex codes or Tailwind palette classes.
+Use only the props listed below; build with Canter components and token classes, no hex codes or Tailwind palette classes.
 
 ${page.trim()}
 
@@ -72,7 +72,7 @@ export function CopyPrompt({ slug, title }: { slug: string; title: string }) {
 
   return (
     <div className="flex items-center gap-gap-5">
-      <Tooltip content="A prompt for Claude, Cursor or v0 with this component's docs and props">
+      <Tooltip content="Copies this component's docs and props for Claude, Cursor or v0">
         <Button
           size="small"
           variant="secondary"

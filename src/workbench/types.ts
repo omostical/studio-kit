@@ -1,7 +1,7 @@
 import type * as React from "react";
 import type { ScaleId } from "./scales";
 
-/** Where a part comes from: a Radix primitive or Studio Kit's own code. */
+/** Where a part comes from: a Radix primitive or Canter's own code. */
 export type PartSource = "radix" | "custom";
 
 export interface ComponentPart {

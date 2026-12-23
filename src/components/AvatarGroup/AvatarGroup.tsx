@@ -96,7 +96,7 @@ const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
               type="button"
               onClick={onMoreClick}
               aria-label={moreLabel ?? `Show all ${count} people`}
-              className={cn(counterClass, "cursor-pointer transition-[background-color,box-shadow] duration-fast hover:bg-fill-subtle-hover focus-visible:shadow-focus-base focus-visible:outline-none")}
+              className={cn(counterClass, "cursor-pointer transition-[background-color] duration-fast hover:bg-fill-subtle-hover focus-visible:shadow-focus-base focus-visible:outline-none")}
             >
               +{more}
             </button>

@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowUp, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton/IconButton";
 import { Button } from "../Button/Button";
+import { FreezeWhileClosing, OverlayOpenContext } from "../_shared/overlayMotion";
 
 /**
  * SidePanel — Figma: StudioKIT 2.0 › Side Panel (557:76753) with Assets / Side Panel Header.
@@ -38,7 +39,14 @@ import { Button } from "../Button/Button";
  *     </SidePanelContent>
  *   </SidePanel>
  */
-const SidePanel = DialogPrimitive.Root;
+
+/** Holds the open state of a Side Panel. Controlled with `open` and `onOpenChange`, or left to its trigger. */
+const SidePanel = (props: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>) => (
+  <OverlayOpenContext.Provider value={props.open}>
+    <DialogPrimitive.Root {...props} />
+  </OverlayOpenContext.Provider>
+);
+SidePanel.displayName = "SidePanel";
 const SidePanelTrigger = DialogPrimitive.Trigger;
 const SidePanelClose = DialogPrimitive.Close;
 
@@ -56,19 +64,19 @@ export interface SidePanelContentProps extends React.ComponentPropsWithoutRef<ty
 const SidePanelContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, SidePanelContentProps>(
   ({ className, size = "small", children, ...props }, ref) => (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />
+      <DialogPrimitive.Overlay className="motion-scrim fixed inset-0 z-50 bg-scrim" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
           // token-lint-ignore: viewport-relative width, the panel keeps the 8px Figma inset on each side of small screens
           "fixed bottom-gap-5 right-gap-5 top-gap-5 z-50 flex w-[calc(100%-16px)] flex-col overflow-hidden",
-          "rounded-container-lg bg-surface text-primary shadow-elevation-high focus:outline-none",
+          "motion-drawer rounded-container-lg bg-surface text-primary shadow-elevation-high focus:outline-none",
           widths[size],
           className
         )}
         {...props}
       >
-        {children}
+        <FreezeWhileClosing closing={React.useContext(OverlayOpenContext) === false}>{children}</FreezeWhileClosing>
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   )

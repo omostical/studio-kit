@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { themeScript } from "@/site/home/themeScript";
 import "../styles/generated/tokens.css";
 import "./globals.css";
 
@@ -17,8 +18,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Studio Kit — Design System",
-  description: "A modern design system with tokens, components, and an interactive playground.",
+  title: "Canter — The interface kit for data-heavy apps",
+  description: "Tables, boards, records and AI suggestions that work together, so people can see what matters and act on it.",
 };
 
 export default function RootLayout({
@@ -30,7 +31,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${plexMono.variable}`}
+      // themeScript may set data-theme here before React starts.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className="antialiased"
         style={{

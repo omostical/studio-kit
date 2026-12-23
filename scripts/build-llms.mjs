@@ -17,7 +17,7 @@ import { withCustomConfig } from "react-docgen-typescript";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "public");
-const SITE = "https://studio-kit-xi.vercel.app";
+const SITE = "https://canter-ui.vercel.app";
 const PACKAGE = "@omostical/studio-kit";
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
@@ -157,9 +157,9 @@ const RULES = `## Rules
 - Status words: \`danger\` and \`success\`, except the older values on Alert (\`error\`), Toast (\`error\`, \`positive\`) and Badge (\`negative\`, \`positive\`).
 - Status of each component: \`stable\` (the default answer) or \`beta\` (in code, API may still change). When the kit has no component for something, say so instead of building a lookalike.`;
 
-const header = `# Studio Kit
+const header = `# Canter
 
-> React components, icons and design tokens (light and dark) built from the StudioKIT 2.0 Figma library, for React 19 and Tailwind CSS v4. Package: \`${PACKAGE}\`.`;
+> The interface kit for data-heavy apps: components, icons and design tokens (light and dark), for React 19 and Tailwind CSS v4. Package: \`${PACKAGE}\`.`;
 
 // llms.txt
 const index = [

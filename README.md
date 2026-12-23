@@ -1,4 +1,4 @@
-# Studio Kit
+# Canter
 
 A modern design system library — tokens, components, and an interactive playground. Built with Next.js, TypeScript, Tailwind CSS v4, Radix UI, and Storybook.
 

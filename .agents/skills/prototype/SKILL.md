@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Build a clickable prototype screen from the Studio Kit components and tokens, at /prototypes/<slug>. Use when someone asks to prototype, mock up or build a screen, page or flow with the design system.
+description: Build a clickable prototype screen from the Canter components and tokens, at /prototypes/<slug>. Use when someone asks to prototype, mock up or build a screen, page or flow with the design system.
 argument-hint: "<screen description>"
 ---
 

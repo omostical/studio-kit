@@ -1,7 +1,8 @@
-# Studio Kit — instructions for AI agents
+# Canter — instructions for AI agents
 
-Studio Kit is a design system: **Figma "StudioKIT 2.0" → design tokens → React components → prototypes.**
-Build UI only from the components in `src/components` and the tokens in `src/styles/generated`. This file routes
+Canter (called Studio Kit until 22 December 2026) is a design system: **Figma "StudioKIT 2.0" → design tokens → React components → prototypes.**
+Say Canter in any text people read; the package (`@omostical/studio-kit`), the repository and the Figma file keep
+their old names. The site is https://canter-ui.vercel.app. Build UI only from the components in `src/components` and the tokens in `src/styles/generated`. This file routes
 you to everything else; you shouldn't have to read the component source to use them.
 
 ## Read before you start
@@ -198,7 +199,7 @@ never invent it, and never build a lookalike of a component that exists.
 2. **Log it.** Add one line to `GAPS.md`, under Components or Tokens:
    `- <Name>: <what it must do> — needed by <file>`. `<Name>` is the component's `name` in `index.json` when it is
    `planned` there (e.g. `Dropdown Menu`), otherwise a short noun. If the line exists, add your file to it.
-3. **Then either leave it out, or build a minimal stand-in.** A stand-in is composed only of Studio Kit
+3. **Then either leave it out, or build a minimal stand-in.** A stand-in is composed only of Canter
    components and token classes, and sits right under a `// stand-in: <Name>` comment (`{/* stand-in: <Name> */}`
    in JSX) that names its `GAPS.md` line. `npm run lint:tokens` fails on a stand-in without that line.
    - A missing **token** has no stand-in: keep the literal with `token-lint-ignore: <why no token fits>` on its

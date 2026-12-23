@@ -1,7 +1,7 @@
 #!/bin/sh
-# Studio Kit setup: adds @omostical/studio-kit to the project in the current folder.
+# Canter setup: adds @omostical/studio-kit to the project in the current folder.
 #
-#   curl -fsSL https://studio-kit-xi.vercel.app/install | sh
+#   curl -fsSL https://canter-ui.vercel.app/install | sh
 #
 # What it does, in order (each step says what it did, and skips what is already done):
 #   1. Finds a token that can read the private package: $NPM_TOKEN, else the GitHub CLI's login (it can ask GitHub
@@ -9,7 +9,7 @@
 #   2. Adds the two GitHub Packages lines to the project's .npmrc (no secret in it: the token stays in $NPM_TOKEN).
 #   3. Installs the package with the project's package manager (npm, pnpm, yarn or bun).
 #   4. Adds `@import "@omostical/studio-kit/styles.css";` after `@import "tailwindcss";` in the global CSS.
-#   5. Adds the Studio Kit instructions for AI agents to AGENTS.md (or CLAUDE.md).
+#   5. Adds the Canter instructions for AI agents to AGENTS.md (or CLAUDE.md).
 # It never prints the token. Source: public/install.sh in https://github.com/omostical/studio-kit
 
 set -eu
@@ -18,7 +18,7 @@ PACKAGE="@omostical/studio-kit"
 SCOPE="@omostical"
 REGISTRY="https://npm.pkg.github.com"
 PROBE="$REGISTRY/@omostical%2fstudio-kit"
-SITE="https://studio-kit-xi.vercel.app"
+SITE="https://canter-ui.vercel.app"
 MARKER="<!-- studio-kit -->"
 
 bold() { printf '\033[1m%s\033[0m\n' "$1"; }
@@ -39,7 +39,7 @@ ask_yes() {
 can_read() { [ "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $1" "$PROBE")" = "200" ]; }
 
 printf '\n'
-bold "Studio Kit setup"
+bold "Canter setup"
 printf '\n'
 
 # ── 0. A project to set up ────────────────────────────────────────────────────────────────────────────────────
@@ -105,7 +105,7 @@ if [ "${NPM_TOKEN:-}" != "$TOKEN" ]; then
       cat "$tmp" >"$PROFILE"
       rm -f "$tmp"
     fi
-    printf '\n# Studio Kit: reads @omostical packages from GitHub Packages\n%s\n' "$LINE" >>"$PROFILE"
+    printf '\n# Canter: reads @omostical packages from GitHub Packages\n%s\n' "$LINE" >>"$PROFILE"
     ok "Saved in $PROFILE. Open a new terminal, or run: . $PROFILE"
   else
     note "Not saved. Set NPM_TOKEN in your shell before the next install in this project."
@@ -162,7 +162,7 @@ else
   cat >>"$DOC" <<EOF
 
 $MARKER
-## Studio Kit
+## Canter
 
 Build UI only from \`$PACKAGE\` (components) and \`$PACKAGE/icons\` (icons), with its token classes.
 Every token, its light and dark value and when to use it: \`node_modules/$PACKAGE/dist/DESIGN.md\`.

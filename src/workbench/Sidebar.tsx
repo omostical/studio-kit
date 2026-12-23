@@ -3,12 +3,20 @@
 import * as React from "react";
 import { Moon, Sun } from "@/icons";
 import { Search } from "@/components/Search";
-import { Sidebar as KitSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem } from "@/components/Sidebar";
+import { Sidebar as KitSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarItem, useSidebar } from "@/components/Sidebar";
 import { Typography } from "@/components/Typography";
+import { SidebarLogo } from "@/site/SidebarLogo";
 import { allComponents, editable } from "./registry";
 import { foundationList } from "./foundations";
 import { playgrounds } from "./playgrounds";
 import { Segmented } from "./ui";
+
+/** The logo row. Collapsed, only the mark stays and becomes the expand button. */
+function LogoHeader() {
+  const { expanded } = useSidebar();
+  // pl-gap-6 lines the mark up with the icons below it.
+  return <SidebarHeader logo={<SidebarLogo expanded={expanded} />} title={<span className="text-secondary">Workbench</span>} className={expanded ? "pl-gap-6" : undefined} />;
+}
 
 export type Theme = "light" | "dark";
 
@@ -55,15 +63,7 @@ export function Sidebar({
   // The app shell from .agents/rules/screens.md: the kit Sidebar on the grey page, no divider.
   return (
     <KitSidebar divider={false} className="bg-canvas" expanded={expanded} onExpandedChange={setExpanded}>
-      <SidebarHeader
-        logo={
-          <span aria-hidden="true" className="flex size-size-14 items-center justify-center rounded-control-lg bg-surface-inverse type-label-strong-small text-inverse">
-            SK
-          </span>
-        }
-        title="Studio Kit"
-        description="Workbench"
-      />
+      <LogoHeader />
 
       {expanded && (
         <>

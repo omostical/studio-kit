@@ -1,6 +1,6 @@
 ---
 name: showcase
-description: Stage one Studio Kit component in a realistic product moment on an empty background, at /showcase/<slug>, ready to screen-record and share. Use when someone asks to show off, demo, record, post or present a component (not a whole screen — that's /prototype).
+description: Stage one Canter component in a realistic product moment on an empty background, at /showcase/<slug>, ready to screen-record and share. Use when someone asks to show off, demo, record, post or present a component (not a whole screen — that's /prototype).
 argument-hint: "<component> in <product moment>"
 ---
 

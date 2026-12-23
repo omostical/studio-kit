@@ -2,19 +2,24 @@ import Link from "next/link";
 import { Badge, Typography } from "@omostical/studio-kit";
 import { siteComponents } from "@/site/catalog";
 import { componentGroups } from "@/site/nav";
+export const metadata = {
+  title: "Library — Canter",
+  description: "Tables, boards, forms, navigation and more for data-heavy apps, with live examples and usage advice.",
+};
+
 /** Library: every component, by group, as cards that open its page. */
 export default function LibraryPage() {
   const all = siteComponents();
   const beta = all.filter((c) => c.status === "beta").length;
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-gap-16">
+    <div className="flex w-full flex-col gap-gap-16">
       <header className="flex flex-col gap-gap-3">
         <Typography as="h1" variant="subtitle-medium" tone="strong">
           Library
         </Typography>
         <Typography variant="body-medium" tone="subtle" className="max-w-prose">
-          {all.length} React components built from the StudioKIT 2.0 Figma library. Stable components are the default
-          answer; the {beta} in beta are in code, but their props may still change.
+          {all.length} components for data-heavy apps, from a single field to the frame of a whole screen. Open one to try
+          it and see how to use it. The {beta} marked Beta are ready to try, but their props may still change.
         </Typography>
       </header>
 
