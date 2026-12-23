@@ -1,5 +1,16 @@
 # @omostical/studio-kit
 
+## 0.5.0
+
+### Minor Changes
+
+- b86c56b: `text-secondary` is lighter in light mode: black at 56% (`#707070` on white) instead of 61% (`#636363`). It colours descriptions, helper text, captions and column headers, and keeps at least 4.5:1 on every neutral background. Dark mode is unchanged.
+
+### Patch Changes
+
+- 1524032: Overlays now open and close with motion: Modal, StatusModal, SidePanel, DropdownMenu, Select, ComboBox, MultiSelect, DatePicker, DateRangePicker, Popup, Notifications, Tooltip, Toast, ActionBar and the AppShell phone sidebar. They use the motion tokens and only fade under reduced motion. The styles come with `styles.css`; nothing to change. To see a dialog's exit, keep its content rendered and control `open` instead of removing the content. The ProgressBar circle also fills smoothly, the SegmentedControl fill slides, opened Accordion and Sidebar folder content fades in, and Checkbox and RadioButton marks ease in. Focus rings now show at once instead of fading.
+- b6d8a95: Studio Kit is now called Canter. The package description and README use the new name and introduce it as the interface kit for data-heavy apps. The package name is still `@omostical/studio-kit`, and no component, prop or token changes.
+
 ## 0.4.0
 
 ### Minor Changes
