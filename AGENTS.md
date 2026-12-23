@@ -1,8 +1,8 @@
 # Canter — instructions for AI agents
 
 Canter (called Studio Kit until 22 December 2026) is a design system: **Figma "StudioKIT 2.0" → design tokens → React components → prototypes.**
-Say Canter in any text people read; the package (`@omostical/studio-kit`), the repository, the site address and the
-Figma file keep their old names. Build UI only from the components in `src/components` and the tokens in `src/styles/generated`. This file routes
+Say Canter in any text people read; the package (`@omostical/studio-kit`), the repository and the Figma file keep
+their old names. The site is https://canter-ui.vercel.app. Build UI only from the components in `src/components` and the tokens in `src/styles/generated`. This file routes
 you to everything else; you shouldn't have to read the component source to use them.
 
 ## Read before you start

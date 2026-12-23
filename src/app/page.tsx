@@ -43,7 +43,7 @@ const NAV = [
 ];
 
 const GITHUB = "https://github.com/omostical/studio-kit";
-const SETUP = "curl -fsSL https://studio-kit-xi.vercel.app/install | sh";
+const SETUP = "curl -fsSL https://canter-ui.vercel.app/install | sh";
 
 // The main things public/install.sh does. Change both together.
 const SETUP_DOES = [

@@ -17,7 +17,7 @@ import { withCustomConfig } from "react-docgen-typescript";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "public");
-const SITE = "https://studio-kit-xi.vercel.app";
+const SITE = "https://canter-ui.vercel.app";
 const PACKAGE = "@omostical/studio-kit";
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 

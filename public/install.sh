@@ -1,7 +1,7 @@
 #!/bin/sh
 # Canter setup: adds @omostical/studio-kit to the project in the current folder.
 #
-#   curl -fsSL https://studio-kit-xi.vercel.app/install | sh
+#   curl -fsSL https://canter-ui.vercel.app/install | sh
 #
 # What it does, in order (each step says what it did, and skips what is already done):
 #   1. Finds a token that can read the private package: $NPM_TOKEN, else the GitHub CLI's login (it can ask GitHub
@@ -18,7 +18,7 @@ PACKAGE="@omostical/studio-kit"
 SCOPE="@omostical"
 REGISTRY="https://npm.pkg.github.com"
 PROBE="$REGISTRY/@omostical%2fstudio-kit"
-SITE="https://studio-kit-xi.vercel.app"
+SITE="https://canter-ui.vercel.app"
 MARKER="<!-- studio-kit -->"
 
 bold() { printf '\033[1m%s\033[0m\n' "$1"; }

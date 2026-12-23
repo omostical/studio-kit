@@ -4,7 +4,7 @@ import * as React from "react";
 import { Button, Tooltip } from "@omostical/studio-kit";
 import { Check, Copy } from "@omostical/studio-kit/icons";
 
-const SITE = "https://studio-kit-xi.vercel.app";
+const SITE = "https://canter-ui.vercel.app";
 
 /** Builds the prompt: what to do, where the docs live, then the component's whole page (props included). */
 function prompt(title: string, slug: string, page: string) {

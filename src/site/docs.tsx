@@ -8,7 +8,7 @@ import { DOCS, type DocSlug } from "@/site/sitemap";
  * Docs in the sidebar, in this order.
  */
 
-const SITE = "https://studio-kit-xi.vercel.app";
+const SITE = "https://canter-ui.vercel.app";
 const linkClass = "text-brand underline underline-offset-2 hover:no-underline";
 
 function Prose({ children }: { children: React.ReactNode }) {
