@@ -12,6 +12,7 @@ import {
   Typography,
 } from "@omostical/studio-kit";
 import { ArrowRight, ArrowUpRight, Check, Menu } from "@omostical/studio-kit/icons";
+import { CanterLogo } from "@/site/CanterLogo";
 import { siteComponents } from "@/site/catalog";
 import { CodeSnippet } from "@/site/CodeSnippet";
 import { ComponentWall } from "@/site/home/ComponentWall";
@@ -135,13 +136,8 @@ export default function Home() {
       </a>
       <div className="mx-auto flex max-w-6xl flex-col">
         <header className="flex items-center justify-between gap-gap-9 py-gap-11">
-          <Link href="/" className="flex items-center gap-gap-5 rounded-control-lg outline-none focus-visible:shadow-focus-base">
-            <span aria-hidden="true" className="flex size-size-13 items-center justify-center rounded-control-lg bg-surface-inverse type-text-xs-medium text-inverse">
-              C
-            </span>
-            <Typography variant="text-md-medium" tone="strong">
-              Canter
-            </Typography>
+          <Link href="/" aria-label="Canter home" className="rounded-control-lg py-gap-3 outline-none focus-visible:shadow-focus-base">
+            <CanterLogo />
           </Link>
           <div className="flex items-center gap-gap-5 sm:gap-gap-7">
             <nav aria-label="Main" className="hidden items-center gap-gap-5 sm:flex">
@@ -261,10 +257,10 @@ export default function Home() {
 
         <Divider />
         <footer className="flex flex-col gap-gap-16 py-gap-16 sm:flex-row sm:justify-between">
-          <div className="flex flex-col gap-gap-3">
-            <Typography variant="text-sm-medium" tone="strong">
-              Canter
-            </Typography>
+          <div className="flex flex-col items-start gap-gap-3">
+            <Link href="/" aria-label="Canter home" className="rounded-control-lg py-gap-3 outline-none focus-visible:shadow-focus-base">
+              <CanterLogo />
+            </Link>
             <Typography variant="description">The interface kit for data-heavy apps</Typography>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-gap-14 sm:grid-cols-3 sm:gap-gap-20">

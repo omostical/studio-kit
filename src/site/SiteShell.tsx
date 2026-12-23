@@ -37,6 +37,7 @@ import {
   Sun,
 } from "@omostical/studio-kit/icons";
 import { cn } from "@/lib/utils";
+import { SidebarLogo } from "@/site/SidebarLogo";
 
 /** A link in the sidebar: where it goes, its name, and an optional status (draft · review · approved, beta). */
 export interface NavLink {
@@ -219,6 +220,13 @@ const ROW_PART = "bg-transparent hover:bg-transparent active:bg-transparent aria
 
 const total = (groups: NavGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
 
+/** The logo row. Collapsed, only the mark stays and becomes the expand button. */
+function LogoHeader() {
+  const { expanded } = useSidebar();
+  // pl-gap-6 lines the mark up with the icons below it.
+  return <SidebarHeader logo={<SidebarLogo expanded={expanded} />} title={null} className={expanded ? "pl-gap-6" : undefined} />;
+}
+
 /**
  * The docs site's frame: Canter's own AppShell and Sidebar, holding the whole site map in two parts. First about
  * the kit: Docs, Foundations and Changelog. Then what's in it: Library (components), Playground (components together)
@@ -240,15 +248,7 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
 
   const sidebar = (
     <Sidebar aria-label="Canter docs">
-      <SidebarHeader
-        logo={
-          <span className="flex size-size-16 items-center justify-center rounded-control-lg bg-surface-inverse type-caption-strong-medium text-inverse">
-            C
-          </span>
-        }
-        title="Canter"
-        description={`${components} components`}
-      />
+      <LogoHeader />
       <CommandMenu>
         <CommandMenuTrigger asChild>
           <SidebarSearch label="Search" />
