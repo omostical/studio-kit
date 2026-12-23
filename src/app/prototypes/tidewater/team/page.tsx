@@ -3,7 +3,6 @@
 import * as React from "react";
 import { Mail, MoreHorizontal, RotateCcw, Trash2, UserPlus } from "@omostical/studio-kit/icons";
 import {
-  Avatar,
   Badge,
   Button,
   Card,
@@ -18,6 +17,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  Entity,
   IconButton,
   Input,
   Modal,
@@ -103,10 +103,10 @@ export default function TeamPage() {
               return (
                 <TableRow key={m.id}>
                   <TableCell>
-                    {/* stand-in: Entity — avatar beside a two-line block, so the job lines up under the name */}
-                    <span className="flex min-w-0 items-center gap-gap-6">
-                      <Avatar size="medium" name={m.name} alt="" />
-                      <span className="flex min-w-0 flex-col">
+                    <Entity
+                      type="avatar"
+                      name={m.name}
+                      title={
                         <span className="flex min-w-0 items-center gap-gap-4">
                           <span className="truncate">
                             {m.name}
@@ -118,12 +118,14 @@ export default function TeamPage() {
                             </Badge>
                           )}
                         </span>
-                        <span className="truncate type-body-small text-secondary">
+                      }
+                      description={
+                        <>
                           {m.job}
                           <span className="sm:hidden"> · {m.role}</span>
-                        </span>
-                      </span>
-                    </span>
+                        </>
+                      }
+                    />
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
                     {m.role}

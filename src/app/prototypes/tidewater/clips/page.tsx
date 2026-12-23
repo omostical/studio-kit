@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
-import { CloudUpload, LayoutGrid, List, PlayCircle } from "@omostical/studio-kit/icons";
+import { Upload, LayoutGrid, List, PlayCircle } from "@omostical/studio-kit/icons";
 import {
   Avatar,
   Badge,
@@ -12,9 +12,10 @@ import {
   CardHeader,
   CardTitle,
   Chip,
+  Entity,
+  Search,
   SegmentedControl,
   SegmentedControlItem,
-  Search,
   Select,
   SelectItem,
   SidePanel,
@@ -33,6 +34,7 @@ import {
   Thumbnail,
   Typography,
   useToast,
+  MediaCard,
 } from "@omostical/studio-kit";
 import { CLIP_STATUS, CLIP_TAGS, CLIPS, type Clip, type ClipStatus, type ClipTag, ME, TAG_COLOR } from "../data";
 import { Page } from "../shell";
@@ -111,7 +113,7 @@ function Clips() {
       title="Clips"
       description="Everything shot, recorded or licensed for the film. Open a clip to watch it, comment or approve it."
       actions={
-        <Button prefixIcon={<CloudUpload />} onClick={() => show({ status: "info", title: "File picker would open here" })}>
+        <Button prefixIcon={<Upload />} onClick={() => show({ status: "info", title: "File picker would open here" })}>
           Upload clips
         </Button>
       }
@@ -194,11 +196,7 @@ function Clips() {
                         </>
                       }
                     >
-                      {/* stand-in: Entity */}
-                      <span className="flex min-w-0 items-center gap-gap-5">
-                        <Thumbnail type="video" size="medium" />
-                        {opener(c)}
-                      </span>
+                      <Entity type="thumbnail" thumbnailType="video" size="medium" title={opener(c)} />
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
                       <ClipTags tags={c.tags} />
@@ -216,26 +214,24 @@ function Clips() {
           <ul className="m-0 grid list-none grid-cols-1 gap-gap-9 p-gap-0 sm:grid-cols-2 sm:gap-gap-12 lg:grid-cols-3">
             {filtered.map((c) => (
               <li key={c.id} className="flex">
-                {/* stand-in: Media Card */}
-                <Card className="w-full overflow-hidden">
-                  <div className="flex aspect-video items-center justify-center border-b border-default bg-surface-muted">
-                    <Thumbnail type="video" size="xlarge" />
-                  </div>
-                  <CardContent className="flex flex-col gap-gap-5">
-                    <div className="flex items-start justify-between gap-gap-5">
-                      {opener(c, "-ml-gap-5 -mt-gap-3")}
-                      <Typography variant="number-small" tone="subtle">
-                        {c.duration}
-                      </Typography>
+                <MediaCard
+                  className="w-full"
+                  media={
+                    <div className="flex size-full items-center justify-center">
+                      <Thumbnail type="video" size="xlarge" />
                     </div>
-                    <div className="flex flex-wrap items-center gap-gap-3">
+                  }
+                  title={opener(c, "-ml-gap-5 -mt-gap-3")}
+                  meta={`Clip · ${c.duration} · ${c.owner}`}
+                  tags={
+                    <>
                       <Badge status={CLIP_STATUS[c.status]} size="small">
                         {c.status}
                       </Badge>
                       <ClipTags tags={c.tags} />
-                    </div>
-                  </CardContent>
-                </Card>
+                    </>
+                  }
+                />
               </li>
             ))}
           </ul>

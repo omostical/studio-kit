@@ -20,6 +20,31 @@ const nextConfig: NextConfig = {
         },
       }
     : undefined,
+  // public/install.sh as plain text, so a browser shows it instead of downloading it (/install is
+  // src/app/install/route.ts).
+  // The docs site map moved into one sidebar (src/site/DocsLayout.tsx): old addresses go to their new place.
+  async redirects() {
+    return [
+      { source: "/tokens", destination: "/foundations", permanent: true },
+      { source: "/components", destination: "/library", permanent: true },
+      { source: "/components/docs", destination: "/docs", permanent: true },
+      { source: "/components/foundations", destination: "/foundations", permanent: true },
+      { source: "/components/changelog", destination: "/changelog", permanent: true },
+      { source: "/prototypes", destination: "/templates", permanent: false },
+      { source: "/showcase", destination: "/playground", permanent: false },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/install.sh",
+        headers: [
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=300" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

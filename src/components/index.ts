@@ -1,4 +1,4 @@
-// Studio Kit component library — one export per component.
+// Canter component library — one export per component.
 // Each component lives in its own folder: Component.tsx, Component.stories.tsx, index.ts
 export * from "./Alert";
 export * from "./Avatar";
@@ -41,5 +41,28 @@ export * from "./Popup";
 export * from "./StatusModal";
 export * from "./SystemAlert";
 export * from "./Notifications";
+export * from "./Skeleton";
+export * from "./EmptyState";
+export * from "./Spinner";
+export * from "./Shortcut";
+export * from "./StatCard";
+export * from "./ComboBox";
+export * from "./Calendar";
+export * from "./DatePicker";
+export * from "./DateRangePicker";
+export * from "./CommandMenu";
 export * from "./Sidebar";
+export * from "./AppShell";
 export * from "./NavigationBar";
+export * from "./Entity";
+export * from "./FileUpload";
+export * from "./MultiSelect";
+export * from "./ActionBar";
+export * from "./ActionTile";
+export * from "./ChartCard";
+export * from "./FilterButton";
+export * from "./KanbanCard";
+export * from "./MediaCard";
+export * from "./ProgressTracker";
+export * from "./SelectTile";
+export * from "./Spreadsheet";

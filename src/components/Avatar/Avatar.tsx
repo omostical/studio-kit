@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  * Sizes: xsmall 20 · small 24 · medium 32 · large 40 · xlarge 48 · xxlarge 80 (Size/11…22).
  * Rounded: Corner Radius/Control/full. Square: Control/sm (xsmall), md (small), lg (medium and up).
  * Initials: about 40% of the avatar (Caption/Strong/Small 10 at 20 and 24, Caption/Strong/Medium 12 at 32,
- * Label/Strong/Medium 16 at 40, Label/Strong/Large 18 at 48, Subtitle/Large 32 at 80), weight 500, never bolder;
+ * Label/Strong/Medium 15 at 40, Label/Strong/Large 18 at 48, Subtitle/Large 32 at 80), weight 500, never bolder;
  * xsmall shows one letter. Each person gets their own soft colour: a category colour picked from the name
  * (bg/category/<hue>-subtle + text/category/<hue>-on-subtle), the same name always the same colour.
  * Photo and initials: a 1px inside hairline in border/default so pale photos and tints keep their edge.
@@ -199,6 +199,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
           radius(type, size),
           className
         )}
+        data-size={size}
         {...props}
       >
         {shown === "image" && (

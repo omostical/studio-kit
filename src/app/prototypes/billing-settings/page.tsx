@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, CreditCard, Download } from "@omostical/studio-kit/icons";
+import { ArrowUpRight, CreditCard, Download, FileText } from "@omostical/studio-kit/icons";
 import {
   Alert,
   Badge,
@@ -13,6 +13,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  EmptyState,
   IconButton,
   Input,
   Modal,
@@ -24,6 +25,10 @@ import {
   ModalTrigger,
   Select,
   SelectItem,
+  SelectTile,
+  SelectTileGroup,
+  Skeleton,
+  SkeletonGroup,
   Table,
   TableBody,
   TableCell,
@@ -77,7 +82,11 @@ export default function BillingSettingsPage() {
   );
 }
 
+/** Which state of the invoices to preview: the prototype has no server, so nothing loads or is empty by itself. */
+type ViewState = "ready" | "loading" | "empty";
+
 function BillingSettings() {
+  const [view, setView] = React.useState<ViewState>("ready");
   const { show } = useToast();
   const [planKey, setPlanKey] = React.useState<"team" | "business">("team");
   const [card, setCard] = React.useState<PaymentCard>({
@@ -133,7 +142,18 @@ function BillingSettings() {
           <PaymentMethodCard card={card} open={paymentOpen} onOpenChange={setPaymentOpen} onSave={handleCardSaved} />
         </div>
 
-        <InvoicesCard invoices={invoices} />
+        <Select
+          label="Preview state (invoices)"
+          size="small"
+          value={view}
+          onValueChange={(v) => setView(v as ViewState)}
+          wrapperClassName="w-size-28"
+        >
+          <SelectItem value="ready">Data</SelectItem>
+          <SelectItem value="loading">Loading</SelectItem>
+          <SelectItem value="empty">Empty</SelectItem>
+        </Select>
+        <InvoicesCard invoices={view === "empty" ? [] : invoices} loading={view === "loading"} />
       </div>
     </main>
   );
@@ -147,6 +167,9 @@ function CurrentPlanCard({ planKey, onUpgraded }: { planKey: "team" | "business"
   const next = PLANS.business;
   const [open, setOpen] = React.useState(false);
   const [upgrading, setUpgrading] = React.useState(false);
+  const [period, setPeriod] = React.useState<"monthly" | "yearly">("monthly");
+  // Yearly is 10 months' price; today's charge is prorated against the unused Team month either way.
+  const dueToday = period === "monthly" ? 27.2 : next.price * 10 - 20.8;
   const seatsUsed = 6;
   const planNameRef = React.useRef<HTMLDivElement>(null);
 
@@ -211,10 +234,24 @@ function CurrentPlanCard({ planKey, onUpgraded }: { planKey: "team" | "business"
             >
               <ModalHeader title={`Upgrade to ${next.name}?`} description="Your new price applies straight away." />
               <ModalBody className="flex flex-col gap-gap-9">
+                <SelectTileGroup
+                  label="Billing period"
+                  columns={2}
+                  value={period}
+                  onValueChange={(v) => setPeriod(v as "monthly" | "yearly")}
+                >
+                  <SelectTile value="monthly" title="Monthly" description="Cancel or change any time." suffix={`${usd(next.price)} / mo`} />
+                  <SelectTile
+                    value="yearly"
+                    title="Yearly"
+                    description={`${usd(next.price * 10)} a year: two months free.`}
+                    suffix={<Badge status="positive" size="small">Save 17%</Badge>}
+                  />
+                </SelectTileGroup>
                 <dl className="flex flex-col gap-gap-7">
-                  <SummaryRow term="New price" value={`${usd(next.price)} / month`} />
+                  <SummaryRow term="New price" value={period === "monthly" ? `${usd(next.price)} / month` : `${usd(next.price * 10)} / year`} />
                   <SummaryRow term="Seats" value={`Up to ${next.seats}`} />
-                  <SummaryRow term="Due today (prorated)" value={usd(27.2)} strong />
+                  <SummaryRow term="Due today (prorated)" value={usd(dueToday)} strong />
                 </dl>
                 <Typography variant="body-small" tone="subtle">
                   Charged to the card on file. You can downgrade at any time from this page.
@@ -227,7 +264,7 @@ function CurrentPlanCard({ planKey, onUpgraded }: { planKey: "team" | "business"
                   </Button>
                 </ModalClose>
                 <Button loading={upgrading} onClick={upgrade}>
-                  Upgrade and pay {usd(27.2)}
+                  Upgrade and pay {usd(dueToday)}
                 </Button>
               </ModalFooter>
             </ModalContent>
@@ -431,7 +468,7 @@ function PaymentForm({ card, onSave }: { card: PaymentCard; onSave: (card: Payme
 
 /* ---------- Invoices ---------- */
 
-function InvoicesCard({ invoices }: { invoices: Invoice[] }) {
+function InvoicesCard({ invoices, loading }: { invoices: Invoice[]; loading?: boolean }) {
   const { show } = useToast();
   const [filter, setFilter] = React.useState<"all" | InvoiceStatus>("all");
   const rows = filter === "all" ? invoices : invoices.filter((i) => i.status === filter);
@@ -457,18 +494,38 @@ function InvoicesCard({ invoices }: { invoices: Invoice[] }) {
           <SelectItem value="refunded">Refunded</SelectItem>
         </Select>
       </CardHeader>
-      {rows.length === 0 ? (
-        <CardContent className="flex flex-col items-center gap-gap-7 py-gap-16 text-center">
-          <Typography variant="label-strong-medium" tone="strong">
-            No {filter} invoices
-          </Typography>
-          <Typography variant="body-medium" tone="subtle">
-            Try another status to see the rest of your billing history.
-          </Typography>
-          <Button variant="secondary" appearance="border" size="small" onClick={() => setFilter("all")}>
-            Show all invoices
-          </Button>
-        </CardContent>
+      {loading ? (
+        <SkeletonGroup label="Loading invoices">
+          <div className="flex h-size-15 items-center border-b border-default px-gap-9">
+            <Skeleton className="w-size-20" />
+          </div>
+          {INVOICES.map((inv) => (
+            <div key={inv.id} className="flex h-size-18 items-center gap-gap-9 border-b border-default px-gap-9">
+              <Skeleton lines={2} className="max-w-size-26" />
+              <Skeleton className="ml-auto hidden max-w-size-20 sm:flex" />
+              <Skeleton shape="rect" className="ml-auto h-size-11 w-size-20" />
+            </div>
+          ))}
+        </SkeletonGroup>
+      ) : invoices.length === 0 ? (
+        <EmptyState
+          titleAs="h3"
+          icon={<FileText />}
+          title="No invoices yet"
+          description="Your first invoice appears here on the day your plan renews."
+        />
+      ) : rows.length === 0 ? (
+        <EmptyState
+          titleAs="h3"
+          icon={<FileText />}
+          title={`No ${filter} invoices`}
+          description="Try another status to see the rest of your billing history."
+          action={
+            <Button variant="secondary" appearance="border" size="small" onClick={() => setFilter("all")}>
+              Show all invoices
+            </Button>
+          }
+        />
       ) : (
         <Table>
           <TableHeader>

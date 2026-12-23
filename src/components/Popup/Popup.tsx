@@ -16,7 +16,7 @@ import { IconButton } from "../IconButton/IconButton";
  * Figma property → prop:  Type (Action / Information) → PopupContent `type` · Header → render a PopupHeader or
  * not · Close Button → PopupHeader `closeButton` · Footer → render a PopupFooter or not.
  * Panel: bg/surface-overlay, Corner Radius/Container/lg, Elevation/High, width 492 (no container-width token,
- * recorded exception). Header: padding Gap/9 × Gap/11, gap Gap/5, title Subtitle/Small in text/primary,
+ * recorded exception). Header: padding Gap/9 × Gap/11, gap Gap/5, title in the dialog-title role in text/primary,
  * Secondary Border Small close button; Information adds a bottom divider border/default. Body: Action
  * Gap/5 top + Gap/11 sides and bottom; Information Gap/11 all round, Body/Medium in text/secondary.
  * Footer: padding Gap/9 × Gap/11, bg/surface-muted, top divider border/default, a start slot
@@ -60,7 +60,7 @@ const PopupContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive.C
           className={cn(
             // token-lint-ignore: Figma Pop-up width 492 (no container-width token), capped to the screen minus 8px each side
             "z-50 flex w-[492px] max-w-[calc(100vw-16px)] flex-col overflow-hidden",
-            "rounded-container-lg bg-surface-overlay text-primary shadow-elevation-high outline-none",
+            "motion-menu rounded-container-lg bg-surface-overlay text-primary shadow-elevation-high outline-none",
             className
           )}
           {...props}
@@ -74,7 +74,7 @@ const PopupContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive.C
 PopupContent.displayName = "PopupContent";
 
 export interface PopupHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
-  /** The pop-up title (Subtitle/Small). Names the panel for screen readers. */
+  /** The pop-up title (role dialog-title). Names the panel for screen readers. */
   title: React.ReactNode;
   /** Show the close button (Figma "Close Button", default true). */
   closeButton?: boolean;
@@ -94,7 +94,7 @@ const PopupHeader = ({ className, title, closeButton = true, closeLabel = "Close
       )}
       {...props}
     >
-      <p id={titleId} className="m-0 min-w-0 flex-1 type-subtitle-small text-primary">
+      <p id={titleId} className="m-0 min-w-0 flex-1 type-dialog-title text-primary">
         {title}
       </p>
       {closeButton && (

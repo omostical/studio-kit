@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
   DropdownMenuItem,
+  Entity,
   IconButton,
   NotificationGroupLabel,
   NotificationItem,
@@ -24,11 +25,11 @@ import {
   NotificationsToolbar,
   NotificationsTrigger,
   Popup,
+  PopupBody,
   PopupClose,
   PopupContent,
   PopupFooter,
   PopupHeader,
-  PopupBody,
   PopupTrigger,
   ProgressBar,
   SegmentedControl,
@@ -50,13 +51,14 @@ import {
   TabsList,
   TabsTrigger,
   Tag,
-  type TagColor,
   TextArea,
   Thumbnail,
   ToastProvider,
   Tooltip,
   Typography,
+  type TagColor,
   useToast,
+  MediaCard,
 } from "@omostical/studio-kit";
 
 /* ---------- Data ---------- */
@@ -451,14 +453,12 @@ function Clips() {
               {CLIPS.map((c) => (
                 <TableRow key={c.id}>
                   <TableCell className="w-full max-w-0">
-                    {/* stand-in: Entity */}
-                    <span className="flex items-center gap-gap-5">
-                      <Thumbnail type="video" size="large" />
-                      <span className="flex min-w-0 flex-col">
-                        <span className="truncate">{c.name}</span>
-                        <span className="truncate type-body-small text-secondary sm:hidden">{c.tags.join(", ")}</span>
-                      </span>
-                    </span>
+                    <Entity
+                      type="thumbnail"
+                      thumbnailType="video"
+                      title={c.name}
+                      description={<span className="sm:hidden">{c.tags.join(", ")}</span>}
+                    />
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
                     <ClipTags tags={c.tags} />
@@ -473,23 +473,17 @@ function Clips() {
         <ul className="m-0 grid list-none grid-cols-1 gap-gap-12 p-gap-0 sm:grid-cols-2 lg:grid-cols-4">
           {CLIPS.map((c) => (
             <li key={c.id}>
-              {/* stand-in: Media Card */}
-              <Card className="h-full">
-                <div className="flex aspect-video items-center justify-center border-b border-default bg-surface-muted">
-                  <Thumbnail type="video" size="xlarge" />
-                </div>
-                <CardContent className="flex flex-col gap-gap-5">
-                  <div className="flex items-start justify-between gap-gap-5">
-                    <Typography as="h3" variant="label-strong-medium" tone="strong">
-                      {c.name}
-                    </Typography>
-                    <Typography variant="number-small" tone="subtle">
-                      {c.duration}
-                    </Typography>
+              <MediaCard
+                className="h-full"
+                media={
+                  <div className="flex size-full items-center justify-center">
+                    <Thumbnail type="video" size="xlarge" />
                   </div>
-                  <ClipTags tags={c.tags} />
-                </CardContent>
-              </Card>
+                }
+                title={c.name}
+                meta={`Clip · ${c.duration}`}
+                tags={<ClipTags tags={c.tags} />}
+              />
             </li>
           ))}
         </ul>

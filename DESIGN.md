@@ -3,7 +3,7 @@
 
 # DESIGN.md
 
-**Agents: read this file before writing any UI code.** It lists every design token of Studio Kit with its value in
+**Agents: read this file before writing any UI code.** It lists every design token of Canter with its value in
 each theme and when to use it. A value without a usage is a palette; a value with a usage is a decision.
 
 ## Quick rules
@@ -37,7 +37,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `bg-field-inverse` | `#FFFFFF1F` | `#FFFFFF14` | Field or bordered-control background on an inverse surface. |
 | `bg-scrim` | `#0000007A` | `#0000008F` | Dimmed backdrop behind modals. |
 | `bg-surface` | `#FFFFFF` | `#111111` | Cards and boxed panels (`Card`). Never for the page canvas. |
-| `bg-surface-hover` | `#00000014` | `#FFFFFF1F` | Neutral tint one step stronger than `bg-surface-muted`: hover on neutral rows and list items. |
+| `bg-surface-hover` | `#00000014` | `#FFFFFF1F` | Neutral tint one step stronger than `bg-surface-muted`: hover on neutral rows and list items, and skeleton blocks. |
 | `bg-surface-inverse` | `#0E0F11` | `#FFFFFF` | Inverse surface (dark in the light theme): tooltips, code blocks. |
 | `bg-surface-inverse-hover` | `#FFFFFF14` | `#00000014` | The `bg-surface-hover` tint inside an inverse surface. |
 | `bg-surface-inverse-muted` | `#FFFFFF0A` | `#0000000A` | The `bg-surface-muted` tint inside an inverse surface. |
@@ -45,7 +45,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `bg-surface-inverse-raised` | `#2C2E32` | `#FFFFFF` | Surface roles inside an inverse surface: full-width section, raised card or overlay (raised). |
 | `bg-surface-inverse-section` | `#191A1D` | `#E8E8E8` | Surface roles inside an inverse surface: full-width section, raised card or overlay (section). |
 | `bg-surface-inverse-selected` | `#FFFFFF1F` | `#0000001F` | The `bg-surface-selected` tint inside an inverse surface. |
-| `bg-surface-muted` | `#0000000A` | `#FFFFFF14` | Quiet neutral fill on any surface: icon tiles, skeleton blocks, the unchecked Switch track. |
+| `bg-surface-muted` | `#0000000A` | `#FFFFFF14` | Quiet neutral fill on any surface: icon tiles, the unchecked Switch track. |
 | `bg-surface-overlay` | `#FFFFFF` | `#1C1C1E` | Floating layers: modals, menus, select lists, popovers. Never for in-page cards. |
 | `bg-surface-section` | `#FFFFFF` | `#0A0A0A` | Full-width content sections placed directly on the page canvas. Cards use `bg-surface`. |
 | `bg-surface-selected` | `#0000001F` | `#FFFFFF29` | Strongest neutral tint: pressed or selected neutral rows and list items. |
@@ -59,7 +59,7 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `text-inverse-body` | `#D9DBDF` | `#111111` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-inverse-secondary` | `#ABADB3` | `#48484A` | Text on an inverse surface (e.g. `Tooltip`): `text-inverse` for headings and labels, `-body` for body text, `-secondary` for secondary text. |
 | `text-primary` | `#0E0F11` | `#FFFFFF` | Headings, key values, emphasised labels. |
-| `text-secondary` | `#0000009C` | `#8E8E93` | Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control. |
+| `text-secondary` | `#0000008F` | `#8E8E93` | Text that describes the main content: descriptions, helper text, captions, column headers and every table column after the first, dates and counts. Never for disabled states: use the `*-disabled` text token of the control. |
 | `text-tertiary` | `#00000073` | `#FFFFFF73` | Icons and hints beside text that already carries the meaning (nav icons, a count after a label, a keyboard hint). Under 4.5:1, so never the only place information appears and never for text people must read. |
 
 ### Borders and dividers — border-*
@@ -487,40 +487,109 @@ values are the Desktop values; below 768px some control sizes are smaller (`src/
 | `sm` | `shadow-sm` | Deprecated (Studio foundation): Tailwind-style shadow step sm. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 | `xl` | `shadow-xl` | Deprecated (Studio foundation): Tailwind-style shadow step xl. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers. |
 
+## Motion
+
+A bare `transition-*` already uses `duration-fast` and `ease-standard`. Movement also needs
+`motion-reduce:transition-none`; see `.agents/rules/motion.md`.
+
+| Token | Class | Value | Usage |
+| --- | --- | --- | --- |
+| `base` | `duration-base` | `150ms` | Menus, selects and popovers opening, the tab indicator, chevrons turning, and panels closing. |
+| `fast` | `duration-fast` | `110ms` | Hover, colour, border and shadow changes, button press, tooltips, and every exit from a menu or popover. The default for a bare `transition-*`. |
+| `slow` | `duration-slow` | `240ms` | Modals, side panels and toasts opening, and progress fills. |
+
+| Token | Class | Value | Usage |
+| --- | --- | --- | --- |
+| `enter` | `ease-enter` | `cubic-bezier(0, 0, 0.38, 0.9)` | Things that appear or leave: menus, popovers, modals, side panels, toasts, the toast close button. |
+| `move` | `ease-move` | `cubic-bezier(0.2, 0, 0.38, 0.9)` | Things that move while on screen: the tab indicator, switch thumb, progress fill. |
+| `standard` | `ease-standard` | `cubic-bezier(0.2, 0, 0.38, 0.9)` | Hover and colour changes. The default for a bare `transition-*`. |
+
 ## Typography
 
-Prefer the `Typography` component (`variant="<name>"`) over the raw class.
+Prefer the `Typography` component (`variant="<name>"`, without `type-`) over the raw class.
+
+**Use the role if there is one, the style if there isn't.** A role says what the text is for and points at one style.
+
+### Roles
+
+| Class | Style | Size / line height, weight | Usage |
+| --- | --- | --- | --- |
+| `type-page-title` | `heading-2xl` | 24px / 32px, weight 500 | The name of the page. One per screen, always the h1. Colour: `text-primary`. |
+| `type-dialog-title` | `text-md-medium` | 15px / 20px, weight 500 | The title of a modal, side panel, popup or empty page. Colour: `text-primary`. |
+| `type-metric` | `heading-2xl` | 24px / 32px, weight 500 | A key number on a card, with `numeric`. Colour: `text-primary`. |
+| `type-section-title` | `text-md-medium` | 15px / 20px, weight 500 | A heading for part of a page, outside a card. Colour: `text-primary`. |
+| `type-card-title` | `text-sm-medium` | 13px / 20px, weight 500 | The title inside a card, tile or alert. Colour: `text-primary`. |
+| `type-field-label` | `text-sm-medium` | 13px / 20px, weight 500 | The label above a form field. Colour: `text-primary`. |
+| `type-description` | `text-sm` | 13px / 20px, weight 400 | The sentence under a title that explains it. Colour: `text-secondary`. |
+| `type-cell` | `text-sm` | 13px / 20px, weight 400 | A value in a table or list row. Colour: `text-primary`. |
+| `type-table-head` | `text-xs-medium` | 12px / 16px, weight 500 | The heading of a table column. Colour: `text-secondary`. |
+| `type-group-label` | `text-2xs-medium` | 10px / 16px, weight 500 | The small heading above a group in a menu or list, in capitals. One or two words; sidebar groups keep `text-xs-medium`. Colour: `text-secondary`. |
+| `type-helper` | `text-xs` | 12px / 16px, weight 400 | Help or an error under a field. Colour: `text-secondary`, or `text-status-danger` for an error. |
+| `type-meta` | `text-xs` | 12px / 16px, weight 400 | Dates, counts and other details people read last. Colour: `text-secondary`. |
+
+### Styles
+
+Named group, size, weight. A size word is the same size in every group: `sm` is always 13px, and is the default.
+For figures that line up in columns, add `numeric` on `Typography` or the `tabular-nums` class.
 
 | Class | Size / line height, weight | Usage |
 | --- | --- | --- |
-| `type-title-large` | 56px / 56px, weight 600 | Marketing or hero titles only (56px). |
-| `type-title-medium` | 40px / 48px, weight 600 | Page titles on marketing or overview pages (40px). |
-| `type-title-small` | 32px / 40px, weight 600 | Page titles on marketing, empty-state hero and sign-in screens (32px). App screens use subtitle-medium. |
-| `type-subtitle-large` | 32px / 40px, weight 500 | subtitle-medium: the page h1 in app screens (24px). subtitle-large: hero numbers on marketing pages only. |
-| `type-subtitle-medium` | 24px / 32px, weight 500 | subtitle-medium: the page h1 in app screens (24px). subtitle-large: hero numbers on marketing pages only. |
-| `type-subtitle-small` | 20px / 28px, weight 500 | Key numbers in dashboard cards and modal titles (`ModalHeader`). Card titles are label-strong-small. |
-| `type-subtitle-xsmall` | 18px / 24px, weight 500 | Titles of small nested groups inside a card. |
-| `type-label-large` | 18px / 24px, weight 400 | UI labels and table cell text (large). |
-| `type-label-medium` | 16px / 20px, weight 400 | UI labels and table cell text (medium). |
-| `type-label-small` | 13px / 20px, weight 400 | UI labels and table cell text (small). |
-| `type-label-strong-large` | 18px / 24px, weight 500 | Emphasised UI labels: button text, table headers, field labels (large). |
-| `type-label-strong-medium` | 16px / 20px, weight 500 | Emphasised UI labels: button text, table headers, field labels (medium). |
-| `type-label-strong-small` | 13px / 20px, weight 500 | Emphasised UI labels: button text, table headers, field labels (small). |
-| `type-body-large` | 16px / 24px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
-| `type-body-medium` | 13px / 20px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
-| `type-body-small` | 12px / 16px, weight 400 | Running text: page descriptions (`large`), body (`medium`), dense help text (`small`). |
-| `type-body-strong-large` | 16px / 24px, weight 600 | Emphasis inside running text (large). |
-| `type-body-strong-medium` | 13px / 20px, weight 600 | Emphasis inside running text (medium). |
-| `type-body-strong-small` | 12px / 16px, weight 600 | Emphasis inside running text (small). |
-| `type-number-large` | 18px / 24px, weight 400 | Figures with tabular digits: table numbers, amounts (large). |
-| `type-number-medium` | 16px / 20px, weight 400 | Figures with tabular digits: table numbers, amounts (medium). |
-| `type-number-small` | 13px / 20px, weight 400 | Figures with tabular digits: table numbers, amounts (small). |
-| `type-number-xsmall` | 12px / 16px, weight 400 | Figures with tabular digits: table numbers, amounts (xsmall). |
-| `type-number-strong-large` | 18px / 24px, weight 500 | Emphasised figures with tabular digits: totals, prices (large). |
-| `type-number-strong-medium` | 16px / 20px, weight 500 | Emphasised figures with tabular digits: totals, prices (medium). |
-| `type-number-strong-small` | 13px / 20px, weight 500 | Emphasised figures with tabular digits: totals, prices (small). |
-| `type-number-strong-xsmall` | 12px / 16px, weight 500 | Emphasised figures with tabular digits: totals, prices (xsmall). |
-| `type-caption-medium` | 12px / 16px, weight 400 | Small secondary text: metadata labels, timestamps (medium). |
-| `type-caption-small` | 10px / 16px, weight 400 | Small secondary text: metadata labels, timestamps (small). |
-| `type-caption-strong-medium` | 12px / 16px, weight 500 | Emphasised small text: xsmall buttons, small badges (medium). |
-| `type-caption-strong-small` | 10px / 16px, weight 500 | Emphasised small text: xsmall buttons, small badges (small). |
+| `type-heading-5xl` | 56px / 56px, weight 600 | Marketing hero titles only. |
+| `type-heading-4xl` | 40px / 48px, weight 600 | Page titles on marketing pages. |
+| `type-heading-3xl` | 32px / 40px, weight 600 | Titles on sign-in and empty-page screens. App screens use `page-title`. |
+| `type-heading-3xl-medium` | 32px / 40px, weight 500 | Hero numbers on marketing pages. |
+| `type-heading-2xl` | 24px / 32px, weight 500 | The page title and key numbers in app screens (roles `page-title`, `metric`). |
+| `type-heading-xl` | 20px / 28px, weight 500 | Titles on marketing and sign-in cards. App screens use `page-title` or `dialog-title`. |
+| `type-text-lg` | 18px / 24px, weight 400 | Labels and figures in very large controls. Rare in app screens. |
+| `type-text-lg-medium` | 18px / 24px, weight 500 | Titles of small nested groups, large avatar initials. |
+| `type-text-md` | 15px / 20px, weight 400 | Text in large fields and large tables. |
+| `type-text-md-medium` | 15px / 20px, weight 500 | Section and dialog titles (roles `section-title`, `dialog-title`) and large buttons. |
+| `type-text-sm` | 13px / 20px, weight 400 | The default for everything in the interface: cells, fields, menus, descriptions. |
+| `type-text-sm-medium` | 13px / 20px, weight 500 | Buttons, tabs, row names, card titles and field labels. |
+| `type-text-sm-semibold` | 13px / 20px, weight 600 | Emphasis inside a 13px sentence. |
+| `type-text-xs` | 12px / 16px, weight 400 | Helper text, dates and counts (roles `helper`, `meta`). |
+| `type-text-xs-medium` | 12px / 16px, weight 500 | Badges, extra small buttons, table headings and sidebar groups. |
+| `type-text-xs-semibold` | 12px / 16px, weight 600 | Emphasis inside a 12px sentence. |
+| `type-text-2xs` | 10px / 16px, weight 400 | Tiny metadata. Avoid for anything people must read. |
+| `type-text-2xs-medium` | 10px / 16px, weight 500 | Small badges, avatar initials and group headings (role `group-label`, in capitals). |
+| `type-paragraph-md` | 15px / 24px, weight 400 | Introductions and long text over several lines. |
+| `type-paragraph-md-semibold` | 15px / 24px, weight 600 | Emphasis inside long text. |
+
+### Old names
+
+These still work and look the same as the new name beside them. Existing screens and components move over in batches
+(`docs/TYPE-NAMES.md`); use the new names in new code.
+
+| Old class | New class |
+| --- | --- |
+| `type-title-large` | `type-heading-5xl` |
+| `type-title-medium` | `type-heading-4xl` |
+| `type-title-small` | `type-heading-3xl` |
+| `type-subtitle-large` | `type-heading-3xl-medium` |
+| `type-subtitle-medium` | `type-heading-2xl` |
+| `type-subtitle-small` | `type-heading-xl` |
+| `type-label-large` | `type-text-lg` |
+| `type-number-large` | `type-text-lg` + `tabular-nums` |
+| `type-label-strong-large` | `type-text-lg-medium` |
+| `type-subtitle-xsmall` | `type-text-lg-medium` |
+| `type-number-strong-large` | `type-text-lg-medium` + `tabular-nums` |
+| `type-label-medium` | `type-text-md` |
+| `type-number-medium` | `type-text-md` + `tabular-nums` |
+| `type-label-strong-medium` | `type-text-md-medium` |
+| `type-number-strong-medium` | `type-text-md-medium` + `tabular-nums` |
+| `type-body-medium` | `type-text-sm` |
+| `type-label-small` | `type-text-sm` |
+| `type-number-small` | `type-text-sm` + `tabular-nums` |
+| `type-label-strong-small` | `type-text-sm-medium` |
+| `type-number-strong-small` | `type-text-sm-medium` + `tabular-nums` |
+| `type-body-strong-medium` | `type-text-sm-semibold` |
+| `type-caption-medium` | `type-text-xs` |
+| `type-body-small` | `type-text-xs` |
+| `type-number-xsmall` | `type-text-xs` + `tabular-nums` |
+| `type-caption-strong-medium` | `type-text-xs-medium` |
+| `type-number-strong-xsmall` | `type-text-xs-medium` + `tabular-nums` |
+| `type-body-strong-small` | `type-text-xs-semibold` |
+| `type-caption-small` | `type-text-2xs` |
+| `type-caption-strong-small` | `type-text-2xs-medium` |
+| `type-body-large` | `type-paragraph-md` |
+| `type-body-strong-large` | `type-paragraph-md-semibold` |

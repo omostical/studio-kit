@@ -3,6 +3,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { controlColors, controlFocus, type ControlAppearance, type ControlVariant } from "../_shared/controlColors";
+import { Spinner } from "@/components/Spinner/Spinner";
 
 /**
  * Button — Figma: StudioKIT 2.0 › Button (557:14433). Description: docs/figma-descriptions/button.md
@@ -16,7 +17,7 @@ import { controlColors, controlFocus, type ControlAppearance, type ControlVarian
  * Heights use Components/Forms/*, so they grow on mobile (touch targets) like the Figma Mobile mode.
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150 focus-visible:outline-none disabled:pointer-events-none",
+  "inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,scale] duration-fast motion-safe:active:scale-96 focus-visible:outline-none disabled:pointer-events-none",
   {
     variants: {
       size: {
@@ -49,13 +50,6 @@ export interface ButtonProps
   /** Show a spinner and block interaction. */
   loading?: boolean;
 }
-
-const Spinner = () => (
-  <svg className="animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-  </svg>
-);
 
 /** Triggers an action (Figma Button). One Primary per section; Danger for destructive actions; Ghost for low-emphasis toolbar actions. */
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -94,7 +88,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={loading || undefined}
         {...props}
       >
-        {loading ? <Spinner /> : prefixIcon}
+        {loading ? (
+          // The kit Spinner, in the button's text colour and icon size; decorative because aria-busy says it's busy.
+          <Spinner decorative size={size === "large" ? "medium" : "small"} className="text-current" />
+        ) : (
+          prefixIcon
+        )}
         {children != null && <span>{children}</span>}
         {!loading && suffixIcon}
       </Comp>

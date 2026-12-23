@@ -79,6 +79,9 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
     const itemValue = value ?? generated;
     const contained = group ? group.contained : (containedProp ?? false);
     const Heading = `h${headingLevel}` as const;
+    // Content fades in when the person opens the section, not on page load. On the inner element, because Radix resets
+    // the animation of its own Content element.
+    const [pressed, setPressed] = React.useState(false);
 
     const item = (
       <AccordionPrimitive.Item
@@ -86,7 +89,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
         value={itemValue}
         disabled={disabled}
         className={cn(
-          "transition-[background-color,border-color,box-shadow] duration-150",
+          "transition-[background-color,border-color] duration-fast",
           "has-[.accordion-trigger:focus-visible]:shadow-focus-base",
           contained
             ? "rounded-container-md border border-strong bg-fill-ghost has-[.accordion-trigger:enabled:hover]:bg-fill-ghost-hover has-[.accordion-trigger:enabled:active]:bg-fill-ghost-pressed has-[.accordion-trigger:focus-visible]:border-control data-[disabled]:border-control-disabled"
@@ -98,6 +101,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
         <AccordionPrimitive.Header asChild>
           <Heading className="flex">
             <AccordionPrimitive.Trigger
+              onClick={() => setPressed(true)}
               className={cn(
                 "accordion-trigger group/trigger flex w-full items-center gap-gap-7 py-gap-8 text-left outline-none disabled:cursor-not-allowed",
                 contained ? "px-gap-9" : "underline-offset-4 enabled:hover:underline enabled:active:underline"
@@ -111,7 +115,7 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
               <span className={cn("flex-1 type-label-strong-small", disabled ? "text-secondary" : "text-primary")}>{title}</span>
               <ChevronDown
                 aria-hidden="true"
-                className="size-size-11 shrink-0 text-primary transition-transform duration-150 group-data-[state=open]/trigger:rotate-180"
+                className="size-size-11 shrink-0 text-primary transition-transform duration-base motion-reduce:transition-none group-data-[state=open]/trigger:rotate-180"
               />
             </AccordionPrimitive.Trigger>
           </Heading>
@@ -120,7 +124,8 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(
           <div
             className={cn(
               "flex flex-col items-start gap-gap-9 type-body-medium text-secondary",
-              contained ? "px-gap-9 pb-gap-9" : "pb-gap-7"
+              contained ? "px-gap-9 pb-gap-9" : "pb-gap-7",
+              pressed && "motion-reveal"
             )}
           >
             {children}

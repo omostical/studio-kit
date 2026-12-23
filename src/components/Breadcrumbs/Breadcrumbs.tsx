@@ -43,7 +43,7 @@ function Separator({ separator }: { separator: BreadcrumbsSeparator }) {
 }
 
 const content =
-  "inline-flex min-w-0 items-center gap-gap-3 rounded-control-sm type-body-medium outline-none transition-[color,box-shadow] duration-150 [&_svg]:size-size-9 [&_svg]:shrink-0";
+  "inline-flex min-w-0 items-center gap-gap-3 rounded-control-sm type-body-medium outline-none transition-[color] duration-fast [&_svg]:size-size-9 [&_svg]:shrink-0";
 
 export interface BreadcrumbItemProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
   /** Where the link goes. Leave it out on the current page. */

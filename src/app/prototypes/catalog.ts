@@ -17,9 +17,24 @@ export interface Prototype {
   status: PrototypeStatus;
   /** Last change, ISO date (YYYY-MM-DD). */
   updated: string;
+  /**
+   * `page` (default): a whole screen, listed under Pages in the docs sidebar. `pattern`: one module or section on a
+   * stage (a `ComponentFrame` prototype), listed under Patterns with the showcase scenes. `lab`: options side by
+   * side to pick a design direction, listed under Labs.
+   */
+  kind?: "page" | "pattern" | "lab";
+  /** A themed set of patterns with its own group in the Playground. `sales-crm`: docs/CRM-BLOCKS.md. */
+  series?: "sales-crm";
 }
 
 export const templates: Prototype[] = [
+  {
+    path: "templates/component",
+    title: "Component",
+    description: "One component or module on a soft stage, with its title and description underneath. Start here for anything smaller than a page.",
+    status: "review",
+    updated: "2026-12-05",
+  },
   {
     path: "templates/dashboard",
     title: "Dashboard",
@@ -52,11 +67,133 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "crm/enrichment-waterfall",
+    title: "Enrichment waterfall",
+    description: "Six leads looked up in four data sources, one after another, stopping at the first verified email; switch the source order to see the bill change.",
+    status: "review",
+    updated: "2026-12-22",
+    kind: "pattern",
+    series: "sales-crm",
+  },
+  {
+    path: "text-size-review",
+    title: "Text size review",
+    description: "The change to affectUI's text style, before and after, on one screen and component by component: titles, key numbers and group labels.",
+    status: "review",
+    updated: "2026-12-22",
+    kind: "lab",
+  },
+  {
+    path: "typography-lab",
+    title: "Typography lab",
+    description: "Today's text style names next to a simpler set (group, size, weight), on their own and on real screens, with three naming choices to settle before anything is renamed.",
+    status: "review",
+    updated: "2026-12-22",
+    kind: "lab",
+  },
+  {
+    path: "stable-batch-10",
+    title: "Stable batch 10 review",
+    description: "Skeleton and Empty State: the choices the code made without a Figma design, every option rendered live side by side, with the decision for each (both promoted to stable).",
+    status: "approved",
+    updated: "2026-12-22",
+  },
+  {
+    path: "stable-batch-9",
+    title: "Stable batch 9 review",
+    description: "Command Menu and App Shell, the code-only components already in use: the choices the code made without a Figma design, every option rendered live, with the decision for each (both promoted to stable).",
+    status: "approved",
+    updated: "2026-12-21",
+  },
+  {
+    path: "stable-batch-8",
+    title: "Stable batch 8 review",
+    description: "Code vs Figma for Action Bar and Select Tile, every option rendered live side by side, with the decision for each difference (both promoted to stable).",
+    status: "approved",
+    updated: "2026-12-20",
+  },
+  {
+    path: "stable-batch-7",
+    title: "Stable batch 7 review",
+    description: "Code vs Figma for Entity, File Upload, Filter Button, the date pickers, Calendar and Media Card, with the decision for each difference (all seven promoted to stable).",
+    status: "approved",
+    updated: "2026-12-19",
+  },
+  {
+    path: "weekly-usage-report",
+    title: "Weekly usage report",
+    description: "A weekly AI adoption report: summary, this week's numbers, highlights and power users going quiet.",
+    status: "draft",
+    updated: "2026-12-17",
+  },
+  {
+    path: "agent-run-timeline",
+    title: "Agent run timeline",
+    description: "One agent run on a timeline: each step's time and type, a failed test and its retry, live while it runs.",
+    status: "draft",
+    updated: "2026-12-05",
+    kind: "pattern",
+  },
+  {
+    path: "account-monitoring",
+    title: "Account monitoring",
+    description: "A campaign's enriched company list: pinned columns, AI-filled columns, row selection and export.",
+    status: "draft",
+    updated: "2026-12-14",
+  },
+  {
+    path: "ticket-reply",
+    title: "Ticket reply",
+    description: "A support ticket for reviewing System Alert, Segmented Control, Text Area and Toast together: banner statuses, view switching, reply validation and toasts with Undo.",
+    status: "draft",
+    updated: "2026-12-16",
+  },
+  {
+    path: "sidebar-item-lab",
+    title: "Sidebar item lab",
+    description: "The Sidebar Item as it works today: icon, count, Badge, shortcut, arrow and the combinations, active, disabled, nested and collapsed, each in a real Sidebar, before reworking it.",
+    status: "draft",
+    updated: "2026-12-17",
+    kind: "lab",
+  },
+  {
+    path: "motion-lab",
+    title: "Motion lab",
+    description: "The motion choices from the animations audit that need a person: instant or fading row hover, a press shrink on buttons, and the kit's motion tokens compared with Material 3 and Carbon, with a 4× slow-down.",
+    status: "approved",
+    updated: "2026-12-18",
+    kind: "lab",
+  },
+  {
+    path: "toast-close-lab",
+    title: "Toast close lab",
+    description: "Where the Toast's × sits (inside, or a round button on the top-right or top-left corner) and whether it shows only on hover, with live toasts to try it.",
+    status: "draft",
+    updated: "2026-12-17",
+    kind: "lab",
+  },
+  {
+    path: "command-menu-lab",
+    title: "Command menu lab",
+    description: "The command menu drawn four ways (today, Calm, Compact, Guided) with switches for search size, row height, second text, headings, shortcuts, icons and footer, to pick a direction before the component changes.",
+    status: "draft",
+    updated: "2026-12-12",
+    kind: "lab",
+  },
+  {
+    path: "new-invoice",
+    title: "New invoice",
+    description: "An invoice form that uses the Combo Box (customer, country) and Date picker (issue and due date, linked to payment terms), with validation and a toast.",
+    status: "draft",
+    updated: "2026-12-12",
+  },
+  {
     path: "tidewater/layout-lab",
     title: "Layout lab",
     description: "The grey page, full-height sidebar and white content panel in the affectUI arrangement, with the gap, corners, edge, scrolling and phone sidebar to compare.",
     status: "draft",
     updated: "2026-12-04",
+    kind: "lab",
   },
   {
     path: "tidewater/fields-lab",
@@ -64,6 +201,7 @@ export const screens: Prototype[] = [
     description: "Search, text fields and buttons side by side in a toolbar, a card and a form, plus the breadcrumb above the title, to compare quieter looks.",
     status: "draft",
     updated: "2026-12-04",
+    kind: "lab",
   },
   {
     path: "tidewater/tabs-lab",
@@ -71,6 +209,7 @@ export const screens: Prototype[] = [
     description: "The same screens with chips, underline or segments as the switcher, to compare them before writing the rule.",
     status: "draft",
     updated: "2026-12-04",
+    kind: "lab",
   },
   {
     path: "tidewater",

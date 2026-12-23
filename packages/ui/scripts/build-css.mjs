@@ -13,6 +13,7 @@ for (const f of ["theme.css", "tokens.css"]) await copyFile(join(repo, "src/styl
 for (const f of ["Inter-Variable-latin.woff2", "Inter-Variable-latin-ext.woff2", "GeistMono-Variable.woff2", "Inter-LICENSE.txt", "Geist-LICENSE.txt"]) {
   await copyFile(join(repo, "public/fonts", f), join(dist, "fonts", f));
 }
+await copyFile(join(repo, "src/styles/motion.css"), join(dist, "motion.css"));
 await copyFile(join(repo, "DESIGN.md"), join(dist, "DESIGN.md"));
 
 // The font faces, as in src/app/globals.css but with paths into the package.
@@ -51,11 +52,13 @@ await writeFile(
  *   @import "tailwindcss";
  *   @import "@omostical/studio-kit/styles.css";
  * theme.css maps the tokens to utilities (bg-fill-brand, p-gap-9, type-label-strong-small …), tokens.css holds their
- * light and dark values ([data-theme="dark"] on any parent switches), fonts.css loads Inter and Geist Mono, and
+ * light and dark values ([data-theme="dark"] on any parent switches), fonts.css loads Inter and Geist Mono, motion.css
+ * opens and closes the overlays, and
  * @source lets Tailwind see the classes the components use. To rebrand, import your own token overrides after this. */
 @import "./theme.css";
 @import "./tokens.css";
 @import "./fonts.css";
+@import "./motion.css";
 @source "./index.js";
 
 body {
@@ -67,4 +70,4 @@ body {
 }
 `
 );
-console.log("✓ styles.css, theme.css, tokens.css, fonts and DESIGN.md copied to packages/ui/dist");
+console.log("✓ styles.css, theme.css, tokens.css, motion.css, fonts and DESIGN.md copied to packages/ui/dist");

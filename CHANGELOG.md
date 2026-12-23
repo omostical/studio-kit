@@ -1,6 +1,6 @@
 # Changelog
 
-Changes to Studio Kit components and tokens, newest first. One line per change:
+Changes to Canter (Studio Kit until 22 December 2026) components and tokens, newest first. One line per change:
 
 `- <type>(<Component or token>): <what changed> — <why> (#<PR>)`
 
@@ -10,6 +10,106 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Modal, StatusModal, SidePanel): open in 240ms and close in 150ms — dialogs grow from 96%, the panel slides in from the right, the scrim fades — and keep their content while closing; they appeared and vanished at once
+- refine(DropdownMenu, Select, ComboBox, MultiSelect, DatePicker, DateRangePicker, Popup, Notifications): grow out of their trigger in 150ms and close in 110ms; only a fade under reduced motion
+- refine(Tooltip): fades in over 110ms after the hover delay; keyboard focus still shows it at once, and it closes at once
+- refine(Toast, ActionBar, AppShell): toasts and the action bar rise in and drop out, and the phone sidebar slides in from the left and takes focus itself, so its collapse button no longer opens a tooltip over the title; the toast's close button grows from 95% (was 90%)
+- refine(all controls and fields): focus rings show at once instead of fading in over 110ms — keyboard users see where they are without waiting; hover colours still fade
+- refine(SegmentedControl): the selected fill slides between items in 150ms, as in Tabs; still under reduced motion
+- refine(Accordion, Sidebar): opened content fades in over 150ms (it appeared at once); height still doesn't animate and closing is instant
+- refine(Checkbox, RadioButton): the mark fades in with a slight scale when it changes, not on page load
+- refine(ProgressBar, KanbanCard): the circle fills smoothly like the line, and "show more" fades its hover colour like every other text button
+- refine(tokens): `text-secondary` is lighter in light mode, black at 56% (`#707070` on white, was 61%, `#636363`); dark is unchanged — closer to affectUI's grey, and still at least 4.5:1 on every neutral background
+- refine(tokens): `md` text is 15px on desktop (was 16px), so large controls, section titles and `md` paragraphs are 1px smaller; phones keep 18px — affectUI's type style, few sizes and small titles
+- refine(Modal, SidePanel, Popup, StatusModal, Notifications, EmptyState): one 15px title (was 18, 20 or 24px) and 13px descriptions everywhere — overlays drew the same job at different sizes
+- refine(StatCard, ChartCard): key numbers are 24px medium (were 20px and 32px semibold) — numbers in one row now match
+- refine(DropdownMenu, Notifications, Sidebar): menu and list group labels are 10px capitals like CommandMenu's, unread notifications and the names in notification titles are medium instead of semibold or bold, and the account email is 12px
+- create(tokens): text roles (`type-page-title`, `type-card-title`, `type-helper` … 12 in all) that say what the text is for, each pointing at one style, with helper text in `tokens/usage.json`
+- create(tokens): new text style names, group-size-weight (`type-text-sm-medium`, `type-heading-2xl`), next to the old ones; a size word now means one size in every group. `tokens:check` fails if an old name and its new one stop matching (`docs/TYPE-NAMES.md`)
+- extend(Typography): `variant` takes the roles and the new names, and `numeric` turns on tabular digits; the old names still work
+- refine(tokens): `type-label-strong-medium` keeps a 20px line on phones (it was 24px, from a control size), and the `type-number-*` classes line up digits by themselves, as DESIGN.md said
+- create(tokens): motion tokens from the new Figma "Motion" collection (Carbon productive): `duration-fast` 110ms, `duration-base` 150ms, `duration-slow` 240ms, `ease-standard`, `ease-enter`, `ease-move`; a bare `transition-*` now uses Duration/Fast and Easing/Standard — chosen in the Motion lab; closes the "Motion" gap (#53)
+- refine(all components): transitions use the motion tokens instead of Tailwind's `duration-150`/`200`/`300` and `ease-out`, so hovers are 110ms and the Tabs indicator, Switch thumb and Progress Bar fill ease in and out (#53)
+- refine(Button, IconButton): shrink to 96% while pressed (not under reduced motion); SplitButton's halves stay still so its joined edge doesn't open — chosen in the Motion lab (#53)
+- refine(DropdownMenu): the row highlight follows the pointer and arrow keys instantly instead of fading — a fading highlight trails the keyboard; matches Select and ComboBox (#53)
+- refine(Switch, Sidebar, Accordion, ActionTile): no movement under reduced motion — the thumb and chevrons change without travelling and the tile arrow stays put (#53)
+- refactor(ProgressBar): the line fill moves with transform instead of width, and stays still under reduced motion — same look, no layout work while the page is busy (#53)
+- refine(Button): the loading spinner is the kit Spinner in the button's text colour, so it matches Spinner and stops under reduced motion (#53)
+- refine(Sidebar): a folder group's chevron sits after its label instead of before it, and every Sidebar chevron (folder, item `suffix`, switcher) is 12px, a folder row lights up as one surface (label, chevron and count) at 32px, and folder labels and level 1 items line up with the top-level item labels (level 1 indent 34 → 36px); level 1 items are grey (`text-secondary`) at rest, dark on hover and when active, and never bold, so only the parent level is bold — they read as hints, not as icons, and the label starts where item labels do; seen in the Sidebar item lab (#53)
+- refine(Skeleton): shapes are bg/surface-hover (8% in light, was 4%) so they stay visible at the low point of the pulse, and each text line is a 12px bar in a 20px line, so a paragraph keeps its height when it loads — stable batch 10 decisions
+- refine(EmptyState): the small size has a 13px title, the same as a Card title, and 40px (Gap/16) above and below; guidance: Primary button for nothing yet, Border for no results — stable batch 10 decisions
+- refine(Skeleton, EmptyState): promoted from beta to stable without a Figma design — every choice decided on the batch 10 review; now used in the Team members and Billing settings prototypes
+- refine(AppShell): the header row stays at the top while the page scrolls at every size (it scrolled away from 768px), with a border/subtle line under it; on phones the open sidebar drawer dims the page with the scrim, and a tap on it closes the drawer — stable batch 9 decisions
+- refine(AppShell, CommandMenu): promoted from beta to stable without a Figma design — the batch 9 review confirmed the choices the code made (from the command menu lab and the affectUI App Shell reference); checked against Figma once they're designed
+- refine(ActionBar): Figma's look — 16 / 20px padding, Elevation/Medium, Border × and ··· buttons, 24px of space (no divider) between the count and the actions, the count in text/body — stable batch 8 decisions
+- refine(SelectTile): Figma's edges — 10px corners, 12 / 16px padding, control borders at rest and disabled (no 50% opacity), selected as bg/field + border/brand-strong + Forms/Active, no check marker, entity in text/primary; the card layout and the price or Badge suffix stay — stable batch 8 decisions
+- refine(ActionBar, SelectTile): promoted from beta to stable — every Figma difference decided on the batch 8 review; now used in the Team members and Billing settings prototypes
+- refine(FilterButton): Figma's look — white field with a brand border while selected, the label neutral and the value in brand ("Status Open"), regular-weight labels, the Border Button edge, no icon by default, and the × drawn inside the border (still its own button) in place of the chevron — stable batch 7 decisions
+- refine(Entity): icon tones as in Figma (base text/body, subtle text/secondary), payment artwork 4px corners at every size, flags 2px corners with the hairline — stable batch 7 decisions
+- refine(FileUpload): the drop area uses Figma's tray-arrow upload icon (`Upload`); `CloudUpload` is kept as a deprecated alias of it — stable batch 7 decisions
+- refine(DatePicker): `appearance="ghost"` puts the calendar icon first and fits the field to the date, as in Figma — stable batch 7 decisions
+- refine(Entity, FileUpload, FilterButton, DatePicker, DateRangePicker, Calendar, MediaCard): promoted from beta to stable — every Figma difference decided on the batch 7 review; Calendar's Month and Year types are logged in GAPS
+- refine(FileUpload): each file's spoken status names the file ("document.png uploaded"), so with several uploads people hear which one changed — stable batch 7 accessibility check
+- extend(DropdownMenu): `suffix` on DropdownMenuItem, Figma Menu Item "Suffix" — an icon on the right, e.g. an arrow on an item that opens another site — needed by the account menu showcase
+- refine(Toast): the close (×) is now a 20px round button on the top-right corner, shown on hover or keyboard focus and always on touch screens, as in Shopify's Banner — team decision in the Toast close lab (#51)
+
+- extend(MultiSelect): `allowCustomValues` lets people type values that aren't in the list (Enter, comma, semicolon or a pasted list), and `validateCustomValue` checks each one with a fix-it message — needed by the Team members invite form, team decision on the batch 6 review (#50)
+- refine(MultiSelect): chips stay on one line and the field keeps its height; values that don't fit become a "+N" chip that lists them and shows them all when pressed — team decision on the batch 6 review (#50)
+- refine(Toast): promoted to stable; the outline status icons, the full-width description and the toast without a More button or countdown footer stay as in code — batch 6 review (#50)
+- refine(ComboBox, MultiSelect): promoted to stable; every Figma difference was decided in favour of the code (heights, plain arrow, Clear button, ghost width, soft ring, 24px tags, "2 selected") — batch 6 review (#50)
+
+- refine(Sidebar): `SidebarAccount` shows name and email by default, as in Figma (`showEmail` now defaults to `true`; pass `false` for the one-line row) — team decision on the batch 5 review (#49)
+- refine(NavigationBar): links that don't fit scroll sideways inside their strip with faded edges and keep the active link in view, instead of running under the search field — found on the batch 5 review (#49)
+- refine(NavigationBar): links are 32px tall, the logo's height, as in Figma — team decision on the batch 5 review (#49)
+- refine(Shortcut): the boxed style draws its outline inside, so "⌘ K" is 44px wide as in Figma — team decision on the batch 5 review (#49)
+- refine(Sidebar): the sidebar landmark is named ("Sidebar" by default, `aria-label` to change it), and focus returns to the expand button when the panel closes with Escape or the collapse button — stable checklist
+- refine(Sidebar, NavigationBar, Shortcut): promoted to stable after the stable checklist; AppShell, CommandMenu, Skeleton, EmptyState, Spinner and StatCard stay beta until they are designed in Figma
+- refine(SystemAlert): Neutral is 32px tall as in Figma; in dark mode the low Neutral text and the high Warning controls were near-invisible and now pass contrast — stable checklist
+- refine(SegmentedControl): the focus ring shows on the selected item (its own shadow hid it) — stable checklist
+- refine(SegmentedControl): icon-only items are 28 / 36 / 44px wide with 6 / 10 / 14px side padding, as in Figma, not square
+- refine(Toast): low emphasis is 400px wide like high emphasis (was 460px), changed in Figma too, so stacked toasts line up
+- refine(Toast): low emphasis puts the action under the text, 8px between title and description and 16px before close; Neutral has no icon by default, as in Figma
+- refine(SegmentedControl, SystemAlert, TextArea): promoted to stable after the stable checklist (TextArea as Figma's Formatting Bar off); Toast stays beta
+- create(ActionBar): Figma Action Bar — a floating toolbar for the current selection with the count (announced politely), clear, 2–5 actions and a More menu; hides at 0; enters as beta (#47)
+- create(MediaCard): Figma Media Card — a card led by an image or video cropped to 16:9, 1:1 or 21:9, with title, meta, description, tags, one action and an optional whole-card link; enters as beta (#47)
+- create(ChartCard): Figma Chart Card — one chart with its title, the key number and change in text, a legend in category colours and a Chart / Table switch for the data as text; enters as beta (#47)
+- create(KanbanCard): Figma Kanban Card — Single (owner, date, details, description, badges, comments, attachments, a More menu, the title as the card's one button or link) and Group (`KanbanCardGroup`, with "View +N"); enters as beta (#47)
+- create(FilterButton): Figma Filter Button — a toolbar button that opens a filter and shows it's active ("Status: Open", "Filters · 2") in text and colour, with an optional clear button beside it; enters as beta (#47)
+- create(ProgressTracker): Figma Progress Tracker — a segmented bar through fixed stages, in progress, danger (Figma "Error") or completed, with "Stage 2 of 4: In review" as its text; enters as beta (#47)
+- extend(Table): text in `TableCell` stays on one line — past 320px it ends in … with the whole value in a tooltip (hover and keyboard focus); `truncate="middle"` keeps the ending and `wrap` allows two lines; headers don't wrap — for the one-line text rule (#47)
+- extend(Tooltip): `open` and `onOpenChange`, so a tooltip can show only when its text is cut off — for the one-line text rule (#47)
+- create(Spreadsheet): Figma Spreadsheet Column + Spreadsheet Cell — an ARIA grid for editing in place (text, number, checkbox, switch, status; tags, progress, person, thumbnail, icon and payment method shown), arrow keys, Enter/Escape editing and per-cell validation messages; cells stay on one line, cut long text with "…" and show it whole in a tooltip (columns take `truncate` end·middle and `wrap`; payment methods keep the last 4 digits); enters as beta (#47)
+- create(SelectTile): Figma Select Tile — large option cards in a `SelectTileGroup`, built as real radios or checkboxes with a check marker, entity and suffix; enters as beta (#47)
+- create(ActionTile): Figma Action Tile — a large tile that starts an action or opens a page, Border or Filled, as one button or link; enters as beta (#47)
+- extend(Modal): `ModalHeader` `divider` and `onBack` (Figma Header Divider and Back Button) and `ModalFooter` `divider` (Figma Footer Divider) — the Figma Header and Footer parts now map to code (#47)
+- extend(Table): `freeze` on `TableHead` and `TableCell` keeps a column in place while the table scrolls, with the Figma Column Divider (Freeze, and Freeze (Scrolling) with a shadow once content scrolls under it) (#47)
+- create(AppShell): the app-screen frame (Sidebar, page as an `inset` or `flat` content area, header row, skip link, content column, phone drawer with focus moved in and back) as one component; enters as beta — every prototype copied the recipe (#45)
+- create(MultiSelect): Figma Multi Select — type to filter a long list and pick several values, shown as removable Small Chips in the field (Filled Tags) or as "3 selected" (Aggregated); ComboBox options, list rows and keys, Backspace removes the last value.
+- create(Entity): Figma Entity — a person or object as a small graphic (icon in four tones, avatar, thumbnail, flag, payment method or logo) at 16–32px, with an optional name and one line of detail laid out like a list row.
+- create(FileUpload): Figma File Upload, Dropzone and File — an Upload button or a dashed drop area over a real file input, and `FileUploadItem` rows for uploading (spinner, cancel), uploaded (remove) and failed files (the error on the file itself, retry), each action named with the file.
+- create(Shortcut): Figma Shortcut — 1 to 4 keys in one box, Emphasis strong (24px, border/default, Control/md) or weak (20px), Caption/Medium in text/secondary; symbols read by name (⌘ "Command", ↵ "Enter") — key caps for the Command Menu, menus and tooltips; was planned in GAPS.md
+- refine(CommandMenu): search 13px like the rows (was 16px), 36px rows with icons in 24px tiles, `description` inline after the label in text/secondary (was a second line), 10px uppercase headings, `esc` cap in the search, result count in the footer — one size and one row height, chosen in /prototypes/command-menu-lab
+- extend(CommandMenu): `shortcut` takes keys (`["⌘", ","]`) and draws them as Shortcut key caps (was any text) — beta API change; the only callers were the stories
+- create(DateRangePicker): Figma Date picker (Date range) with Calendar Date Range (Two), Container and Predefined Options — start and end in one field, each typed or picked; two months side by side (one on phones) with presets on the left; the band follows the pointer; errors say how to fix an end before the start; the dashboard template's Date range uses it — the last Tier 1 date gap in GAPS.md
+- extend(Calendar): `range`, `onDayHover`, `previousMonth`, `nextMonth` (Figma Type Date Range and the Previous/Next Month show/hide) — DateRangePicker draws its two months with them
+- create(DatePicker): Figma Date picker (Single date) — a date field you type in (words, numbers in the locale's order, or ISO) or fill from a Calendar popover, with Input's field props, min/max and built-in errors that say how to fix the text; enters as beta — forms had no date field (GAPS.md Tier 1)
+- create(Calendar): Figma Calendar, Type Single Date — 296 wide, 40px round days with 13px numbers (Figma Calendar Cell moved from 16px to 13px to match the field text), today ringed, the chosen day filled brand, « ‹ › » month and year buttons, the grid keyboard pattern and an optional helper line; enters as beta — DatePicker needs it
+- create(icons): Calendar, ChevronsLeft, ChevronsRight (98 of 100) — the Date picker button and the Calendar's year buttons
+- refactor(Sidebar): export SidebarSearch, SidebarAnnouncements, SidebarProgressCard and SidebarAccount (and their prop types) from the package — they were only reachable by file path, so prototypes could not use them
+- refine(Select, ComboBox, DropdownMenu, CommandMenu): one list-row rule from `_shared/listRow.ts` — 32px one-line rows, 48px two-line rows, 8px corners, 10px side padding, 12px panel corners, 8px from icon to text (12px after a 32px avatar), selected shown by the check alone — the four lists each had their own heights, padding and selected fills, so one- and two-line lists looked different
+- refactor(Avatar): `data-size` on the root, so list rows can give a 32px avatar more room
+- refine(ComboBox): two-line options read like list items — a 32px avatar as tall as the name and second line, 12px gap, 8px row padding — the 20px avatar looked lost beside two lines
+- create(ComboBox): Figma Combo Box — a field that filters a long list as you type (matching text in strong weight, a live count of matches) and picks one option, with Input's field props, avatars or icons and a second line per option, and a clear button; enters as beta — forms with long lists (country, assignee) only had Select (GAPS.md Tier 1)
+- create(Spinner): an indeterminate loading ring with an accessible label (or `decorative` next to text), four sizes, still when reduced motion is on; enters as beta — panels that load in place had no indicator besides Button `loading` (GAPS.md Tier 1)
+- create(StatCard): a key number in a Card with its change as arrow, sign and status colour (`trend`, `goodWhen`, `sentiment`), a comparison and a loading placeholder; enters as beta — the dashboard template's number cards were hand-built (GAPS.md Tier 1)
+- create(Skeleton): placeholder shapes (text lines, circle, rect) in `bg-surface-muted` that pulse unless reduced motion is on, and `SkeletonGroup`, which announces what is loading once; enters as beta — every screen's loading state was hand-built grey boxes (GAPS.md Tier 1)
+- create(EmptyState): icon tile, title, one line of help and an action, small (in a Card or Table) or large (a page); enters as beta — every screen's empty state and no-results search (GAPS.md Tier 1)
+- create(CommandMenu): a ⌘K search dialog with groups, keywords, ↑ ↓ / Enter keyboard and an empty state, plus `SidebarSearch`, a field-looking button in the Sidebar that opens it; enters as beta — the sidebar search picked from affectUI's App Shell needed it (GAPS.md Command Menu)
+- extend(Sidebar): SidebarAccount, the account row (one line: avatar, name, arrow; `showEmail` for two) that opens the account menu with the name and email on top; collapsed, the avatar with a tooltip — every app rebuilt this row from SidebarItem and DropdownMenu
+- extend(Sidebar): SidebarAnnouncements ("What's new" cards stacked like a deck; closing one shows the next) and SidebarProgressCard (a Getting started card with progress, one link), both hidden when collapsed — the footer's onboarding card was hand-built in each app, as in affectUI's App Shell
+- extend(Sidebar): SidebarHeader `menu` turns the logo and name into a workspace switcher ("Acme ▾"); collapsed, the logo becomes the expand button on hover or focus — a lighter header with no separate switcher row, as in affectUI's App Shell
+- extend(Sidebar): SidebarItem `description` and `suffix` for the account row (avatar, name, email, menu arrow); the switcher shows an up-and-down arrow — the footer had no way to show who is signed in
+- create(icons): 15 icons — Mic, MicOff, VideoOff, PhoneOff, Volume2, Users, BookOpen, Clock, Lock, HelpCircle, Sparkles, Share, Play, Pause, MailCheck (Nucleo UI outline 18) — Bishop's call screen and app shell need them to drop lucide-react
 - refine(Tabs): Pill is a quiet chip — 28 / 32 tall, Control/md / lg corners, a border/default hairline, text/secondary; selected is a neutral bg/fill/ghost-pressed fill with text/primary (was full-round, border/control, brand-subtle fill and brand text) — pill tabs become the default for page sections, and tabs are navigation, not a brand action
 - refine(Breadcrumbs): plain 13px text with no pill (links text/secondary, current page text/body), arrow or slash separator — it sits above the page title like affectUI and shadcn; the 32px pills read as buttons
 - refine(Input, Search, Select, TextArea): quieter hover and focus — hover strengthens the ring (new Forms/Hover), focus is a neutral 1px ring (Forms/Active, was a brand border plus a blue glow), as in affectUI

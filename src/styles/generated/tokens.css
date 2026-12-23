@@ -731,7 +731,7 @@
   --font-size-300: 12px;
   --font-size-325: 13px;
   --font-size-350: 14px;
-  --font-size-400: 16px;
+  --font-size-400: 15px;
   --font-size-450: 18px;
   --font-size-500: 20px;
   --font-size-600: 24px;
@@ -762,6 +762,16 @@
   --font-weight-normal: 400;
   --font-weight-semibold: 600;
   --font-weight-thin: 100;
+}
+
+/* Motion (one mode) */
+:root {
+  --duration-base: 150ms;
+  --duration-fast: 110ms;
+  --duration-slow: 240ms;
+  --easing-enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --easing-move: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --easing-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
 }
 
 /* Colour tokens — Light */
@@ -1023,7 +1033,7 @@
   --text-on-success-hover: var(--colors-light-neutral-0);
   --text-on-success-pressed: var(--colors-light-neutral-0);
   --text-primary: var(--colors-light-neutral-1100);
-  --text-secondary: var(--colors-light-neutral-opacity-1200-61pct);
+  --text-secondary: var(--colors-light-neutral-opacity-1200-56pct);
   --text-status-danger: var(--colors-light-red-800);
   --text-status-info: var(--colors-light-blue-700);
   --text-status-neutral: var(--colors-light-neutral-1000);

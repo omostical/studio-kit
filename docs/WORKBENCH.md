@@ -1,4 +1,4 @@
-# Workbench: visual editor for Studio Kit components
+# Workbench: visual editor for Canter components
 
 > Part of the roadmap in [PLAN.md](./PLAN.md) (the Workbench track). "Phase" there means a roadmap phase; here the
 > steps are numbered and the Figma step is called "Figma push".
@@ -15,7 +15,7 @@ CJ's screenshot and this repo.
 | Question | Decision |
 |---|---|
 | Theme | White (light) by default, like CJ's. A theme switch changes the whole workbench to dark; the canvas has its own light/dark switch for previewing components. |
-| Panel look | CJ's: compact white card (20rem), the part picker as the only header ("Button ⌄", with an info tooltip and a Versions toggle), quiet grey section labels with no dividers, rows of icon + label + control, reset + **Save (n)** at the bottom. From DialKit: thick pill sliders (primary fill with the handle inside it) and the value in a chip you click to type into (a number or a step name; it snaps to the nearest token step, Esc cancels, an invalid value is explained under the row). Styled with Studio Kit tokens. Restyled after step 7, when a side-by-side check showed the first build had drifted from CJ's look. |
+| Panel look | CJ's: compact white card (20rem), the part picker as the only header ("Button ⌄", with an info tooltip and a Versions toggle), quiet grey section labels with no dividers, rows of icon + label + control, reset + **Save (n)** at the bottom. From DialKit: thick pill sliders (primary fill with the handle inside it) and the value in a chip you click to type into (a number or a step name; it snaps to the nearest token step, Esc cancels, an invalid value is explained under the row). Styled with Canter tokens. Restyled after step 7, when a side-by-side check showed the first build had drifted from CJ's look. |
 | Canvas | Two views: **Preview** (variant × appearance × size × state matrix) and **Breakdown** (part tree, CJ's signature). |
 | Component edits | Snap to the token scale. Saving swaps a token class in the component's `cva` strings (e.g. `rounded-control-lg` → `rounded-control-xl`). No raw px, so `lint:tokens` keeps passing. |
 | Token edits | **Write to `tokens/figma/*.tokens.json`, run `tokens:build`, and flag the change as not yet in Figma.** |

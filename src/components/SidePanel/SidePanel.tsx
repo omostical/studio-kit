@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowUp, X } from "@/icons";
 import { cn } from "@/lib/utils";
 import { IconButton } from "../IconButton/IconButton";
 import { Button } from "../Button/Button";
+import { FreezeWhileClosing, OverlayOpenContext } from "../_shared/overlayMotion";
 
 /**
  * SidePanel — Figma: StudioKIT 2.0 › Side Panel (557:76753) with Assets / Side Panel Header.
@@ -19,8 +20,8 @@ import { Button } from "../Button/Button";
  * Scrim bg/scrim with an 8px inset (Space/200 → gap-5); panel bg/surface,
  * Corner Radius/Container/lg, Elevation/High; widths Small 560 / Medium 704 / Large 960 (no container-width token,
  * recorded exception).
- * Header: padding Space/600 (gap-12), avatar → text gap Gap/9, title Subtitle/Medium in text/primary,
- * description Body/Large in text/secondary, header actions Secondary Border Small icon buttons, bottom divider
+ * Header: padding Space/600 (gap-12), avatar → text gap Gap/9, title in the dialog-title role, text/primary,
+ * description in the description role, text/secondary, header actions Secondary Border Small icon buttons, bottom divider
  * border/default. Body: padding Space/600, gap Gap/7; Details bg/surface-muted, Form bg/surface,
  * Task bg/surface-section. Footer (Form): padding Space/600, bg/surface, top divider border/default,
  * buttons gap Gap/5, start-aligned as in Figma.
@@ -38,7 +39,14 @@ import { Button } from "../Button/Button";
  *     </SidePanelContent>
  *   </SidePanel>
  */
-const SidePanel = DialogPrimitive.Root;
+
+/** Holds the open state of a Side Panel. Controlled with `open` and `onOpenChange`, or left to its trigger. */
+const SidePanel = (props: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>) => (
+  <OverlayOpenContext.Provider value={props.open}>
+    <DialogPrimitive.Root {...props} />
+  </OverlayOpenContext.Provider>
+);
+SidePanel.displayName = "SidePanel";
 const SidePanelTrigger = DialogPrimitive.Trigger;
 const SidePanelClose = DialogPrimitive.Close;
 
@@ -56,19 +64,19 @@ export interface SidePanelContentProps extends React.ComponentPropsWithoutRef<ty
 const SidePanelContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, SidePanelContentProps>(
   ({ className, size = "small", children, ...props }, ref) => (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-scrim" />
+      <DialogPrimitive.Overlay className="motion-scrim fixed inset-0 z-50 bg-scrim" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
           // token-lint-ignore: viewport-relative width, the panel keeps the 8px Figma inset on each side of small screens
           "fixed bottom-gap-5 right-gap-5 top-gap-5 z-50 flex w-[calc(100%-16px)] flex-col overflow-hidden",
-          "rounded-container-lg bg-surface text-primary shadow-elevation-high focus:outline-none",
+          "motion-drawer rounded-container-lg bg-surface text-primary shadow-elevation-high focus:outline-none",
           widths[size],
           className
         )}
         {...props}
       >
-        {children}
+        <FreezeWhileClosing closing={React.useContext(OverlayOpenContext) === false}>{children}</FreezeWhileClosing>
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   )
@@ -76,9 +84,9 @@ const SidePanelContent = React.forwardRef<React.ElementRef<typeof DialogPrimitiv
 SidePanelContent.displayName = "SidePanelContent";
 
 export interface SidePanelHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
-  /** The panel title (Subtitle/Medium). Wired to the dialog's aria-labelledby. */
+  /** The panel title (role dialog-title). Wired to the dialog's aria-labelledby. */
   title: React.ReactNode;
-  /** Supporting line under the title (Body/Large), e.g. an email or "Step 1 of 4". Wired to aria-describedby. */
+  /** Supporting line under the title (role description), e.g. an email or "Step 1 of 4". Wired to aria-describedby. */
   description?: React.ReactNode;
   /** Optional leading visual, e.g. an `<Avatar size="xlarge" alt="" />` in the Details type. */
   avatar?: React.ReactNode;
@@ -110,7 +118,7 @@ const SidePanelHeader = ({
       {avatar != null && <div className="shrink-0">{avatar}</div>}
       <div className="flex min-w-0 flex-1 flex-col gap-gap-3">
         <div className="flex items-start gap-gap-5">
-          <DialogPrimitive.Title className="m-0 min-w-0 flex-1 type-subtitle-medium text-primary">{title}</DialogPrimitive.Title>
+          <DialogPrimitive.Title className="m-0 min-w-0 flex-1 py-gap-3 type-dialog-title text-primary">{title}</DialogPrimitive.Title>
           {actions}
           {closeButton && (
             <DialogPrimitive.Close asChild>
@@ -119,7 +127,7 @@ const SidePanelHeader = ({
           )}
         </div>
         {description != null && (
-          <DialogPrimitive.Description className="m-0 type-body-large text-secondary">{description}</DialogPrimitive.Description>
+          <DialogPrimitive.Description className="m-0 type-description text-secondary">{description}</DialogPrimitive.Description>
         )}
       </div>
     </div>

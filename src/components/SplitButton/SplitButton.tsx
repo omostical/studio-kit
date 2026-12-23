@@ -49,7 +49,8 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
         size={size}
         disabled={disabled}
         loading={loading}
-        className="relative rounded-r-none focus-visible:z-10"
+        // No press shrink on the halves: each would shrink around its own centre and open a gap at the joined edge.
+        className="relative rounded-r-none focus-visible:z-10 motion-safe:active:scale-100"
         {...props}
       />
       <DropdownMenu>
@@ -61,7 +62,7 @@ const SplitButton = React.forwardRef<HTMLButtonElement, SplitButtonProps>(
             icon={<ChevronDown />}
             aria-label={menuLabel}
             disabled={disabled || loading}
-            className={cn("relative rounded-l-none focus-visible:z-10", appearance === "filled" ? divider[variant] : "-ml-px")}
+            className={cn("relative rounded-l-none focus-visible:z-10 motion-safe:active:scale-100", appearance === "filled" ? divider[variant] : "-ml-px")}
           />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" {...menuContentProps}>

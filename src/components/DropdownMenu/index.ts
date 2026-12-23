@@ -1,5 +1,7 @@
 export {
   DropdownMenu,
+  DropdownMenuSearch,
+  DropdownMenuProgress,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -20,4 +22,6 @@ export type {
   DropdownMenuCheckboxItemProps,
   DropdownMenuRadioItemProps,
   DropdownMenuSubTriggerProps,
+  DropdownMenuSearchProps,
+  DropdownMenuProgressProps,
 } from "./DropdownMenu";

@@ -1,5 +1,5 @@
 ---
-description: Rules for editing Studio Kit components and their Figma descriptions (contributor agents).
+description: Rules for editing Canter components and their Figma descriptions (contributor agents).
 paths:
   - "src/components/**"
   - "docs/figma-descriptions/**"
@@ -74,12 +74,17 @@ The team chose one word pair for failure and success (`design-system-audit.md`, 
 A `beta` component becomes `stable` when:
 
 1. **Matches Figma:** sizes, spacing, colours and states checked against the Figma spec in the browser.
+   A component with no Figma design yet (`"code"` in `components.json`, no node id) passes this point through a
+   decided review instead: a page under `src/app/prototypes/stable-batch-*` that lists the choices the code made on
+   its own, renders each option live, and records the team's decision (team decision, 2026-12-21). Check it against
+   Figma again once it's designed, and log the differences like any other.
 2. **Light, dark and 375px:** looks right in all three.
 3. **Accessible:** keyboard works, focus is visible, screen-reader names are correct, contrast passes.
 4. **Used for real:** in at least one prototype or template without hitting a gap or needing a workaround.
 5. **Props final:** the team is happy with the prop names, so they won't change.
 
-Points 1–4 can be checked by anyone (or an agent) and are recorded in the pull request that promotes the
+Review one or two components per batch, on a page that renders every option live side by side (a Figma crop next
+to today's code isn't enough to decide on). Points 1–4 can be checked by anyone (or an agent) and are recorded in the pull request that promotes the
 component. Point 5 is the team's call: an agent proposes, a person confirms. Promotion is one pull request per
 batch: set `status` to `stable` in `docs/figma-descriptions/components.json`, run `npm run descriptions:build`,
 update the beta list in `AGENTS.md`, and add a `CHANGELOG.md` line.
@@ -87,6 +92,20 @@ update the beta list in `AGENTS.md`, and add a `CHANGELOG.md` line.
   `npm run descriptions:build`. Only `button.md` and `input.md` are hand-written. `npm run descriptions:check` (in
   CI) fails when a generated file differs from its source.
 - When behaviour changes, update the JSDoc, the story and the description in the same change.
+
+## List rows
+
+Rows in a list panel come from `src/components/_shared/listRow.ts` (`listPanel`, `listRow(twoLine)`, `listLeading`,
+`listText`, `listLabel`, `listDescription`, `listTrailing`, `listCheck`). A new component with a list of options or
+actions uses those classes instead of its own heights, padding and gaps; the rule itself is the "List rows" table in
+`AGENTS.md`. Changing the rule changes it there and in that file, in the same pull request.
+
+## Long text
+
+Component text stays on one line unless a prop says otherwise (`AGENTS.md` rule 7): `truncate` plus `min-w-0` on the
+text, `shrink-0` on the icon or avatar beside it, and the full value in a `Tooltip` (controlled with
+`open`/`onOpenChange`, opened only when `scrollWidth > clientWidth`). A component that allows wrapping says so with a
+prop (`wrap`), off by default. See Spreadsheet for the pattern, including cutting the middle to keep an ending.
 
 ## Values without a token
 

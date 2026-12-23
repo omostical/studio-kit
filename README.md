@@ -1,4 +1,4 @@
-# Studio Kit
+# Canter
 
 A modern design system library — tokens, components, and an interactive playground. Built with Next.js, TypeScript, Tailwind CSS v4, Radix UI, and Storybook.
 
@@ -8,7 +8,7 @@ A modern design system library — tokens, components, and an interactive playgr
 |---|---|
 | **Tokens** | Colors, typography, spacing, shadows, border-radius, animation — `/src/tokens` |
 | **Components** | Alert, Badge, Button, Card, Checkbox, IconButton, Input, Select, Switch, Tag, Typography — `/src/components` |
-| **Playground** | Interactive component explorer with live prop controls and code snippets — `/playground` |
+| **Playground** | Two or more components working together, and labs that compare options — `/playground` |
 | **Storybook** | Isolated component docs and tests — runs on `:6006` |
 
 ## Getting started
@@ -54,7 +54,7 @@ src/
 │   ├── page.tsx              # Homepage
 │   ├── tokens/page.tsx       # Token reference
 │   ├── components/page.tsx   # Component showcase
-│   └── playground/page.tsx   # Interactive explorer
+│   └── playground/           # Playground: components together, and labs
 ├── components/               # THE DESIGN SYSTEM — one folder per component
 │   ├── Button/
 │   │   ├── Button.tsx        #   the component (mirrors the Figma component)

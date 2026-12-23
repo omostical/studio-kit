@@ -37,7 +37,8 @@
   {
     "id": "9711:2016",
     "name": "Action Bar",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/ActionBar",
     "file": "action-bar.md"
   },
   {
@@ -71,7 +72,8 @@
   {
     "id": "557:17399",
     "name": "Calendar",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/Calendar",
     "file": "calendar.md"
   },
   {
@@ -84,19 +86,22 @@
   {
     "id": "15492:1640",
     "name": "Media Card",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/MediaCard",
     "file": "media-card.md"
   },
   {
     "id": "15489:18838",
     "name": "Chart Card",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/ChartCard",
     "file": "chart-card.md"
   },
   {
     "id": "15478:19922",
     "name": "Kanban Card",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/KanbanCard",
     "file": "kanban-card.md"
   },
   {
@@ -123,19 +128,22 @@
   {
     "id": "5141:151685",
     "name": "Combo Box",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/ComboBox",
     "file": "combo-box.md"
   },
   {
     "id": "4209:13875",
     "name": "Date picker (Single date)",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/DatePicker",
     "file": "date-picker-single-date.md"
   },
   {
     "id": "4209:18675",
     "name": "Date picker (Date range)",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/DateRangePicker",
     "file": "date-picker-date-range.md"
   },
   {
@@ -162,25 +170,29 @@
   {
     "id": "5157:3056",
     "name": "File Upload",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/FileUpload",
     "file": "file-upload.md"
   },
   {
     "id": "5155:3828",
     "name": "Dropzone",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/FileUpload",
     "file": "dropzone.md"
   },
   {
     "id": "557:88402",
     "name": "File",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/FileUpload",
     "file": "file.md"
   },
   {
     "id": "557:49476",
     "name": "Filter Button",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/FilterButton",
     "file": "filter-button.md"
   },
   {
@@ -215,19 +227,21 @@
   {
     "id": "13058:13975",
     "name": "Header",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Modal",
     "file": "header.md"
   },
   {
     "id": "13062:16646",
     "name": "Footer",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Modal",
     "file": "footer.md"
   },
   {
     "id": "5321:9464",
     "name": "Navigation Bar",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/NavigationBar",
     "file": "navigation-bar.md"
   },
@@ -269,7 +283,8 @@
   {
     "id": "2642:14283",
     "name": "Progress Tracker",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/ProgressTracker",
     "file": "progress-tracker.md"
   },
   {
@@ -296,7 +311,7 @@
   {
     "id": "557:61066",
     "name": "Segmented Control",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/SegmentedControl",
     "file": "segmented-control.md"
   },
@@ -310,13 +325,14 @@
   {
     "id": "1902:4145",
     "name": "Multi Select",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/MultiSelect",
     "file": "multi-select.md"
   },
   {
     "id": "5240:20822",
     "name": "Sidebar",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Sidebar",
     "file": "sidebar.md"
   },
@@ -337,13 +353,15 @@
   {
     "id": "10590:65508",
     "name": "Spreadsheet Column",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Spreadsheet",
     "file": "spreadsheet-column.md"
   },
   {
     "id": "10590:65934",
     "name": "Spreadsheet Cell",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Spreadsheet",
     "file": "spreadsheet-cell.md"
   },
   {
@@ -363,7 +381,7 @@
   {
     "id": "557:55446",
     "name": "System Alert",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/SystemAlert",
     "file": "system-alert.md"
   },
@@ -377,7 +395,8 @@
   {
     "id": "9233:69190",
     "name": "Column Divider",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/Table",
     "file": "column-divider.md"
   },
   {
@@ -404,26 +423,28 @@
   {
     "id": "557:82344",
     "name": "Text Area",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/TextArea",
     "file": "text-area.md"
   },
   {
     "id": "9657:159805",
     "name": "Select Tile",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/SelectTile",
     "file": "select-tile.md"
   },
   {
     "id": "557:85743",
     "name": "Action Tile",
-    "status": "planned",
+    "status": "beta",
+    "code": "src/components/ActionTile",
     "file": "action-tile.md"
   },
   {
     "id": "4705:89222",
     "name": "Toast",
-    "status": "beta",
+    "status": "stable",
     "code": "src/components/Toast",
     "file": "toast.md"
   },
@@ -437,7 +458,8 @@
   {
     "id": "1699:2520",
     "name": "Entity",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/Entity",
     "file": "entity.md"
   },
   {
@@ -482,7 +504,8 @@
   {
     "id": "938:37191",
     "name": "Shortcut",
-    "status": "planned",
+    "status": "stable",
+    "code": "src/components/Shortcut",
     "file": "shortcut.md"
   },
   {
@@ -498,6 +521,48 @@
     "status": "stable",
     "code": "src/components/Input",
     "file": "input.md"
+  },
+  {
+    "id": "code:Skeleton",
+    "name": "Skeleton",
+    "status": "stable",
+    "code": "src/components/Skeleton",
+    "via": "Not in Figma yet; bg/surface-hover shapes (DESIGN.md: skeleton blocks); stable through the batch 10 review (2026-12-22) until it is designed"
+  },
+  {
+    "id": "code:EmptyState",
+    "name": "Empty State",
+    "status": "stable",
+    "code": "src/components/EmptyState",
+    "via": "Not in Figma yet; composed from text styles and an icon tile; stable through the batch 10 review (2026-12-22) until it is designed"
+  },
+  {
+    "id": "code:Spinner",
+    "name": "Spinner",
+    "status": "beta",
+    "code": "src/components/Spinner",
+    "via": "Not in Figma yet; Button's loading spinner as its own component"
+  },
+  {
+    "id": "code:StatCard",
+    "name": "Stat Card",
+    "status": "beta",
+    "code": "src/components/StatCard",
+    "via": "Not in Figma yet; a Default Card with status-subtle change pill"
+  },
+  {
+    "id": "code:AppShell",
+    "name": "App Shell",
+    "status": "stable",
+    "code": "src/components/AppShell",
+    "via": "Not in Figma yet; the app-shell recipe (Sidebar, page panel, header, skip link, mobile drawer) made into one component; stable through the batch 9 review (2026-12-21) until it is designed"
+  },
+  {
+    "id": "code:CommandMenu",
+    "name": "Command Menu",
+    "status": "stable",
+    "code": "src/components/CommandMenu",
+    "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows; stable through the command menu lab and the batch 9 review (2026-12-21) until it is designed"
   },
   {
     "id": "code:Typography",

@@ -10,7 +10,7 @@ export interface Scene {
   /** Route under /showcase, e.g. "segmented-control". */
   path: string;
   title: string;
-  /** The Studio Kit components the scene shows, by their code name. */
+  /** The Canter components the scene shows, by their code name. */
   components: string[];
   /** One sentence: the product moment it shows. */
   description: string;
@@ -39,5 +39,12 @@ export const scenes: Scene[] = [
     components: ["DropdownMenu", "IconButton", "Tooltip"],
     description: "A More menu on a payroll run: grouped actions with icons, descriptions and shortcuts, and the destructive one last.",
     updated: "2026-12-01",
+  },
+  {
+    path: "dropdown-menu-account",
+    title: "The account menu",
+    components: ["DropdownMenu", "Avatar", "Button", "Toast"],
+    description: "A user menu opened from the account button: plan, usage in a submenu, a toggle with a working shortcut, an external link and Help.",
+    updated: "2026-12-03",
   },
 ];

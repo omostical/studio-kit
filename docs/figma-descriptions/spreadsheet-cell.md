@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `Spreadsheet`.
 
 One editable cell of a spreadsheet: text, number, select, date and other types.
 
@@ -14,6 +14,7 @@ One editable cell of a spreadsheet: text, number, select, date and other types.
 ---
 
 **Usage guidelines**
+- In code: rendered by `<Spreadsheet>` from the column `type`; `SpreadsheetCell` draws one cell for custom grids.
 - Show validation errors on the cell itself.
 
 ---

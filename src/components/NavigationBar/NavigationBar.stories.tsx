@@ -48,7 +48,7 @@ function Logo() {
       <Tooltip content="Menu">
         <IconButton size="small" icon={<Menu />} aria-label="Open menu" />
       </Tooltip>
-      <Avatar type="square" size="medium" name="Studio Kit" alt="Studio Kit" />
+      <Avatar type="square" size="medium" name="Canter" alt="Canter" />
     </div>
   );
 }
@@ -76,6 +76,31 @@ export const Navigation: Story = {
       </NavigationBarStart>
       <End />
     </NavigationBar>
+  ),
+};
+
+/**
+ * Links that don't fit: in a narrow bar the strip scrolls sideways inside itself with faded edges, and the active
+ * link (Reports here, the sixth) starts in view. Tab through the links to scroll them.
+ */
+export const LinksThatDontFit: Story = {
+  render: () => (
+    <div className="max-w-3xl">
+      <NavigationBar>
+        <NavigationBarStart>
+          <Logo />
+          <NavigationBarLinks>
+            <NavigationBarLink href="#" icon={<Home />}>Dashboard</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<BarChart3 />}>Analytics</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<Box />}>Products</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<CheckCircle2 />}>Tasks</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<Mail />}>Messages</NavigationBarLink>
+            <NavigationBarLink href="#" icon={<BarChart3 />} active>Reports</NavigationBarLink>
+          </NavigationBarLinks>
+        </NavigationBarStart>
+        <End />
+      </NavigationBar>
+    </div>
   ),
 };
 

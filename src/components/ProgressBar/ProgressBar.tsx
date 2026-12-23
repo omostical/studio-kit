@@ -69,7 +69,10 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
                   <circle cx="10" cy="10" r={r} fill="none" strokeWidth="2.5" className="stroke-border-control" />
                   <circle
                     cx="10" cy="10" r={r} fill="none" strokeWidth="2.5" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)}
-                    className={status === "success" ? "stroke-bg-fill-success" : "stroke-bg-fill-brand"}
+                    className={cn(
+                      "transition-[stroke-dashoffset] duration-slow ease-move motion-reduce:transition-none",
+                      status === "success" ? "stroke-bg-fill-success" : "stroke-bg-fill-brand"
+                    )}
                   />
                 </svg>
                 {status === "success" && <Check aria-hidden="true" className="absolute size-size-7 text-success" />}
@@ -88,8 +91,13 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
         </div>
         <div className="relative h-size-3 w-full overflow-hidden rounded-control-full bg-border-control">
           <div
-            className={cn("h-full rounded-control-full transition-[width] duration-300", fillTone(status))}
-            style={{ width: `${pct}%` }}
+            className={cn(
+              // The fill is always full width and slides in from the left: transform animates without layout, and
+              // the track's rounded, overflow-hidden edge clips it (scaleX would squash the rounded end).
+              "h-full w-full rounded-control-full transition-transform duration-slow ease-move motion-reduce:transition-none",
+              fillTone(status)
+            )}
+            style={{ transform: `translateX(-${100 - pct}%)` }}
           />
         </div>
         {description != null && (

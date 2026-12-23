@@ -17,8 +17,9 @@ import { IconButton } from "../IconButton/IconButton";
  * Label/Strong/Small, gap Gap/3. Actions: XSmall Border Button and XSmall Ghost close, gap Gap/3.
  * High: bg/status/<status>, text and icon text/on-status-<status>, Inverse controls (Warning
  * keeps Secondary controls on its light fill, as in Figma). Low: bg/status/<status>-subtle, icon
- * text/status-<status>, text text/on-status-<status>-subtle (Neutral: text/status-neutral), Secondary controls.
- * Neutral has no icon. Icons follow Alert (one shape per status).
+ * text/status-<status>, text text/on-status-<status>-subtle, Secondary controls. (Neutral used text/status-neutral, near-black in dark mode.)
+ * Neutral has no icon, so its bar is 32px (the others 40px, from the icon box), as in Figma. Icons follow Alert (one
+ * shape per status); Figma draws filled circle glyphs — open for the team (icon budget is full).
  */
 export type SystemAlertStatus = "danger" | "warning" | "success" | "info" | "neutral";
 
@@ -52,7 +53,7 @@ const statusStyle: Record<
   },
   neutral: {
     high: "bg-status-neutral text-on-status-neutral",
-    low: "bg-status-neutral-subtle text-status-neutral",
+    low: "bg-status-neutral-subtle text-on-status-neutral-subtle",
     lowIcon: "",
   },
 };
@@ -106,7 +107,8 @@ const SystemAlert = React.forwardRef<HTMLDivElement, SystemAlertProps>(
     const controlVariant = high && status !== "warning" ? "inverse" : "secondary";
     // Figma (fixed 2026-12-01): on a coloured banner the action label and close icon take the banner's OnInverse
     // text colour; the inverse button's own colour is near-black in dark mode.
-    const onColour = high && status !== "warning" && status !== "neutral" ? "text-current hover:text-current active:text-current" : undefined;
+    // Warning too: in dark mode the Secondary button turns light, which fails on the yellow fill (2.4:1).
+    const onColour = high && status !== "neutral" ? "text-current hover:text-current active:text-current" : undefined;
     const Icon = s.Icon;
     const iconNode =
       icon === null || (!icon && !Icon) ? null : (
@@ -135,7 +137,7 @@ const SystemAlert = React.forwardRef<HTMLDivElement, SystemAlertProps>(
       >
         <div className="flex min-w-0 items-center gap-gap-3">
           {iconNode}
-          <p className={cn("m-0 type-label-strong-small", !iconNode && "py-gap-4")}>{message}</p>
+          <p className="m-0 type-label-strong-small">{message}</p>
         </div>
         {(actionNode || dismissible) && (
           <div className="flex shrink-0 items-center gap-gap-3">

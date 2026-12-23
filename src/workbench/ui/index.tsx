@@ -4,10 +4,10 @@
  * Workbench panel kit — the controls panel's own small components, styled after CJ's tuning panel and DialKit:
  * a compact white card, quiet grey section labels, rows of icon + label + control, thick pill sliders whose
  * value sits in a chip you can click to type into, and a Save bar with a change count.
- * Styled with Studio Kit tokens so it follows the workbench theme.
+ * Styled with Canter tokens so it follows the workbench theme.
  */
 import * as React from "react";
-import { Check, ChevronDown, ChevronsUpDown, CloudUpload, Copy, Minus, Plus, RotateCcw } from "@/icons";
+import { Check, ChevronDown, ChevronsUpDown, Upload, Copy, Minus, Plus, RotateCcw } from "@/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
 import { IconButton } from "@/components/IconButton";
@@ -569,7 +569,7 @@ export function SaveBar({
         You review a diff before anything is written to your local files.
       </p>
       {unsyncedCount > 0 && (
-        <Button size="small" variant="secondary" appearance="ghost" className="justify-self-center" prefixIcon={<CloudUpload />} onClick={onOpenFigmaSync}>
+        <Button size="small" variant="secondary" appearance="ghost" className="justify-self-center" prefixIcon={<Upload />} onClick={onOpenFigmaSync}>
           {unsyncedCount} token {unsyncedCount === 1 ? "change" : "changes"} not in Figma
         </Button>
       )}

@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  */
 const controlVariants = cva(
   [
-    "group relative inline-flex shrink-0 items-center justify-center rounded-control-full border transition-colors duration-150",
+    "group relative inline-flex shrink-0 items-center justify-center rounded-control-full border transition-colors duration-fast",
     "shadow-controls-control focus-visible:outline-none disabled:cursor-not-allowed disabled:shadow-none",
     "data-[state=unchecked]:bg-field data-[state=checked]:border-2",
     "disabled:border-control-disabled disabled:data-[state=unchecked]:bg-fill-ghost disabled:data-[state=checked]:bg-fill-ghost",
@@ -81,12 +81,14 @@ export const RadioDefaultsContext = React.createContext<RadioDefaults>({});
 
 /** One option of a set where exactly one can be chosen (Figma Radio Button). Use inside `RadioGroup`. */
 const RadioButton = React.forwardRef<React.ElementRef<typeof RadioGroupPrimitive.Item>, RadioButtonProps>(
-  ({ className, size: sizeProp, variant: variantProp, label, description, disabled, id, ...props }, ref) => {
+  ({ className, size: sizeProp, variant: variantProp, label, description, disabled, id, onClick, ...props }, ref) => {
     const defaults = React.useContext(RadioDefaultsContext);
     const size = sizeProp ?? defaults.size ?? "large";
     const variant = variantProp ?? defaults.variant ?? "primary";
     const generatedId = React.useId();
     const itemId = id ?? generatedId;
+    // The dot animates when the person picks this option (arrow keys click it too), not on the first render.
+    const [picked, setPicked] = React.useState(false);
 
     return (
       <div className={cn("inline-flex items-start gap-gap-5", disabled && "cursor-not-allowed")}>
@@ -98,8 +100,12 @@ const RadioButton = React.forwardRef<React.ElementRef<typeof RadioGroupPrimitive
             aria-describedby={description != null ? `${itemId}-description` : undefined}
             className={cn(controlVariants({ size, variant }), className)}
             {...props}
+            onClick={(event) => {
+              onClick?.(event);
+              if (event.currentTarget.getAttribute("aria-checked") !== "true") setPicked(true);
+            }}
           >
-            <RadioGroupPrimitive.Indicator className={dotVariants({ size, variant })} />
+            <RadioGroupPrimitive.Indicator className={cn(dotVariants({ size, variant }), picked && "motion-mark")} />
           </RadioGroupPrimitive.Item>
         </span>
         {(label != null || description != null) && (

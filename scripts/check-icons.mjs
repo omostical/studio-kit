@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Icon guard: Studio Kit's icons are licensed Nucleo icons (Standard licence, https://nucleoapp.com/license).
+// Icon guard: Canter's icons are licensed Nucleo icons (Standard licence, https://nucleoapp.com/license).
 // That licence allows up to 100 Nucleo icons in publicly accessible source files, and forbids sharing them as an
 // icon pack. This repository is public, so the copied icon components in src/icons/nucleo must stay at 100 or fewer,
 // and every one must be exported from src/icons/index.ts (no unused icons kept around).

@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Mail, MoreHorizontal, PauseCircle, PlayCircle, Settings, Trash2, UserCog, UserPlus } from "@omostical/studio-kit/icons";
+import { Download, Mail, MoreHorizontal, PauseCircle, PlayCircle, Search as SearchIcon, Settings, Trash2, UserCog, UserPlus, Users } from "@omostical/studio-kit/icons";
 import {
+  ActionBar,
+  Entity,
   Avatar,
   AvatarGroup,
   Badge,
@@ -15,6 +17,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Checkbox,
   Chip,
   DropdownMenu,
   DropdownMenuContent,
@@ -26,6 +29,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  EmptyState,
   IconButton,
   LinkButton,
   Modal,
@@ -35,6 +39,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalTrigger,
+  MultiSelect,
   Pagination,
   Popup,
   PopupAnchor,
@@ -50,6 +55,8 @@ import {
   SidePanelContent,
   SidePanelFooter,
   SidePanelHeader,
+  Skeleton,
+  SkeletonGroup,
   StatusModal,
   StatusModalClose,
   StatusModalContent,
@@ -153,9 +160,14 @@ export default function TeamMembersPage() {
   );
 }
 
+/** Which state of the screen to preview: the prototype has no server, so nothing loads or is empty by itself. */
+type ViewState = "ready" | "loading" | "empty";
+
 function TeamMembers() {
   const { show } = useToast();
-  const [members, setMembers] = React.useState<Member[]>(seedMembers);
+  const [view, setView] = React.useState<ViewState>("ready");
+  const [everyone, setMembers] = React.useState<Member[]>(seedMembers);
+  const members = React.useMemo(() => (view === "ready" ? everyone : []), [view, everyone]);
   const [query, setQuery] = React.useState("");
   const [roles, setRoles] = React.useState<Role[]>([]);
   const [page, setPage] = React.useState(1);
@@ -163,6 +175,7 @@ function TeamMembers() {
   const [panelId, setPanelId] = React.useState<string | null>(null);
   const [removeId, setRemoveId] = React.useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = React.useState(false);
+  const [selected, setSelected] = React.useState<string[]>([]);
 
   const titleRef = React.useRef<HTMLHeadingElement>(null);
   const nameButtons = React.useRef(new Map<string, HTMLButtonElement>());
@@ -178,6 +191,44 @@ function TeamMembers() {
   const online = members.filter((m) => m.online);
   const panelMember = members.find((m) => m.id === panelId) ?? null;
   const removeMember = members.find((m) => m.id === removeId) ?? null;
+  const shownRemove = useLastShown(removeMember);
+
+  // Row selection covers the rows on this page; members filtered or paged away stay selected.
+  const pageSelected = rows.filter((m) => selected.includes(m.id)).length;
+  const allOnPage = rows.length > 0 && pageSelected === rows.length;
+  const toggleRow = (id: string, on: boolean) => setSelected((all) => (on ? [...all, id] : all.filter((x) => x !== id)));
+  const togglePage = (on: boolean) =>
+    setSelected((all) => (on ? [...new Set([...all, ...rows.map((m) => m.id)])] : all.filter((id) => !rows.some((m) => m.id === id))));
+  const chosen = members.filter((m) => selected.includes(m.id));
+  const bulkSuspend = () => {
+    const before = chosen.map((m) => ({ id: m.id, status: m.status, online: m.online }));
+    setMembers((all) => all.map((m) => (selected.includes(m.id) ? { ...m, status: "suspended", online: false } : m)));
+    setSelected([]);
+    show({
+      status: "neutral",
+      title: `${before.length} ${before.length === 1 ? "member is" : "members are"} suspended`,
+      actionLabel: "Undo",
+      onAction: () => setMembers((all) => all.map((m) => ({ ...m, ...before.find((b) => b.id === m.id) }))),
+    });
+  };
+  const bulkRole = (role: Role) => {
+    setMembers((all) => all.map((m) => (selected.includes(m.id) ? { ...m, role } : m)));
+    show({ status: "positive", title: `${chosen.length} ${chosen.length === 1 ? "member is" : "members are"} now ${ROLES[role].label}s` });
+    setSelected([]);
+  };
+  const bulkRemove = () => {
+    const snapshot = members;
+    setMembers((all) => all.filter((m) => !selected.includes(m.id)));
+    show({
+      status: "neutral",
+      title: `${chosen.length} ${chosen.length === 1 ? "member was" : "members were"} removed from Northwind Studio`,
+      actionLabel: "Undo",
+      onAction: () => setMembers(snapshot),
+    });
+    setSelected([]);
+    titleRef.current?.focus();
+  };
+  const exportCsv = () => show({ status: "positive", title: `Exported ${chosen.length} ${chosen.length === 1 ? "member" : "members"} to CSV` });
 
   const update = (id: string, patch: Partial<Member>) => setMembers((all) => all.map((m) => (m.id === id ? { ...m, ...patch } : m)));
 
@@ -229,7 +280,8 @@ function TeamMembers() {
       joined: "Invited Nov 27, 2026",
       groups: [],
     }));
-    setMembers((all) => [...added, ...all]);
+    setMembers((all) => (view === "empty" ? added : [...added, ...all]));
+    setView("ready");
     setPage(1);
     setInviteOpen(false);
     show({
@@ -249,6 +301,23 @@ function TeamMembers() {
             </BreadcrumbItem>
             <BreadcrumbItem>Team members</BreadcrumbItem>
           </Breadcrumbs>
+          <Select
+            label="Preview state"
+            size="small"
+            value={view}
+            onValueChange={(v) => {
+              setView(v as ViewState);
+              setSelected([]);
+              setPanelId(null);
+              setPage(1);
+              if (v === "ready") setMembers(seedMembers());
+            }}
+            wrapperClassName="w-size-28"
+          >
+            <SelectItem value="ready">Data</SelectItem>
+            <SelectItem value="loading">Loading</SelectItem>
+            <SelectItem value="empty">Empty</SelectItem>
+          </Select>
           <div className="flex flex-col gap-gap-11 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-gap-5">
               <Typography as="h1" variant="title-small" tone="strong">
@@ -277,7 +346,9 @@ function TeamMembers() {
                 Members
               </CardTitle>
               <CardDescription>
-                {members.length} people · {members.filter((m) => m.status === "invited").length} invites pending
+                {view === "loading"
+                  ? "People who can open this workspace"
+                  : `${members.length} people · ${members.filter((m) => m.status === "invited").length} invites pending`}
               </CardDescription>
             </div>
             <div className="flex w-full flex-col gap-gap-5 sm:flex-row sm:items-center">
@@ -306,31 +377,53 @@ function TeamMembers() {
             </div>
           </CardHeader>
 
-          {rows.length === 0 ? (
-            <CardContent className="flex flex-col items-center gap-gap-7 py-gap-16 text-center">
-              <Typography as="p" variant="label-strong-medium" tone="strong">
-                No members match {q ? `“${query.trim()}”` : "these roles"}
-              </Typography>
-              <Typography variant="body-medium" tone="subtle">
-                Check the spelling, or clear the search and role filters to see everyone.
-              </Typography>
-              <Button
-                variant="secondary"
-                appearance="border"
-                size="small"
-                onClick={() => {
-                  setQuery("");
-                  setRoles([]);
-                  setPage(1);
-                }}
-              >
-                Clear filters
-              </Button>
-            </CardContent>
+          {view === "loading" ? (
+            <MembersSkeleton />
+          ) : view === "empty" ? (
+            <EmptyState
+              titleAs="h3"
+              icon={<Users />}
+              title="No members yet"
+              description="Invite the people you work with. They show up here as soon as the invite is sent."
+              action={
+                <Button variant="secondary" appearance="border" size="small" onClick={() => setInviteOpen(true)}>
+                  Invite people
+                </Button>
+              }
+            />
+          ) : rows.length === 0 ? (
+            <EmptyState
+              titleAs="h3"
+              icon={<SearchIcon />}
+              title={<>No members match {q ? `“${query.trim()}”` : "these roles"}</>}
+              description="Check the spelling, or clear the search and role filters to see everyone."
+              action={
+                <Button
+                  variant="secondary"
+                  appearance="border"
+                  size="small"
+                  onClick={() => {
+                    setQuery("");
+                    setRoles([]);
+                    setPage(1);
+                  }}
+                >
+                  Clear filters
+                </Button>
+              }
+            />
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-0">
+                    <Checkbox
+                      size="small"
+                      aria-label="Select all members on this page"
+                      checked={allOnPage ? true : pageSelected > 0 ? "indeterminate" : false}
+                      onCheckedChange={(v) => togglePage(v === true)}
+                    />
+                  </TableHead>
                   <TableHead>Person</TableHead>
                   <TableHead className="hidden sm:table-cell">Role</TableHead>
                   <TableHead className="hidden sm:table-cell">Status</TableHead>
@@ -342,12 +435,22 @@ function TeamMembers() {
               </TableHeader>
               <TableBody>
                 {rows.map((m) => (
-                  <TableRow key={m.id} selected={m.id === panelId}>
+                  <TableRow key={m.id} selected={m.id === panelId || selected.includes(m.id)}>
                     <TableCell>
-                      {/* stand-in: Entity — GAPS.md "Entity" line (Figma Table Cell Type=Person) */}
-                      <div className="flex min-w-0 items-center gap-gap-7">
-                        <Avatar name={m.name} alt="" size="medium" status={m.online} statusLabel="Online" />
-                        <div className="flex min-w-0 flex-col">
+                      <Checkbox
+                        size="small"
+                        aria-label={`Select ${m.name}`}
+                        checked={selected.includes(m.id)}
+                        onCheckedChange={(v) => toggleRow(m.id, v === true)}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Entity
+                        type="avatar"
+                        name={m.name}
+                        status={m.online}
+                        statusLabel="Online"
+                        title={
                           <LinkButton
                             variant="secondary"
                             // cn() does not merge token padding (px-gap-0 loses to px-gap-5), so cancel the padding with margins to align with the email.
@@ -361,15 +464,17 @@ function TeamMembers() {
                           >
                             {m.name}
                           </LinkButton>
-                          <span className="truncate type-body-small text-secondary">
+                        }
+                        description={
+                          <>
                             {/* Role and Status columns are hidden below sm; they take the email's place there. */}
                             <span className="sm:hidden">
                               {ROLES[m.role].label} · {STATUS[m.status].label}
                             </span>
                             <span className="hidden sm:inline">{m.email}</span>
-                          </span>
-                        </div>
-                      </div>
+                          </>
+                        }
+                      />
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">{ROLES[m.role].label}</TableCell>
                     <TableCell className="hidden sm:table-cell">
@@ -417,22 +522,47 @@ function TeamMembers() {
         </Card>
       </div>
 
+      <ActionBar
+        count={selected.length}
+        countLabel={(n) => `${n} ${n === 1 ? "member" : "members"} selected`}
+        onClear={() => setSelected([])}
+        moreActions={
+          <>
+            {(Object.keys(ROLES) as Role[]).map((r) => (
+              <DropdownMenuItem key={r} icon={<UserCog />} onSelect={() => bulkRole(r)}>
+                Make {ROLES[r].label}
+              </DropdownMenuItem>
+            ))}
+          </>
+        }
+      >
+        <Button size="small" variant="secondary" appearance="border" prefixIcon={<Download />} onClick={exportCsv}>
+          Export
+        </Button>
+        <Button size="small" variant="secondary" appearance="border" prefixIcon={<PauseCircle />} onClick={bulkSuspend}>
+          Suspend
+        </Button>
+        <Button size="small" variant="danger" appearance="border" prefixIcon={<Trash2 />} onClick={bulkRemove}>
+          Remove
+        </Button>
+      </ActionBar>
+
       <MemberPanel
         member={panelMember}
         onOpenChange={(open) => !open && setPanelId(null)}
-        returnFocus={() => panelId && nameButtons.current.get(panelId)?.focus()}
+        returnFocus={(id) => nameButtons.current.get(id)?.focus()}
         onSaveRole={(m, r) => changeRole(m, r)}
       />
 
       <StatusModal open={removeMember != null} onOpenChange={(open) => !open && setRemoveId(null)}>
-        {removeMember && (
+        {shownRemove && (
           <StatusModalContent
             type="danger"
-            title={`Remove ${removeMember.name}?`}
-            description={`They lose access to Northwind Studio and its ${removeMember.groups.length || "no"} group${removeMember.groups.length === 1 ? "" : "s"} right away. Their files stay in the workspace. To bring them back, invite them again.`}
+            title={`Remove ${shownRemove.name}?`}
+            description={`They lose access to Northwind Studio and its ${shownRemove.groups.length || "no"} group${shownRemove.groups.length === 1 ? "" : "s"} right away. Their files stay in the workspace. To bring them back, invite them again.`}
             onCloseAutoFocus={(e) => {
               e.preventDefault();
-              const target = removeFocusTarget.current ?? moreButtons.current.get(removeMember.id) ?? titleRef.current;
+              const target = removeFocusTarget.current ?? moreButtons.current.get(shownRemove.id) ?? titleRef.current;
               removeFocusTarget.current = null;
               target?.focus();
             }}
@@ -456,6 +586,30 @@ function TeamMembers() {
 }
 
 /* ---------- Online now ---------- */
+
+/** The table while it loads: a header row and ten rows at the real heights, so nothing jumps when members arrive. */
+function MembersSkeleton() {
+  return (
+    <SkeletonGroup label="Loading members">
+      <div className="flex h-size-15 items-center border-b border-default px-gap-9">
+        <Skeleton className="w-size-20" />
+      </div>
+      {Array.from({ length: 10 }, (_, i) => (
+        <div key={i} className="flex h-size-18 items-center gap-gap-9 border-b border-default px-gap-9">
+          <Skeleton className="max-w-size-9" />
+          <Skeleton shape="circle" size="medium" />
+          <Skeleton className={i % 3 === 1 ? "max-w-size-26" : "max-w-size-28"} />
+          <Skeleton className="ml-auto hidden max-w-size-20 sm:flex" />
+          <Skeleton shape="rect" className="hidden h-size-11 w-size-20 sm:block" />
+        </div>
+      ))}
+      <div className="mt-gap-7 flex items-center justify-between border-t border-default px-gap-12 py-gap-9">
+        <Skeleton shape="rect" className="h-size-13 w-size-26" />
+        <Skeleton shape="rect" className="h-size-13 w-size-26" />
+      </div>
+    </SkeletonGroup>
+  );
+}
 
 function OnlineNow({ people }: { people: Member[] }) {
   const [open, setOpen] = React.useState(false);
@@ -491,10 +645,8 @@ function OnlineNow({ people }: { people: Member[] }) {
           <PopupBody>
             <ul className="m-0 flex list-none flex-col gap-gap-7 p-gap-0">
               {people.map((p) => (
-                <li key={p.id} className="flex items-center gap-gap-5">
-                  {/* stand-in: Entity — GAPS.md "Entity" line */}
-                  <Avatar name={p.name} alt="" size="small" status statusLabel="Online" />
-                  <span className="type-label-small text-body">{p.name}</span>
+                <li key={p.id}>
+                  <Entity type="avatar" size="medium" name={p.name} title={p.name} status statusLabel="Online" />
                 </li>
               ))}
             </ul>
@@ -569,17 +721,25 @@ function RowActions({
 
 /* ---------- Member details ---------- */
 
+/** The last item shown, so an overlay keeps its content while it closes. */
+function useLastShown<T>(item: T | null) {
+  const [last, setLast] = React.useState(item);
+  if (item !== null && item !== last) setLast(item);
+  return item ?? last;
+}
+
 function MemberPanel({
-  member,
+  member: openMember,
   onOpenChange,
   returnFocus,
   onSaveRole,
 }: {
   member: Member | null;
   onOpenChange: (open: boolean) => void;
-  returnFocus: () => void;
+  returnFocus: (id: string) => void;
   onSaveRole: (m: Member, role: Role) => void;
 }) {
+  const member = useLastShown(openMember);
   const [role, setRole] = React.useState<Role>("viewer");
   const [shownId, setShownId] = React.useState<string | null>(null);
   // Reset the role field each time a different member opens.
@@ -589,14 +749,14 @@ function MemberPanel({
   }
 
   return (
-    <SidePanel open={member != null} onOpenChange={onOpenChange}>
+    <SidePanel open={openMember != null} onOpenChange={onOpenChange}>
       {member && (
         <SidePanelContent
           size="small"
           onCloseAutoFocus={(e) => {
             // Opened from the row's name button, which isn't a SidePanelTrigger.
             e.preventDefault();
-            returnFocus();
+            returnFocus(member.id);
           }}
         >
           <SidePanelHeader
@@ -720,7 +880,7 @@ function Detail({ term, value }: { term: string; value: string }) {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function InviteForm({ existing, onInvite }: { existing: Member[]; onInvite: (emails: string[], role: Role) => void }) {
-  const [emails, setEmails] = React.useState("");
+  const [emails, setEmails] = React.useState<string[]>([]);
   const [role, setRole] = React.useState<Role>("editor");
   const [message, setMessage] = React.useState("");
   const [error, setError] = React.useState<string | undefined>();
@@ -729,19 +889,11 @@ function InviteForm({ existing, onInvite }: { existing: Member[]; onInvite: (ema
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const list = emails
-      .split(/[\s,;]+/)
-      .map((s) => s.trim().toLowerCase())
-      .filter(Boolean);
-    const bad = list.find((s) => !EMAIL.test(s));
-    const taken = list.find((s) => existing.some((m) => m.email === s));
-    const found = !list.length
-      ? "Enter at least one email address, for example sam@northwind.studio."
-      : bad
-        ? `“${bad}” isn't a full email address. Check it has a name, an @ and a domain.`
-        : taken
-          ? `${taken} is already in this workspace. Remove it from the list to send the rest.`
-          : undefined;
+    const list = emails.map((s) => s.toLowerCase());
+    const found = !list.length ? "Enter at least one email address, for example sam@northwind.studio." : undefined;
+    // An address the field rejected is still in it with its error: fix that before sending.
+    const rejected = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (!found && rejected) return rejected.focus();
     setError(found);
     if (found) {
       requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
@@ -755,17 +907,25 @@ function InviteForm({ existing, onInvite }: { existing: Member[]; onInvite: (ema
     <form onSubmit={submit} noValidate className="flex min-h-0 flex-1 flex-col">
       <ModalHeader title="Invite people" description="They'll get an email with a link to join Northwind Studio." />
       <ModalBody className="grid gap-gap-11">
-        <TextArea
+        <MultiSelect
           label="Email addresses"
-          rows={3}
-          placeholder="sam@northwind.studio, alex@northwind.studio"
+          options={[]}
+          allowCustomValues
+          // Each address is checked as it is added, so a mistake is caught before Send.
+          validateCustomValue={(text) => {
+            const email = text.toLowerCase();
+            if (!EMAIL.test(email)) return `“${text}” isn't a full email address. Check it has a name, an @ and a domain.`;
+            if (existing.some((m) => m.email === email)) return `${email} is already in this workspace. Enter someone new.`;
+            return undefined;
+          }}
+          placeholder="sam@northwind.studio"
           value={emails}
-          onChange={(e) => {
-            setEmails(e.target.value);
+          onValueChange={(next) => {
+            setEmails(next);
             if (error) setError(undefined);
           }}
           error={error}
-          helperText="Separate addresses with commas or new lines."
+          helperText="Press Enter or type a comma after each address."
         />
         <Select label="Role" value={role} onValueChange={(v) => setRole(v as Role)} helperText={ROLES[role].description}>
           {(Object.keys(ROLES) as Role[]).map((r) => (

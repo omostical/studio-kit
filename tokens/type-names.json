@@ -1,0 +1,40 @@
+{
+  "_about": "Type names (docs/TYPE-NAMES.md). styles: new name to the Figma text styles it replaces; the first one supplies the values, and tokens:build fails if the others stop matching it. roles: what a text is for, pointing at one style. uppercase: roles set in capitals. Usage text is in tokens/usage.json.",
+  "styles": {
+    "heading-5xl": ["Title/Large"],
+    "heading-4xl": ["Title/Medium"],
+    "heading-3xl": ["Title/Small"],
+    "heading-3xl-medium": ["Subtitle/Large"],
+    "heading-2xl": ["Subtitle/Medium"],
+    "heading-xl": ["Subtitle/Small"],
+    "text-lg": ["Label/Large", "Number/Large"],
+    "text-lg-medium": ["Label/Strong/Large", "Subtitle/XSmall", "Number/Strong/Large"],
+    "text-md": ["Label/Medium", "Number/Medium"],
+    "text-md-medium": ["Label/Strong/Medium", "Number/Strong/Medium"],
+    "text-sm": ["Body/Medium", "Label/Small", "Number/Small"],
+    "text-sm-medium": ["Label/Strong/Small", "Number/Strong/Small"],
+    "text-sm-semibold": ["Body/Strong/Medium"],
+    "text-xs": ["Caption/Medium", "Body/Small", "Number/XSmall"],
+    "text-xs-medium": ["Caption/Strong/Medium", "Number/Strong/XSmall"],
+    "text-xs-semibold": ["Body/Strong/Small"],
+    "text-2xs": ["Caption/Small"],
+    "text-2xs-medium": ["Caption/Strong/Small"],
+    "paragraph-md": ["Body/Large"],
+    "paragraph-md-semibold": ["Body/Strong/Large"]
+  },
+  "uppercase": ["group-label"],
+  "roles": {
+    "page-title": "heading-2xl",
+    "dialog-title": "text-md-medium",
+    "metric": "heading-2xl",
+    "section-title": "text-md-medium",
+    "card-title": "text-sm-medium",
+    "field-label": "text-sm-medium",
+    "description": "text-sm",
+    "cell": "text-sm",
+    "table-head": "text-xs-medium",
+    "group-label": "text-2xs-medium",
+    "helper": "text-xs",
+    "meta": "text-xs"
+  }
+}

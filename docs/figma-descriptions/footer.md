@@ -1,4 +1,4 @@
-**Status: planned** — Figma only; there is no code component yet.
+**Status: beta** — in code as `Modal`.
 
 The actions area of a **Modal**. Used inside Modal, not on its own.
 
@@ -10,4 +10,5 @@ The actions area of a **Modal**. Used inside Modal, not on its own.
 ---
 
 **Usage guidelines**
+- In code: `<ModalFooter divider>` inside ModalContent, Primary action last.
 - Put the Primary action last; use Danger for destructive confirmations.

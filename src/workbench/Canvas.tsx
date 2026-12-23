@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { IconButton } from "@/components/IconButton";
 import { Tooltip } from "@/components/Tooltip";
 import { Breakdown } from "./Breakdown";
+import { StatesGrid } from "./StatesGrid";
 import type { ComponentMeta, SizeValues } from "./types";
 import { Segmented } from "./ui";
 import type { ColorTarget } from "./Panel";
@@ -14,9 +15,9 @@ import type { Theme } from "./Sidebar";
 const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
 /** Properties: play with the props on one live instance. Style: tune sizes and colours, saved to code. Breakdown: the parts. */
-export type View = "properties" | "style" | "breakdown";
+export type View = "properties" | "style" | "states" | "breakdown";
 
-const VIEW_LABELS: Record<View, string> = { properties: "Properties", style: "Style", breakdown: "Breakdown" };
+const VIEW_LABELS: Record<View, string> = { properties: "Properties", style: "Style", states: "States", breakdown: "Breakdown" };
 
 /** The canvas's view switch. A component without a playground has no Properties; one without metadata has no Style. */
 export function ViewSwitch({ value, onChange, views }: { value: View; onChange: (v: View) => void; views: readonly View[] }) {
@@ -78,7 +79,7 @@ export function CanvasFrame({
       style={dots ? { backgroundImage: "radial-gradient(var(--border-default) 1px, transparent 1px)", backgroundSize: "16px 16px" } : undefined}
     >
       {/* Toolbar */}
-      <div className="flex items-center justify-between gap-gap-5 p-gap-7">
+      <div className="flex flex-wrap items-center justify-between gap-gap-5 p-gap-7">
         {toolbarStart ?? <span />}
         <div role="toolbar" aria-label="Canvas" className="flex items-center gap-gap-1 rounded-control-xl border border-subtle bg-surface-section p-gap-2 shadow-elevation-low">
           <ToolButton
@@ -194,6 +195,8 @@ export function Canvas({
     >
       {view === "breakdown" ? (
         <Breakdown meta={meta} size={size} values={values} className={className} part={part} onSelect={onPick} />
+      ) : view === "states" ? (
+        <StatesGrid meta={meta} size={size} className={className} />
       ) : (
         <>
           <figure className="grid justify-items-center gap-gap-7">

@@ -60,7 +60,7 @@ function WorkbenchInner() {
   /** A component that has a playground but no metadata (Slider): Properties and Breakdown only. */
   const [playOnly, setPlayOnly] = React.useState<string | null>(null);
   const playground = playOnly ? playgrounds[playOnly] : playgrounds[meta.name];
-  const views: View[] = playOnly ? ["properties", "breakdown"] : playground ? ["properties", "style", "breakdown"] : ["style", "breakdown"];
+  const views: View[] = playOnly ? ["properties", "breakdown"] : playground ? ["properties", "style", "states", "breakdown"] : ["style", "states", "breakdown"];
   const [viewChoice, setView] = React.useState<View>("properties");
   const view: View = views.includes(viewChoice) ? viewChoice : views[0];
   /** Each playground's property values, kept while you move between components. */

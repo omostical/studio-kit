@@ -1,5 +1,5 @@
 ---
-description: Recipes for building screens and prototypes from Studio Kit components (consumer agents).
+description: Recipes for building screens and prototypes from Canter components (consumer agents).
 paths:
   - "src/app/prototypes/**"
 globs: src/app/prototypes/**
@@ -13,6 +13,11 @@ and when to use each one: `DESIGN.md`.
 
 ## Layout recipes
 
+- **Component prototypes** (one module, not a whole page): wrap it in `<ComponentFrame title description>` from
+  `src/app/prototypes/ComponentFrame.tsx` (white page, bordered box, grey 3:2 stage, caption with the h1 below);
+  centre the module with `mx-auto` and a real-page width (`max-w-3xl` for a wide card, `max-w-md` for a small one).
+  Start from `templates/component`. Everything below applies to the module too; the app shell and content width
+  rules are for product screens only.
 - **Content width (a project setting):** when you set up a project's first page, pick its content width once and
   use it on every page of that project: **896px `max-w-4xl` (default)**, 1024px `max-w-5xl` for data-heavy apps
   (wide tables, dashboards), 768px `max-w-3xl` for reading and single forms. Write the choice in the project's
@@ -20,18 +25,27 @@ and when to use each one: `DESIGN.md`.
 - **Page shell:** content padding sits outside the width cap, so the text column gets the full width:
   `<div className="px-gap-9 py-gap-12 sm:px-gap-13 sm:py-gap-16"><div className="mx-auto flex max-w-4xl flex-col
   gap-gap-14">…</div></div>` (16px gutter on phones, 28px from `sm`). Standalone pages (no app shell) put that in
-  `<main className="min-h-screen bg-canvas">` (white Cards on the grey page). Header: page title `Typography as="h1" variant="subtitle-medium" tone="strong"` (24px; keep
-  `title-small`, 32px, for marketing and empty hero screens), description `body-medium` + `tone="subtle"` 4px
+  `<main className="min-h-screen bg-canvas">` (white Cards on the grey page). Header: page title `Typography as="h1" variant="page-title"` (24px; keep
+  `title-small`, 32px, for marketing and empty hero screens), description `description` 4px
   below (`flex flex-col gap-gap-3`); header to first section `gap-gap-14`, sections `gap-gap-14`.
-- **App shell (page, sidebar, panel):** the grey `bg-canvas` page holds a full-height `Sidebar` (`bg-canvas`, no
-  divider, `SidebarHeader` with the workspace logo, name and collapse button at the top) and a white panel
-  (`main`, `bg-surface`) that runs to the top of the window. From `md`: an 8px gap above and to the right of the
-  panel and below it (`md:pt-gap-5 md:pr-gap-5 md:pb-gap-5`), `md:rounded-container-xl`, `md:border md:border-default`,
-  and the panel scrolls inside itself (`h-screen` frame, `overflow-y-auto` on `main`). The header (search,
-  notifications, account) is the first thing inside the panel, with the same side padding as the content. Below
-  `md` the sidebar is a drawer behind an "Open sidebar" `IconButton` in the header, the panel goes edge to edge
-  with square corners and no border, and the header sticks to the top. Reference: `PanelFrame` in
-  `src/app/prototypes/tidewater/shell.tsx`.
+- **Content area (ask first):** an app shell's page comes in two styles, and the designer picks one per project.
+  Before building the first screen of a project with an app shell, ask: "Rounded content area (a white panel inset
+  on the grey canvas) or flat (straight edges, edge to edge)?" Don't choose it yourself and don't mix the two in
+  one project. Write the answer in the project's shell or layout file as a comment, next to the content width, and
+  later screens reuse it. Both styles are in code: `AppShell contentArea="inset" | "flat"`; the dashboard template's "Content area"
+  select previews both.
+  - `inset` (rounded): grey `bg-canvas` frame; `Sidebar divider={false}` on `bg-canvas`; from `md` the white
+    panel (`main`, `bg-surface`) sits 8px in from the top, right and bottom (`md:pt-gap-5 md:pr-gap-5
+    md:pb-gap-5`) with `md:rounded-container-xl md:border md:border-default`.
+  - `flat`: the page fills the rest of the window with straight edges and no gap; the Sidebar keeps its own
+    background and its divider line.
+- **App shell (page, sidebar, panel):** use `AppShell` (`@/components/AppShell`): pass the project's
+  `contentArea`, the `Sidebar` as `sidebar` (`SidebarHeader` with the workspace logo, name and collapse button at the
+  top), the header row (search, notifications, account) as `header`, and the page's header and sections as children;
+  they land in the content column with the gutters and `gap-gap-14` above, so don't add the page-shell wrapper
+  again. It gives the skip link, the page scrolling inside itself, and below `md` the sidebar as a drawer behind an
+  "Open sidebar" button with focus moved in and back. Don't hand-build the frame; a project that needs another frame
+  (a NavigationBar on top, a work panel on the right) logs a gap. Reference: the dashboard template.
 - **Forms:** a `Card` (or `container={false}` on a white page) with fields stacked `grid gap-gap-9` (16px); actions
   in `CardFooter` (secondary-border Cancel, then Primary; the same order in Modal, Popup and StatusModal footers).
   Exception: `SidePanelFooter` follows its Figma footer, Primary first, then Cancel. Two-column fields:
@@ -62,33 +76,37 @@ and when to use each one: `DESIGN.md`.
   Compare them in `/prototypes/tidewater/tabs-lab`.
 - **Lists / data:** toolbar row (`Input` with search prefix + filter/primary Buttons, `gap-gap-5`) above a `Table`
   in a Card; statuses as `Badge`; one or two row actions as `IconButton` + `Tooltip`, three or more as a `DropdownMenu` behind a "More" `IconButton` (`aria-label` names the row); numbers `numeric`.
-- **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of Cards; key number
-  `Typography as="p" variant="subtitle-small"` (20px, smaller than the 24px page h1), label `caption-medium
-  tone="subtle"` above it, 4px apart.
+- **Dashboards:** responsive grid `grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12` of `StatCard`s (in a `ul`,
+  one per `li`): `label`, `value`, `change` with `trend`, and `goodWhen="down"` for numbers that should fall
+  (refunds, open tickets); `loading` while they load. Other dashboard panels are Cards.
 - **Grid and flex children:** a child that holds a Table, a horizontal ProgressStepper or other wide content needs
   `min-w-0`, or it grows to its content and the whole page scrolls sideways.
-- **Empty / loading / error states:** every screen that has one shows it — empty: one sentence + one Primary
-  action; error: `Alert status="error"` with a retry; loading: `Button loading` or skeleton blocks in
-  `bg-surface-muted`.
+- **Empty / loading / error states:** every screen that has one shows it — empty: `EmptyState` (icon, title, one
+  line of help, one action; `titleAs="h3"` inside a titled Card; the same component for a search with no
+  results, where the action is a secondary border Button such as "Clear filters"); error: `Alert status="error"` with a retry; loading: `Skeleton` shapes in a `SkeletonGroup` that names
+  what is loading, shaped like the real content; `Spinner` when the shape isn't known; `Button loading` while an
+  action runs.
 
 ## Type and spacing rhythm (app screens)
 
-Learned from calm product screens (files, integrations, members settings; Dec 2026). Hierarchy comes from a few
+Learned from calm product screens and affectUI's type style (Dec 2026). Hierarchy comes from a few
 clear size steps and from space that grows with distance between ideas, not from many weights or lines.
 
-**Type ladder: four steps, each clearly smaller than the one above.**
+**Type ladder: five steps, each clearly smaller than the one above.**
 
 | Role | Token | Size |
 |---|---|---|
-| Page title (one `h1`) | `subtitle-medium`, `tone="strong"` | 24/32, medium |
-| Section heading (`h2` outside a card), key number | `label-strong-medium` / `subtitle-small` | 16/20 medium / 20/28 |
-| Card title, row name, body, controls, tabs | `label-strong-small` / `body-medium` | 13/20 |
-| Meta: helper text, dates, counts, stat labels | `caption-medium` / `body-small`, `tone="subtle"` | 12/16 |
+| Page title (one `h1`), key number | `page-title`, `metric` | 24/32 medium |
+| Section heading (`h2` outside a card), overlay title | `section-title`, `dialog-title` | 15/20 medium |
+| Card title, field label; description, cell, body, controls, tabs | `card-title`, `field-label`; `description`, `cell`, `text-sm` | 13/20, titles medium |
+| Meta: helper text, dates, counts, stat labels | `helper`, `meta` | 12/16 |
+| Group heading in a menu or list | `group-label` | 10/16 medium, capitals |
 
-- Don't put a 16px description under a 24px title: the description is body text (13px), told apart by colour.
+- The description under any title is body text (13px), told apart by colour.
+- No 18, 20 or 32px text in app screens: a size between 15 and 24 makes titles look inconsistent.
 - Weight carries the second level, size the first: a 13px medium title over 13px regular secondary text is enough
-  inside a card. Never bump a card title to 16 or 20 to make it "feel like a heading".
-- One display size per screen. If a stat, a card title and the h1 are all big, nothing is.
+  inside a card. Never bump a card title to 15 or 20 to make it "feel like a heading".
+- One display size per screen, 24px: the page title and key numbers share it. Card, section and overlay titles never do.
 - `title-*` and `subtitle-large` (32px) are for marketing pages, empty-state heroes and showcases, not app screens.
 
 **Spacing grows with the distance between ideas.** Pick the gap by the relationship, never by eye:
@@ -114,9 +132,9 @@ clear size steps and from space that grows with distance between ideas, not from
 Learned from calm, dense product UIs (Dec 2026). The tokens already carry the values; these are the choices that
 keep a screen quiet.
 
-- **App shell:** `NavigationBar` and `Sidebar` (`divider={false}`) sit on `bg-canvas`; the page is one white
-  panel, `bg-surface sm:rounded-container-lg sm:shadow-default`, inset by `gap-4` on the right and bottom. No
-  rules between the bars and the page: the panel's edge does the separating.
+- **App shell:** with the `inset` content area, `NavigationBar` and `Sidebar` (`divider={false}`) sit on
+  `bg-canvas` and the page is one white panel: no rules between the bars and the page, the panel's edge does the
+  separating. With `flat`, the Sidebar's divider and the NavigationBar's bottom border are the only lines.
 - **Two greys do the work:** names, titles and values the reader came for in `text-body`/`text-primary`;
   everything that describes them (column headers, other columns, dates, counts, descriptions) in
   `text-secondary`. `text-tertiary` is for icons and hints beside text that already carries the meaning, never
@@ -157,6 +175,14 @@ One `h1` (the page title), then `h2` per section — `CardTitle` is `h2` by defa
   element that still exists (the next row's button, the section heading with `tabIndex={-1}`).
 - Forms inside a modal: wrap Header/Body/Footer in one `<form noValidate>` with
   `className="flex min-h-0 flex-1 flex-col"`; on a failed submit, focus the first `[aria-invalid="true"]` field.
+
+## Long text
+
+Text stays on one line unless the design says it wraps (`AGENTS.md` rule 7). Cut it off with `truncate` (inside a
+box with a width or `min-w-0`), and show the whole value in a `Tooltip` on hover and keyboard focus, only when it is
+actually cut off. Table and Spreadsheet do this for text given as a string (TableCell `truncate="middle"` / `wrap`); set `truncate: "middle"` on a column whose values differ at the end
+(file names, IDs) and `wrap: true` only on note or description columns. Payment methods always keep `•••• 4444`
+visible. Icons and avatars next to cut-off text get `shrink-0` so the text gives way, not the icon.
 
 ## Tables at 375px
 

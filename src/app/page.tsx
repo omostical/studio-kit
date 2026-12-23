@@ -1,28 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Component,
-  Github,
-  Layers,
-  LayoutGrid,
-  Menu,
-  Palette,
-  PlayCircle,
-  Settings2,
-} from "@omostical/studio-kit/icons";
-import {
-  Avatar,
-  AvatarGroup,
-  Badge,
   Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  Chip,
   Divider,
   DropdownMenu,
   DropdownMenuContent,
@@ -30,332 +9,278 @@ import {
   DropdownMenuTrigger,
   IconButton,
   LinkButton,
-  ProgressBar,
-  Search,
-  Switch,
-  Tag,
   Typography,
 } from "@omostical/studio-kit";
+import { ArrowRight, ArrowUpRight, Check, Menu } from "@omostical/studio-kit/icons";
+import { CanterLogo } from "@/site/CanterLogo";
+import { siteComponents } from "@/site/catalog";
+import { CodeSnippet } from "@/site/CodeSnippet";
+import { ComponentWall } from "@/site/home/ComponentWall";
+import { CrmDemo } from "@/site/home/CrmDemo";
+import { flushLink, quietLink } from "@/site/home/quietLink";
+import { ThemeSwitch } from "@/site/home/ThemeSwitch";
+import { Workflow } from "@/site/home/Workflow";
+import { cn } from "@/lib/utils";
 
 /*
- * The Studio Kit home page, built only from kit components and tokens (see .agents/rules/screens.md).
- * Content width: 896px (max-w-4xl), the kit's default. A standalone page: grey bg-canvas with white Cards.
- * Marketing type: title-large for the h1, subtitle-medium for section titles, subtitle-large for key numbers.
+ * The Canter home page, built only from kit components and tokens.
+ * Content width: 1152px (max-w-6xl), wider than an app screen, so the CRM has room for its sidebar and four stages.
+ * Marketing type, kept small: heading-3xl-medium for the h1, heading-2xl for section titles, paragraph-md for the
+ * sentence under either, section-title (15px) and description (13px) in the bento boxes, text-sm for the rest. Two
+ * text colours: primary for titles, secondary for everything that explains them, links included (quietLink). White
+ * page, so the greys stay clean.
+ * Spacing: title to sentence 12px, heading to content 40px, section to section 128px.
  */
 
+export const metadata: Metadata = {
+  title: "Canter: the interface kit for data-heavy apps",
+  description: "Tables, boards, records and AI suggestions that work together, so people can see what matters and act on it.",
+};
+
 const NAV = [
-  { href: "/tokens", label: "Tokens" },
-  { href: "/components", label: "Components" },
-  { href: "/prototypes", label: "Prototypes" },
-  { href: "/workbench", label: "Workbench" },
+  { href: "/library", label: "Library" },
+  { href: "/docs", label: "Docs" },
+  { href: "/changelog", label: "Changelog" },
 ];
 
 const GITHUB = "https://github.com/omostical/studio-kit";
+const SETUP = "curl -fsSL https://canter-ui.vercel.app/install | sh";
+
+// The main things public/install.sh does. Change both together.
+const SETUP_DOES = [
+  "Installs the package with npm, pnpm, yarn or bun",
+  "Adds the tokens and fonts to your global CSS",
+  "Adds the kit’s rules for AI agents to AGENTS.md",
+];
+
 const STORYBOOK = "https://storybook-static-pi-sable.vercel.app";
 
-// Counts from docs/figma-descriptions/index.json and src/components (2026-12-05).
-const NUMBERS = [
-  { label: "Components in Figma", value: "75" },
-  { label: "Built in code", value: "43" },
-  { label: "Stable", value: "46" },
-  { label: "Themes", value: "Light + dark" },
+type SiteLink = { href: string; label: string; external?: boolean };
+
+// Where to go next, under the live components. Saving from the workbench only works in local development, so don't
+// promise it here.
+const PLACES: (SiteLink & { text: string })[] = [
+  { href: "/library", label: "Library", text: "See every component, with its variants and states." },
+  { href: "/templates", label: "Templates", text: "Start from a dashboard, settings page, sign-in or list." },
+  { href: "/playground", label: "Playground", text: "See the pieces working together, like an agent run." },
+  { href: "/foundations", label: "Foundations", text: "Look up the colours, type and spacing behind the kit." },
+  { href: "/workbench", label: "Workbench", text: "Adjust a component’s size, spacing and colour on a canvas." },
+  { href: STORYBOOK, label: "Storybook", text: "Inspect the props and test each state on its own.", external: true },
 ];
 
-const PARTS = [
+const FOOTER: { title: string; links: SiteLink[] }[] = [
   {
-    icon: <Palette />,
-    title: "Tokens",
-    description: "Every colour, space, radius, shadow and type style from Figma, with its light and dark value and when to use it.",
-    href: "/tokens",
-    action: "Browse tokens",
+    title: "Build",
+    links: [
+      { href: "/library", label: "Library" },
+      { href: "/templates", label: "Templates" },
+      { href: "/playground", label: "Playground" },
+      { href: "/workbench", label: "Workbench" },
+    ],
   },
   {
-    icon: <Component />,
-    title: "Components",
-    description: "Accessible React components whose props mirror Figma: variant, appearance and size.",
-    href: "/components",
-    action: "Browse components",
+    title: "Learn",
+    links: [
+      { href: "/docs", label: "Docs" },
+      { href: "/foundations", label: "Foundations" },
+      { href: "/changelog", label: "Changelog" },
+    ],
   },
   {
-    icon: <LayoutGrid />,
-    title: "Prototypes",
-    description: "Clickable screens built from the kit, from page templates to a full app flow, ready for review.",
-    href: "/prototypes",
-    action: "See prototypes",
-  },
-  {
-    icon: <PlayCircle />,
-    title: "Showcase",
-    description: "One component in a real product moment on an empty stage, ready to record and share.",
-    href: "/showcase",
-    action: "See the showcase",
-  },
-  {
-    icon: <Settings2 />,
-    title: "Workbench",
-    description: "Tune a component's size, spacing and colour on a canvas, then save the change back to code.",
-    href: "/workbench",
-    action: "Open the workbench",
-  },
-  {
-    icon: <Layers />,
-    title: "Storybook",
-    description: "Every component in isolation, with its props, states and accessibility checks.",
-    href: STORYBOOK,
-    action: "Open Storybook",
-    external: true,
+    title: "Elsewhere",
+    links: [
+      { href: GITHUB, label: "GitHub", external: true },
+      { href: STORYBOOK, label: "Storybook", external: true },
+      { href: "https://www.figma.com/design/yEvYgthP0qWo5EV4QUjZ8Z", label: "Figma", external: true },
+    ],
   },
 ];
 
-function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
+/** A quiet link lined up with the text around it; other sites open in a new tab. */
+function TextLink({ href, label, external, className, icon, size = "small" }: SiteLink & { className?: string; icon?: React.ReactNode; size?: "small" | "large" }) {
   return (
-    <section className="flex flex-col gap-gap-12">
-      <div className="flex flex-col gap-gap-3">
-        <Typography as="h2" variant="subtitle-medium" tone="strong">
-          {title}
-        </Typography>
-        {description && (
-          <Typography variant="body-medium" tone="subtle">
-            {description}
-          </Typography>
-        )}
-      </div>
-      {children}
-    </section>
+    <LinkButton asChild variant="secondary" size={size} suffixIcon={icon} className={cn(quietLink, flushLink, className)}>
+      {external ? (
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {label}
+        </a>
+      ) : (
+        <Link href={href}>{label}</Link>
+      )}
+    </LinkButton>
   );
 }
 
-/** A live sample of one component, with its name under it. */
-function Sample({ name, children }: { name: string; children: React.ReactNode }) {
+function SectionHeading({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-gap-5 rounded-container-lg bg-surface-muted p-gap-9">
-      <div className="flex min-h-size-20 flex-wrap items-center justify-center gap-gap-5">{children}</div>
-      <Typography variant="caption-medium" tone="subtle" className="text-center">
-        {name}
+    <div className="flex flex-col gap-gap-7">
+      <Typography as="h2" id={id} variant="heading-2xl" className="text-balance">
+        {title}
+      </Typography>
+      <Typography variant="paragraph-md" tone="subtle" className="max-w-lg text-pretty">
+        {children}
       </Typography>
     </div>
   );
 }
 
 export default function Home() {
+  const count = siteComponents().length;
   return (
-    <main className="min-h-screen bg-canvas">
-      <div className="px-gap-9 sm:px-gap-13">
-        <div className="mx-auto flex max-w-4xl flex-col">
-          {/* Top bar */}
-          <header className="flex items-center justify-between gap-gap-9 py-gap-9">
-            <Link href="/" className="flex items-center gap-gap-5 rounded-control-lg outline-none focus-visible:shadow-focus-base">
-              <span aria-hidden="true" className="flex size-size-14 items-center justify-center rounded-control-lg bg-surface-inverse type-label-strong-small text-inverse">
-                SK
-              </span>
-              <Typography variant="label-strong-medium" tone="strong">
-                Studio Kit
-              </Typography>
-            </Link>
-
-            <nav aria-label="Main" className="hidden items-center gap-gap-9 sm:flex">
+    <div className="min-h-screen bg-surface-section px-gap-9 sm:px-gap-13">
+      <a
+        href="#main"
+        className="sr-only rounded-control-lg bg-surface type-text-sm-medium text-primary focus:not-sr-only focus:absolute focus:left-gap-9 focus:top-gap-5 focus:z-10 focus:px-gap-7 focus:py-gap-5 focus:shadow-focus-base focus:outline-none"
+      >
+        Skip to content
+      </a>
+      <div className="mx-auto flex max-w-6xl flex-col">
+        <header className="flex items-center justify-between gap-gap-9 py-gap-11">
+          <Link href="/" aria-label="Canter home" className="rounded-control-lg py-gap-3 outline-none focus-visible:shadow-focus-base">
+            <CanterLogo />
+          </Link>
+          <div className="flex items-center gap-gap-5 sm:gap-gap-7">
+            <nav aria-label="Main" className="hidden items-center gap-gap-5 sm:flex">
               {NAV.map((n) => (
-                <LinkButton key={n.href} asChild variant="secondary" size="small">
+                <LinkButton key={n.href} asChild variant="secondary" size="small" className={quietLink}>
                   <Link href={n.href}>{n.label}</Link>
                 </LinkButton>
               ))}
             </nav>
-
-            <div className="flex items-center gap-gap-3">
-              <LinkButton asChild variant="secondary" size="small" prefixIcon={<Github />}>
-                <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
-              </LinkButton>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <IconButton icon={<Menu />} aria-label="Open menu" className="sm:hidden" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  {NAV.map((n) => (
-                    <DropdownMenuItem key={n.href} asChild>
-                      <Link href={n.href}>{n.label}</Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          </header>
-
-          <div className="flex flex-col gap-gap-16 pb-gap-16 pt-gap-14 sm:gap-gap-18 sm:pt-gap-18">
-            {/* Hero */}
-            <section className="flex flex-col items-start gap-gap-9">
-              <Tag color="blue" size="small">
-                Figma → tokens → React → prototypes
-              </Tag>
-              <Typography as="h1" variant="title-large" tone="strong" className="max-w-3xl text-balance">
-                One design system, from Figma to production.
-              </Typography>
-              <Typography variant="body-large" tone="subtle" className="max-w-2xl">
-                Studio Kit turns the StudioKIT 2.0 Figma library into design tokens and accessible React components, then
-                puts them to work in clickable prototypes your team can review.
-              </Typography>
-              <div className="flex flex-wrap items-center gap-gap-5 pt-gap-5">
-                <Button asChild size="large" suffixIcon={<ArrowRight />}>
-                  <Link href="/components">Browse components</Link>
-                </Button>
-                <Button asChild size="large" variant="secondary" appearance="border">
-                  <Link href="/prototypes">See prototypes</Link>
-                </Button>
-              </div>
-            </section>
-
-            {/* Key numbers */}
-            <section aria-label="Studio Kit in numbers" className="grid grid-cols-2 gap-gap-9 lg:grid-cols-4 lg:gap-gap-12">
-              {NUMBERS.map((n) => (
-                <Card key={n.label}>
-                  <CardContent className="flex flex-col gap-gap-3">
-                    <Typography variant="caption-medium" tone="subtle">
-                      {n.label}
-                    </Typography>
-                    <Typography as="p" variant="subtitle-large" tone="strong">
-                      {n.value}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              ))}
-            </section>
-
-            {/* What's inside */}
-            <Section title="What's inside" description="Six places to work with the kit, from the raw tokens to finished screens.">
-              <div className="grid gap-gap-9 sm:grid-cols-2 lg:grid-cols-3">
-                {PARTS.map((p) => (
-                  <Card key={p.title}>
-                    <CardHeader className="flex-col items-start gap-gap-7">
-                      <span aria-hidden="true" className="flex size-size-16 items-center justify-center rounded-control-lg bg-surface-muted text-secondary [&_svg]:size-size-9">
-                        {p.icon}
-                      </span>
-                      <div>
-                        <CardTitle as="h3">{p.title}</CardTitle>
-                        <CardDescription>{p.description}</CardDescription>
-                      </div>
-                    </CardHeader>
-                    <CardFooter className="mt-auto justify-start">
-                      <LinkButton asChild size="small" suffixIcon={p.external ? <ArrowUpRight /> : <ArrowRight />}>
-                        {p.external ? (
-                          <a href={p.href} target="_blank" rel="noopener noreferrer">
-                            {p.action}
-                          </a>
-                        ) : (
-                          <Link href={p.href}>{p.action}</Link>
-                        )}
-                      </LinkButton>
-                    </CardFooter>
-                  </Card>
+            <ThemeSwitch />
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <IconButton size="small" icon={<Menu />} aria-label="Open menu" className="sm:hidden" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {NAV.map((n) => (
+                  <DropdownMenuItem key={n.href} asChild>
+                    <Link href={n.href}>{n.label}</Link>
+                  </DropdownMenuItem>
                 ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </header>
+
+        <main id="main" className="flex flex-col gap-gap-22 pb-gap-22 pt-gap-16 sm:gap-gap-26 sm:pb-gap-26 sm:pt-gap-21">
+          <div className="flex flex-col gap-gap-18 sm:gap-gap-20">
+            <section aria-labelledby="hero-title" className="flex flex-col items-start gap-gap-12">
+              <div className="flex flex-col gap-gap-7">
+                <Typography as="h1" id="hero-title" variant="heading-3xl-medium" tone="strong" className="max-w-xl text-balance">
+                  The interface kit for data-heavy apps
+                </Typography>
+                <Typography variant="paragraph-md" tone="subtle" className="max-w-lg text-pretty">
+                  Tables, boards, records and AI suggestions that work together, so people can see what matters and act on it.
+                </Typography>
               </div>
-            </Section>
-
-            {/* Live samples */}
-            <Section title="Built from the parts" description="These are the real components, live on this page, in light and dark.">
-              <Card>
-                <CardContent className="grid gap-gap-9 sm:grid-cols-2 lg:grid-cols-3">
-                  <Sample name="Button">
-                    <Button size="small" variant="secondary" appearance="border">
-                      Cancel
-                    </Button>
-                    <Button size="small">Save</Button>
-                  </Sample>
-                  <Sample name="Search">
-                    <Search size="small" label="Search projects" placeholder="Search projects" wrapperClassName="w-full" />
-                  </Sample>
-                  <Sample name="Badge and Tag">
-                    <Badge status="positive" size="small">
-                      Live
-                    </Badge>
-                    <Badge status="notice" size="small">
-                      Pending
-                    </Badge>
-                    <Tag color="purple" size="small">
-                      Design
-                    </Tag>
-                  </Sample>
-                  <Sample name="Chip">
-                    <Chip size="small" pressed>
-                      All
-                    </Chip>
-                    <Chip size="small">Open</Chip>
-                    <Chip size="small">Closed</Chip>
-                  </Sample>
-                  <Sample name="Avatar group">
-                    <AvatarGroup aria-label="4 members" size="small">
-                      <Avatar name="Ada Byron" />
-                      <Avatar name="Grace Hopper" />
-                      <Avatar name="Alan Kay" />
-                      <Avatar name="Mary Allen" />
-                    </AvatarGroup>
-                  </Sample>
-                  <Sample name="Switch and Progress bar">
-                    <div className="flex w-full flex-col gap-gap-7">
-                      <Switch size="small" label="Email updates" defaultChecked />
-                      <ProgressBar label="Storage" value={64} valueText="64%" hideLabel />
-                    </div>
-                  </Sample>
-                </CardContent>
-                <CardFooter className="justify-start">
-                  <LinkButton asChild size="small" suffixIcon={<ArrowRight />}>
-                    <Link href="/components">See all components</Link>
-                  </LinkButton>
-                </CardFooter>
-              </Card>
-            </Section>
-
-            {/* Closing call to action */}
-            <Card>
-              <CardContent className="flex flex-col items-start gap-gap-9 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-col gap-gap-3">
-                  <Typography as="h2" variant="subtitle-medium" tone="strong">
-                    Start building
-                  </Typography>
-                  <Typography variant="body-medium" tone="subtle">
-                    Open a page template, or ask Claude to prototype a screen with /prototype.
-                  </Typography>
-                </div>
-                <div className="flex flex-wrap gap-gap-5">
-                  <Button asChild variant="secondary" appearance="border" prefixIcon={<Github />}>
-                    <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-                      View on GitHub
-                    </a>
-                  </Button>
-                  <Button asChild>
-                    <Link href="/prototypes">See templates</Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+              <div className="flex flex-wrap items-center gap-gap-5">
+                <Button asChild suffixIcon={<ArrowRight />}>
+                  <Link href="/library">Browse the library</Link>
+                </Button>
+                <Button asChild variant="secondary" appearance="border">
+                  <a href="#install">View setup</a>
+                </Button>
+              </div>
+            </section>
+            <CrmDemo />
           </div>
 
-          {/* Footer */}
-          <Divider />
-          <footer className="flex flex-col gap-gap-7 py-gap-12 sm:flex-row sm:items-center sm:justify-between">
-            <Typography variant="caption-medium" tone="subtle">
-              Studio Kit · open source, MIT licensed
-            </Typography>
-            <nav aria-label="Footer" className="flex flex-wrap gap-gap-9">
-              <LinkButton asChild variant="secondary" size="small">
-                <a href={STORYBOOK} target="_blank" rel="noopener noreferrer">
-                  Storybook
-                </a>
-              </LinkButton>
-              <LinkButton asChild variant="secondary" size="small">
-                <a href="https://www.figma.com/design/yEvYgthP0qWo5EV4QUjZ8Z" target="_blank" rel="noopener noreferrer">
-                  Figma
-                </a>
-              </LinkButton>
-              <LinkButton asChild variant="secondary" size="small">
-                <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
-              </LinkButton>
-            </nav>
-          </footer>
-        </div>
+          <section aria-labelledby="agents-title" className="flex flex-col gap-gap-16">
+            <SectionHeading id="agents-title" title="Your AI agent can build with it too">
+              Setup gives your agent the kit’s rules and the props of every component, so it can look things up instead of guessing.
+            </SectionHeading>
+            <Workflow />
+          </section>
+
+          <section aria-labelledby="library-title" className="flex flex-col gap-gap-16">
+            <div className="flex flex-col items-start justify-between gap-gap-9 sm:flex-row sm:items-end">
+              <SectionHeading id="library-title" title="From a single field to a full screen">
+                These are live, so try one, or start with a template.
+              </SectionHeading>
+              <Button asChild variant="secondary" appearance="border" className="shrink-0">
+                <Link href="/library">See all {count}</Link>
+              </Button>
+            </div>
+            <ComponentWall />
+            <ul className="m-0 grid list-none gap-x-gap-12 gap-y-gap-12 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {PLACES.map(({ text, ...link }) => (
+                <li key={link.href} className="flex flex-col items-start">
+                  <TextLink {...link} size="large" icon={link.external ? <ArrowUpRight /> : <ArrowRight />} className="text-primary" />
+                  <Typography variant="description">{text}</Typography>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="install" aria-labelledby="install-title" className="grid scroll-mt-gap-12 items-start gap-gap-14 lg:grid-cols-2">
+            <SectionHeading id="install-title" title="Add it to your project">
+              You can try everything here without installing it. To install, you’ll need React 19, Tailwind CSS v4 and a GitHub token with access to the private package.
+            </SectionHeading>
+            <div className="flex min-w-0 flex-col gap-gap-11">
+              <CodeSnippet prompt code={SETUP} label="the setup command" />
+              <ul className="m-0 flex list-none flex-col gap-gap-5 p-0">
+                {SETUP_DOES.map((line) => (
+                  <li key={line} className="flex items-start gap-gap-5">
+                    <Check aria-hidden="true" className="mt-gap-2 size-size-9 shrink-0 text-status-success" />
+                    <Typography variant="text-sm">{line}</Typography>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-gap-5">
+                <LinkButton asChild variant="secondary" size="small" suffixIcon={<ArrowRight />} className={cn(quietLink, flushLink)}>
+                  <Link href="/docs/installation#by-hand">Set it up by hand</Link>
+                </LinkButton>
+                <LinkButton asChild variant="secondary" size="small" suffixIcon={<ArrowUpRight />} className={quietLink}>
+                  <a href="/install" target="_blank" rel="noopener noreferrer">
+                    Read the script
+                  </a>
+                </LinkButton>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="start-title" className="flex flex-col items-start gap-gap-12">
+            <SectionHeading id="start-title" title="Start with the screen you’re building">
+              Pick one piece to try, or open a template for the whole page.
+            </SectionHeading>
+            <div className="flex flex-wrap items-center gap-gap-5">
+              <Button asChild>
+                <Link href="/library">Browse the library</Link>
+              </Button>
+              <Button asChild variant="secondary" appearance="border">
+                <Link href="/templates">Explore templates</Link>
+              </Button>
+            </div>
+          </section>
+        </main>
+
+        <Divider />
+        <footer className="flex flex-col gap-gap-16 py-gap-16 sm:flex-row sm:justify-between">
+          <div className="flex flex-col items-start gap-gap-3">
+            <Link href="/" aria-label="Canter home" className="rounded-control-lg py-gap-3 outline-none focus-visible:shadow-focus-base">
+              <CanterLogo />
+            </Link>
+            <Typography variant="description">The interface kit for data-heavy apps</Typography>
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-gap-14 sm:grid-cols-3 sm:gap-gap-20">
+            {FOOTER.map((group) => (
+              <div key={group.title} className="flex flex-col gap-gap-5">
+                <Typography variant="text-sm-medium" tone="strong">
+                  {group.title}
+                </Typography>
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {group.links.map((l) => (
+                    <li key={l.href}>
+                      <TextLink {...l} className="type-text-sm" />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </footer>
       </div>
-    </main>
+    </div>
   );
 }

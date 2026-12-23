@@ -54,3 +54,54 @@ export const Playground: Story = {
     return <Demo />;
   },
 };
+
+/** Column Divider: the first column is frozen. Scroll sideways; once content passes under it, the divider gets its shadow. */
+export const FrozenColumn: Story = {
+  render: () => (
+    <div className="w-full max-w-xs">
+      <Table size="small">
+        <TableHeader>
+          <TableRow>
+            <TableHead freeze>Customer</TableHead>
+            {["Plan", "Seats", "Country", "Owner", "Renewal"].map((h) => <TableHead key={h} className="whitespace-nowrap">{h}</TableHead>)}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {["Acme Ltd", "Northwind", "Globex"].map((c) => (
+            <TableRow key={c}>
+              <TableCell freeze className="whitespace-nowrap">{c}</TableCell>
+              {["Team", "24", "United Kingdom", "Ana Ruiz", "12 Mar 2027"].map((v) => <TableCell key={v} className="whitespace-nowrap">{v}</TableCell>)}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  ),
+};
+
+/** Text stays on one line. Long values are cut off with "…"; hover or Tab to them to see the whole value in a tooltip. */
+export const LongText: Story = {
+  render: () => (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Customer</TableHead>
+          <TableHead>Invoice file</TableHead>
+          <TableHead>Note (wraps)</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell description="accounts-payable.procurement.department@harbourandcompanyholdings.co.uk">Harbour &amp; Company Holdings Limited, London and South East regional office</TableCell>
+          <TableCell truncate="middle">invoice-2026-12-0042-harbour-and-company-holdings-limited-london.pdf</TableCell>
+          <TableCell wrap>Paid by bank transfer after the second reminder; the remittance advice is attached to the invoice.</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell description="bola@example.com">Bola Ade</TableCell>
+          <TableCell truncate="middle">invoice-2026-12-0043.pdf</TableCell>
+          <TableCell wrap>—</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  ),
+};

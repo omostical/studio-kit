@@ -1,8 +1,8 @@
 # @omostical/studio-kit
 
-Studio Kit as a package: the React components, the icons, the design tokens (light and dark) and the fonts, built
-from the StudioKIT 2.0 Figma library. Docs, the workbench and Storybook live in the repository this package comes
-from.
+Canter is the interface kit for data-heavy apps: the kind where people spend the day in tables, boards and
+records. This package has the components, the icons, the design tokens (light and dark) and the fonts. The docs, the
+workbench and Storybook live in the repository it comes from. The package keeps the kit's first name, Studio Kit.
 
 ## Use it in a project
 
@@ -82,7 +82,7 @@ settings for the project, add a secret `NPM_TOKEN` (the same read-only token), t
 
 Automerge needs "Allow auto-merge" turned on in the project's repository settings on GitHub.
 
-## Working on the package (in the Studio Kit repository)
+## Working on the package (in the Canter repository)
 
 The package builds from `src/components`, `src/icons` and `src/styles/generated` where they already live, so
 nothing about day-to-day work changes.

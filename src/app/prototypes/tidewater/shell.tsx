@@ -18,6 +18,7 @@ import {
   X,
 } from "@omostical/studio-kit/icons";
 import {
+  AppShell,
   Avatar,
   BreadcrumbItem,
   Breadcrumbs,
@@ -49,6 +50,7 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarItem,
+  type SidebarProps,
   SegmentedControl,
   SegmentedControlItem,
   SidebarSwitcher,
@@ -180,7 +182,17 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
   return (
     <LayoutContext.Provider value={value}>
-      {layout.shell === "panel" ? (
+      {!lab ? (
+        // The decided layout is AppShell's own: inset content area, 896px column, drawer on phones.
+        <AppShell
+          contentArea="inset"
+          width="4xl"
+          sidebar={<TidewaterSidebar header />}
+          header={<HeaderTools />}
+        >
+          {children}
+        </AppShell>
+      ) : layout.shell === "panel" ? (
         <PanelFrame layout={layout}>{children}</PanelFrame>
       ) : (
         <TopbarFrame>{children}</TopbarFrame>
@@ -191,22 +203,16 @@ function Frame({ children }: { children: React.ReactNode }) {
 }
 
 function TidewaterSidebar({
-  open,
-  setOpen,
   header,
-}: {
-  open: boolean;
-  setOpen: (v: boolean) => void;
-  header?: boolean;
-}) {
+  ...props
+}: Omit<SidebarProps, "children"> & { header?: boolean }) {
   const pathname = usePathname();
   return (
     <Sidebar
       id="tidewater-sidebar"
       divider={false}
       className="bg-canvas"
-      expanded={open}
-      onExpandedChange={setOpen}
+      {...props}
     >
       {header && (
         <SidebarHeader
@@ -247,7 +253,23 @@ function TidewaterSidebar({
   );
 }
 
-/** affectUI layout: grey page, full-height sidebar, a white panel that runs to the top and holds the header. */
+/** Search, notifications and account, at the right of the header row. */
+function HeaderTools() {
+  return (
+    <div className="ml-auto flex items-center gap-gap-5">
+      <Search
+        size="small"
+        label="Search clips and people"
+        placeholder="Search"
+        wrapperClassName="hidden w-size-28 md:flex"
+      />
+      <NotificationsMenu />
+      <AccountMenu />
+    </div>
+  );
+}
+
+/** Layout lab only (hand-built to try other shells). affectUI layout: grey page, full-height sidebar, a white panel that runs to the top and holds the header. */
 function PanelFrame({
   layout,
   children,
@@ -281,7 +303,7 @@ function PanelFrame({
           .filter(Boolean)
           .join(" ")}
       >
-        <TidewaterSidebar open={open} setOpen={setOpen} header />
+        <TidewaterSidebar expanded={open} onExpandedChange={setOpen} header />
       </div>
       <div
         className={[
@@ -318,16 +340,7 @@ function PanelFrame({
                 />
               </Tooltip>
             )}
-            <div className="ml-auto flex items-center gap-gap-5">
-              <Search
-                size="small"
-                label="Search clips and people"
-                placeholder="Search"
-                wrapperClassName="hidden w-size-28 md:flex"
-              />
-              <NotificationsMenu />
-              <AccountMenu />
-            </div>
+            <HeaderTools />
           </header>
           {children}
         </main>
@@ -336,7 +349,7 @@ function PanelFrame({
   );
 }
 
-/** Before: a NavigationBar across the top, the sidebar and the panel below it. */
+/** Layout lab only. Before: a NavigationBar across the top, the sidebar and the panel below it. */
 function TopbarFrame({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = React.useState(true);
   return (
@@ -375,7 +388,10 @@ function TopbarFrame({ children }: { children: React.ReactNode }) {
       </NavigationBar>
 
       <div className="flex min-h-0 flex-1">
-        <TidewaterSidebar open={sidebarOpen} setOpen={setSidebarOpen} />
+        <TidewaterSidebar
+          expanded={sidebarOpen}
+          onExpandedChange={setSidebarOpen}
+        />
         <main
           id="main"
           tabIndex={-1}
@@ -603,7 +619,9 @@ function ProjectSwitcher() {
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
-        <DropdownMenuLabel>{WORKSPACE.name}</DropdownMenuLabel>
+        <DropdownMenuLabel>
+          <span className="type-text-xs-medium normal-case">{WORKSPACE.name}</span>
+        </DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={PROJECT.name}
           onValueChange={(p) =>
@@ -675,7 +693,9 @@ function AccountMenu() {
       </Tooltip>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>
-          {ME.name} · {ME.role}
+          <span className="type-text-xs-medium normal-case">
+            {ME.name} · {ME.role}
+          </span>
         </DropdownMenuLabel>
         <DropdownMenuItem icon={<User />}>Profile</DropdownMenuItem>
         <DropdownMenuItem icon={<Settings />} asChild>
@@ -846,8 +866,36 @@ export function Page({
   crumbSeparator?: "arrow" | "slash";
   children: React.ReactNode;
 }) {
-  const { layout } = useShellLayout();
+  const { layout, lab } = useShellLayout();
   const panel = layout.shell === "panel";
+  const header = (
+    <header className="flex flex-col gap-gap-9 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-gap-3">
+        <PageCrumbs title={title} separator={crumbSeparator} />
+        <Typography as="h1" variant="subtitle-medium" tone="strong">
+          {title}
+        </Typography>
+        {description && (
+          <Typography variant="body-medium" tone="subtle">
+            {description}
+          </Typography>
+        )}
+      </div>
+      {actions && (
+        <div className="flex flex-wrap items-center gap-gap-5">
+          {actions}
+        </div>
+      )}
+    </header>
+  );
+  // AppShell gives the column, its padding and the gap between sections.
+  if (!lab)
+    return (
+      <>
+        {header}
+        {children}
+      </>
+    );
   return (
     // The padding sits outside the width cap (as affectUI does), so the text column is the full 1024 / 896 / 768px.
     <div
@@ -862,24 +910,7 @@ export function Page({
           panel ? WIDTH[layout.width] : "max-w-5xl",
         ].join(" ")}
       >
-        <header className="flex flex-col gap-gap-9 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-col gap-gap-3">
-            <PageCrumbs title={title} separator={crumbSeparator} />
-            <Typography as="h1" variant="subtitle-medium" tone="strong">
-              {title}
-            </Typography>
-            {description && (
-              <Typography variant="body-medium" tone="subtle">
-                {description}
-              </Typography>
-            )}
-          </div>
-          {actions && (
-            <div className="flex flex-wrap items-center gap-gap-5">
-              {actions}
-            </div>
-          )}
-        </header>
+        {header}
         {children}
       </div>
     </div>

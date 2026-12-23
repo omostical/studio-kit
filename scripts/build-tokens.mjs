@@ -13,6 +13,7 @@
  * Naming: the Figma path, lower-cased, "/" and spaces → "-", "%" → "pct", "," → "-".
  *   bg/fill/brand → --bg-fill-brand → Tailwind bg-fill-brand
  *   Corner Radius/Control/lg     → --corner-radius-control-lg     → Tailwind rounded-control-lg
+ *   Duration/Fast → --duration-fast → Tailwind duration-fast;  Easing/Enter → --easing-enter → Tailwind ease-enter
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -52,14 +53,35 @@ const sets = {
   typoMobile: flatten(load(cfg.sources.typography.mobile)),
 };
 
+// Motion (one mode): durations are numbers in ms, easings are strings (cubic-bezier), so they're read without
+// flatten()'s string filter. Duration/Fast and Easing/Standard are also every transition's default.
+const motion = (() => {
+  if (!cfg.sources.motion) return [];
+  const out = [];
+  const walk = (node, path) => {
+    if (!node || typeof node !== "object") return;
+    if ("$value" in node) return out.push({ path, type: node.$type, value: node.$value });
+    for (const [k, v] of Object.entries(node)) if (!k.startsWith("$")) walk(v, [...path, k]);
+  };
+  for (const [k, v] of Object.entries(load(cfg.sources.motion))) if (!k.startsWith("$")) walk(v, []);
+  for (const t of out) {
+    const ok = t.path[0] === "Duration" ? typeof t.value === "number" : t.path[0] === "Easing" && /^cubic-bezier\(/.test(t.value);
+    if (!ok) throw new Error(`motion token ${t.path.join("/")}: expected Duration/* in ms or Easing/* as cubic-bezier(), got ${JSON.stringify(t.value)}`);
+  }
+  return out;
+})();
+const motionValue = (t) => (t.path[0] === "Duration" ? `${t.value}ms` : String(t.value));
+const motionDecl = motion.map((t) => `  --${slug(t.path)}: ${motionValue(t)};`).join("\n");
+
 // Values Figma's Starter plan can't hold (it edits one mode per collection). Each replaces the exported value
 // of one token in one mode; drop it once the value is set in Figma.
-const planSets = { dark: sets.colorDark, mobile: [...sets.measMobile, ...sets.typoMobile] };
-for (const [mode, values] of Object.entries(cfg.planOverrides ?? {})) {
+const planSets = { dark: sets.colorDark, mobile: [...sets.measMobile, ...sets.typoMobile], desktop: [...sets.measDesktop, ...sets.typoDesktop] };
+const overrides = ["planOverrides", "pendingFigma"].flatMap((key) => Object.entries(cfg[key] ?? {}).map(([mode, values]) => [key, mode, values]));
+for (const [key, mode, values] of overrides) {
   for (const [tokenName, value] of Object.entries(values)) {
     if (tokenName.startsWith("_")) continue;
     const t = planSets[mode]?.find((x) => x.path.join("/") === tokenName);
-    if (!t) throw new Error(`build.config.json planOverrides.${mode}: no token ${tokenName}`);
+    if (!t) throw new Error(`build.config.json ${key}.${mode}: no token ${tokenName}`);
     t.value = value;
   }
 }
@@ -131,6 +153,11 @@ ${decl(sets.measDesktop, "measurements")}
 ${decl(sets.typoDesktop, "typography")}
 }
 
+/* Motion (one mode) */
+:root {
+${motionDecl}
+}
+
 /* Colour tokens — Light */
 ${cfg.themeSelectors.light} {
 ${decl(sets.colorLight, "light")}
@@ -196,16 +223,57 @@ const shadowValue = (s) =>
     .join(", ");
 const shadowName = (n) => slug(n.replace(/^Shadow\//, "").split("/"));
 const twShadow = styles.effects.map((s) => `  --shadow-${shadowName(s.name)}: ${shadowValue(s)};`);
-const typeUtilities = styles.text.map((s) => {
+const typeUtility = (className, s, tabular, uppercase) => {
   const v = (k) => tokenVar(s[k], `text style ${s.name}`);
-  return `@utility type-${slug(s.name.split("/"))} {
+  return `@utility type-${className} {
   font-family: ${v("fontFamily")}, ui-sans-serif, system-ui, sans-serif;
   font-weight: ${v("fontWeight")};
   font-size: ${v("fontSize")};
   line-height: ${v("lineHeight")};
-  letter-spacing: ${v("letterSpacing")};
+  letter-spacing: ${v("letterSpacing")};${tabular ? "\n  font-variant-numeric: tabular-nums;" : ""}${uppercase ? "\n  text-transform: uppercase;" : ""}
 }`;
-});
+};
+const styleSlug = (s) => slug(s.name.split("/"));
+const typeUtilities = styles.text.map((s) => typeUtility(styleSlug(s), s, s.name.startsWith("Number/")));
+
+// Type names (docs/TYPE-NAMES.md): new names next to the old ones, plus roles that point at a new name. A name takes
+// its values from the first Figma style it replaces; the others must match it, or the rename would change how text looks.
+const typeNames = cfg.sources.typeNames ? load(cfg.sources.typeNames) : { styles: {}, roles: {} };
+const styleByName = new Map(styles.text.map((s) => [s.name, s]));
+const typeSource = new Map();
+const typeRenames = new Map();
+for (const [n, from] of Object.entries(typeNames.styles)) {
+  const [first, ...rest] = from.map((f) => styleByName.get(f) ?? void problems.push(`type name ${n}: no Figma text style ${f}`));
+  if (!first) continue;
+  for (const s of rest.filter(Boolean))
+    for (const k of ["fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing"])
+      if (s[k] !== first[k]) problems.push(`type name ${n}: ${s.name} and ${first.name} differ in ${k} (${s[k]}, ${first[k]})`);
+  typeSource.set(n, first);
+  for (const f of from) {
+    if (typeRenames.has(f)) problems.push(`type name ${n}: ${f} is already replaced by ${typeRenames.get(f)}`);
+    typeRenames.set(f, n);
+  }
+}
+if (typeSource.size) for (const s of styles.text) if (!typeRenames.has(s.name)) problems.push(`text style ${s.name} has no new name in ${cfg.sources.typeNames}`);
+for (const [role, target] of Object.entries(typeNames.roles)) {
+  if (!typeSource.has(target)) { problems.push(`type role ${role}: no type name ${target}`); continue; }
+  if (typeSource.has(role)) problems.push(`type role ${role} is also a type name`);
+}
+for (const r of typeNames.uppercase ?? []) if (!typeNames.roles[r]) problems.push(`uppercase: no type role ${r}`);
+const typeNameUtilities = [...typeSource].map(([n, s]) => typeUtility(n, s));
+const typeRoleUtilities = Object.entries(typeNames.roles).filter(([, t]) => typeSource.has(t)).map(([r, t]) => typeUtility(r, typeSource.get(t), false, typeNames.uppercase?.includes(r)));
+
+// Motion: ease-standard / ease-enter / ease-move go in Tailwind's ease namespace; durations get their own utilities
+// (Tailwind's duration-* is numeric). Duration/Fast and Easing/Standard become the default for every transition-*.
+const has = (p) => motion.some((t) => name(t.path) === p);
+const twEase = motion.filter((t) => t.path[0] === "Easing").map((t) => `  --ease-${slug(t.path.slice(1))}: var(--${slug(t.path)});`);
+const twMotionDefaults = [
+  ...(has("Duration/Fast") ? ["  --default-transition-duration: var(--duration-fast);"] : []),
+  ...(has("Easing/Standard") ? ["  --default-transition-timing-function: var(--easing-standard);"] : []),
+];
+const durationUtilities = motion
+  .filter((t) => t.path[0] === "Duration")
+  .map((t) => `@utility ${slug(t.path)} {\n  --tw-duration: var(--${slug(t.path)});\n  transition-duration: var(--${slug(t.path)});\n}`);
 
 const theme = `${header("Tailwind v4 theme — maps design tokens to utility classes")}
 @theme inline {
@@ -228,13 +296,27 @@ ${twTracking.join("\n")}
 
   /* Effect styles: shadow-focus-base, shadow-forms-active, shadow-elevation-low, shadow-default … */
 ${twShadow.join("\n")}
+
+  /* Motion: ease-standard (hover, colour), ease-enter (appear and leave), ease-move (move on screen); a bare
+     transition-* uses Duration/Fast and Easing/Standard */
+${twEase.join("\n")}
+${twMotionDefaults.join("\n")}
 }
+
+/* Motion durations: duration-fast, duration-base, duration-slow */
+${durationUtilities.join("\n\n")}
 
 /* Colour utilities in StudioKIT v1 style: one per colour token, e.g. bg-canvas, bg-fill-brand-hover, text-secondary,
    border-default. Variants work as usual: hover:bg-fill-brand-hover, placeholder:text-secondary. */
 ${colorUtilities.join("\n\n")}
 
-/* Text styles: one utility per Figma text style, e.g. type-label-strong-small, type-body-medium, type-title-large */
+/* Text roles, named for what the text is for: type-page-title, type-card-title, type-helper */
+${typeRoleUtilities.join("\n\n")}
+
+/* Text styles, named group-size-weight: type-heading-2xl, type-text-sm-medium, type-paragraph-md */
+${typeNameUtilities.join("\n\n")}
+
+/* Old text style names, one per Figma text style, kept while the code moves to the names above (docs/TYPE-NAMES.md) */
 ${typeUtilities.join("\n\n")}
 `;
 
@@ -255,8 +337,20 @@ export const typography = ${JSON.stringify({ desktop: obj(sets.typoDesktop, "typ
 /** Figma text styles → the Tailwind utility that applies them. */
 export const textStyles = ${JSON.stringify(Object.fromEntries(styles.text.map((s) => [s.name, `type-${slug(s.name.split("/"))}`])), null, 2)} as const;
 
+/** Text styles by their new name (group-size-weight) → the Tailwind utility. */
+export const typeStyles = ${JSON.stringify(Object.fromEntries([...typeSource.keys()].map((n) => [n, `type-${n}`])), null, 2)} as const;
+
+/** Text roles (what the text is for) → the Tailwind utility and the text style the role points at. */
+export const typeRoles = ${JSON.stringify(Object.fromEntries(Object.entries(typeNames.roles).map(([r, t]) => [r, { className: `type-${r}`, style: t }])), null, 2)} as const;
+
+/** Old text style name → new name. Number styles also need tabular digits (tabular-nums). */
+export const typeRenames = ${JSON.stringify(Object.fromEntries(styles.text.filter((s) => typeRenames.has(s.name)).map((s) => [styleSlug(s), typeRenames.get(s.name)])), null, 2)} as const;
+
 /** Figma effect styles → the Tailwind shadow utility. */
 export const effectStyles = ${JSON.stringify(Object.fromEntries(styles.effects.map((s) => [s.name, `shadow-${shadowName(s.name)}`])), null, 2)} as const;
+
+/** Motion: durations (ms) and easings (cubic-bezier). */
+export const motion = ${JSON.stringify(Object.fromEntries(motion.map((t) => [name(t.path), motionValue(t)])), null, 2)} as const;
 
 export const primitives =${JSON.stringify(obj(prim, "primitives"), null, 2)} as const;
 
@@ -268,7 +362,7 @@ export const cssVar = (figmaPath: string) =>
 // ─── Write / check ───────────────────────────────────────────────────────────
 // Unique names across everything we emit in :root (a clash would silently override).
 const seen = new Map();
-for (const t of [...prim, ...sets.measDesktop, ...sets.typoDesktop, ...sets.colorLight]) {
+for (const t of [...prim, ...sets.measDesktop, ...sets.typoDesktop, ...sets.colorLight, ...motion]) {
   const s = slug(t.path);
   if (seen.has(s) && seen.get(s) !== name(t.path)) problems.push(`name clash: --${s} (${seen.get(s)} vs ${name(t.path)})`);
   seen.set(s, name(t.path));
@@ -293,5 +387,5 @@ for (const [rel, content] of outputs) {
 if (CHECK && stale) process.exit(1);
 console.log(
   `${CHECK ? "✓ generated token files are up to date" : "done"} — ${prim.length} primitives, ${sets.colorLight.length} colour tokens (light/dark), ` +
-    `${sets.measDesktop.length} measurements, ${sets.typoDesktop.length} typography; mobile overrides: ${measMobile.length + typoMobile.length}`
+    `${sets.measDesktop.length} measurements, ${sets.typoDesktop.length} typography, ${motion.length} motion; mobile overrides: ${measMobile.length + typoMobile.length}`
 );

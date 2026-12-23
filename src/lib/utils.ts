@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-// Teach tailwind-merge Studio Kit's token names, so a className override replaces the component's own class
+// Teach tailwind-merge Canter's token names, so a className override replaces the component's own class
 // (`rounded-control-full` beats `rounded-control-lg`) instead of both landing in the DOM and CSS order deciding.
 // The patterns follow the token namespaces in src/styles/generated/theme.css.
 const isSpacingToken = (v: string) => /^(gap|size|forms|control)-[a-z0-9]+$/.test(v);
