@@ -200,10 +200,13 @@ function TeamMembers() {
   const togglePage = (on: boolean) =>
     setSelected((all) => (on ? [...new Set([...all, ...rows.map((m) => m.id)])] : all.filter((id) => !rows.some((m) => m.id === id))));
   const chosen = members.filter((m) => selected.includes(m.id));
+  // The bar closes with the selection. Wait for its More menu to let go of focus, then move it to the title.
+  const focusTitle = () => setTimeout(() => titleRef.current?.focus());
   const bulkSuspend = () => {
     const before = chosen.map((m) => ({ id: m.id, status: m.status, online: m.online }));
     setMembers((all) => all.map((m) => (selected.includes(m.id) ? { ...m, status: "suspended", online: false } : m)));
     setSelected([]);
+    focusTitle();
     show({
       status: "neutral",
       title: `${before.length} ${before.length === 1 ? "member is" : "members are"} suspended`,
@@ -215,6 +218,7 @@ function TeamMembers() {
     setMembers((all) => all.map((m) => (selected.includes(m.id) ? { ...m, role } : m)));
     show({ status: "positive", title: `${chosen.length} ${chosen.length === 1 ? "member is" : "members are"} now ${ROLES[role].label}s` });
     setSelected([]);
+    focusTitle();
   };
   const bulkRemove = () => {
     const snapshot = members;
@@ -226,7 +230,7 @@ function TeamMembers() {
       onAction: () => setMembers(snapshot),
     });
     setSelected([]);
-    titleRef.current?.focus();
+    focusTitle();
   };
   const exportCsv = () => show({ status: "positive", title: `Exported ${chosen.length} ${chosen.length === 1 ? "member" : "members"} to CSV` });
 
@@ -533,16 +537,23 @@ function TeamMembers() {
                 Make {ROLES[r].label}
               </DropdownMenuItem>
             ))}
+            {/* Phones: only Export fits in the bar. */}
+            <DropdownMenuItem className="md:hidden" icon={<PauseCircle />} onSelect={bulkSuspend}>
+              Suspend
+            </DropdownMenuItem>
+            <DropdownMenuItem className="md:hidden" variant="danger" icon={<Trash2 />} onSelect={bulkRemove}>
+              Remove
+            </DropdownMenuItem>
           </>
         }
       >
         <Button size="small" variant="secondary" appearance="border" prefixIcon={<Download />} onClick={exportCsv}>
           Export
         </Button>
-        <Button size="small" variant="secondary" appearance="border" prefixIcon={<PauseCircle />} onClick={bulkSuspend}>
+        <Button className="max-md:hidden" size="small" variant="secondary" appearance="border" prefixIcon={<PauseCircle />} onClick={bulkSuspend}>
           Suspend
         </Button>
-        <Button size="small" variant="danger" appearance="border" prefixIcon={<Trash2 />} onClick={bulkRemove}>
+        <Button className="max-md:hidden" size="small" variant="danger" appearance="border" prefixIcon={<Trash2 />} onClick={bulkRemove}>
           Remove
         </Button>
       </ActionBar>

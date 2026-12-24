@@ -17,19 +17,22 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "../Dropd
  * Surface bg/surface-overlay, Elevation/Medium, Corner Radius/Container/lg, 16px above and below and 20px at the
  * sides (Gap/9, Gap/11). The × and ··· are Border Icon Buttons like the actions. 16px (Gap/9) between × and the count,
  * 24px (Gap/12) before the actions (space, no divider), 8px (Gap/5) between actions. Count Label/Strong/Small in
- * text/body. `floating` (default) pins it to the bottom centre of the viewport, above the content.
+ * text/body. `floating` (default) pins it to the bottom centre of the viewport, above the content, 16px from the edges.
+ * Below 768px the count is just "3 selected" and the padding and gaps are tighter. Only one action fits there: give the
+ * others `className="max-md:hidden"` and repeat them in `moreActions` with `className="md:hidden"`.
  * Not rendered while `count` is 0. The count is a polite live region, so selection changes are announced.
  */
 export interface ActionBarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   /** How many items are selected. The bar hides at 0. */
   count: number;
-  /** What the count says. Defaults to "`count` selected". Pass e.g. `(n) => \`${n} files selected\``. */
+  /** What the count says from 768px up, and to screen readers. Defaults to "`count` selected", which phones always show. Pass e.g. `(n) => \`${n} files selected\``. */
   countLabel?: (count: number) => string;
   /** Clears the selection (the × button). */
   onClear?: () => void;
   /** Accessible name of the clear button. Default "Clear selection". */
   clearLabel?: string;
-  /** Figma Actions: 2–5 small Buttons for the selection ("Export", "Archive", "Delete"). Put Danger last. */
+  /** Figma Actions: 2–5 small Buttons for the selection ("Export", "Archive", "Delete"). Put Danger last. On phones keep one and move the rest
+   * to `moreActions` (`max-md:hidden` on the Button, `md:hidden` on the item). */
   children?: React.ReactNode;
   /** Figma "More Actions": DropdownMenuItems shown behind a "More actions" button. */
   moreActions?: React.ReactNode;
@@ -74,8 +77,9 @@ const ActionBar = React.forwardRef<HTMLDivElement, ActionBarProps>(
             role="toolbar"
             aria-label={label}
             className={cn(
-              "motion-rise motion-rise-fast flex w-fit max-w-full items-center gap-gap-12 overflow-x-auto rounded-container-lg bg-surface-overlay px-gap-11 py-gap-9 text-primary shadow-elevation-medium",
-              floating && "fixed bottom-gap-12 left-1/2 z-40 -translate-x-1/2",
+              "motion-rise motion-rise-fast flex w-fit max-w-full items-center gap-gap-9 overflow-x-auto rounded-container-lg bg-surface-overlay p-gap-9 md:gap-gap-12 md:px-gap-11 text-primary shadow-elevation-medium",
+              // Auto width between the insets, capped at the content: centred, and never wider than the screen.
+              floating && "fixed inset-x-gap-9 bottom-gap-12 z-40 mx-auto w-auto max-w-fit",
               className
             )}
             {...props}
@@ -87,7 +91,8 @@ const ActionBar = React.forwardRef<HTMLDivElement, ActionBarProps>(
                 </Tooltip>
               )}
               <span aria-hidden="true" className="whitespace-nowrap type-label-strong-small text-body">
-                {text}
+                <span className="md:hidden">{`${shownCount} selected`}</span>
+                <span className="max-md:hidden">{text}</span>
               </span>
             </div>
             {(children != null || moreActions != null) && (
