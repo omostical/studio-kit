@@ -1,5 +1,11 @@
 # @omostical/studio-kit
 
+## 0.5.1
+
+### Patch Changes
+
+- 2da9334: ActionBar: on phones it stays 16px from the screen edges and shows a short "3 selected" count, so its buttons are no longer cut off. Move extra actions into `moreActions` there.
+
 ## 0.5.0
 
 ### Minor Changes
