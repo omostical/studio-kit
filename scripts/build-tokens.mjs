@@ -234,27 +234,49 @@ const typeUtility = (className, s, tabular, uppercase) => {
 }`;
 };
 const styleSlug = (s) => slug(s.name.split("/"));
-const typeUtilities = styles.text.map((s) => typeUtility(styleSlug(s), s, s.name.startsWith("Number/")));
 
-// Type names (docs/TYPE-NAMES.md): new names next to the old ones, plus roles that point at a new name. A name takes
-// its values from the first Figma style it replaces; the others must match it, or the rename would change how text looks.
+// Type names (docs/TYPE-NAMES.md). Figma names its styles group/size-weight (text/sm-medium), so the slug is the class
+// name. A name that Figma doesn't have yet takes its values from the first old style it replaces (a client file that
+// still uses the old names). An old style still in Figma must match its new one, or replacing it would change how text looks.
+const TYPE_KEYS = ["fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing"];
 const typeNames = cfg.sources.typeNames ? load(cfg.sources.typeNames) : { styles: {}, roles: {} };
 const styleByName = new Map(styles.text.map((s) => [s.name, s]));
+const roleStyles = new Map(styles.text.filter((s) => s.name.startsWith("role/")).map((s) => [s.name.slice(5), s]));
+const styleBySlug = new Map(styles.text.filter((s) => !s.name.startsWith("role/")).map((s) => [styleSlug(s), s]));
+const sameType = (s, like, where) => {
+  for (const k of TYPE_KEYS) if (s[k] !== like[k]) problems.push(`${where}: ${s.name} and ${like.name} differ in ${k} (${s[k]}, ${like[k]})`);
+};
 const typeSource = new Map();
 const typeRenames = new Map();
 for (const [n, from] of Object.entries(typeNames.styles)) {
-  const [first, ...rest] = from.map((f) => styleByName.get(f) ?? void problems.push(`type name ${n}: no Figma text style ${f}`));
-  if (!first) continue;
-  for (const s of rest.filter(Boolean))
-    for (const k of ["fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing"])
-      if (s[k] !== first[k]) problems.push(`type name ${n}: ${s.name} and ${first.name} differ in ${k} (${s[k]}, ${first[k]})`);
-  typeSource.set(n, first);
+  const source = styleBySlug.get(n) ?? styleByName.get(from[0]);
+  if (!source) { problems.push(`type name ${n}: no Figma text style ${n} or ${from[0]}`); continue; }
+  typeSource.set(n, source);
   for (const f of from) {
+    const old = styleByName.get(f);
+    if (old && old !== source) sameType(old, source, `type name ${n}`);
     if (typeRenames.has(f)) problems.push(`type name ${n}: ${f} is already replaced by ${typeRenames.get(f)}`);
     typeRenames.set(f, n);
   }
 }
-if (typeSource.size) for (const s of styles.text) if (!typeRenames.has(s.name)) problems.push(`text style ${s.name} has no new name in ${cfg.sources.typeNames}`);
+if (typeSource.size)
+  for (const s of styleBySlug.values())
+    if (!typeRenames.has(s.name) && !typeSource.has(styleSlug(s))) problems.push(`text style ${s.name} has no new name in ${cfg.sources.typeNames}`);
+
+// The old names keep their classes until they are removed in a major release, whether or not Figma still has the style.
+const oldTypeStyles = typeSource.size
+  ? [...typeRenames].filter(([, n]) => typeSource.has(n)).map(([f, n]) => ({ name: f, style: typeSource.get(n) }))
+  : styles.text.map((s) => ({ name: s.name, style: s }));
+const typeUtilities = oldTypeStyles.map(({ name: f, style }) => typeUtility(slug(f.split("/")), style, f.startsWith("Number/")));
+
+// A Figma text style can't point at another one, so each role/ style repeats its target's values: check they still match.
+for (const [r, s] of roleStyles) {
+  const target = typeSource.get(typeNames.roles[r]);
+  if (!target) { problems.push(`text style role/${r} has no role in ${cfg.sources.typeNames}`); continue; }
+  sameType(s, target, `type role ${r}`);
+  if ((s.textCase === "UPPER") !== Boolean(typeNames.uppercase?.includes(r))) problems.push(`type role ${r}: capitals differ between Figma and "uppercase" in ${cfg.sources.typeNames}`);
+}
+if (roleStyles.size) for (const r of Object.keys(typeNames.roles)) if (!roleStyles.has(r)) problems.push(`type role ${r}: no Figma text style role/${r}`);
 for (const [role, target] of Object.entries(typeNames.roles)) {
   if (!typeSource.has(target)) { problems.push(`type role ${role}: no type name ${target}`); continue; }
   if (typeSource.has(role)) problems.push(`type role ${role} is also a type name`);
@@ -335,7 +357,7 @@ export const measurements = ${JSON.stringify({ desktop: obj(sets.measDesktop, "m
 export const typography = ${JSON.stringify({ desktop: obj(sets.typoDesktop, "typography"), mobile: { ...obj(sets.typoDesktop, "typography"), ...obj(typoMobile, "mobile") } }, null, 2)} as const;
 
 /** Figma text styles → the Tailwind utility that applies them. */
-export const textStyles = ${JSON.stringify(Object.fromEntries(styles.text.map((s) => [s.name, `type-${slug(s.name.split("/"))}`])), null, 2)} as const;
+export const textStyles = ${JSON.stringify(Object.fromEntries(styles.text.map((s) => [s.name, `type-${slug(s.name.replace(/^role\//, "").split("/"))}`])), null, 2)} as const;
 
 /** Text styles by their new name (group-size-weight) → the Tailwind utility. */
 export const typeStyles = ${JSON.stringify(Object.fromEntries([...typeSource.keys()].map((n) => [n, `type-${n}`])), null, 2)} as const;
@@ -344,7 +366,7 @@ export const typeStyles = ${JSON.stringify(Object.fromEntries([...typeSource.key
 export const typeRoles = ${JSON.stringify(Object.fromEntries(Object.entries(typeNames.roles).map(([r, t]) => [r, { className: `type-${r}`, style: t }])), null, 2)} as const;
 
 /** Old text style name → new name. Number styles also need tabular digits (tabular-nums). */
-export const typeRenames = ${JSON.stringify(Object.fromEntries(styles.text.filter((s) => typeRenames.has(s.name)).map((s) => [styleSlug(s), typeRenames.get(s.name)])), null, 2)} as const;
+export const typeRenames = ${JSON.stringify(Object.fromEntries([...typeRenames].map(([f, n]) => [slug(f.split("/")), n])), null, 2)} as const;
 
 /** Figma effect styles → the Tailwind shadow utility. */
 export const effectStyles = ${JSON.stringify(Object.fromEntries(styles.effects.map((s) => [s.name, `shadow-${shadowName(s.name)}`])), null, 2)} as const;

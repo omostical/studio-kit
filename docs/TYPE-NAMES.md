@@ -126,6 +126,8 @@ own pull request and can be undone alone.
    Then move layers from the 11 duplicates to the style that replaces them, and only then remove the duplicates.
    Check first whether a text style can hold tabular digits; if not, that stays a layer setting. Step 2 has to be
    released first, because the build takes its class names from Figma's.
+   **Done 2026-12-22:** the 20 styles are renamed (`text/sm-medium`), and the 12 roles and all descriptions are added; restore
+   "Before text style rename" in the version history to undo it. **Still to do:** the 11 duplicates and the Typography page.
 4. **Move the code over in small batches,** components first, then pages, with a script that reads the same map.
    About 140 files. `Typography`'s default tag differs for some pairs (`body-medium` is a `p`, `text-sm` a `span`), so the
    script sets `as` where it would change. Compare screenshots before and after in light, dark and at 375px. Land or close open branches
