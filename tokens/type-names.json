@@ -1,5 +1,5 @@
 {
-  "_about": "Type names (docs/TYPE-NAMES.md). styles: new name to the Figma text styles it replaces; the first one supplies the values, and tokens:build fails if the others stop matching it. roles: what a text is for, pointing at one style. uppercase: roles set in capitals. Usage text is in tokens/usage.json.",
+  "_about": "Type names (docs/TYPE-NAMES.md). styles: each name (Figma's group/size-weight, text/sm-medium, is text-sm-medium here) and the old text styles it replaces. The old names keep their classes, and tokens:build fails if an old style still in Figma stops matching. roles: what a text is for, pointing at one style; Figma's role/ styles must match it. uppercase: roles set in capitals. Usage text is in tokens/usage.json.",
   "styles": {
     "heading-5xl": ["Title/Large"],
     "heading-4xl": ["Title/Medium"],

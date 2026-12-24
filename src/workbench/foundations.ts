@@ -125,25 +125,29 @@ export function backgroundFor(path: string): string | null {
 // Every class is written out so Tailwind generates it for the specimens.
 
 const TYPE_CLASS: Record<string, string> = {
-  "Title/Large": "type-title-large",
-  "Title/Medium": "type-title-medium",
-  "Title/Small": "type-title-small",
-  "Subtitle/Large": "type-subtitle-large",
-  "Subtitle/Medium": "type-subtitle-medium",
-  "Subtitle/Small": "type-subtitle-small",
+  "heading/5xl": "type-heading-5xl",
+  "heading/4xl": "type-heading-4xl",
+  "heading/3xl": "type-heading-3xl",
+  "heading/3xl-medium": "type-heading-3xl-medium",
+  "heading/2xl": "type-heading-2xl",
+  "heading/xl": "type-heading-xl",
   "Subtitle/XSmall": "type-subtitle-xsmall",
-  "Label/Large": "type-label-large",
-  "Label/Medium": "type-label-medium",
+  "text/lg": "type-text-lg",
+  "text/lg-medium": "type-text-lg-medium",
+  "text/md": "type-text-md",
+  "text/md-medium": "type-text-md-medium",
+  "text/sm": "type-text-sm",
+  "text/sm-medium": "type-text-sm-medium",
+  "text/sm-semibold": "type-text-sm-semibold",
+  "text/xs": "type-text-xs",
+  "text/xs-medium": "type-text-xs-medium",
+  "text/xs-semibold": "type-text-xs-semibold",
+  "text/2xs": "type-text-2xs",
+  "text/2xs-medium": "type-text-2xs-medium",
   "Label/Small": "type-label-small",
-  "Label/Strong/Large": "type-label-strong-large",
-  "Label/Strong/Medium": "type-label-strong-medium",
-  "Label/Strong/Small": "type-label-strong-small",
-  "Body/Large": "type-body-large",
-  "Body/Medium": "type-body-medium",
+  "paragraph/md": "type-paragraph-md",
+  "paragraph/md-semibold": "type-paragraph-md-semibold",
   "Body/Small": "type-body-small",
-  "Body/Strong/Large": "type-body-strong-large",
-  "Body/Strong/Medium": "type-body-strong-medium",
-  "Body/Strong/Small": "type-body-strong-small",
   "Number/Large": "type-number-large",
   "Number/Medium": "type-number-medium",
   "Number/Small": "type-number-small",
@@ -152,10 +156,18 @@ const TYPE_CLASS: Record<string, string> = {
   "Number/Strong/Medium": "type-number-strong-medium",
   "Number/Strong/Small": "type-number-strong-small",
   "Number/Strong/XSmall": "type-number-strong-xsmall",
-  "Caption/Medium": "type-caption-medium",
-  "Caption/Small": "type-caption-small",
-  "Caption/Strong/Medium": "type-caption-strong-medium",
-  "Caption/Strong/Small": "type-caption-strong-small",
+  "role/page-title": "type-page-title",
+  "role/dialog-title": "type-dialog-title",
+  "role/section-title": "type-section-title",
+  "role/card-title": "type-card-title",
+  "role/field-label": "type-field-label",
+  "role/description": "type-description",
+  "role/cell": "type-cell",
+  "role/table-head": "type-table-head",
+  "role/group-label": "type-group-label",
+  "role/helper": "type-helper",
+  "role/meta": "type-meta",
+  "role/metric": "type-metric",
 };
 
 const SHADOW_CLASS: Record<string, string> = {
@@ -182,7 +194,7 @@ const SHADOW_CLASS: Record<string, string> = {
 
 type TextStyle = { name: string; fontFamily?: string; fontWeight?: string; fontSize?: string; lineHeight?: string; letterSpacing?: string };
 
-/** Text styles grouped by their first segment (Title, Label, Body …). */
+/** Text styles grouped by their first segment (role, heading, text …). */
 export function textStyles() {
   const groups = new Map<string, { name: string; className: string; details: string[] }[]>();
   for (const t of styles.text as TextStyle[]) {

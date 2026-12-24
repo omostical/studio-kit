@@ -2,7 +2,7 @@
   "_about": "Figma text and effect styles from StudioKIT 2.0 (styles aren't variables, so figma_export_tokens doesn't include them). Values that are bound to variables are given as the variable's Figma path. Re-export with the snippet in tokens/README.md.",
   "text": [
     {
-      "name": "Title/Large",
+      "name": "heading/5xl",
       "fontFamily": "Font/Family/Display",
       "fontWeight": "Font/Weight/Semibold",
       "fontSize": "Font/Size/1400",
@@ -10,7 +10,7 @@
       "letterSpacing": "Font/Spacing/Tight-200"
     },
     {
-      "name": "Title/Medium",
+      "name": "heading/4xl",
       "fontFamily": "Font/Family/Display",
       "fontWeight": "Font/Weight/Semibold",
       "fontSize": "Font/Size/1000",
@@ -18,7 +18,7 @@
       "letterSpacing": "Font/Spacing/Tight-200"
     },
     {
-      "name": "Title/Small",
+      "name": "heading/3xl",
       "fontFamily": "Font/Family/Display",
       "fontWeight": "Font/Weight/Semibold",
       "fontSize": "Font/Size/800",
@@ -26,7 +26,7 @@
       "letterSpacing": "Font/Spacing/Tight-100"
     },
     {
-      "name": "Subtitle/Large",
+      "name": "heading/3xl-medium",
       "fontFamily": "Font/Family/Display",
       "fontWeight": "Font/Weight/Medium",
       "fontSize": "Font/Size/800",
@@ -34,7 +34,7 @@
       "letterSpacing": "Font/Spacing/Tight-200"
     },
     {
-      "name": "Subtitle/Medium",
+      "name": "heading/2xl",
       "fontFamily": "Font/Family/Display",
       "fontWeight": "Font/Weight/Medium",
       "fontSize": "Font/Size/600",
@@ -42,7 +42,7 @@
       "letterSpacing": "Font/Spacing/Tight-100"
     },
     {
-      "name": "Subtitle/Small",
+      "name": "heading/xl",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Medium",
       "fontSize": "Font/Size/500",
@@ -58,7 +58,7 @@
       "letterSpacing": "Font/Spacing/Tight-50"
     },
     {
-      "name": "Label/Large",
+      "name": "text/lg",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Normal",
       "fontSize": "Font/Size/450",
@@ -66,12 +66,92 @@
       "letterSpacing": "Font/Spacing/Tight-50"
     },
     {
-      "name": "Label/Medium",
+      "name": "text/lg-medium",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/450",
+      "lineHeight": "Font/Lineheight/600",
+      "letterSpacing": "Font/Spacing/Tight-50"
+    },
+    {
+      "name": "text/md",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Normal",
       "fontSize": "Font/Size/400",
       "lineHeight": "Font/Lineheight/500",
       "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "text/md-medium",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/400",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "text/sm",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Normal",
+      "fontSize": "Font/Size/325",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "text/sm-medium",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/325",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "text/sm-semibold",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Semibold",
+      "fontSize": "Font/Size/325",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "text/xs",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Normal",
+      "fontSize": "Font/Size/300",
+      "lineHeight": "Font/Lineheight/400",
+      "letterSpacing": "Font/Spacing/Normal"
+    },
+    {
+      "name": "text/xs-medium",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/300",
+      "lineHeight": "Font/Lineheight/400",
+      "letterSpacing": "Font/Spacing/Normal"
+    },
+    {
+      "name": "text/xs-semibold",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Semibold",
+      "fontSize": "Font/Size/300",
+      "lineHeight": "Font/Lineheight/400",
+      "letterSpacing": "Font/Spacing/Normal"
+    },
+    {
+      "name": "text/2xs",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Normal",
+      "fontSize": "Font/Size/250",
+      "lineHeight": "Font/Lineheight/400",
+      "letterSpacing": "Font/Spacing/Wide-25"
+    },
+    {
+      "name": "text/2xs-medium",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/250",
+      "lineHeight": "Font/Lineheight/400",
+      "letterSpacing": "Font/Spacing/Wide-25"
     },
     {
       "name": "Label/Small",
@@ -82,31 +162,7 @@
       "letterSpacing": "Font/Spacing/Tight-25"
     },
     {
-      "name": "Label/Strong/Large",
-      "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Medium",
-      "fontSize": "Font/Size/450",
-      "lineHeight": "Font/Lineheight/600",
-      "letterSpacing": "Font/Spacing/Tight-50"
-    },
-    {
-      "name": "Label/Strong/Medium",
-      "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Medium",
-      "fontSize": "Font/Size/400",
-      "lineHeight": "Font/Lineheight/500",
-      "letterSpacing": "Font/Spacing/Tight-25"
-    },
-    {
-      "name": "Label/Strong/Small",
-      "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Medium",
-      "fontSize": "Font/Size/325",
-      "lineHeight": "Font/Lineheight/500",
-      "letterSpacing": "Font/Spacing/Tight-25"
-    },
-    {
-      "name": "Body/Large",
+      "name": "paragraph/md",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Normal",
       "fontSize": "Font/Size/400",
@@ -114,41 +170,17 @@
       "letterSpacing": "Font/Spacing/Tight-25"
     },
     {
-      "name": "Body/Medium",
+      "name": "paragraph/md-semibold",
       "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Normal",
-      "fontSize": "Font/Size/325",
-      "lineHeight": "Font/Lineheight/500",
+      "fontWeight": "Font/Weight/Semibold",
+      "fontSize": "Font/Size/400",
+      "lineHeight": "Font/Lineheight/600",
       "letterSpacing": "Font/Spacing/Tight-25"
     },
     {
       "name": "Body/Small",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Normal",
-      "fontSize": "Font/Size/300",
-      "lineHeight": "Font/Lineheight/400",
-      "letterSpacing": "Font/Spacing/Normal"
-    },
-    {
-      "name": "Body/Strong/Large",
-      "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Semibold",
-      "fontSize": "Font/Size/400",
-      "lineHeight": "Font/Lineheight/600",
-      "letterSpacing": "Font/Spacing/Tight-25"
-    },
-    {
-      "name": "Body/Strong/Medium",
-      "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Semibold",
-      "fontSize": "Font/Size/325",
-      "lineHeight": "Font/Lineheight/500",
-      "letterSpacing": "Font/Spacing/Tight-25"
-    },
-    {
-      "name": "Body/Strong/Small",
-      "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Semibold",
       "fontSize": "Font/Size/300",
       "lineHeight": "Font/Lineheight/400",
       "letterSpacing": "Font/Spacing/Normal"
@@ -218,23 +250,63 @@
       "letterSpacing": "Font/Spacing/Normal"
     },
     {
-      "name": "Caption/Medium",
-      "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Normal",
-      "fontSize": "Font/Size/300",
-      "lineHeight": "Font/Lineheight/400",
-      "letterSpacing": "Font/Spacing/Normal"
+      "name": "role/page-title",
+      "fontFamily": "Font/Family/Display",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/600",
+      "lineHeight": "Font/Lineheight/800",
+      "letterSpacing": "Font/Spacing/Tight-100"
     },
     {
-      "name": "Caption/Small",
+      "name": "role/dialog-title",
       "fontFamily": "Font/Family/Body",
-      "fontWeight": "Font/Weight/Normal",
-      "fontSize": "Font/Size/250",
-      "lineHeight": "Font/Lineheight/400",
-      "letterSpacing": "Font/Spacing/Wide-25"
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/400",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
     },
     {
-      "name": "Caption/Strong/Medium",
+      "name": "role/section-title",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/400",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "role/card-title",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/325",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "role/field-label",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/325",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "role/description",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Normal",
+      "fontSize": "Font/Size/325",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "role/cell",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Normal",
+      "fontSize": "Font/Size/325",
+      "lineHeight": "Font/Lineheight/500",
+      "letterSpacing": "Font/Spacing/Tight-25"
+    },
+    {
+      "name": "role/table-head",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Medium",
       "fontSize": "Font/Size/300",
@@ -242,12 +314,37 @@
       "letterSpacing": "Font/Spacing/Normal"
     },
     {
-      "name": "Caption/Strong/Small",
+      "name": "role/group-label",
       "fontFamily": "Font/Family/Body",
       "fontWeight": "Font/Weight/Medium",
       "fontSize": "Font/Size/250",
       "lineHeight": "Font/Lineheight/400",
-      "letterSpacing": "Font/Spacing/Wide-25"
+      "letterSpacing": "Font/Spacing/Wide-25",
+      "textCase": "UPPER"
+    },
+    {
+      "name": "role/helper",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Normal",
+      "fontSize": "Font/Size/300",
+      "lineHeight": "Font/Lineheight/400",
+      "letterSpacing": "Font/Spacing/Normal"
+    },
+    {
+      "name": "role/meta",
+      "fontFamily": "Font/Family/Body",
+      "fontWeight": "Font/Weight/Normal",
+      "fontSize": "Font/Size/300",
+      "lineHeight": "Font/Lineheight/400",
+      "letterSpacing": "Font/Spacing/Normal"
+    },
+    {
+      "name": "role/metric",
+      "fontFamily": "Font/Family/Display",
+      "fontWeight": "Font/Weight/Medium",
+      "fontSize": "Font/Size/600",
+      "lineHeight": "Font/Lineheight/800",
+      "letterSpacing": "Font/Spacing/Tight-100"
     }
   ],
   "effects": [

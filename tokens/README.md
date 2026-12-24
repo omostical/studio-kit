@@ -54,4 +54,6 @@ Figma variables ──(1) export──▶ tokens/figma/*.tokens.json ──(2) n
 - **Text and effect styles** aren't variables, so `figma_export_tokens` skips them. They live in
   `tokens/figma/styles.json`, which the build turns into `type-*` utilities (one per text style) and `shadow-*`
   utilities (one per effect style). Re-export by asking Claude to read the local text and effect styles of
-  StudioKIT 2.0 (names plus bound variable paths) into that file, in the same format.
+  StudioKIT 2.0 (names plus bound variable paths) into that file, in the same format. Figma names them
+  `heading/`, `text/` and `paragraph/` plus size-weight (`text/sm-medium` → `type-text-sm-medium`), and `role/` for the
+  roles. `tokens:build` fails if a role or an old style differs from the style it stands for (`tokens/type-names.json`).
