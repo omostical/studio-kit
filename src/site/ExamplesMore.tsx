@@ -158,13 +158,14 @@ function ActionBarDemo() {
             <>
               <DropdownMenuItem>Duplicate</DropdownMenuItem>
               <DropdownMenuItem>Move to…</DropdownMenuItem>
+              <DropdownMenuItem className="md:hidden" variant="danger">Delete</DropdownMenuItem>
             </>
           }
         >
-          <Button size="small" variant="secondary" appearance="border" prefixIcon={<Download />}>
-            Download
+          <Button size="small" variant="secondary" appearance="border">
+            Export
           </Button>
-          <Button size="small" variant="danger" appearance="border">
+          <Button className="max-md:hidden" size="small" variant="danger" appearance="border">
             Delete
           </Button>
         </ActionBar>

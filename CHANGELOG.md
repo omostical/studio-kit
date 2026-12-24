@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(ActionBar): on phones it keeps 16px from the screen edges, says "3 selected" and has tighter gaps, so an action and the More menu fit — buttons used to be cut off past the right edge
 - refine(Modal, StatusModal, SidePanel): open in 240ms and close in 150ms — dialogs grow from 96%, the panel slides in from the right, the scrim fades — and keep their content while closing; they appeared and vanished at once
 - refine(DropdownMenu, Select, ComboBox, MultiSelect, DatePicker, DateRangePicker, Popup, Notifications): grow out of their trigger in 150ms and close in 110ms; only a fade under reduced motion
 - refine(Tooltip): fades in over 110ms after the hover delay; keyboard focus still shows it at once, and it closes at once
