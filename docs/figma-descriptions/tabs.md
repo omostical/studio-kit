@@ -1,6 +1,19 @@
 **Status: stable** — in code as `Tabs`.
 
-Switches between related sections of content on the same page (Regular, an underline), or filters one list (Pill, chips). Use **Segmented Control** inside a card or panel or to switch views of the same content, and **Sidebar** or **Navigation Bar** to go to other pages.
+Splits a page into sections, or one list into its main views, so each stays short.
+
+---
+
+**When to use**
+- One subject has a few parts people visit separately: a customer's Overview, Activity and Files (Regular).
+- One list has a few fixed views: All, Overdue, Paid (Pill).
+
+---
+
+**Use something else**
+- Inside a card or panel, use **Segmented Control**.
+- For steps in a set order, use **Progress Stepper**.
+- For filters people combine, use **Filter Button**.
 
 ---
 
@@ -11,15 +24,29 @@ Switches between related sections of content on the same page (Regular, an under
 
 ---
 
-**Usage guidelines**
-- Regular (underline): sections of a page, each with different content (Settings: General / Export / Notifications). The content sits on the page, with no card around it, and never inside a card.
-- Pill (chips): filters one list or collection by status or type (All / Connected / Available). The list sits in one card below.
-- In app screens: Small size, not full width, no divider line under the tabs; search sits on the same row, at the right.
-- Keep labels short (one or two words) and the number of tabs small.
-- Don't use tabs for steps in a sequence (use **Progress Stepper**).
+**Guidelines**
+- Keep the labels to one or two words, and put the most visited tab first.
+- Don't hide something people must act on in a tab they may never open.
+- Place Regular tabs on the page itself, with no card around them. With Pill, the list sits in one card below.
+
+---
+
+**In code**
+
+```tsx
+<Tabs defaultValue="overview" size="small">
+  <TabsList aria-label="Customer">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="files">Files</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">{overview}</TabsContent>
+  <TabsContent value="files">{files}</TabsContent>
+</Tabs>
+```
+- Set `variant="pill"` on `Tabs` to filter one list.
 
 ---
 
 **Accessibility**
-- Follow the ARIA tabs pattern: `role="tablist"`, `tab` and `tabpanel` with `aria-selected`; arrow keys move between tabs.
-- The selected underline (Regular) or fill (Pill) slides to the new tab in 200 ms; with reduced motion turned on it moves without animating.
+- Built in: arrow keys move between tabs, and each one is tied to its content.
+- You add: an `aria-label` for the list when a page has more than one set of tabs.

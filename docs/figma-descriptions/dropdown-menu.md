@@ -1,6 +1,19 @@
 **Status: stable** — in code as `DropdownMenu`.
 
-A list of actions or options that opens from a button ("More", user menu, Split Button). Use **Single Select** to choose a value in a form.
+Keeps a record's actions behind one button until people need them.
+
+---
+
+**When to use**
+- Every row or card has several actions, and showing them all would bury the data.
+- A button needs a short list of options, such as sort order or visible columns.
+
+---
+
+**Use something else**
+- To choose a value in a form, use **Select**.
+- If one action is the obvious default, use **Split Button**.
+- For anything that isn't a list, such as a small form, use **Pop-up**.
 
 ---
 
@@ -10,15 +23,32 @@ A list of actions or options that opens from a button ("More", user menu, Split 
 
 ---
 
-**Usage guidelines**
-- Group related items and separate groups with dividers.
-- Put destructive actions last, in Danger style.
-- Keep it short; avoid more than one level of submenu.
-- In code: `DropdownMenuItem` for actions (`variant="danger"` for destructive), `DropdownMenuRadioItem` / `DropdownMenuCheckboxItem` for options, `DropdownMenuLabel` and `DropdownMenuSeparator` for groups, `DropdownMenuSearch` first for long lists.
-- Placement: the menu opens 6px below its trigger. Align it to the trigger edge nearest the page edge: `align="end"` for a More button at the end of a row or toolbar, `start` (default) otherwise. The trigger stays pressed while the menu is open.
-- Panel and items nest their corners: Container/lg (12) panel with 4px padding holds Control/lg (8) items. Dividers stop 6px short of the panel sides. Shortcuts are plain grey text (Shortcut Emphasis=Weak), never boxed keys.
+**Guidelines**
+- Start each action with a verb: "Duplicate", "Export as CSV".
+- Group related actions, and put the destructive one last and apart.
+- Avoid a menu inside a menu. A second level is easy to lose with the pointer.
+
+---
+
+**In code**
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <IconButton icon={<MoreHorizontal />} aria-label="More actions for invoice 1042" />
+  </DropdownMenuTrigger>
+  <DropdownMenuContent align="end">
+    <DropdownMenuItem>Duplicate</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="danger">Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+- Set `align="end"` for a menu at the right edge of a row or toolbar.
+- For options, use `DropdownMenuCheckboxItem` or `DropdownMenuRadioItem`. For a long list, put `DropdownMenuSearch` first.
 
 ---
 
 **Accessibility**
-- Follow the ARIA menu pattern: the trigger has `aria-haspopup` and `aria-expanded`; arrow keys move, Enter activates, Escape closes and returns focus to the trigger.
+- Built in: arrow keys move, Enter chooses, and Escape closes it and returns to the button.
+- You add: a name for an icon-only trigger that says which record it acts on ("More actions for invoice 1042").

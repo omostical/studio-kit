@@ -9,7 +9,8 @@
 //
 // Each entry's `status` (stable · beta · planned) and `code` path go into index.json and onto the first line of
 // its description, so agents and designers see whether a component exists in code. Keys starting with `code:`
-// are code components without a generated description (Button, Input, Typography).
+// have no Figma component of their own: those with a `summary` still get a description file, and Button and Input
+// point at their hand-written one. How to write the text: .agents/rules/writing.md.
 //
 // `--check` (npm run descriptions:check, run in CI) writes nothing and fails when a generated file differs from
 // what components.json and figma-properties.json produce.
@@ -62,16 +63,26 @@ for (const [id, p] of Object.entries(prose)) {
   if (!STATUSES.includes(p.status)) problems.push(`${p.name}: status "${p.status}" is not one of ${STATUSES.join(", ")}`);
   if (p.status !== "planned" && !p.code) problems.push(`${p.name}: status ${p.status} needs a code path`);
   const entry = { id, name: p.name, status: p.status, ...(p.code && { code: p.code }), ...(p.via && { via: p.via }) };
-  if (id.startsWith("code:")) { index.push({ ...entry, ...(p.file && { file: p.file }) }); continue; }
-  const defs = props[id];
+  const codeOnly = id.startsWith("code:");
+  if (codeOnly && !p.summary) { index.push({ ...entry, ...(p.file && { file: p.file }) }); continue; }
+  const defs = codeOnly ? {} : props[id];
   if (!defs) { console.warn(`no properties for ${p.name} (${id}) — skipped`); continue; }
   const parts = [statusLine(p), p.summary];
+  const list = (title, items) => items?.length && parts.push("---", `**${title}**`, ...items.map((t) => `- ${t}`));
+  list("When to use", p.when);
+  list("Use something else", p.instead);
   const prop = propertySection(defs);
   if (prop.length) parts.push("---", "**Properties**", ...prop);
-  if (p.usage?.length) parts.push("---", "**Usage guidelines**", ...p.usage.map((u) => `- ${u}`));
-  if (p.a11y?.length) parts.push("---", "**Accessibility**", ...p.a11y.map((a) => `- ${a}`));
+  list("Guidelines", p.usage);
+  if (p.sample || p.codeNotes) {
+    parts.push("---", "**In code**");
+    if (p.sample) parts.push(["```tsx", ...p.sample, "```"].join("\n"));
+    parts.push(...(p.codeNotes ?? []).map((n) => `- ${n}`));
+  }
+  list("Accessibility", p.a11y);
   const md = parts.join("\n\n").replace(/\n\n- /g, "\n- ").replace(/(\*\*[A-Za-z ]+\*\*)\n- /g, "$1\n- ");
   const file = `${slug(p.name)}.md`;
+  if (index.some((e) => e.file === file)) { problems.push(`${p.name}: ${file} is already used by another entry`); continue; }
   output(file, md + "\n");
   index.push({ ...entry, file });
 }

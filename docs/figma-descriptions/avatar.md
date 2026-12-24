@@ -1,6 +1,19 @@
 **Status: stable** — in code as `Avatar`.
 
-A picture, initials or icon that represents a person or organisation. Use **Avatar Group** for several people.
+Puts a face, or initials, to a person or company, so people recognise a record before they read it.
+
+---
+
+**When to use**
+- A record belongs to someone: an owner, an assignee, a tenant, a company.
+- An AI assistant takes part in the work, and should look different from the people (`orb`).
+
+---
+
+**Use something else**
+- To show the name and a detail with it, use **Entity**.
+- For several people at once, use **Avatar Group**.
+- For a file or a product, use **Thumbnail**.
 
 ---
 
@@ -14,16 +27,23 @@ A picture, initials or icon that represents a person or organisation. Use **Avat
 
 ---
 
-**Usage guidelines**
-- Use a photo when you have one, initials when you don't, and the icon as a last resort.
-- Circles are for people; rounded squares for organisations, teams and workspaces.
-- The status dot shows presence; don't use it for anything else.
-- In code, leave `variant` unset: the avatar shows the photo, falls back to initials when the photo fails to load, and to the icon when there is no name. Use `Orb` for an AI assistant.
-- Initials take about 40% of the avatar at weight 500 (12px in 32, 10px in 24) and XSmall shows one letter: bigger or bolder initials crowd the circle.
-- Each person gets their own soft colour: in code it comes from the name (a category colour, never red, yellow or lime, which read as status), so the same person is always the same colour. In Figma, set the matching category-subtle fill and on-subtle text.
+**Guidelines**
+- Use circles for people and rounded squares for organisations, so a list of both can be read by shape.
+- Give it a name even when you have a photo. The initials stand in if the photo fails to load.
+- Keep the dot for presence. If it also means "unread" somewhere, it means nothing anywhere.
+
+---
+
+**In code**
+
+```tsx
+<Avatar name="Priya Shah" src={user.photo} alt="" size="small" />
+```
+- Leave `variant` unset. It shows the photo, then initials, then an icon, depending on what it has.
+- Use `variant="orb"` for an AI assistant.
 
 ---
 
 **Accessibility**
-- If the avatar sits next to the person's name, mark it decorative (`alt=""`); otherwise give it the person's name as alt text.
-- Don't rely on the status dot's colour alone: also give the status in text or a tooltip.
+- Built in: each person keeps the same colour everywhere, and a photo that fails falls back to initials.
+- You add: `alt=""` beside a visible name, so it isn't read twice, and a `statusLabel` with the dot.

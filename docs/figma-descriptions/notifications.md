@@ -1,6 +1,17 @@
 **Status: stable** — in code as `Notifications`.
 
-A panel listing activity and messages for the user, with read and unread states.
+Collects what happened while people were working on something else.
+
+---
+
+**When to use**
+- Things happen without them: a mention, an approval, a payment, a tenant's reply.
+
+---
+
+**Use something else**
+- To confirm what they just did, use **Toast**.
+- If it affects everyone, use **System Alert**.
 
 ---
 
@@ -9,12 +20,38 @@ A panel listing activity and messages for the user, with read and unread states.
 
 ---
 
-**Usage guidelines**
-- Group by time (Today, Earlier) and let people mark all as read.
-- Each notification should link to the thing it's about.
-- In code: `Notifications` + `NotificationsTrigger asChild` (a bell IconButton), `NotificationsContent`, `NotificationsHeader action`, `NotificationsToolbar` (TabsList), `NotificationList` of `NotificationItem avatar title time unread href content actions` and `NotificationGroupLabel`, and `NotificationsFooter`.
+**Guidelines**
+- Link each one to the record it's about. News without a way in is another thing to look up.
+- Group by time, and let people mark everything as read.
+- Say who did what: "Priya approved invoice 1042".
+
+---
+
+**In code**
+
+```tsx
+<Notifications>
+  <NotificationsTrigger asChild>
+    <IconButton icon={<Bell />} aria-label="Notifications, 1 unread" />
+  </NotificationsTrigger>
+  <NotificationsContent>
+    <NotificationsHeader />
+    <NotificationList>
+      <NotificationItem
+        avatar={<Avatar name="Priya Shah" alt="" />}
+        title="Priya approved invoice 1042"
+        time="5 minutes ago"
+        href="/invoices/1042"
+        unread
+      />
+    </NotificationList>
+  </NotificationsContent>
+</Notifications>
+```
+- Group a long list by time with `NotificationGroupLabel`.
 
 ---
 
 **Accessibility**
-- Announce new notifications with a polite live region and show the unread count in the trigger's name.
+- Built in: unread is announced in words as well as shown with a dot. Focus returns to the bell on closing.
+- You add: the unread count in the bell's name ("Notifications, 3 unread").

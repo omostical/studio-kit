@@ -1,6 +1,17 @@
 **Status: stable** — in code as `SystemAlert`.
 
-A full-width banner for messages about the whole app or account (maintenance, billing, outage). Use **Inline Alert** for messages about one part of the page.
+Tells everyone something that affects the whole app or account.
+
+---
+
+**When to use**
+- Planned maintenance, an outage, a failed renewal, an account in test mode.
+
+---
+
+**Use something else**
+- If it concerns one part of a page, use **Alert**.
+- If it's news for one person, use **Notifications**.
 
 ---
 
@@ -12,12 +23,27 @@ A full-width banner for messages about the whole app or account (maintenance, bi
 
 ---
 
-**Usage guidelines**
-- Show only one at a time and let people dismiss it unless it's critical.
-- Say what happened and what to do.
-- In code: `<SystemAlert status emphasis message actionLabel onAction dismissible onDismiss />` with `status` danger · warning · success · info · neutral, above the page header.
+**Guidelines**
+- Show one at a time, the most urgent first.
+- Say when it ends or what to do: "Payments are paused until 14:00."
+- Let people dismiss it, unless ignoring it would cost them something.
+
+---
+
+**In code**
+
+```tsx
+<SystemAlert
+  status="warning"
+  message="Payments are paused for maintenance until 14:00."
+  actionLabel="See status"
+  onAction={openStatus}
+/>
+```
+- Place it above the page header.
 
 ---
 
 **Accessibility**
-- Use `role="status"` for informational messages and `role="alert"` only for urgent ones; don't rely on colour alone.
+- Built in: it's announced politely by default, and the text stays readable on every status in light and dark.
+- You add: `role="alert"`, only when it can't wait.

@@ -8,7 +8,10 @@ A modern design system library — tokens, components, and an interactive playgr
 |---|---|
 | **Tokens** | Colors, typography, spacing, shadows, border-radius, animation — `/src/tokens` |
 | **Components** | Alert, Badge, Button, Card, Checkbox, IconButton, Input, Select, Switch, Tag, Typography — `/src/components` |
-| **Playground** | Two or more components working together, and labs that compare options — `/playground` |
+| **Patterns** | Small blocks of two or three components, by industry (sales CRM first) — `/patterns` |
+| **Templates** | Complete screens built from many components, such as a dashboard — `/templates` |
+| **Playground** | Coming soon — `/playground` |
+| **Lab** | Private: work in progress, labs and reviews; not linked, and not on the public site — `/lab` |
 | **Storybook** | Isolated component docs and tests — runs on `:6006` |
 
 ## Getting started
@@ -54,7 +57,10 @@ src/
 │   ├── page.tsx              # Homepage
 │   ├── tokens/page.tsx       # Token reference
 │   ├── components/page.tsx   # Component showcase
-│   └── playground/           # Playground: components together, and labs
+│   ├── patterns/             # Published small blocks
+│   ├── templates/            # Published complete screens
+│   ├── playground/           # Coming soon page
+│   └── lab/                  # Private: work in progress, labs and reviews
 ├── components/               # THE DESIGN SYSTEM — one folder per component
 │   ├── Button/
 │   │   ├── Button.tsx        #   the component (mirrors the Figma component)

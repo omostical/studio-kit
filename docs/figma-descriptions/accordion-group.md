@@ -1,6 +1,6 @@
 **Status: stable** — in code as `Accordion`.
 
-A stack of **Accordion** items with shared spacing and dividers.
+Stacks several **Accordion** items as one list.
 
 ---
 
@@ -9,11 +9,11 @@ A stack of **Accordion** items with shared spacing and dividers.
 
 ---
 
-**Usage guidelines**
-- Decide whether several items may be open at once (usually yes) and keep that consistent across the product.
-- Keep headings parallel in wording and length.
+**Guidelines**
+- Decide whether several can be open at once, and keep it the same across the product.
+- Word the headings alike, so people can scan down them.
 
 ---
 
 **Accessibility**
-- Each item follows the Accordion pattern; the group needs no extra role.
+- Built in: each item works on its own by keyboard.

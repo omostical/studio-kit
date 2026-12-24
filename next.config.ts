@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { isPublished, screens, templates } from "./src/app/prototypes/catalog";
+import { LIVE } from "./src/site/live";
 
 /**
  * The site's pages import the kit as other projects do: `@omostical/studio-kit` and `@omostical/studio-kit/icons`.
@@ -9,6 +11,12 @@ import type { NextConfig } from "next";
  *   or saving from the workbench, shows up straight away without rebuilding the package.
  */
 const dev = process.env.NODE_ENV === "development";
+
+// The public site has only published work. Each published prototype page stays (Patterns and Templates show it in a
+// frame); every other prototype, showcase scene and review image is "not found" there. Local development and pull
+// request previews keep them all, at /lab.
+const published = [...screens, ...templates].filter(isPublished).map((p) => `${p.path}(?:/|$)`);
+const hidden = ["/lab/:path*", "/showcase/:path*", "/review/:path*", `/prototypes/:path(${published.length ? `(?!${published.join("|")})` : ""}.*)`];
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
@@ -30,9 +38,14 @@ const nextConfig: NextConfig = {
       { source: "/components/docs", destination: "/docs", permanent: true },
       { source: "/components/foundations", destination: "/foundations", permanent: true },
       { source: "/components/changelog", destination: "/changelog", permanent: true },
-      { source: "/prototypes", destination: "/templates", permanent: false },
-      { source: "/showcase", destination: "/playground", permanent: false },
+      { source: "/prototypes", destination: LIVE ? "/patterns" : "/lab", permanent: false },
+      { source: "/showcase", destination: LIVE ? "/patterns" : "/lab", permanent: false },
+      { source: "/playground/crm/enrichment-waterfall", destination: "/patterns/crm/enrichment-waterfall", permanent: false },
     ];
+  },
+  // `beforeFiles` runs ahead of pages and public/ files. No route has this address, so people get the 404 page.
+  async rewrites() {
+    return { beforeFiles: LIVE ? hidden.map((source) => ({ source, destination: "/unpublished" })) : [], afterFiles: [], fallback: [] };
   },
   async headers() {
     return [

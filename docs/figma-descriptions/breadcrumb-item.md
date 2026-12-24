@@ -1,6 +1,6 @@
 **Status: stable** — in code as `Breadcrumbs`.
 
-One link in **Breadcrumbs**. Use the Breadcrumbs component in layouts; this is the building block.
+One level in the trail.
 
 ---
 
@@ -14,10 +14,10 @@ One link in **Breadcrumbs**. Use the Breadcrumbs component in layouts; this is t
 
 ---
 
-**Usage guidelines**
+**Guidelines**
 - Use the current-page style only for the last item.
 
 ---
 
 **Accessibility**
-- Every item except the last is a link.
+- You add: a link on every item except the last.

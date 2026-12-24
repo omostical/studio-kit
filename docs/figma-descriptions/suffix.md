@@ -1,6 +1,6 @@
 **Status: stable** — covered by Input and Select (suffix prop).
 
-Content at the end of a field (unit, icon, clear or show-password button). Used inside Input, Search and Select.
+Something that comes after the value, such as a unit or a clear button.
 
 ---
 
@@ -12,5 +12,10 @@ Content at the end of a field (unit, icon, clear or show-password button). Used 
 
 ---
 
+**Guidelines**
+- Show the unit here ("%", "per month"), so people type only the number.
+
+---
+
 **Accessibility**
-- Buttons in the suffix need labels ("Clear", "Show password").
+- You add: a label for any button inside it.

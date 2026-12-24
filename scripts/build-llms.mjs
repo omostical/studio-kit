@@ -22,7 +22,8 @@ const PACKAGE = "@omostical/studio-kit";
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
 // ── Components: one entry per folder in src/components ─────────────────────────────────────────────────────────
-const catalog = JSON.parse(read("docs/figma-descriptions/index.json"));
+// Main entries first (`code:` ones describe a whole component), so its Figma parts come after it.
+const catalog = JSON.parse(read("docs/figma-descriptions/index.json")).sort((a, b) => b.id.startsWith("code:") - a.id.startsWith("code:"));
 const folders = fs
   .readdirSync(path.join(ROOT, "src/components"))
   .filter((n) => !n.startsWith("_") && fs.statSync(path.join(ROOT, "src/components", n)).isDirectory())
@@ -137,7 +138,7 @@ const pages = folders.map((folder) => {
     "",
     own.length ? "## Props\n\n" + own.map(propsTable).join("\n\n") : "",
     "",
-    `Live examples: ${SITE}/components#${slug}`,
+    `Live examples: ${SITE}/components/${slug}`,
     "",
   ]
     .filter((l, i, a) => !(l === "" && a[i - 1] === ""))
@@ -159,7 +160,7 @@ const RULES = `## Rules
 
 const header = `# Canter
 
-> The interface kit for data-heavy apps: components, icons and design tokens (light and dark), for React 19 and Tailwind CSS v4. Package: \`${PACKAGE}\`.`;
+> The AI-ready design system for data-heavy apps: components, icons and design tokens (light and dark), for React 19 and Tailwind CSS v4. Package: \`${PACKAGE}\`.`;
 
 // llms.txt
 const index = [
@@ -177,7 +178,7 @@ const index = [
   "",
   `- [Design tokens](${SITE}/llms/design.md): every colour, spacing, size, radius, shadow and type token, its light and dark value, and when to use it`,
   `- [Everything in one file](${SITE}/llms-full.txt): these rules, every component page and the tokens`,
-  `- [Components with live examples](${SITE}/components)`,
+  `- [Components with live examples](${SITE}/library)`,
   "",
 ].join("\n");
 

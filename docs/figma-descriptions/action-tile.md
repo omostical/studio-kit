@@ -1,6 +1,18 @@
 **Status: beta** — in code as `ActionTile`.
 
-A large clickable tile that starts an action or goes somewhere ("Create project", "Import data").
+Starts something big, or opens a place, from a tile that has room to explain itself.
+
+---
+
+**When to use**
+- A home or setup screen offers a few starting points: "Import listings", "Create a project", "Connect a bank".
+
+---
+
+**Use something else**
+- To choose an option and keep it selected, use **Select Tile**.
+- For everyday navigation, use **Sidebar**.
+- For an action beside content people are already working on, use **Button**.
 
 ---
 
@@ -12,11 +24,25 @@ A large clickable tile that starts an action or goes somewhere ("Create project"
 
 ---
 
-**Usage guidelines**
-- In code: `<ActionTile title description entity appearance="border" | "filled" onClick | href>`; one button or link, nothing nested.
-- Use for a small set of starting points, not as general navigation.
+**Guidelines**
+- Offer a handful. Ten tiles are a menu that takes up a page.
+- Start each title with a verb and use the description for what happens next.
+
+---
+
+**In code**
+
+```tsx
+<ActionTile
+  title="Import contacts"
+  description="From a CSV file, in about a minute."
+  href="/import"
+/>
+```
+- Use `href` to go somewhere or `onClick` to start something.
 
 ---
 
 **Accessibility**
-- Make the tile one link or button with a clear name; don't nest other controls inside.
+- Built in: the whole tile is one button or link, so it is a single stop for the keyboard.
+- You add: nothing inside that can be pressed. A control in a control can't be reached.

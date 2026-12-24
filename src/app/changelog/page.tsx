@@ -6,7 +6,7 @@ import { inline, Markdown } from "@/site/Markdown";
 
 export const metadata = {
   title: "Changelog — Canter",
-  description: "What's been added, refined and fixed in Canter, with the full list of changes.",
+  description: "What's better in Canter and what it means for the screens you build, week by week.",
 };
 
 const KINDS: { kind: ChangeKind; label: string }[] = [
@@ -36,7 +36,7 @@ function Row({ id, label, details, children }: { id: string; label: string; deta
 
 function Entry({ entry }: { entry: DatedEntry }) {
   return (
-    <article id={entry.id} aria-labelledby={`${entry.id}-title`} className="flex scroll-mt-gap-22 flex-col gap-gap-9">
+    <article id={entry.id} aria-labelledby={`${entry.id}-title`} className="flex scroll-mt-gap-22 flex-col gap-gap-7">
       <header className="flex flex-col gap-gap-2">
         <Typography as="h3" id={`${entry.id}-title`} variant="section-title" className="text-balance">
           {entry.title}
@@ -75,11 +75,11 @@ function Entry({ entry }: { entry: DatedEntry }) {
 /** What's new, week by week (src/site/highlights.ts), then CHANGELOG.md from "Unreleased" down. */
 export default function ChangelogPage() {
   return (
-    <div className="flex w-full flex-col gap-gap-20 lg:gap-gap-24">
+    <div className="flex w-full flex-col gap-gap-16 lg:gap-gap-18">
       <header className="flex flex-col gap-gap-3">
         <Typography variant="page-title">Changelog</Typography>
         <Typography variant="description" className="max-w-prose">
-          What we&apos;ve added, refined and fixed in Canter, newest first.
+          What&apos;s better in Canter and what it means for the screens you build, newest first.
         </Typography>
       </header>
 
@@ -96,7 +96,7 @@ export default function ChangelogPage() {
             )
           }
         >
-          <div className="flex flex-col gap-gap-18">
+          <div className="flex flex-col gap-gap-16">
             {week.entries.map((entry) => (
               <Entry key={entry.id} entry={entry} />
             ))}
@@ -106,9 +106,9 @@ export default function ChangelogPage() {
 
       <Row id="every-change" label="Every change">
         <Typography variant="description" className="max-w-prose">
-          The detailed list, written for people working on the kit. Each line starts with the kind of change: create is
-          something new, extend adds an option, refine changes how something looks or behaves, and refactor changes the
-          code behind it.
+          The full record, written for people who change Canter itself. Each line starts with the kind of change: create is
+          new, extend adds an option, refine changes how something looks or behaves, and refactor only changes the code
+          behind it.
         </Typography>
         <Accordion title="Full list" className="mt-gap-7">
           <Markdown source={changelog()} headingOffset={2} />

@@ -1,6 +1,17 @@
 **Status: stable** — in code as `CheckboxGroup`.
 
-A labelled list of **Checkbox** options where people can pick any number.
+Lets people pick any number of options they can see all at once.
+
+---
+
+**When to use**
+- A form asks for several answers from a short, fixed list, such as which events send an email.
+
+---
+
+**Use something else**
+- If the list is longer than about ten, use **Multi Select**.
+- If only one answer is allowed, use **Radio Group**.
 
 ---
 
@@ -9,12 +20,24 @@ A labelled list of **Checkbox** options where people can pick any number.
 
 ---
 
-**Usage guidelines**
-- Give the group a visible label and, if needed, helper text.
-- Order options logically (frequency, alphabetical), and keep the list under about 10; use **Multi Select** for longer lists.
-- In code: `CheckboxGroup label orientation helperText error` around `Checkbox`es; it renders the fieldset and legend, each Checkbox keeps its own state.
+**Guidelines**
+- Name the group with the question it answers ("Email me about").
+- Order the options by how often they're picked, or A to Z when no order is obvious.
+
+---
+
+**In code**
+
+```tsx
+<CheckboxGroup label="Email me about">
+  <Checkbox label="New enquiries" />
+  <Checkbox label="Failed payments" />
+</CheckboxGroup>
+```
+- Each `Checkbox` keeps its own state.
 
 ---
 
 **Accessibility**
-- Wrap it in a `<fieldset>` with a `<legend>`, and link error messages with `aria-describedby`.
+- Built in: the group label and its error are read with the options.
+- You add: an error that says what to do ("Pick at least one event").

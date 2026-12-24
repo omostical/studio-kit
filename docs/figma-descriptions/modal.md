@@ -1,6 +1,18 @@
 **Status: stable** — in code as `Modal`.
 
-A dialog that blocks the page for a focused task or decision (edit an item, confirm a destructive action). Use **Side Panel** when people need to see the page behind it, and **Status Modal** for a single result or confirmation.
+Holds people on one short task until they finish it or cancel.
+
+---
+
+**When to use**
+- The task is small and needs full attention: editing a contact, recording a payment, inviting a colleague.
+
+---
+
+**Use something else**
+- If people need the page while they work, use **Side Panel**.
+- For a yes or no, or a result, use **Status Modal**.
+- If the form scrolls for long, give it a page.
 
 ---
 
@@ -10,13 +22,38 @@ A dialog that blocks the page for a focused task or decision (edit an item, conf
 
 ---
 
-**Usage guidelines**
-- Use a clear title, one Primary action, and a Cancel or close.
-- Keep content short; if it scrolls a lot, use a page or Side Panel instead.
-- Don't open a modal from another modal.
+**Guidelines**
+- Name the task in the title and repeat it on the button: "Record payment", then "Record payment".
+- Give it one Primary action, placed last, and a clear way out.
+- Don't open a modal from a modal. People lose track of what they're closing.
+
+---
+
+**In code**
+
+```tsx
+<Modal>
+  <ModalTrigger asChild>
+    <Button>Record payment</Button>
+  </ModalTrigger>
+  <ModalContent size="small">
+    <ModalHeader title="Record payment" />
+    <ModalBody>
+      <Input label="Amount" prefix="£" />
+    </ModalBody>
+    <ModalFooter>
+      <ModalClose asChild>
+        <Button variant="secondary" appearance="border">Cancel</Button>
+      </ModalClose>
+      <Button>Record payment</Button>
+    </ModalFooter>
+  </ModalContent>
+</Modal>
+```
+- To open it from code, set `open` and `onOpenChange` on `Modal`.
 
 ---
 
 **Accessibility**
-- Use `role="dialog"` with `aria-modal="true"` and `aria-labelledby` pointing at the title.
-- Move focus into the modal on open, trap it inside, close on Escape, and return focus to the trigger.
+- Built in: focus moves in and stays in, Escape closes it, and focus returns to where people were.
+- You add: a warning before closing throws away what they typed.

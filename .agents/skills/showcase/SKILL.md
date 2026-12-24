@@ -33,7 +33,7 @@ Storybook MCP `docs-show` (start `npm run storybook` if port 6006 is free), or t
 - Import only from `@omostical/studio-kit`, `@omostical/studio-kit/icons` and `react`; style only with token classes (`DESIGN.md`).
   `npm run lint:tokens` rejects arbitrary values here, as in prototypes.
 - Add the scene to `scenes` in `src/app/showcase/catalog.ts` (`path`, `title`, `components`, one-sentence
-  `description`, today's date as `updated`).
+  `description`, today's date as `updated`). It shows in the private lab (`/lab`), never on the public site.
 
 ## 4. Check
 - `npx tsc --noEmit && npx eslint src --max-warnings=0 && npm run lint:tokens && npm run build`.

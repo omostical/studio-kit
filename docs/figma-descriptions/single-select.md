@@ -1,6 +1,18 @@
 **Status: stable** — in code as `Select`.
 
-Lets people choose one value from a list in a form. Use **Combo Box** for long lists that need search, **Radio Group** for up to about 5 visible options, and **Dropdown Menu** for actions.
+Picks one value from a list people can read at a glance.
+
+---
+
+**When to use**
+- A form field has about 5 to 15 known answers, such as currency, role or priority.
+
+---
+
+**Use something else**
+- If people would rather type than scroll, use **Combo Box**.
+- If there are five options or fewer and seeing them all helps, use **Radio Group**.
+- To run actions, use **Dropdown Menu**.
 
 ---
 
@@ -15,11 +27,23 @@ Lets people choose one value from a list in a form. Use **Combo Box** for long l
 
 ---
 
-**Usage guidelines**
-- Use a placeholder like "Select a country" only when there's no sensible default.
-- Order options logically.
+**Guidelines**
+- Set a default when one answer is right for most people. Use a placeholder ("Select a currency") only when it isn't.
+- Put options in the order people think in: by size, by step or A to Z.
+
+---
+
+**In code**
+
+```tsx
+<Select label="Currency" value={currency} onValueChange={setCurrency}>
+  <SelectItem value="gbp">Pound sterling</SelectItem>
+  <SelectItem value="eur">Euro</SelectItem>
+</Select>
+```
 
 ---
 
 **Accessibility**
-- Prefer a native `<select>` where possible; custom selects must follow the ARIA listbox or combobox pattern.
+- Built in: arrow keys, typing to jump to an option, and Escape to close.
+- You add: a visible `label`. The placeholder disappears once a value is picked.

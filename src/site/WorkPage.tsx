@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Badge, LinkButton, Typography } from "@omostical/studio-kit";
+import { Badge, Button, EmptyState, LinkButton, Typography } from "@omostical/studio-kit";
 import { ArrowUpRight } from "@omostical/studio-kit/icons";
+import { ComingSoon } from "@/site/ComingSoon";
 import { ScaledPreview } from "@/site/ScaledPreview";
 import { STATUS_LABEL, workGroups, type WorkItem, type WorkSection } from "@/site/work";
 
@@ -8,34 +9,49 @@ const BADGE = { draft: "neutral", review: "info", approved: "positive" } as cons
 const SOURCE = { prototype: "Prototype", template: "Template", showcase: "Showcase scene" } as const;
 
 export const SECTION_INFO: Record<WorkSection, { title: string; intro: string }> = {
-  playground: {
-    title: "Playground",
-    intro: "Two or more components working together in a real product moment, and labs that compare options side by side.",
+  patterns: {
+    title: "Patterns",
+    intro: "A few components working together on one job, with the rules of an industry built in. Use one as it is, or take it apart to see how it handles the difficult cases.",
   },
   templates: {
     title: "Templates",
-    intro: "Complete screens built from the kit: starting points to copy, and the screens made from them.",
+    intro: "Whole screens to start from, such as a dashboard with its sidebar, tables and charts. Replace the sample data with yours.",
+  },
+  lab: {
+    title: "Lab",
+    intro: "Private: work in progress, labs and reviews. Nothing links here, and the public site doesn't have this page.",
   },
 };
 
-/** The /playground and /templates index: each group as cards that open the item's page. */
+/** The /patterns, /templates and /lab index: each group as cards that open the item's page. */
 export function WorkIndex({ section }: { section: WorkSection }) {
   const info = SECTION_INFO[section];
   const groups = workGroups(section);
   return (
     <div className="flex w-full flex-col gap-gap-16">
       <header className="flex flex-col gap-gap-3">
-        <Typography as="h1" variant="subtitle-medium" tone="strong">
+        <Typography variant="page-title">
           {info.title}
         </Typography>
         <Typography variant="body-medium" tone="subtle" className="max-w-prose">
           {info.intro}
         </Typography>
       </header>
+      {groups.length === 0 && (
+        <EmptyState
+          title={`No ${info.title.toLowerCase()} yet`}
+          description="We're building the first ones. Until then, start from the components in the Library."
+          action={
+            <Button asChild variant="secondary" appearance="border">
+              <Link href="/library">Browse the library</Link>
+            </Button>
+          }
+        />
+      )}
       {groups.map((g) => (
         <section key={g.name} aria-labelledby={`group-${g.name}`} className="flex flex-col gap-gap-9">
           <div className="flex items-baseline gap-gap-5">
-            <Typography as="h2" id={`group-${g.name}`} variant="subtitle-small" tone="strong">
+            <Typography as="h2" id={`group-${g.name}`} variant="section-title">
               {g.name}
             </Typography>
             <span className="type-caption-medium text-secondary">{g.items.length}</span>
@@ -49,7 +65,7 @@ export function WorkIndex({ section }: { section: WorkSection }) {
                 >
                   <span className="flex items-center gap-gap-5">
                     <span className="truncate type-label-strong-medium text-primary">{p.title}</span>
-                    {p.status && (
+                    {section === "lab" && p.status && (
                       <Badge status={BADGE[p.status]} size="small">
                         {STATUS_LABEL[p.status]}
                       </Badge>
@@ -62,13 +78,16 @@ export function WorkIndex({ section }: { section: WorkSection }) {
           </ul>
         </section>
       ))}
+      {section === "patterns" && (
+        <ComingSoon title="More sales patterns are coming" description="We add each one when it handles the difficult cases, not only the tidy ones." />
+      )}
     </div>
   );
 }
 
 /**
- * One Playground or Templates entry on the docs site: its name, status and purpose, then the live page in a frame. The
- * prototype itself stays a full-screen route (`src`), so "Open full screen" shows it without the docs around it.
+ * One Patterns, Templates or Lab entry on the docs site: its name, status and purpose, then the live page in a frame.
+ * The prototype itself stays a full-screen route (`src`), so "Open full screen" shows it without the docs around it.
  */
 export function WorkPage({ item, section, group }: { item: WorkItem; section: WorkSection; group: string }) {
   return (
@@ -86,10 +105,10 @@ export function WorkPage({ item, section, group }: { item: WorkItem; section: Wo
         <div className="flex flex-wrap items-end justify-between gap-gap-9">
           <div className="flex min-w-0 flex-col gap-gap-3">
             <div className="flex flex-wrap items-center gap-gap-5">
-              <Typography as="h1" variant="subtitle-medium" tone="strong">
+              <Typography variant="page-title">
                 {item.title}
               </Typography>
-              {item.status && (
+              {section === "lab" && item.status && (
                 <Badge status={BADGE[item.status]} size="small">
                   {STATUS_LABEL[item.status]}
                 </Badge>
@@ -99,7 +118,8 @@ export function WorkPage({ item, section, group }: { item: WorkItem; section: Wo
               {item.description}
             </Typography>
             <Typography variant="caption-medium" tone="subtle">
-              {SOURCE[item.source]} · updated <time dateTime={item.updated}>{item.updated}</time>
+              {section === "lab" ? `${SOURCE[item.source]} · updated ` : "Updated "}
+              <time dateTime={item.updated}>{item.updated}</time>
             </Typography>
           </div>
           <LinkButton asChild size="small" suffixIcon={<ArrowUpRight />}>

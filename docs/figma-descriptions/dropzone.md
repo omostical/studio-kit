@@ -1,6 +1,6 @@
 **Status: stable** — in code as `FileUpload`.
 
-The drag-and-drop area of **File Upload**, with a button to browse files.
+The area people drop files on, or press to browse.
 
 ---
 
@@ -10,12 +10,15 @@ The drag-and-drop area of **File Upload**, with a button to browse files.
 
 ---
 
-**Usage guidelines**
-- Highlight the area while a file is dragged over it.
-- Always include a "Browse" button for people who can't drag.
-- In code: `FileUpload type="dropzone"`. The whole area is a button that opens the file picker, so it works by keyboard and screen reader without a separate Browse button.
+**Guidelines**
+- Use it when people often bring several files. For one file, a button takes less room.
+
+---
+
+**In code**
+- Set `type="dropzone"` on `FileUpload`.
 
 ---
 
 **Accessibility**
-- The browse button is the accessible control; the drop area is an enhancement.
+- Built in: the whole area is a button, so it works without dragging.

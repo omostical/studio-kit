@@ -65,7 +65,7 @@ const names = Object.keys(light);
 function Colour() {
   return (
     <div className="flex flex-col gap-gap-14">
-      <p className="type-body-small text-secondary">Each swatch: Light on the left, Dark on the right. Class: the name shown.</p>
+      <p className="type-body-small text-secondary">The left half is light mode and the right half is dark. Use the name as the class, and choose it by its job: two colours can match in one mode and differ in the other.</p>
       {COLOUR_GROUPS.map((g) => (
         <section key={g.title} aria-labelledby={`colour-${kebab(g.title)}`} className="flex flex-col gap-gap-9">
           <Typography as="h2" id={`colour-${kebab(g.title)}`} variant="label-strong-medium" tone="strong">
@@ -104,7 +104,7 @@ function TypeList({ title, about, items }: { title: string; about: string; items
               {t.style && <Typography variant="meta">{t.style}</Typography>}
             </div>
             <div className="flex min-w-0 flex-col gap-gap-2">
-              <span className={`${t.className} text-primary`}>Design systems at scale</span>
+              <span className={`${t.className} text-primary`}>Rent is due on the first of the month</span>
               <Typography variant="helper">{typeHelp(t.name)}</Typography>
             </div>
           </div>
@@ -119,12 +119,12 @@ function TypeStyles() {
     <div className="flex flex-col gap-gap-14">
       <TypeList
         title="Roles"
-        about="What the text is for. Each role points at one style. Use a role if there is one."
+        about="Start here. A role says what the text is for, so every page title and every note looks the same across the app."
         items={Object.entries(typeRoles).map(([name, r]) => ({ name, ...r }))}
       />
       <TypeList
         title="Styles"
-        about="Group, size, weight, for text that no role covers. A size word means the same size in every group."
+        about="For text that no role covers. The name gives the group, the size and the weight."
         items={Object.entries(typeStyles).map(([name, className]) => ({ name, className }))}
       />
     </div>
@@ -135,6 +135,10 @@ function Spacing() {
   return (
     <div>
       <h2 className="sr-only">Spacing</h2>
+      <p className="max-w-prose pb-gap-7 type-body-small text-secondary">
+        Space shows what belongs together. Use 4 to 8px inside a record, 12 to 16px inside a card, and 32px or more between
+        sections. Add the step to any spacing class, such as <code className="font-code">p-gap-9</code>.
+      </p>
       {gaps.map((k) => (
         <Row key={k} name={`gap-${k.split("/")[1]}`} value={m[k]}>
           <div className="h-size-6 rounded-control-sm bg-fill-brand" style={{ width: cssVar(k) }} />
@@ -148,6 +152,9 @@ function Radius() {
   return (
     <div>
       <h2 className="sr-only">Corner radius</h2>
+      <p className="max-w-prose pb-gap-7 type-body-small text-secondary">
+        When one shape sits inside another, take the padding between them off the outer corner to get the inner one.
+      </p>
       {radius.map((k) => (
         <Row key={k} name={`rounded-${k.split("/").slice(1).join("-").toLowerCase()}`} value={m[k]}>
           <div className="size-size-20 border-2 border-brand-strong bg-fill-brand-subtle" style={{ borderRadius: cssVar(k) }} />
@@ -161,7 +168,7 @@ function Sizes() {
   return (
     <div>
       <h2 className="sr-only">Component sizes</h2>
-      <p className="pb-gap-7 type-body-small text-secondary">Heights of controls and fields: Desktop · Mobile (767px and below).</p>
+      <p className="pb-gap-7 type-body-small text-secondary">The first height is for desktop. The second is for screens up to 767px wide, where fingers need more room.</p>
       {heights.map((k) => (
         <Row key={k} name={k.split("/").slice(1).join("-").toLowerCase()} value={`${m[k]} · ${mobile[k]}`}>
           <div className="w-size-20 rounded-control-sm bg-fill-brand" style={{ height: cssVar(k) }} />
@@ -175,6 +182,9 @@ function Elevation() {
   return (
     <div>
       <h2 className="sr-only">Shadows</h2>
+      <p className="max-w-prose pb-gap-7 type-body-small text-secondary">
+        The higher something sits above the page, the stronger its shadow. A card barely lifts, and a dialog clearly does.
+      </p>
       <div className="grid grid-cols-2 gap-gap-12 rounded-container-lg bg-surface-section p-gap-12 sm:grid-cols-4">
         {Object.entries(effectStyles).map(([name, utility]) => (
           <div key={name} className="flex flex-col gap-gap-5">
@@ -204,7 +214,7 @@ export function FoundationPage({ slug }: { slug: FoundationSlug }) {
     <div className="flex w-full flex-col gap-gap-14">
       <header className="flex flex-col gap-gap-3">
         <span className="type-body-small text-secondary">Foundations</span>
-        <Typography as="h1" variant="subtitle-medium" tone="strong">
+        <Typography variant="page-title">
           {f.title}
         </Typography>
         <Typography variant="body-medium" tone="subtle" className="max-w-prose">

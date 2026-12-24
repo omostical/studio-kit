@@ -8,37 +8,56 @@ import { Markdown } from "./Markdown";
 import { PreviewStage } from "./PreviewStage";
 import { SectionNav } from "./SectionNav";
 
-/** A numbered section: "01 Install", a one-line intro, a rule, then the content. */
-function Section({ n, id, title, intro, children }: { n: number; id: string; title: string; intro: string; children: React.ReactNode }) {
+/** A numbered section: "01 Examples", a rule, then the content. */
+function Section({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-gap-18 flex-col gap-gap-9">
-      <header className="flex flex-col gap-gap-2 border-b border-subtle pb-gap-7">
-        <h2 id={`${id}-title`} className="flex items-baseline gap-gap-5 type-label-strong-medium text-primary">
-          <span aria-hidden="true" className="font-code type-caption-medium text-tertiary">
-            {String(n).padStart(2, "0")}
-          </span>
-          {title}
-        </h2>
-        <p className="type-body-small text-secondary">{intro}</p>
-      </header>
+    <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-gap-18 flex-col gap-gap-11">
+      <h2 id={`${id}-title`} className="flex items-baseline gap-gap-5 border-b border-subtle pb-gap-7 type-label-strong-medium text-primary">
+        <span aria-hidden="true" className="font-code type-caption-medium text-tertiary">
+          {String(n).padStart(2, "0")}
+        </span>
+        {title}
+      </h2>
       {children}
     </section>
   );
 }
 
+/** A small heading with the text it introduces, 8px apart, so the two read as one group. */
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-gap-5">
+      <h3 className="type-label-strong-small text-primary">{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+/** Splits the accessibility notes into what the component does and what is left to do. */
+function a11yGroups(md: string) {
+  const lines = md.split("\n").filter((l) => l.startsWith("- "));
+  const take = (start: string) =>
+    lines
+      .filter((l) => l.startsWith(`- ${start}: `))
+      .map((l) => l.replace(`- ${start}: `, "- ").replace(/^- (\w)/, (_, c: string) => `- ${c.toUpperCase()}`))
+      .join("\n");
+  return { built: take("Built in"), yours: take("You add") };
+}
+
 /**
- * One component on the docs site, in the order people need it: what it is, one large live preview, then
- * Examples, About, Usage, Props and Accessibility as numbered sections with a sticky jump bar.
+ * One component on the docs site, in the order people decide: what it does and a large live preview, then when to
+ * use it (and what to use instead), examples, guidelines, code, props and accessibility, with a sticky jump bar.
  */
-export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent; doc: ComponentDoc | null; hasExamples: boolean }) {
+export function ComponentPage({ item, doc, examples }: { item: SiteComponent; doc: ComponentDoc | null; examples: number }) {
   const sections = [
-    hasExamples && { id: "examples", label: "Examples", title: "Examples", intro: "Live examples you can try here." },
-    { id: "install", label: "Install", title: "Install", intro: "Add the package, then import what you need." },
-    doc?.about && { id: "about", label: "About", title: "About", intro: "What it does, when to choose it and the options it has." },
-    doc?.usage && { id: "usage", label: "Usage", title: "Usage", intro: "What to do, and what to avoid." },
-    doc?.props && { id: "props", label: "Props", title: "Props", intro: "Every prop, with its type and default." },
-    (doc?.accessibility || doc?.knownIssues) && { id: "accessibility", label: "Accessibility", title: "Accessibility", intro: "How it works with a keyboard and a screen reader, and what you need to add." },
-  ].filter(Boolean) as { id: string; label: string; title: string; intro: string }[];
+    doc?.when && { id: "when-to-use", title: "When to use" },
+    examples > 1 && { id: "examples", title: "Examples" },
+    doc?.guidelines && { id: "guidelines", title: "Guidelines" },
+    { id: "code", title: "Code" },
+    doc?.props && { id: "props", title: "Props" },
+    doc?.accessibility && { id: "accessibility", title: "Accessibility" },
+  ].filter(Boolean) as { id: string; title: string }[];
+  const a11y = a11yGroups(doc?.accessibility ?? "");
 
   return (
     <article className="flex w-full flex-col gap-gap-16">
@@ -64,10 +83,10 @@ export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent;
           {item.summary && <p className="max-w-2xl type-body-medium text-body">{item.summary}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-gap-5">
-          {/* Short imports sit under the title; long ones (Sidebar's ten parts) only under Install, where they wrap. */}
+          {/* Short imports sit under the title; long ones (Sidebar's ten parts) only under Code, where they wrap. */}
           {doc?.importLine && doc.importLine.length <= 72 && (
             <div className="min-w-0 max-w-full">
-              <CodeSnippet code={doc.importLine} label={`Copy the ${item.title} import`} inline />
+              <CodeSnippet code={doc.importLine} label={`the ${item.title} import`} inline />
             </div>
           )}
           <CopyPrompt slug={item.slug} title={item.title} />
@@ -75,49 +94,78 @@ export function ComponentPage({ item, doc, hasExamples }: { item: SiteComponent;
       </header>
 
       <PreviewStage label={`${item.title} preview`}>
-        {hasExamples ? (
+        {examples > 0 ? (
           <Examples slug={item.slug} part="hero" />
         ) : (
           <p className="max-w-sm text-center type-body-small text-secondary">
-            There&apos;s no live preview yet. Usage and props are below.
+            There&apos;s no live preview yet. The code and props are below.
           </p>
         )}
       </PreviewStage>
 
       <div className="flex flex-col gap-gap-16">
-        <SectionNav items={sections.map(({ id, label }) => ({ id, label }))} />
+        <SectionNav items={sections.map(({ id, title }) => ({ id, label: title }))} />
 
         {sections.map((s, i) => (
-          <Section key={s.id} n={i + 1} id={s.id} title={s.title} intro={s.intro}>
+          <Section key={s.id} n={i + 1} id={s.id} title={s.title}>
             {s.id === "examples" && (
               <div className="flex flex-col gap-gap-14">
                 <Examples slug={item.slug} part="rest" />
               </div>
             )}
-            {s.id === "install" && (
-              <div className="flex flex-col gap-gap-7 type-body-medium text-body">
-                <CodeSnippet code="npm install @omostical/studio-kit" label="Copy the install command" prompt />
-                {doc?.importLine && <CodeSnippet code={doc.importLine} label={`Copy the ${item.title} import`} />}
+            {s.id === "when-to-use" && doc && (
+              <div className="grid gap-x-gap-14 gap-y-gap-12 sm:grid-cols-2">
+                <Group title="Use it when">
+                  <Markdown source={doc.when} />
+                </Group>
+                {doc.instead && (
+                  <Group title="Use something else">
+                    <Markdown source={doc.instead} />
+                  </Group>
+                )}
+              </div>
+            )}
+            {s.id === "guidelines" && doc && (
+              <div className="flex flex-col gap-gap-12">
+                <Markdown source={doc.guidelines} />
+                {doc.choosing && (
+                  <Group title="Choosing a variant">
+                    <Markdown source={doc.choosing} />
+                  </Group>
+                )}
+                {doc.parts.map((p) => (
+                  <Group key={p.name} title={p.name.split(" / ").pop()!}>
+                    <Markdown source={[p.summary, p.guidelines].filter(Boolean).join("\n\n")} />
+                  </Group>
+                ))}
+              </div>
+            )}
+            {s.id === "code" && (
+              <div className="flex flex-col gap-gap-9">
+                {doc?.importLine && <CodeSnippet code={doc.importLine} label={`the ${item.title} import`} />}
+                {doc?.sample && <CodeSnippet code={doc.sample} label={`the ${item.title} example`} />}
+                {doc?.codeNotes && <Markdown source={doc.codeNotes} />}
                 <p className="max-w-prose type-body-small text-secondary">
-                  First time using the kit? Follow the{" "}
+                  New to Canter?{" "}
                   <Link href="/docs/installation" className="text-brand underline underline-offset-2 hover:no-underline">
-                    installation guide
-                  </Link>{" "}
-                  to get access and add the styles.
+                    Install it first
+                  </Link>
+                  .
                 </p>
               </div>
             )}
-            {s.id === "about" && doc && <Markdown source={doc.about} boldHeadingAs="h3" />}
-            {s.id === "usage" && doc && <Markdown source={doc.usage} />}
             {s.id === "props" && doc && <Markdown source={doc.props} headingOffset={2} />}
-            {s.id === "accessibility" && doc && (
-              <div className="flex flex-col gap-gap-9">
-                {doc.accessibility && <Markdown source={doc.accessibility} />}
-                {doc.knownIssues && (
-                  <>
-                    <h3 className="type-label-strong-medium text-primary">Known issues</h3>
-                    <Markdown source={doc.knownIssues} />
-                  </>
+            {s.id === "accessibility" && (
+              <div className="grid gap-x-gap-14 gap-y-gap-12 sm:grid-cols-2">
+                {a11y.built && (
+                  <Group title="Built in">
+                    <Markdown source={a11y.built} />
+                  </Group>
+                )}
+                {a11y.yours && (
+                  <Group title="You add">
+                    <Markdown source={a11y.yours} />
+                  </Group>
                 )}
               </div>
             )}

@@ -703,12 +703,12 @@ export function MoreExamples() {
             <MultiSelectDemo />
           </PreviewFrame>
         </SubBlock>
-        <SubBlock id="multi-select-many" title="Values that don't fit become “+N” — press it to see them all">
+        <SubBlock id="multi-select-many" title="Values that don't fit become “+N”. Press it to see them all.">
           <PreviewFrame>
             <MultiSelectDemo many />
           </PreviewFrame>
         </SubBlock>
-        <SubBlock id="multi-select-typed" title="Typed values (allowCustomValues), each checked as it's added">
+        <SubBlock id="multi-select-typed" title="Typed values, each checked as it's added">
           <PreviewFrame>
             <MultiSelectEmailDemo />
           </PreviewFrame>
@@ -892,7 +892,7 @@ export function MoreExamples() {
             <SpreadsheetDemo size="small" />
           </PreviewFrame>
         </SubBlock>
-        <SubBlock id="spreadsheet-long-text" title="Long text: one line, cut off, full value in a tooltip">
+        <SubBlock id="spreadsheet-long-text" title="Long text stays on one line">
           <PreviewFrame>
             <LongTextDemo />
           </PreviewFrame>

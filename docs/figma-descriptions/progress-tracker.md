@@ -1,6 +1,18 @@
 **Status: beta** — in code as `ProgressTracker`.
 
-A segmented bar that shows progress through a fixed number of stages (for example a status pipeline).
+Shows how far a record has moved through a fixed set of stages.
+
+---
+
+**When to use**
+- A record follows the same path every time: Applied, Checked, Approved, Moved in.
+
+---
+
+**Use something else**
+- If people complete the steps themselves, use **Progress Stepper**.
+- If you're measuring an amount, use **Progress Bar**.
+- If only the current state matters, use **Badge**.
 
 ---
 
@@ -9,11 +21,25 @@ A segmented bar that shows progress through a fixed number of stages (for exampl
 
 ---
 
-**Usage guidelines**
-- In code: `<ProgressTracker label stages={[…]} current={2} status="in-progress" | "danger" | "completed">`; it writes "Stage 2 of 4: In review".
-- Label the stages or show the current stage in text.
+**Guidelines**
+- Name the stages in the words the team already uses.
+- Mark a stage that has stopped as Danger, and say why close by.
+
+---
+
+**In code**
+
+```tsx
+<ProgressTracker
+  label="Application status"
+  stages={["Applied", "Checked", "Approved", "Moved in"]}
+  current={2}
+/>
+```
+- `current` counts from 1.
 
 ---
 
 **Accessibility**
-- Give it a text equivalent such as "Stage 2 of 4: In review".
+- Built in: it reads as "Stage 2 of 4: Checked", so it never depends on colour.
+- You add: a `label` that says what's being tracked.

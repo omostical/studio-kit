@@ -1,6 +1,17 @@
 **Status: stable** — in code as `AvatarGroup`.
 
-Overlapping avatars for a set of people (members, assignees), with a "+N" counter when there are more.
+Shows who is on something, and how many, in the space of a word.
+
+---
+
+**When to use**
+- Several people share a record: the members of a project, the assignees on a ticket.
+
+---
+
+**Use something else**
+- For one person, use **Avatar** or **Entity**.
+- If people need to read the names, use a list.
 
 ---
 
@@ -11,12 +22,26 @@ Overlapping avatars for a set of people (members, assignees), with a "+N" counte
 
 ---
 
-**Usage guidelines**
-- In code: `<AvatarGroup aria-label="12 members" total={12}>{avatars}</AvatarGroup>`; `max` sets how many circles show (default 5 row, 4 grid); `onMoreClick` makes the "+N" counter a named button that opens the full list.
-- Show up to 3–5 avatars, then "+N".
-- Let people open the full list (popover or dialog) from the counter.
+**Guidelines**
+- Show three to five, then the count. After that, faces are just texture.
+- Let people open the full list from the count.
+- Put the most relevant person first, such as the owner.
+
+---
+
+**In code**
+
+```tsx
+<AvatarGroup aria-label="12 members" total={12} max={4} onMoreClick={openMembers}>
+  <Avatar name="Priya Shah" />
+  <Avatar name="Tom Reed" />
+  <Avatar name="Ada Obi" />
+  <Avatar name="Leo Martin" />
+</AvatarGroup>
+```
 
 ---
 
 **Accessibility**
-- Give the group a label with the total ("12 members") and make the "+N" counter reachable and named.
+- Built in: the group is announced with its label, and the count is a real button when it opens a list.
+- You add: an `aria-label` with the total ("12 members").

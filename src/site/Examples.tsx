@@ -216,7 +216,7 @@ function AllExamples() {
         title="Button"
         description="Figma: Variant (5) × Style (filled · border · ghost) × Size (4) × State. Props mirror the Figma properties: variant, appearance, size."
       >
-        <SubBlock id="button-variants" title="Variant × Style">
+        <SubBlock id="button-variants" title="Variants and styles">
           <PreviewFrame align="start">
             <div className="grid gap-gap-7">
               {appearances.map((appearance) => (
@@ -280,7 +280,7 @@ function AllExamples() {
         title="Icon Button"
         description="Same Variant × Style × Size model as Button, square. Every icon button needs an aria-label."
       >
-        <SubBlock id="icon-button-variants" title="Variant × Style">
+        <SubBlock id="icon-button-variants" title="Variants and styles">
           <PreviewFrame align="start">
             <div className="grid gap-gap-7">
               {appearances.map((appearance) => (
@@ -624,7 +624,7 @@ function AllExamples() {
         title="System Alert"
         description="Figma System Alert: a full-width banner about the whole app or account, above the page header. Use Alert for messages about one part of the page."
       >
-        <SubBlock id="system-alert-statuses" title="Status × Emphasis">
+        <SubBlock id="system-alert-statuses" title="Statuses, quiet and strong">
           <div className="flex flex-col gap-gap-5 overflow-hidden rounded-container-md">
             {(["high", "low"] as const).flatMap((emphasis) =>
               (["danger", "warning", "success", "info", "neutral"] as SystemAlertStatus[]).map((status) => (
@@ -882,7 +882,7 @@ function AllExamples() {
             </PreviewFrame>
           </SubBlock>
         ))}
-        <SubBlock id="sidebar-template-3" title="Template 3 — search, shortcuts, group action, project tiles, footer divider">
+        <SubBlock id="sidebar-template-3" title="With search, shortcuts and projects">
           <PreviewFrame align="start" className="[&>div]:p-0">
             <div className="flex w-full" style={{ height: 640 }}>
               <Sidebar>
@@ -916,7 +916,7 @@ function AllExamples() {
             </div>
           </PreviewFrame>
         </SubBlock>
-        <SubBlock id="sidebar-account" title="Account row — name and email (default) or name only (showEmail={false})">
+        <SubBlock id="sidebar-account" title="Account row, with and without the email">
           <PreviewFrame align="start" className="[&>div]:p-0">
             <div className="flex w-full flex-wrap gap-gap-12 p-gap-12">
               {[true, false].map((showEmail) => (
@@ -948,7 +948,7 @@ function AllExamples() {
         description="Figma Navigation Bar: the 64px bar across the top. Start holds the menu button, logo and links (or Breadcrumbs); End holds search, a segmented control and icon buttons. Links that don't fit scroll inside their strip with faded edges; below 768px they hide. Press Tab inside the frame to see the Skip to content link."
       >
         {(["links", "breadcrumbs"] as const).map((type) => (
-          <SubBlock key={type} id={`navigation-bar-${type}`} title={type === "links" ? "Type=Navigation" : "Type=Breadcrumbs"}>
+          <SubBlock key={type} id={`navigation-bar-${type}`} title={type === "links" ? "With links" : "With breadcrumbs"}>
             <PreviewFrame align="start" className="[&>div]:p-0">
               <div className="w-full">
                 <NavigationBar skipToContentId="navigation-bar">
@@ -1049,7 +1049,7 @@ function AllExamples() {
         title="Tooltip"
         description="Figma Tooltip: Default (dark) or Inverse (light), with optional description. Shows on hover and keyboard focus."
       >
-        <SubBlock id="tooltip-variants" title="Variants (hover or tab to each button)">
+        <SubBlock id="tooltip-variants" title="Dark and light (point at a button, or tab to it)">
           <PreviewFrame>
             <Tooltip content="Edit"><IconButton appearance="border" icon={<Pencil />} aria-label="Edit" /></Tooltip>
             <Tooltip content="Edit" description="Rename or change the cover"><IconButton appearance="border" icon={<Pencil />} aria-label="Edit with description" /></Tooltip>
@@ -1303,7 +1303,7 @@ function AllExamples() {
         title="Badge"
         description="Figma Status Badge: Status × Emphasis (low · high) × Shape × Size. For categories, use Tag."
       >
-        <SubBlock id="badge-variants" title="Status × Emphasis">
+        <SubBlock id="badge-variants" title="Statuses, quiet and strong">
           <PreviewFrame align="start">
             <div className="grid gap-gap-7">
               {(["low", "high"] as const).map((emphasis) => (
@@ -1423,7 +1423,7 @@ function AllExamples() {
             </Table>
           </PreviewFrame>
         </SubBlock>
-        <SubBlock id="table-long-text" title="Long text: one line, cut off, full value in a tooltip">
+        <SubBlock id="table-long-text" title="Long text stays on one line">
           <PreviewFrame align="start">
             <Table>
               <TableHeader>
