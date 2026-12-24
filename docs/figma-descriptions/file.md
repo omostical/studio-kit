@@ -1,6 +1,6 @@
 **Status: stable** — in code as `FileUpload`.
 
-One uploaded or uploading file in **File Upload**: name, size, progress or status, and actions.
+One file in the list, with its progress or its problem.
 
 ---
 
@@ -11,11 +11,15 @@ One uploaded or uploading file in **File Upload**: name, size, progress or statu
 
 ---
 
-**Usage guidelines**
-- Show errors on the file itself ("Too large — max 10 MB").
-- In code: `FileUploadItem name size status description error errorDescription container thumbnail onRemove onCancel onRetry`; status `danger` is Figma "Error".
+**Guidelines**
+- Put the problem and its fix on the file: "Larger than 10 MB. Compress it, then try again."
+
+---
+
+**In code**
+- `FileUploadItem`: give a failed file `status="danger"`, with an `error` and an `onRetry`.
 
 ---
 
 **Accessibility**
-- Label actions with the file name ("Remove report.pdf").
+- Built in: its actions carry the file's name ("Remove lease.pdf").

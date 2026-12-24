@@ -1,6 +1,6 @@
 **Status: stable** — covered by Input and Select (prefix prop).
 
-Content at the start of a field (icon, text, country code, small button). Used inside Input, Search and Select.
+Something that comes before the value, such as a currency sign or a search icon.
 
 ---
 
@@ -12,5 +12,10 @@ Content at the start of a field (icon, text, country code, small button). Used i
 
 ---
 
+**Guidelines**
+- Use it for what never changes, so people don't type it.
+
+---
+
 **Accessibility**
-- Text prefixes ("$", "https://") should be part of the field's accessible name or description.
+- You add: the unit in the label too, if it matters. A symbol may not be read out.

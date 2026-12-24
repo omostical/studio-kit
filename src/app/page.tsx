@@ -17,7 +17,7 @@ import { siteComponents } from "@/site/catalog";
 import { hasWork, isListed } from "@/site/work";
 import { CodeSnippet } from "@/site/CodeSnippet";
 import { ComponentWall } from "@/site/home/ComponentWall";
-import { CrmDemo } from "@/site/home/CrmDemo";
+import { IndustrySwitch } from "@/site/home/IndustrySwitch";
 import { flushLink, quietLink } from "@/site/home/quietLink";
 import { ThemeSwitch } from "@/site/home/ThemeSwitch";
 import { Workflow } from "@/site/home/Workflow";
@@ -34,15 +34,16 @@ import { cn } from "@/lib/utils";
  */
 
 export const metadata: Metadata = {
-  title: "Canter: the interface kit for data-heavy apps",
-  description: "Tables, boards, records and AI suggestions that work together, so people can see what matters and act on it.",
+  title: "Canter: the AI-ready design system for data-heavy apps",
+  description: "Components, patterns and templates that designers and AI can both build from. Starting with sales.",
 };
 
 const NAV = [
   { href: "/library", label: "Library" },
+  { href: "/patterns", label: "Patterns" },
   { href: "/docs", label: "Docs" },
   { href: "/changelog", label: "Changelog" },
-];
+].filter(isListed);
 
 const GITHUB = "https://github.com/omostical/studio-kit";
 const SETUP = "curl -fsSL https://canter-ui.vercel.app/install | sh";
@@ -85,7 +86,8 @@ const FOOTER: { title: string; links: SiteLink[] }[] = [
   {
     title: "Learn",
     links: [
-      { href: "/docs", label: "Docs" },
+      { href: "/docs", label: "About Canter" },
+      { href: "/docs/installation", label: "Installation" },
       { href: "/foundations", label: "Foundations" },
       { href: "/changelog", label: "Changelog" },
     ],
@@ -172,10 +174,10 @@ export default function Home() {
             <section aria-labelledby="hero-title" className="flex flex-col items-start gap-gap-12">
               <div className="flex flex-col gap-gap-7">
                 <Typography as="h1" id="hero-title" variant="heading-3xl-medium" tone="strong" className="max-w-xl text-balance">
-                  The interface kit for data-heavy apps
+                  The AI-ready design system for data-heavy apps
                 </Typography>
                 <Typography variant="paragraph-md" tone="subtle" className="max-w-lg text-pretty">
-                  Tables, boards, records and AI suggestions that work together, so people can see what matters and act on it.
+                  Components, patterns and templates that designers and AI can both build from. Starting with sales.
                 </Typography>
               </div>
               <div className="flex flex-wrap items-center gap-gap-5">
@@ -183,11 +185,11 @@ export default function Home() {
                   <Link href="/library">Browse the library</Link>
                 </Button>
                 <Button asChild variant="secondary" appearance="border">
-                  <a href="#install">View setup</a>
+                  <Link href="/patterns">See sales patterns</Link>
                 </Button>
               </div>
             </section>
-            <CrmDemo />
+            <IndustrySwitch />
           </div>
 
           <section aria-labelledby="agents-title" className="flex flex-col gap-gap-16">
@@ -267,7 +269,7 @@ export default function Home() {
             <Link href="/" aria-label="Canter home" className="rounded-control-lg py-gap-3 outline-none focus-visible:shadow-focus-base">
               <CanterLogo />
             </Link>
-            <Typography variant="description">The interface kit for data-heavy apps</Typography>
+            <Typography variant="description">The AI-ready design system for data-heavy apps</Typography>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-gap-14 sm:grid-cols-3 sm:gap-gap-20">
             {FOOTER.map((group) => (

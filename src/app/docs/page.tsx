@@ -1,8 +1,8 @@
 import { DocPage } from "@/site/docs";
 
 export const metadata = {
-  title: "Docs — Canter",
-  description: "Install Canter, use its components, turn on dark mode and set up your AI assistant.",
+  title: "About Canter",
+  description: "Canter is the AI-ready design system for data-heavy apps. What it is, the vision behind it, what's inside and the industries it's for.",
 };
 
 export default function DocsPage() {

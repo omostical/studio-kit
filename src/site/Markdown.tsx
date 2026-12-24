@@ -1,5 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
+import { CodeSnippet } from "./CodeSnippet";
 
 /*
  * A small Markdown renderer for the docs site's own files (docs/figma-descriptions, CHANGELOG.md, the generated
@@ -126,7 +127,7 @@ export function Markdown({ source, headingOffset = 0, boldHeadingAs = "h3" }: { 
           }
           case "ul":
             return (
-              <ul key={i} className="flex max-w-prose list-disc flex-col gap-gap-3 pl-gap-9 marker:text-tertiary">
+              <ul key={i} className="flex max-w-prose list-disc flex-col gap-gap-5 pl-gap-9 marker:text-tertiary">
                 {b.items.map((it, j) => (
                   <li key={j}>
                     {inline(it.text)}
@@ -159,11 +160,7 @@ export function Markdown({ source, headingOffset = 0, boldHeadingAs = "h3" }: { 
           case "hr":
             return <hr key={i} className="border-subtle" />;
           case "code":
-            return (
-              <pre key={i} className="overflow-x-auto rounded-container-md border border-default bg-surface-section p-gap-9 font-code type-body-small text-primary">
-                <code>{b.text}</code>
-              </pre>
-            );
+            return <CodeSnippet key={i} code={b.text} label="the code" />;
         }
       })}
     </div>

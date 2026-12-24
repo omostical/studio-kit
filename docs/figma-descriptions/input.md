@@ -1,48 +1,53 @@
 **Status: stable** — in code as `Input`.
 
-**Input** — single-line field for short, free-form text: names, emails, search terms, numbers. This is the field on its own; in forms, use **Form Field** (`Type=Text Input`), which adds the label, helper text and error message. For multi-line text use **Text Area**; to choose from a fixed list use **Single Select** or **Combo Box**; for search bars use **Search**.
+Takes one short answer that people type, such as a name, an amount or a postcode.
 
 ---
 
-**Variant** — validation.
-- `Primary` — the normal field.
-- `Danger` — the value is invalid. Always show an error message that says how to fix it (Form Field `Status=Error`); never rely on the red border alone.
-
-**Style** — container.
-- `Border` — the default, with a visible outline. Use in forms.
-- `Ghost` — no outline until hover or focus. Only inside a container that already shows the field's shape (toolbars, table cells, inline editing).
-
-**Size** — density (height · corner radius · text size).
-- `Small` — 32 · 8 · 14px. Dense tables and filters.
-- `Medium` — 40 · 8 · 14px. The default.
-- `Large` — 48 · 12 · 16px. Primary forms and mobile. 16px text also stops iOS Safari zooming in when the field is tapped.
-
-**State** — `Default`, `Hover`, `Pressed`, `Active` (focused), `Disabled`.
-**Filled** — `False` shows the placeholder; `True` shows a value.
+**When to use**
+- The answer fits on one line and you can't list it in advance.
+- People know the value already and typing is the quickest way to give it, as with an email or a date of birth.
 
 ---
 
-**Anatomy**
-Prefix (optional icon or text, e.g. a search icon or "$") · Value or placeholder · Suffix (optional icon or text, e.g. "kg", a clear button, a show-password toggle). Icons are 20px.
+**Use something else**
+- For more than a line, use **Text Area**.
+- If you know the possible answers, use **Select**, or **Combo Box** for a long list.
+- For a date near today, use **Date Picker**.
+- To narrow a list, use **Search**.
 
 ---
 
-**Usage guidelines**
-- Every field needs a visible label (Form Field). A placeholder is not a label: it disappears when the user types.
-- Use placeholders only for an example of the format ("name@company.com"), never for instructions the user needs while typing — put those in helper text.
-- Mark the optional fields, not the required ones, and keep optional fields rare.
-- Size the field to the expected answer (a postcode field shouldn't be full width).
-- Don't combine `Disabled` with `Danger`: disabled fields don't show validation.
-- Let helper and error text wrap; don't truncate it.
+**Guidelines**
+- Keep the label in view. A placeholder disappears as soon as people type, along with whatever it said.
+- Show a format in the placeholder ("name@company.com"), and put anything people need while typing in the helper text.
+- Size the field to the answer. A postcode in a full-width field makes people wonder what's missing.
+- Show the unit in the field ("£", "per month"), so people type only the number.
+- Mark the optional fields. If most are optional, ask for fewer.
+- Say how to fix a mistake: "Enter the 16-digit number on the front of the card."
+
+---
+
+**In code**
+
+```tsx
+<Input
+  label="Monthly rent"
+  prefix="£"
+  helperText="Before bills"
+  error={error}
+/>
+```
+
+- `error` takes the message. It replaces the helper text and marks the field.
+- Size the field with `wrapperClassName`. `className` styles the text inside it.
 
 ---
 
 **Accessibility**
-- Connect the label to the field (`<label for>` or `aria-labelledby`).
-- Link helper and error text with `aria-describedby`, and set `aria-invalid="true"` when the variant is `Danger`.
-- Use the right `type`, `inputmode` and `autocomplete` (e.g. `type="email"`, `autocomplete="email"`) so browsers and password managers can help.
-- `Active` (focused) shows `Forms/Active`: a neutral 1px ring, darker than the hover ring (`Forms/Hover`). No brand colour or glow. Never remove the focus style.
-- Placeholder and helper text meet 4.5:1 contrast on white.
+- Built in: the label, helper text and error are tied to the field and read with it.
+- Built in: a focus ring that is darker than the hover one.
+- You add: the right `type`, `inputMode` and `autoComplete`, so phones show the right keyboard and browsers can fill the field in.
 
 ---
 

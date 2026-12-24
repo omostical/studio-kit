@@ -1,6 +1,18 @@
 **Status: stable** — in code as `SegmentedControl`.
 
-A row of 2–5 mutually exclusive options for switching sections inside a card or panel, or views and modes of the same content (List / Grid, Day / Week / Month). Use **Tabs** for sections of a page or to filter a list, and **Radio Group** in forms.
+Switches how people see the same content, without leaving the card or panel.
+
+---
+
+**When to use**
+- One set of records has 2-5 views: List or Board, Day, Week or Month.
+- A card or panel has a few short sections of its own.
+
+---
+
+**Use something else**
+- For the sections of a whole page, use **Tabs**.
+- For an answer in a form, use **Radio Group**.
 
 ---
 
@@ -11,14 +23,25 @@ A row of 2–5 mutually exclusive options for switching sections inside a card o
 
 ---
 
-**Usage guidelines**
-- Use it inside a card or panel (a client card: Context / Reports / Budget) or for a view or mode; the content it switches sits in the same card.
-- In app screens: Small size, not full width, no line under it; search sits on the same row, at the right.
-- Keep labels short and similar in length; icons need tooltips.
-- The change should apply immediately.
-- In code: `SegmentedControl aria-label value onValueChange variant size` around `SegmentedControlItem value` (label as children, or `icon` + `aria-label` for an Icon item, which also gets a tooltip).
+**Guidelines**
+- Apply the change at once. It has no Save button.
+- Keep the labels short and close in length, so the control doesn't look lopsided.
+- Place it directly above what it changes, inside the same card.
+
+---
+
+**In code**
+
+```tsx
+<SegmentedControl aria-label="View" value={view} onValueChange={setView} size="small">
+  <SegmentedControlItem value="list">List</SegmentedControlItem>
+  <SegmentedControlItem value="board">Board</SegmentedControlItem>
+</SegmentedControl>
+```
+- For an icon-only item, give it `icon` and an `aria-label`.
 
 ---
 
 **Accessibility**
-- Use a radio group (`role="radiogroup"`) or toggle buttons with `aria-pressed`; arrow keys move the selection.
+- Built in: arrow keys move the selection, and each icon-only item gets a tooltip.
+- You add: an `aria-label` for the control, and one for each icon-only item.

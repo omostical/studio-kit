@@ -1,6 +1,17 @@
 **Status: stable** — in code as `Breadcrumbs`.
 
-Shows where the current page sits in the site hierarchy and lets people go back up. Use on pages two or more levels deep; not for a flow of steps (use **Progress Stepper**).
+Shows where a page sits, and takes people back up in one press.
+
+---
+
+**When to use**
+- People land deep in the app from a link or a search: Portfolio / Elm Court / Unit 4B.
+
+---
+
+**Use something else**
+- For the steps of a task, use **Progress Stepper**.
+- If the app is only one level deep, the **Sidebar** already shows where people are.
 
 ---
 
@@ -10,16 +21,27 @@ Shows where the current page sits in the site hierarchy and lets people go back 
 
 ---
 
-**Usage guidelines**
-- Place it just above the page title, inside the content area, not in the top bar.
-- Plain 13px text (Body/Medium): links in text/secondary, the current page in text/body; pick Arrow or Slash as the Separator and keep it the same across the product.
-- Start at the top level and end with the current page, which isn't a link.
-- Collapse the middle items into "…" when the trail is long.
-- Keep labels the same as the page titles they link to.
-- In code: one `BreadcrumbItem` per level inside `Breadcrumbs`; the last item is the current page, and `maxItems` collapses the middle into a "…" button.
+**Guidelines**
+- Place it just above the page title.
+- Use the same words as the titles it links to, so people know they arrived.
+- Collapse the middle of a long trail. The top and the nearest parent are the useful ends.
+
+---
+
+**In code**
+
+```tsx
+<Breadcrumbs>
+  <BreadcrumbItem href="/portfolio">Portfolio</BreadcrumbItem>
+  <BreadcrumbItem href="/portfolio/elm-court">Elm Court</BreadcrumbItem>
+  <BreadcrumbItem>Unit 4B</BreadcrumbItem>
+</Breadcrumbs>
+```
+- The last item becomes the current page by itself.
+- `maxItems` folds the middle into a "…" button.
 
 ---
 
 **Accessibility**
-- Wrap it in `<nav aria-label="Breadcrumb">` with an ordered list, and set `aria-current="page"` on the last item.
-- The separators are decorative: hide them from screen readers.
+- Built in: it's a named navigation list, and the last item is announced as the current page.
+- You add: a link on every level except the last.

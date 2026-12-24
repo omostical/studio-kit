@@ -1,6 +1,18 @@
 **Status: stable** — in code as `Alert`.
 
-A message inside the page, next to the content it's about (a form, a card, a section). Use **System Alert** for app-wide messages and **Toast** for short confirmations.
+Explains a problem or a change right next to what it affects.
+
+---
+
+**When to use**
+- Something about this form, card or section needs attention, and the message should stay until it's dealt with.
+
+---
+
+**Use something else**
+- If it's about the whole account or app, use **System Alert**.
+- If it only confirms what people just did, use **Toast**.
+- If one field is wrong, use that field's own error.
 
 ---
 
@@ -12,14 +24,28 @@ A message inside the page, next to the content it's about (a form, a card, a sec
 
 ---
 
-**Usage guidelines**
-- Pick the status by meaning: info, success, warning or danger.
-- Lead with what happened, then what to do; include an action if there is one.
-- Don't stack several alerts in one area; combine them.
+**Guidelines**
+- Say what happened, then what to do: "Payment failed. Update the card to try again."
+- Add the action that fixes it, when there is one.
+- Combine alerts that share a space. Three in a row read as noise.
+
+---
+
+**In code**
+
+```tsx
+<Alert
+  status="error"
+  title="Payment failed"
+  description="The card has expired. Update it to try again."
+  actionLabel="Update card"
+  onAction={openCard}
+/>
+```
+- For an alert across the whole page, set `position="vertical"`, so the text has room on a phone.
 
 ---
 
 **Accessibility**
-- The icon and colour aren't enough on their own: the text must say the status. Each status keeps its own icon shape.
-- Render the title as a heading that fits the page outline, and give the dismiss button a label ("Dismiss") and at least a 24×24px hit area.
-- Use `role="alert"` only for urgent messages that appear after an action; otherwise `role="status"` or no role.
+- Built in: each status has its own icon shape, so it never depends on colour.
+- You add: words that carry the status, and the right heading level (`titleAs`) for the page.

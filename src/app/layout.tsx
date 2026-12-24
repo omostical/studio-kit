@@ -18,8 +18,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Canter — The interface kit for data-heavy apps",
-  description: "Tables, boards, records and AI suggestions that work together, so people can see what matters and act on it.",
+  title: "Canter — The AI-ready design system for data-heavy apps",
+  description: "Components, patterns and templates that designers and AI can both build from. Starting with sales.",
 };
 
 export default function RootLayout({

@@ -1,6 +1,17 @@
 **Status: stable** — in code as `ActionBar`.
 
-A floating bar of actions that appears when people select items (rows in a table, files, cards) and applies the actions to that selection.
+Applies one action to every record people have selected.
+
+---
+
+**When to use**
+- People tick several rows, files or cards and want to assign, export or archive them together.
+
+---
+
+**Use something else**
+- For actions on a single record, use a **Dropdown Menu** in its row.
+- For actions on the whole page, put a **Button** in the page header.
 
 ---
 
@@ -10,14 +21,27 @@ A floating bar of actions that appears when people select items (rows in a table
 
 ---
 
-**Usage guidelines**
-- In code: `<ActionBar count={n} onClear={…} moreActions={…}>` with small Border Buttons as children (Danger last); it hides at 0 and announces the count.
-- Show the number of selected items and a way to clear the selection.
-- Keep 2–5 actions; put the rest in a "More" menu.
-- Hide it as soon as nothing is selected.
+**Guidelines**
+- Show the number selected and a way to clear it. "Delete 40 invoices" should never be a surprise.
+- Offer the 2-5 actions people use most, and move the rest into More.
+- On phones only one action fits beside the count. Keep the most used one, with the destructive one last in More.
+
+---
+
+**In code**
+
+```tsx
+<ActionBar
+  count={selected.length}
+  onClear={() => setSelected([])}
+  moreActions={<DropdownMenuItem variant="danger">Delete</DropdownMenuItem>}
+>
+  <Button size="small" variant="secondary" appearance="border">Assign</Button>
+</ActionBar>
+```
 
 ---
 
 **Accessibility**
-- Announce selection changes with a polite live region ("3 items selected").
-- Make sure keyboard users can move focus to the bar after selecting.
+- Built in: the count is announced as the selection changes, and the bar hides at zero.
+- You add: a confirmation before an action that can't be undone.

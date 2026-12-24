@@ -1,6 +1,17 @@
 **Status: stable** — in code as `Tag`.
 
-A small read-only label for categories and metadata (project type, team, topic). Use **Status Badge** for states and **Chip** for interactive filters or values.
+Says what kind of thing a record is, such as its team, type or topic.
+
+---
+
+**When to use**
+- Records carry labels that people sort and recognise by: Residential, Enterprise, Urgent repairs.
+
+---
+
+**Use something else**
+- If it changes as work moves on, use **Badge**.
+- If people can press or remove it, use **Chip**.
 
 ---
 
@@ -15,12 +26,21 @@ A small read-only label for categories and metadata (project type, team, topic).
 
 ---
 
-**Usage guidelines**
-- Use colours for categories only; they don't carry meaning like success or danger.
-- Keep labels short.
-- Text sits at about half the tag's height: 12px in Small (20) and Medium (24), 13px in Large (28).
+**Guidelines**
+- Pick a colour for each category and keep it. The colour only helps once people have learnt it.
+- Don't use colour to suggest good or bad here. That's what Badge is for.
+- Show the two or three that matter in a table, and the rest in the record.
+
+---
+
+**In code**
+
+```tsx
+<Tag color="violet">Residential</Tag>
+```
 
 ---
 
 **Accessibility**
-- The text must stand on its own; colour is decoration.
+- Built in: every colour keeps its text readable in light and dark.
+- You add: a label that makes sense without its colour.

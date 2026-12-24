@@ -11,11 +11,11 @@ const SOURCE = { prototype: "Prototype", template: "Template", showcase: "Showca
 export const SECTION_INFO: Record<WorkSection, { title: string; intro: string }> = {
   patterns: {
     title: "Patterns",
-    intro: "Small blocks of two or three components, each doing one job in a data-heavy app.",
+    intro: "A few components working together on one job, with the rules of an industry built in. Use one as it is, or take it apart to see how it handles the difficult cases.",
   },
   templates: {
     title: "Templates",
-    intro: "Complete screens for data-heavy apps, such as a dashboard with its sidebar, tables and charts.",
+    intro: "Whole screens to start from, such as a dashboard with its sidebar, tables and charts. Replace the sample data with yours.",
   },
   lab: {
     title: "Lab",
@@ -30,7 +30,7 @@ export function WorkIndex({ section }: { section: WorkSection }) {
   return (
     <div className="flex w-full flex-col gap-gap-16">
       <header className="flex flex-col gap-gap-3">
-        <Typography as="h1" variant="subtitle-medium" tone="strong">
+        <Typography variant="page-title">
           {info.title}
         </Typography>
         <Typography variant="body-medium" tone="subtle" className="max-w-prose">
@@ -40,7 +40,7 @@ export function WorkIndex({ section }: { section: WorkSection }) {
       {groups.length === 0 && (
         <EmptyState
           title={`No ${info.title.toLowerCase()} yet`}
-          description="The first ones are being built. Until then, every component is in the library."
+          description="We're building the first ones. Until then, start from the components in the Library."
           action={
             <Button asChild variant="secondary" appearance="border">
               <Link href="/library">Browse the library</Link>
@@ -51,7 +51,7 @@ export function WorkIndex({ section }: { section: WorkSection }) {
       {groups.map((g) => (
         <section key={g.name} aria-labelledby={`group-${g.name}`} className="flex flex-col gap-gap-9">
           <div className="flex items-baseline gap-gap-5">
-            <Typography as="h2" id={`group-${g.name}`} variant="subtitle-small" tone="strong">
+            <Typography as="h2" id={`group-${g.name}`} variant="section-title">
               {g.name}
             </Typography>
             <span className="type-caption-medium text-secondary">{g.items.length}</span>
@@ -79,7 +79,7 @@ export function WorkIndex({ section }: { section: WorkSection }) {
         </section>
       ))}
       {section === "patterns" && (
-        <ComingSoon title="More patterns are on the way" description="Each one is built with care. New patterns are added here as they're ready." />
+        <ComingSoon title="More sales patterns are coming" description="We add each one when it handles the difficult cases, not only the tidy ones." />
       )}
     </div>
   );
@@ -105,7 +105,7 @@ export function WorkPage({ item, section, group }: { item: WorkItem; section: Wo
         <div className="flex flex-wrap items-end justify-between gap-gap-9">
           <div className="flex min-w-0 flex-col gap-gap-3">
             <div className="flex flex-wrap items-center gap-gap-5">
-              <Typography as="h1" variant="subtitle-medium" tone="strong">
+              <Typography variant="page-title">
                 {item.title}
               </Typography>
               {section === "lab" && item.status && (

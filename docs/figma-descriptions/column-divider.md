@@ -1,6 +1,6 @@
 **Status: beta** — in code as `Table`.
 
-The vertical line between table columns. The Freeze types mark the edge of frozen (sticky) columns, with a shadow while the table scrolls. Used inside **Column**, not on its own.
+The edge of a column that stays in place while the rest scrolls.
 
 ---
 
@@ -9,6 +9,10 @@ The vertical line between table columns. The Freeze types mark the edge of froze
 
 ---
 
-**Usage guidelines**
-- In code: `freeze` on a column's `TableHead` and `TableCell`s; the divider switches to Freeze (Scrolling) when the table scrolls.
-- Use `Freeze` after the last frozen column and `Freeze (Scrolling)` once the content scrolls under it.
+**Guidelines**
+- Freeze the name column only. Each frozen column takes room from the ones that move.
+
+---
+
+**In code**
+- It appears by itself when you set `freeze` on a column.

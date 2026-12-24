@@ -1,51 +1,61 @@
 **Status: stable** — in code as `Button`.
 
-Buttons trigger an action: submitting a form, confirming, moving a flow forward, or a destructive operation. To go to another page, use **Link Button**. For icon-only actions, use **Icon Button**. For a main action with related alternatives, use **Split Button**.
+Runs the action people came to this screen to take.
 
 ---
 
-**Variant** — intent.
-- `Primary` — the single most important action in a section ("Save", "Submit"). One per section.
-- `Secondary` — supporting actions next to a Primary ("Cancel", "Back").
-- `Danger` — destructive or irreversible actions ("Delete", "Remove"). Ask for confirmation before acting.
-- `Success` — completes a positive workflow ("Approve", "Publish"). Use sparingly; Primary is usually enough.
-- `Inverse` — only on dark or image backgrounds.
-
-**Style** — emphasis. Choose intent with Variant and emphasis with Style.
-- `Filled` — highest emphasis. `Secondary` + `Filled` is a soft grey button for low-emphasis actions that still need a visible shape.
-- `Border` — medium emphasis: white fill with an outline.
-- `Ghost` — lowest emphasis: no fill until hover. For toolbars, table rows and repeated actions.
-
-**Size** — density (height · corner radius · label size).
-- `Large` — 48 · 12 · 16px. Standalone calls to action, modals, mobile.
-- `Medium` — 40 · 8 · 14px. The default.
-- `Small` — 32 · 8 · 14px. Tables, inline forms, dense dashboards.
-- `XSmall` — 24 · 6 · 12px. Tight toolbars only; use sparingly.
-
-**State** — `Default`, `Hover`, `Pressed`, `Focused`, `Disabled`. When a button is disabled, say why with helper text or a tooltip.
+**When to use**
+- People need to do something: save a change, send an invoice, book a viewing.
+- One action matters more than the rest and has to stand out.
 
 ---
 
-**Anatomy**
-Label (required) · Prefix icon (optional) · Suffix icon (optional). Icons are 20px on Large and Medium, 16px on Small and XSmall.
+**Use something else**
+- To go to another page, use **Link Button**.
+- If the icon says it all and space is tight, use **Icon Button**.
+- If the main action has close alternatives, use **Split Button**.
+- For three or more actions on one record, use **Dropdown Menu**.
 
 ---
 
-**Usage guidelines**
-- Always show a text label, and use a verb that says what happens ("Save changes", not "OK").
-- In a button group, put the Primary action last in reading order (on the right in left-to-right layouts).
-- Don't put more than one Primary button in a section.
-- Colours come from `bg/fill/<variant>[-<state>]` and `text/on-<variant>[-<state>]`. Don't override them.
-- Target size: at least 24×24px including spacing (WCAG 2.5.8, AA). On touch screens aim for 44×44px; give Small and XSmall surrounding space or a larger hit area.
+**Choosing a variant**
+- `Primary`: the one action this section exists for. Use one per section.
+- `Secondary`: the supporting actions beside it, such as Cancel or Export.
+- `Danger`: removes or cancels something. Ask first, or offer Undo.
+- `Success`: completes an approval, such as Approve or Publish. Primary is usually enough.
+- `Inverse`: only on dark or image backgrounds.
+- `Filled`, `Border` and `Ghost` set how much each one stands out, from most to least. In a table or toolbar, use Ghost and let the data lead.
+- `Small` suits tables and dense screens, `Medium` most forms, and `Large` a page with a single action or a phone. Keep `XSmall` for tight toolbars.
+
+---
+
+**Guidelines**
+- Say what will happen, starting with a verb: "Send invoice", not "OK". People often read only the button.
+- Put the Primary button last in its group, where the eye lands after reading.
+- Use one Primary per section. Two leave people to work out which one you meant.
+- When a button is disabled, say why beside it. Otherwise it looks broken.
+- Show `loading` while the action runs, so people don't press it twice.
+
+---
+
+**In code**
+
+```tsx
+<Button prefixIcon={<Plus />} loading={saving} onClick={save}>
+  Add listing
+</Button>
+```
+
+- In Figma, `appearance` is called Style. The defaults are Primary, Filled and Medium.
+- For a link that has to look like a button, use `asChild` around `<a>` or `next/link`.
 
 ---
 
 **Accessibility**
-- Use a native `<button>`. Enter and Space activate it.
-- `Focused` uses the `Focus/Base` effect: a 2px white gap and a 2px brand ring. Never remove it.
-- If a disabled button must stay discoverable (for example to explain why it's disabled), use `aria-disabled="true"` and block the action in code instead of the `disabled` attribute.
-- When the label is generic ("Delete"), add context with `aria-label` ("Delete project Alpha").
-- Every Filled variant meets 4.5:1 text contrast in Light mode.
+- Built in: a real button that works with Enter and Space, with a visible focus ring.
+- Built in: text on every Filled variant meets 4.5:1 contrast in light mode.
+- You add: an `aria-label` when the text is the same on every row ("Delete invoice 1042").
+- You add: space around Small and XSmall on touch screens, where people need about 44px to press.
 
 ---
 

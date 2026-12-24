@@ -1,6 +1,18 @@
 **Status: stable** — in code as `Tooltip`.
 
-A short text hint shown on hover and focus, for icon-only buttons and truncated text. Use **Pop-up** for anything interactive or longer than a sentence.
+Names an icon, or shows text that was cut off, when people point at it or focus it.
+
+---
+
+**When to use**
+- An icon-only button needs its name.
+- A cell or label is shortened and the full value matters.
+
+---
+
+**Use something else**
+- If it holds a link, a button or more than a sentence, use **Pop-up**.
+- If people need it to finish the task, put it on the page as helper text.
 
 ---
 
@@ -14,11 +26,23 @@ A short text hint shown on hover and focus, for icon-only buttons and truncated 
 
 ---
 
-**Usage guidelines**
-- Keep it to a few words; never put essential information only in a tooltip.
+**Guidelines**
+- Keep it to a few words, without a full stop.
+- Don't repeat a label people can already read.
+- Assume some people never see it. Touch screens have no hover.
+
+---
+
+**In code**
+
+```tsx
+<Tooltip content="Export as CSV">
+  <IconButton icon={<Download />} aria-label="Export as CSV" />
+</Tooltip>
+```
 
 ---
 
 **Accessibility**
-- Show it on keyboard focus as well as hover, link it with `aria-describedby`, and let Escape dismiss it.
-- Don't put links or buttons inside a tooltip.
+- Built in: it opens on keyboard focus as well as hover, and Escape closes it.
+- You add: a trigger that can take focus, such as a button.

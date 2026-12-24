@@ -1,6 +1,17 @@
 **Status: stable** — in code as `RadioButton`.
 
-Lets people pick exactly one option from a short list. Use **Radio Group** to lay them out, **Single Select** for more than about 5 options, and **Checkbox** when several can be chosen.
+One option in a set where exactly one can be true.
+
+---
+
+**When to use**
+- You need to describe an option beside its label, inside a **Radio Group**.
+
+---
+
+**Use something else**
+- For several answers, use **Checkbox**.
+- For more than about five options, use **Select**.
 
 ---
 
@@ -14,12 +25,23 @@ Lets people pick exactly one option from a short list. Use **Radio Group** to la
 
 ---
 
-**Usage guidelines**
-- Preselect a sensible default unless choosing nothing is valid.
-- Keep labels short and parallel.
-- In code: `RadioButton` is one option and must sit inside `RadioGroup`, which holds the value, label and error.
+**Guidelines**
+- Never use it alone: it only makes sense beside the options it rules out.
+- Keep the labels parallel ("Monthly", "Yearly"), so the difference is what people see.
+
+---
+
+**In code**
+
+```tsx
+<RadioGroup label="Who can see this report?" defaultValue="team">
+  <RadioButton value="team" label="My team" description="8 people" />
+  <RadioButton value="company" label="Everyone at the company" />
+</RadioGroup>
+```
 
 ---
 
 **Accessibility**
-- Use native radios with the same `name`; arrow keys move between options.
+- Built in: arrow keys move between the options of its group.
+- You add: a `RadioGroup` around it. The group holds the label, the value and the error.

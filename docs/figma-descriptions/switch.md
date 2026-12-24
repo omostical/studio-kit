@@ -1,6 +1,17 @@
 **Status: stable** — in code as `Switch`.
 
-Turns a single setting on or off, taking effect immediately. Use **Checkbox** in forms that are submitted.
+Turns a setting on or off, and the change takes effect at once.
+
+---
+
+**When to use**
+- A settings page controls something live: notifications, a feature, public access to a listing.
+
+---
+
+**Use something else**
+- If the change waits for a Save button, use **Checkbox**.
+- To switch between two views, use **Segmented Control**.
 
 ---
 
@@ -14,11 +25,26 @@ Turns a single setting on or off, taking effect immediately. Use **Checkbox** in
 
 ---
 
-**Usage guidelines**
-- Label the setting, not the state ("Email notifications", not "On").
-- Put the label before the switch and keep the effect immediate; show a confirmation if it's important.
+**Guidelines**
+- Name the setting, not its state: "Weekly report", not "Weekly report is on".
+- Don't put a Save button next to it. People will wonder whether the switch worked.
+- Confirm first when turning it off affects other people.
+
+---
+
+**In code**
+
+```tsx
+<Switch
+  label="Weekly report"
+  description="Sent to everyone on the team, every Monday."
+  checked={weekly}
+  onCheckedChange={setWeekly}
+/>
+```
 
 ---
 
 **Accessibility**
-- Use `role="switch"` with `aria-checked` (or a native checkbox styled as a switch); Space toggles it.
+- Built in: Space toggles it, and its state is announced.
+- You add: a `description` when the effect isn't obvious from the name.

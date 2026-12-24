@@ -1,6 +1,17 @@
 **Status: stable** — in code as `Divider`.
 
-A thin line that separates groups of content, optionally with a label. Use spacing first; add a divider only when spacing isn't enough.
+Marks a break between groups when space alone doesn't.
+
+---
+
+**When to use**
+- Two groups sit too close for space to separate them, as in a toolbar or a dense list.
+- Two routes need a word between them, such as "or" between ways to sign in.
+
+---
+
+**Use something else**
+- Try more space first. It separates without adding anything to look at.
 
 ---
 
@@ -12,11 +23,18 @@ A thin line that separates groups of content, optionally with a label. Use spaci
 
 ---
 
-**Usage guidelines**
-- In code: `<Divider />` (decorative, hidden from screen readers); `label` adds text on the line; `semantic` gives a real thematic break `role="separator"`.
-- Don't use dividers between every item in a list or between a heading and its content.
+**Guidelines**
+- Don't draw one after every item, or between a heading and its content. When everything is divided, nothing is grouped.
+
+---
+
+**In code**
+
+```tsx
+<Divider label="or" />
+```
 
 ---
 
 **Accessibility**
-- Decorative dividers need no role; use `<hr>` or `role="separator"` only for a real thematic break.
+- Built in: it's hidden from screen readers unless you ask for a real separator (`semantic`).

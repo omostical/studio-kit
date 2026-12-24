@@ -1,6 +1,6 @@
 **Status: stable** — in code as `DropdownMenu`.
 
-One row in a **Dropdown Menu** or **Select** list: label with optional icon, description, shortcut, checkbox or radio.
+One action or option in the list.
 
 ---
 
@@ -13,11 +13,11 @@ One row in a **Dropdown Menu** or **Select** list: label with optional icon, des
 
 ---
 
-**Usage guidelines**
-- Start labels with a verb for actions ("Duplicate"); use nouns for options.
-- Show keyboard shortcuts on the right only if they really work.
+**Guidelines**
+- Start an action with a verb ("Duplicate"), and name an option with a noun ("Newest first").
+- Show a shortcut only if it works.
 
 ---
 
 **Accessibility**
-- Use `role="menuitem"`, `menuitemcheckbox` or `menuitemradio` to match the item type.
+- Built in: actions, checkboxes and single choices are each announced as what they are.

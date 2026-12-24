@@ -1,6 +1,6 @@
 **Status: stable** — covered by Input and Select (helperText, error props).
 
-The text under a field for hints, warnings and error messages. Used inside **Form Field**.
+The line under a field that prevents a mistake, or explains one.
 
 ---
 
@@ -10,10 +10,10 @@ The text under a field for hints, warnings and error messages. Used inside **For
 
 ---
 
-**Usage guidelines**
-- Errors say how to fix the problem ("Enter a date after today").
+**Guidelines**
+- Say what people need before they type. Replace it with the error if they get it wrong.
 
 ---
 
 **Accessibility**
-- Link it to the field with `aria-describedby`.
+- Built in: it's read with its field.

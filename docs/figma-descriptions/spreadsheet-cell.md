@@ -1,6 +1,6 @@
 **Status: beta** — in code as `Spreadsheet`.
 
-One editable cell of a spreadsheet: text, number, select, date and other types.
+One value people can edit.
 
 ---
 
@@ -13,11 +13,15 @@ One editable cell of a spreadsheet: text, number, select, date and other types.
 
 ---
 
-**Usage guidelines**
-- In code: rendered by `<Spreadsheet>` from the column `type`; `SpreadsheetCell` draws one cell for custom grids.
-- Show validation errors on the cell itself.
+**Guidelines**
+- Show a problem on the cell itself.
+
+---
+
+**In code**
+- `Spreadsheet` draws it from the column's `type`.
 
 ---
 
 **Accessibility**
-- Each cell is a `gridcell`; the editing control inside follows its own component's guidance.
+- Built in: an invalid cell is marked with an icon as well as colour.

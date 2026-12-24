@@ -1,6 +1,6 @@
 **Status: beta** — in code as `Spreadsheet`.
 
-A column of editable **Spreadsheet Cell** items with a header, for grid-style data editing.
+One column, with the kind of value it takes.
 
 ---
 
@@ -10,11 +10,15 @@ A column of editable **Spreadsheet Cell** items with a header, for grid-style da
 
 ---
 
-**Usage guidelines**
-- In code: a `columns` entry of `<Spreadsheet>`: `{ key, header, type, width, options, validate, readOnly }`.
-- Use for editing many values in place; use **Table** for read-mostly data.
+**Guidelines**
+- Name the unit in the header ("Rent, £ per month"), so cells hold only the number.
+
+---
+
+**In code**
+- One entry in `columns`.
 
 ---
 
 **Accessibility**
-- Follow the ARIA grid pattern: arrow keys move between cells, Enter edits, Escape cancels.
+- Built in: the header is announced with each cell.
