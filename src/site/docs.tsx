@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Typography } from "@omostical/studio-kit";
 import { CodeSnippet } from "@/site/CodeSnippet";
 import { DOCS, type DocSlug } from "@/site/sitemap";
+import { hasWork, isListed } from "@/site/work";
 
 /*
  * The Docs pages (/docs and /docs/<slug>): what someone needs to know about the kit before using it. Listed under
@@ -27,15 +28,15 @@ function Introduction() {
   const parts = [
     { href: "/foundations", title: "Foundations", text: "The colours, type, spacing and shadows behind every component, in light and dark." },
     { href: "/library", title: "Library", text: "Every component, with live examples, usage advice and props." },
-    { href: "/playground", title: "Playground", text: "Components working together, and labs that compare design options." },
-    { href: "/templates", title: "Templates", text: "Full screens to start from, such as a dashboard or settings page." },
-  ];
+    { href: "/patterns", title: "Patterns", text: "Small blocks of two or three components, each doing one job." },
+    { href: "/templates", title: "Templates", text: "Complete screens to start from, such as a sales dashboard." },
+  ].filter(isListed);
   return (
     <>
       <Prose>
         <p>
           Canter is an interface kit for data-heavy apps: the kind where people spend the day in tables, boards and
-          records. It gives you the parts to build those screens, and templates to start from.
+          records. It gives you the parts to build those screens{hasWork("templates") && ", and templates to start from"}.
         </p>
         <p>
           Everything shares one set of colours, type and spacing, so the pieces look right together in light and dark.
@@ -157,11 +158,17 @@ import { Plus } from "@omostical/studio-kit/icons";
         <Link href="/library" className={linkClass}>
           Library
         </Link>
-        . To start from a full screen instead, pick a{" "}
-        <Link href="/templates" className={linkClass}>
-          template
-        </Link>
         .
+        {hasWork("templates") && (
+          <>
+            {" "}
+            To start from a full screen instead, pick a{" "}
+            <Link href="/templates" className={linkClass}>
+              template
+            </Link>
+            .
+          </>
+        )}
       </p>
     </Prose>
   );

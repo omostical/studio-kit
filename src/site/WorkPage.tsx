@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Badge, LinkButton, Typography } from "@omostical/studio-kit";
+import { Badge, Button, EmptyState, LinkButton, Typography } from "@omostical/studio-kit";
 import { ArrowUpRight } from "@omostical/studio-kit/icons";
+import { ComingSoon } from "@/site/ComingSoon";
 import { ScaledPreview } from "@/site/ScaledPreview";
 import { STATUS_LABEL, workGroups, type WorkItem, type WorkSection } from "@/site/work";
 
@@ -8,17 +9,21 @@ const BADGE = { draft: "neutral", review: "info", approved: "positive" } as cons
 const SOURCE = { prototype: "Prototype", template: "Template", showcase: "Showcase scene" } as const;
 
 export const SECTION_INFO: Record<WorkSection, { title: string; intro: string }> = {
-  playground: {
-    title: "Playground",
-    intro: "Two or more components working together in a real product moment, and labs that compare options side by side.",
+  patterns: {
+    title: "Patterns",
+    intro: "Small blocks of two or three components, each doing one job in a data-heavy app.",
   },
   templates: {
     title: "Templates",
-    intro: "Complete screens built from the kit: starting points to copy, and the screens made from them.",
+    intro: "Complete screens for data-heavy apps, such as a dashboard with its sidebar, tables and charts.",
+  },
+  lab: {
+    title: "Lab",
+    intro: "Private: work in progress, labs and reviews. Nothing links here, and the public site doesn't have this page.",
   },
 };
 
-/** The /playground and /templates index: each group as cards that open the item's page. */
+/** The /patterns, /templates and /lab index: each group as cards that open the item's page. */
 export function WorkIndex({ section }: { section: WorkSection }) {
   const info = SECTION_INFO[section];
   const groups = workGroups(section);
@@ -32,6 +37,17 @@ export function WorkIndex({ section }: { section: WorkSection }) {
           {info.intro}
         </Typography>
       </header>
+      {groups.length === 0 && (
+        <EmptyState
+          title={`No ${info.title.toLowerCase()} yet`}
+          description="The first ones are being built. Until then, every component is in the library."
+          action={
+            <Button asChild variant="secondary" appearance="border">
+              <Link href="/library">Browse the library</Link>
+            </Button>
+          }
+        />
+      )}
       {groups.map((g) => (
         <section key={g.name} aria-labelledby={`group-${g.name}`} className="flex flex-col gap-gap-9">
           <div className="flex items-baseline gap-gap-5">
@@ -49,7 +65,7 @@ export function WorkIndex({ section }: { section: WorkSection }) {
                 >
                   <span className="flex items-center gap-gap-5">
                     <span className="truncate type-label-strong-medium text-primary">{p.title}</span>
-                    {p.status && (
+                    {section === "lab" && p.status && (
                       <Badge status={BADGE[p.status]} size="small">
                         {STATUS_LABEL[p.status]}
                       </Badge>
@@ -62,13 +78,16 @@ export function WorkIndex({ section }: { section: WorkSection }) {
           </ul>
         </section>
       ))}
+      {section === "patterns" && (
+        <ComingSoon title="More patterns are on the way" description="Each one is built with care. New patterns are added here as they're ready." />
+      )}
     </div>
   );
 }
 
 /**
- * One Playground or Templates entry on the docs site: its name, status and purpose, then the live page in a frame. The
- * prototype itself stays a full-screen route (`src`), so "Open full screen" shows it without the docs around it.
+ * One Patterns, Templates or Lab entry on the docs site: its name, status and purpose, then the live page in a frame.
+ * The prototype itself stays a full-screen route (`src`), so "Open full screen" shows it without the docs around it.
  */
 export function WorkPage({ item, section, group }: { item: WorkItem; section: WorkSection; group: string }) {
   return (
@@ -89,7 +108,7 @@ export function WorkPage({ item, section, group }: { item: WorkItem; section: Wo
               <Typography as="h1" variant="subtitle-medium" tone="strong">
                 {item.title}
               </Typography>
-              {item.status && (
+              {section === "lab" && item.status && (
                 <Badge status={BADGE[item.status]} size="small">
                   {STATUS_LABEL[item.status]}
                 </Badge>
@@ -99,7 +118,8 @@ export function WorkPage({ item, section, group }: { item: WorkItem; section: Wo
               {item.description}
             </Typography>
             <Typography variant="caption-medium" tone="subtle">
-              {SOURCE[item.source]} · updated <time dateTime={item.updated}>{item.updated}</time>
+              {section === "lab" ? `${SOURCE[item.source]} · updated ` : "Updated "}
+              <time dateTime={item.updated}>{item.updated}</time>
             </Typography>
           </div>
           <LinkButton asChild size="small" suffixIcon={<ArrowUpRight />}>

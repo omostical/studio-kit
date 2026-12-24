@@ -14,6 +14,7 @@ import {
 import { ArrowRight, ArrowUpRight, Check, Menu } from "@omostical/studio-kit/icons";
 import { CanterLogo } from "@/site/CanterLogo";
 import { siteComponents } from "@/site/catalog";
+import { hasWork, isListed } from "@/site/work";
 import { CodeSnippet } from "@/site/CodeSnippet";
 import { ComponentWall } from "@/site/home/ComponentWall";
 import { CrmDemo } from "@/site/home/CrmDemo";
@@ -55,28 +56,31 @@ const SETUP_DOES = [
 
 const STORYBOOK = "https://storybook-static-pi-sable.vercel.app";
 
+// Links to Patterns and Templates show only while those sections have something published.
+const TEMPLATES = hasWork("templates");
+
 type SiteLink = { href: string; label: string; external?: boolean };
 
 // Where to go next, under the live components. Saving from the workbench only works in local development, so don't
 // promise it here.
 const PLACES: (SiteLink & { text: string })[] = [
   { href: "/library", label: "Library", text: "See every component, with its variants and states." },
-  { href: "/templates", label: "Templates", text: "Start from a dashboard, settings page, sign-in or list." },
-  { href: "/playground", label: "Playground", text: "See the pieces working together, like an agent run." },
+  { href: "/patterns", label: "Patterns", text: "See two or three components working together, starting with sales." },
+  { href: "/templates", label: "Templates", text: "Start from a complete screen, such as a sales dashboard." },
   { href: "/foundations", label: "Foundations", text: "Look up the colours, type and spacing behind the kit." },
   { href: "/workbench", label: "Workbench", text: "Adjust a component’s size, spacing and colour on a canvas." },
   { href: STORYBOOK, label: "Storybook", text: "Inspect the props and test each state on its own.", external: true },
-];
+].filter(isListed);
 
 const FOOTER: { title: string; links: SiteLink[] }[] = [
   {
     title: "Build",
     links: [
       { href: "/library", label: "Library" },
+      { href: "/patterns", label: "Patterns" },
       { href: "/templates", label: "Templates" },
-      { href: "/playground", label: "Playground" },
       { href: "/workbench", label: "Workbench" },
-    ],
+    ].filter(isListed),
   },
   {
     title: "Learn",
@@ -196,7 +200,7 @@ export default function Home() {
           <section aria-labelledby="library-title" className="flex flex-col gap-gap-16">
             <div className="flex flex-col items-start justify-between gap-gap-9 sm:flex-row sm:items-end">
               <SectionHeading id="library-title" title="From a single field to a full screen">
-                These are live, so try one, or start with a template.
+                These are live, so try one{TEMPLATES && ", or start with a template"}.
               </SectionHeading>
               <Button asChild variant="secondary" appearance="border" className="shrink-0">
                 <Link href="/library">See all {count}</Link>
@@ -242,15 +246,17 @@ export default function Home() {
 
           <section aria-labelledby="start-title" className="flex flex-col items-start gap-gap-12">
             <SectionHeading id="start-title" title="Start with the screen you’re building">
-              Pick one piece to try, or open a template for the whole page.
+              {TEMPLATES ? "Pick one piece to try, or open a template for the whole page." : "Pick one piece to try, then add the next."}
             </SectionHeading>
             <div className="flex flex-wrap items-center gap-gap-5">
               <Button asChild>
                 <Link href="/library">Browse the library</Link>
               </Button>
-              <Button asChild variant="secondary" appearance="border">
-                <Link href="/templates">Explore templates</Link>
-              </Button>
+              {TEMPLATES && (
+                <Button asChild variant="secondary" appearance="border">
+                  <Link href="/templates">Explore templates</Link>
+                </Button>
+              )}
             </div>
           </section>
         </main>

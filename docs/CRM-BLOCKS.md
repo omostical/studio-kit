@@ -1,7 +1,8 @@
 # Sales CRM series
 
 Small components for AI sales tools: finding leads, ranking them, reaching out and closing. **Components come first.**
-Blocks are put together later from components that already exist, and screens from blocks.
+Blocks are put together later from components that already exist, and screens from blocks. On the site, blocks are
+**Patterns** (two or three components) and screens are **Templates** (a complete AI sales dashboard, for example).
 
 ## What every component needs
 
@@ -36,10 +37,10 @@ block needs it, following `.agents/rules/components.md`. Missing parts go in `GA
 
 | Block | Built from | Status |
 |---|---|---|
-| Enrichment waterfall | 1, 2, 3 | Built, in review; 1 and 2 can be lifted out of it |
+| Enrichment waterfall | 1, 2, 3 | Published under Patterns; 1 and 2 can be lifted out of it |
 | Account brief | 4, 5, 6 | Later |
 | Sequence builder | 7, 8, 9 | Later |
 | Deal pipeline | 10, 11, 12 | Later |
 
 The four blocks then make one CRM screen. Blocks live in `src/app/prototypes/crm/<slug>`, use `ComponentFrame`, and have
-`series: "sales-crm"` in the catalog.
+`series: "sales-crm"` in the catalog. They stay in the private lab (`/lab`) until approved.
