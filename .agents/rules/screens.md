@@ -144,8 +144,8 @@ keep a screen quiet.
 - **Lines are hairlines:** `border-default` between sections and rows, `border-subtle` inside a group. A Card
   has no border; `shadow-default` draws its edge.
 - **Sizes:** in toolbars, cards and tables use `size="small"` controls; medium (32px) is the form default.
-  Icons are 16px beside 13px text. Tables: `size="small"` for single-line rows, medium when cells have a
-  `description`.
+  Icons are 16px beside 13px text. Tables: `size="small"` (40px) for single-line rows, medium (56px) when cells have
+  a `description`.
 - **Spacing over lines:** before adding a divider, try more space; before adding a card, try a heading.
 - **Cards are quiet boxes:** `CardTitle` is 13px medium (the page heading is the big type), the description sits
   right under it, and a card's parts are 12px apart with no lines. Put a `Table` straight in the `Card` so its rows
@@ -183,6 +183,18 @@ box with a width or `min-w-0`), and show the whole value in a `Tooltip` on hover
 actually cut off. Table and Spreadsheet do this for text given as a string (TableCell `truncate="middle"` / `wrap`); set `truncate: "middle"` on a column whose values differ at the end
 (file names, IDs) and `wrap: true` only on note or description columns. Payment methods always keep `•••• 4444`
 visible. Icons and avatars next to cut-off text get `shrink-0` so the text gives way, not the icon.
+
+## Names, numbers and gaps in a table
+
+Decided in the Table review (`/prototypes/table-review`, 2026-12-24). `Table` does the spacing, so add no padding classes.
+
+- **A name that opens something is a `TableLink`**, never a `Button` or `LinkButton`: `asChild` around `next/link` for a
+  page, `onClick` for a side panel (keep its ref to return focus). It also works as an `Entity`'s `title`.
+- **Amounts sit on the right** (`numeric`). **Counts, durations and scores sit on the left**: `numeric align="start"` on the
+  `TableHead` and its cells.
+- **A missing value is `null`**, which shows a dash. Never write "N/A", or 0 for something unknown.
+- **Statuses are small round Badges.** That is the default inside a Table, so leave `size` out.
+- **Put a `Table` last in its `Card`** when nothing follows it: the card's edge closes the table.
 
 ## Tables at 375px
 

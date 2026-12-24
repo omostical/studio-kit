@@ -110,6 +110,14 @@ export const screens: Prototype[] = [
     kind: "lab",
   },
   {
+    path: "table-review",
+    title: "Table review",
+    description: "Today's Table beside the one built for Roomwell: nine differences, every option rendered live, with the decision for each (built into Table).",
+    status: "approved",
+    updated: "2026-12-24",
+    kind: "review",
+  },
+  {
     path: "stable-batch-10",
     title: "Stable batch 10 review",
     description: "Skeleton and Empty State: the choices the code made without a Figma design, every option rendered live side by side, with the decision for each (both promoted to stable).",

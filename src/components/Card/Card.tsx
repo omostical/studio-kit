@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * Boxed (container): bg/surface, Corner Radius/Container/lg, Shadow/default (its 1px ring in border/default is the edge; no separate border).
  * Inside the box: 16px (Gap/9) padding on every side and 12px (Gap/7) between header, content and footer, with no
  * dividers: spacing separates the parts. Title Label/Strong/Small, description Body/Medium in text/secondary 2px below.
- * A Table placed straight in the Card (not in CardContent) runs edge to edge. A `<form>` wrapping the parts is
+ * A Table placed straight in the Card (not in CardContent) runs edge to edge, and to the bottom edge when it comes last. A `<form>` wrapping the parts is
  * display: contents, so header, content and footer keep the 12px rhythm inside it.
  * `container={false}` groups content without a box — use it on grey backgrounds instead of nesting boxes. Nested
  * inside a boxed Card it stays flush: the box pads only its own header, content and footer.
@@ -28,6 +28,8 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, container
       container
         ? [
             "gap-gap-7 overflow-hidden rounded-container-lg bg-surface pb-gap-9 shadow-default [&>form]:contents",
+            // A Table that ends the card runs to its bottom edge, which closes the table.
+            "[&:has(>[data-slot=table]:last-child)]:pb-gap-0",
             // Pad only this card's own parts (direct children, or children of a wrapping <form>), so a
             // container={false} Card nested inside keeps its parts flush instead of inheriting the 16px.
             "[&>[data-card-part]]:px-gap-9 [&>form>[data-card-part]]:px-gap-9",

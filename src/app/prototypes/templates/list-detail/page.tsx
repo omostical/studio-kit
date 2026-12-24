@@ -33,6 +33,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Typography,
 } from "@omostical/studio-kit";
@@ -174,18 +175,14 @@ export default function ListDetailTemplate() {
                           </>
                         }
                       >
-                        <Button
+                        <TableLink
                           ref={(el) => {
                             if (el) rowButtons.current.set(p.id, el);
                           }}
-                          variant="secondary"
-                          appearance="ghost"
-                          size="small"
-                          className="-ml-gap-5 max-w-full"
                           onClick={() => openProject(p.id)}
                         >
-                          <span className="truncate">{p.name}</span>
-                        </Button>
+                          {p.name}
+                        </TableLink>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">
                         <span className="block truncate">{p.owner}</span>
@@ -199,7 +196,7 @@ export default function ListDetailTemplate() {
                 </TableBody>
               </Table>
               {pageCount > 1 && (
-                <CardContent className="flex justify-end border-t border-default">
+                <CardContent className="flex justify-end">
                   <Pagination page={page} pageCount={pageCount} onPageChange={setPage} navLabel="Projects pages" />
                 </CardContent>
               )}

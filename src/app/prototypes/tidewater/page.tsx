@@ -31,6 +31,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   TextArea,
   Typography,
@@ -191,9 +192,9 @@ function NeedsReview({ className }: { className?: string }) {
                   thumbnailType="video"
                   size="medium"
                   title={
-                    <Link href={`${BASE}/clips?clip=${c.id}`} className="rounded-control-sm outline-none hover:underline focus-visible:shadow-focus-base">
-                      {c.name}
-                    </Link>
+                    <TableLink asChild>
+                      <Link href={`${BASE}/clips?clip=${c.id}`}>{c.name}</Link>
+                    </TableLink>
                   }
                 />
               </TableCell>

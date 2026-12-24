@@ -446,7 +446,7 @@ function Clips() {
               <TableRow>
                 <TableHead>Clip</TableHead>
                 <TableHead className="hidden sm:table-cell">Tags</TableHead>
-                <TableHead numeric>Duration</TableHead>
+                <TableHead numeric align="start">Duration</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -463,7 +463,7 @@ function Clips() {
                   <TableCell className="hidden sm:table-cell">
                     <ClipTags tags={c.tags} />
                   </TableCell>
-                  <TableCell numeric>{c.duration}</TableCell>
+                  <TableCell numeric align="start">{c.duration}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
