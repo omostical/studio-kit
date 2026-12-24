@@ -28,6 +28,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Tag,
   TextArea,
@@ -178,7 +179,7 @@ function Clips() {
                   <TableHead>Clip</TableHead>
                   <TableHead className="hidden w-size-28 md:table-cell">Tags</TableHead>
                   <TableHead className="hidden w-size-28 sm:table-cell">Status</TableHead>
-                  <TableHead numeric className="w-size-22">
+                  <TableHead numeric align="start" className="w-size-22">
                     Length
                   </TableHead>
                 </TableRow>
@@ -196,7 +197,16 @@ function Clips() {
                         </>
                       }
                     >
-                      <Entity type="thumbnail" thumbnailType="video" size="medium" title={opener(c)} />
+                      <Entity type="thumbnail" thumbnailType="video" size="medium" title={
+                          <TableLink
+                            ref={(el) => {
+                              if (el) openers.current.set(c.id, el);
+                            }}
+                            onClick={() => openClip(c.id)}
+                          >
+                            {c.name}
+                          </TableLink>
+                        } />
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
                       <ClipTags tags={c.tags} />
@@ -204,7 +214,7 @@ function Clips() {
                     <TableCell className="hidden sm:table-cell">
                       <Badge status={CLIP_STATUS[c.status]}>{c.status}</Badge>
                     </TableCell>
-                    <TableCell numeric>{c.duration}</TableCell>
+                    <TableCell numeric align="start">{c.duration}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

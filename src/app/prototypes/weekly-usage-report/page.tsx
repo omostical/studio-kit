@@ -185,10 +185,10 @@ export default function WeeklyUsageReport() {
                       <TableHead className="hidden w-size-28 sm:table-cell">
                         Team
                       </TableHead>
-                      <TableHead numeric className="w-size-24">
+                      <TableHead numeric align="start" className="w-size-24">
                         Last week
                       </TableHead>
-                      <TableHead numeric className="w-size-24">
+                      <TableHead numeric align="start" className="w-size-24">
                         This week
                       </TableHead>
                     </TableRow>
@@ -206,8 +206,8 @@ export default function WeeklyUsageReport() {
                         <TableCell className="hidden sm:table-cell">
                           {p.team}
                         </TableCell>
-                        <TableCell numeric>{p.before}</TableCell>
-                        <TableCell numeric>
+                        <TableCell numeric align="start">{p.before}</TableCell>
+                        <TableCell numeric align="start">
                           {p.now}
                           <span className="sr-only">
                             , down {Math.round((1 - p.now / p.before) * 100)}%

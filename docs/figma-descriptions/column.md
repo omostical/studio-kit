@@ -11,7 +11,7 @@ One fact about every record.
 ---
 
 **Guidelines**
-- Align text left and numbers right.
+- Align text and counts left, and amounts right.
 - Make a column sortable when people would ask for its highest, latest or first.
 
 ---

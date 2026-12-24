@@ -20,7 +20,8 @@ Lets people scan, sort and act on many records at once.
 **Guidelines**
 - Put the name first and keep it in place when the table scrolls sideways. A row of figures with no name is useless.
 - Order the columns by what people decide with, and leave out what they never read here.
-- Align numbers to the right, so sizes can be compared by eye.
+- Put amounts on the right, so they can be compared digit by digit. Leave counts, such as 3 contacts, on the left.
+- Use small rows for one line and medium rows when the name has a second line under it.
 - Keep text to one line. The full value shows on hover and focus, and rows stay the same height.
 - Plan for no rows, too many rows and rows still loading, not only for ten perfect ones.
 
@@ -44,6 +45,10 @@ Lets people scan, sort and act on many records at once.
   </TableBody>
 </Table>
 ```
+- A name that opens something is a `TableLink`: `href` or `asChild` for a page, `onClick` for a side panel.
+- `numeric` puts a column on the right. Add `align="start"` on the header and its cells for counts.
+- Leave a missing value empty (`null`). The cell shows a dash and screen readers hear "No value".
+- Badges inside a table are small unless you set `size`.
 - You sort the rows. `TableHead` shows the direction (`sort`) and tells you when it's pressed (`onSort`).
 - `freeze` keeps a column in place. Set it on the header and on every cell below it.
 

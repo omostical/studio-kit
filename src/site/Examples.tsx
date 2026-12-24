@@ -30,7 +30,7 @@ import { Modal, ModalTrigger, ModalClose, ModalContent, ModalHeader, ModalBody, 
 import { Tooltip } from "@omostical/studio-kit";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@omostical/studio-kit";
 import { Toast, ToastProvider, useToast } from "@omostical/studio-kit";
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@omostical/studio-kit";
+import { Table, TableHeader, TableLink, TableBody, TableRow, TableHead, TableCell } from "@omostical/studio-kit";
 import { Search, ArrowLeftRight, ArrowRight, BarChart3, Bell, Box, Calendar, CheckCircle2, Copy, CreditCard, Download, Eye, FileText, Folder, Home, Layers, LayoutGrid, List, Mail, Menu, Moon, MoreHorizontal, Pencil, Plus, RotateCcw, Settings, Sparkles, Sun, Trash2, User, X } from "@omostical/studio-kit/icons";
 import { PreviewFrame } from "./PreviewFrame";
 import { ComponentSection, ExamplesContext, SubBlock } from "./examplesKit";
@@ -1391,7 +1391,7 @@ function AllExamples() {
         id="table"
         eyebrow="Data display / 05"
         title="Table"
-        description="Figma Column + Table Cell as real table markup: sortable headers, selectable rows, right-aligned tabular numbers."
+        description="Figma Column + Table Cell as real table markup: sortable headers, selectable rows, names that open a record, and amounts on the right."
       >
         <SubBlock id="table-default" title="Medium">
           <PreviewFrame align="start">
@@ -1418,6 +1418,31 @@ function AllExamples() {
                   <TableCell description="chen@example.com">Chen Li</TableCell>
                   <TableCell><Badge status="negative" size="small">Overdue</Badge></TableCell>
                   <TableCell numeric>$120.00</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </PreviewFrame>
+        </SubBlock>
+        <SubBlock id="table-names-numbers" title="Names that open a record">
+          <PreviewFrame align="start">
+            <Table className="table-fixed" aria-label="Open deals">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Deal</TableHead>
+                  <TableHead numeric align="start">Contacts</TableHead>
+                  <TableHead numeric>Value</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell description="Kestrel Analytics"><TableLink>Annual plan renewal</TableLink></TableCell>
+                  <TableCell numeric align="start">12</TableCell>
+                  <TableCell numeric>£42,000</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell description="Juniper Labs"><TableLink>Design team seats</TableLink></TableCell>
+                  <TableCell numeric align="start">{null}</TableCell>
+                  <TableCell numeric>£8,900</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

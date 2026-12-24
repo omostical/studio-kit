@@ -31,7 +31,6 @@ import {
   DropdownMenuTrigger,
   EmptyState,
   IconButton,
-  LinkButton,
   Modal,
   ModalBody,
   ModalClose,
@@ -65,6 +64,7 @@ import {
   TableCell,
   TableHead,
   TableHeader,
+  TableLink,
   TableRow,
   Tag,
   type TagColor,
@@ -455,10 +455,7 @@ function TeamMembers() {
                         status={m.online}
                         statusLabel="Online"
                         title={
-                          <LinkButton
-                            variant="secondary"
-                            // cn() does not merge token padding (px-gap-0 loses to px-gap-5), so cancel the padding with margins to align with the email.
-                            className="-mx-gap-5 -my-gap-3"
+                          <TableLink
                             ref={(el) => {
                               if (el) nameButtons.current.set(m.id, el);
                               else nameButtons.current.delete(m.id);
@@ -467,7 +464,7 @@ function TeamMembers() {
                             aria-label={`${m.name}, view details`}
                           >
                             {m.name}
-                          </LinkButton>
+                          </TableLink>
                         }
                         description={
                           <>

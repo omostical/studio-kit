@@ -1,6 +1,8 @@
+"use client";
 import * as React from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import { BadgeSizeContext } from "../_shared/badge-defaults";
 
 /**
  * Badge — Figma: StudioKIT 2.0 › Status Badge (557:10806). Description: docs/figma-descriptions/status-badge.md
@@ -10,6 +12,7 @@ import { cn } from "@/lib/utils";
  * Type (Label / Icon / Label + Icon) → children / icon.
  * Low emphasis: bg/status/<status>-subtle + text/on-status-<status>-subtle;
  * high emphasis: bg/status/<status> + text/on-status-<status>.
+ * Inside a Table the default size is small (Table review, 2026-12-24); `size` still wins.
  */
 export type BadgeStatus = "negative" | "notice" | "positive" | "info" | "neutral";
 
@@ -44,7 +47,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   emphasis?: "low" | "high";
   /** Figma Shape: `round` (pill, default) or `square`. */
   shape?: "round" | "square";
-  /** Figma Size: small · medium · large. */
+  /** Figma Size: small · medium (default) · large. Inside a Table the default is small. */
   size?: "small" | "medium" | "large";
   /** Optional leading icon. Status must still be readable as text. */
   icon?: React.ReactNode;
@@ -52,12 +55,15 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 /** Small read-only label for an item's status (Figma Status Badge). Use Tag for categories. */
 const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ className, status = "neutral", emphasis = "low", shape, size, icon, children, ...props }, ref) => (
-    <span ref={ref} className={cn(badgeVariants({ size, shape, tone: `${status}-${emphasis}` }), className)} {...props}>
-      {icon != null && <span aria-hidden="true" className="inline-flex">{icon}</span>}
-      {children}
-    </span>
-  )
+  ({ className, status = "neutral", emphasis = "low", shape, size, icon, children, ...props }, ref) => {
+    const defaultSize = React.useContext(BadgeSizeContext);
+    return (
+      <span ref={ref} className={cn(badgeVariants({ size: size ?? defaultSize, shape, tone: `${status}-${emphasis}` }), className)} {...props}>
+        {icon != null && <span aria-hidden="true" className="inline-flex">{icon}</span>}
+        {children}
+      </span>
+    );
+  }
 );
 Badge.displayName = "Badge";
 

@@ -158,7 +158,8 @@ const Entity = React.forwardRef<HTMLSpanElement, EntityProps>(
       >
         {graphic}
         <span className="flex min-w-0 flex-col">
-          <span className="truncate type-label-small text-primary">{title}</span>
+          {/* A link or button as the title keeps its focus ring, which `truncate` would cut off. */}
+          <span className="truncate type-label-small text-primary has-focus-visible:overflow-visible">{title}</span>
           {description != null && <span className="truncate type-caption-medium text-secondary">{description}</span>}
         </span>
       </span>

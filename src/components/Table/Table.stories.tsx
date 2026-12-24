@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import * as React from "react";
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "./Table";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableLink } from "./Table";
 import { Badge } from "../Badge/Badge";
 import { Checkbox } from "../Checkbox/Checkbox";
 
@@ -53,6 +53,36 @@ export const Playground: Story = {
     };
     return <Demo />;
   },
+};
+
+/** A name that opens something is a TableLink. Amounts sit on the right, counts on the left, and a missing value is a dash. */
+export const NamesAndNumbers: Story = {
+  render: () => (
+    <Table className="table-fixed" aria-label="Open deals">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Deal</TableHead>
+          <TableHead>Stage</TableHead>
+          <TableHead numeric align="start">Contacts</TableHead>
+          <TableHead numeric>Value</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell description="Kestrel Analytics"><TableLink href="#renewal">Annual plan renewal</TableLink></TableCell>
+          <TableCell><Badge status="positive">Won</Badge></TableCell>
+          <TableCell numeric align="start">12</TableCell>
+          <TableCell numeric>£42,000</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell description="Juniper Labs"><TableLink href="#seats">Design team seats</TableLink></TableCell>
+          <TableCell><Badge status="notice">At risk</Badge></TableCell>
+          <TableCell numeric align="start">{null}</TableCell>
+          <TableCell numeric>£8,900</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  ),
 };
 
 /** Column Divider: the first column is frozen. Scroll sideways; once content passes under it, the divider gets its shadow. */

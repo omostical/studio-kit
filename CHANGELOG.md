@@ -10,6 +10,10 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- extend(Table): `TableLink` for a name that opens something (text height, in line with its description, tooltip when cut off), and `align` on TableHead and TableCell so counts can sit on the left — a ghost Button pushed names out of line
+- refine(Table): two-line rows are 56px (were 48) and large rows 64px (documented as 64, drawn at 56); 24px between columns (was 32); the sort arrow follows the label and shows on the sorted column, or on hover, focus and touch; a missing value shows a dash; selected rows keep their tint on hover; no line under the last row — Table review decisions
+- refine(Entity): a link or button used as the title shows its focus ring (it was cut off)
+- refine(Badge, Card): a Badge inside a Table is small by default; a Card that ends with a Table has no empty strip under it — Table review decisions
 - refine(ActionBar): on phones it keeps 16px from the screen edges, says "3 selected" and has tighter gaps, so an action and the More menu fit — buttons used to be cut off past the right edge
 - refine(Modal, StatusModal, SidePanel): open in 240ms and close in 150ms — dialogs grow from 96%, the panel slides in from the right, the scrim fades — and keep their content while closing; they appeared and vanished at once
 - refine(DropdownMenu, Select, ComboBox, MultiSelect, DatePicker, DateRangePicker, Popup, Notifications): grow out of their trigger in 150ms and close in 110ms; only a fade under reduced motion

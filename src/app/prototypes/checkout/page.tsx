@@ -715,7 +715,7 @@ function ReviewStep({
           <TableHeader>
             <TableRow>
               <TableHead>Print file</TableHead>
-              <TableHead numeric className="hidden w-size-20 sm:table-cell">
+              <TableHead numeric align="start" className="hidden w-size-20 sm:table-cell">
                 Qty
               </TableHead>
               <TableHead numeric className="w-size-22">
@@ -738,7 +738,7 @@ function ReviewStep({
                     </div>
                   </div>
                 </TableCell>
-                <TableCell numeric className="hidden sm:table-cell">
+                <TableCell numeric align="start" className="hidden sm:table-cell">
                   {line.qty}
                 </TableCell>
                 <TableCell numeric>{gbp(line.price)}</TableCell>
