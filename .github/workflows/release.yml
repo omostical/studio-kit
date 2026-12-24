@@ -2,10 +2,15 @@ name: Release
 
 # Gathers the change notes in .changeset/ into one "Release @omostical/studio-kit" pull request that bumps the
 # version and writes packages/ui/CHANGELOG.md. Merging that pull request publishes the new version to GitHub
-# Packages (https://npm.pkg.github.com), tags it and adds a GitHub release with the changelog.
+# Packages (https://npm.pkg.github.com), pushes its tag (@omostical/studio-kit@x.y.z) and adds a GitHub release with
+# the changelog, which Renovate shows in the update pull requests of projects that use the kit.
 #
 # Publishing uses this workflow's own GITHUB_TOKEN (packages: write), so no secret is needed here. Projects that
 # install the package need a token with read:packages (packages/ui/README.md).
+#
+# changesets/action@v2 goes with @changesets/cli version 3: it reads the published tags from the file the CLI writes
+# (CHANGESETS_OUTPUT). changesets/action@v1 looks for "New tag:" lines that version 3 doesn't print, and then skips the
+# tag and the GitHub release without an error.
 on:
   push:
     branches: [main]
@@ -16,6 +21,7 @@ permissions:
   contents: write
   pull-requests: write
   packages: write
+  actions: write # starts the tokens check on the Release pull request
 
 jobs:
   release:
@@ -29,11 +35,18 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@omostical"
       - run: npm ci
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
+        id: changesets
         with:
-          title: Release @omostical/studio-kit
-          commit: "release: @omostical/studio-kit"
-          publish: npx changeset publish
+          pr-title: Release @omostical/studio-kit
+          commit-message: "release: @omostical/studio-kit"
+          publish-script: npx changeset publish
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # A pull request opened with GITHUB_TOKEN gets no pull_request runs, so start the required `tokens` check on
+      # the Release pull request's branch here.
+      - name: Run the tokens check on the Release pull request
+        if: steps.changesets.outputs.pr-number
+        run: gh workflow run tokens.yml --ref changeset-release/main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
