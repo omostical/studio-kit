@@ -214,10 +214,28 @@ in kebab case (`bg/fill/brand` → `bg-fill-brand`, `text/secondary` → `text-s
 tokens take a class prefix (`p-gap-9`, `rounded-control-lg`, `h-forms-medium`, `shadow-focus-base`). Pick a token
 by its usage, never by the nearest value. Interactive browser view: the `/tokens` page.
 
+## What the public site shows
+
+Canter is a library for data-heavy apps, built up in layers and by industry (sales CRM with AI first):
+
+| Section | What belongs there | Public |
+|---|---|---|
+| Library | Single components | yes |
+| Patterns (`/patterns`) | Small blocks of two or three components doing one job (`kind: "pattern"`) | once approved |
+| Templates (`/templates`) | Complete screens from many components: sidebar, table, chart (`kind: "page"`) | once approved |
+| Playground (`/playground`) | A "coming soon" page for now; no templates, labs or unfinished work | yes |
+| Lab (`/lab`) | Everything unfinished, labs, component reviews and showcase scenes. Nothing links to it | never |
+
+New work always starts in the lab, which exists only in local development and on pull request previews.
+Changing an entry's `status` to `approved` in `src/app/prototypes/catalog.ts` publishes it, so only do that when the
+user says so. On the public site `/lab` and every other `/prototypes`, `/showcase` and `/review` address is "not found"
+(`next.config.ts`). `CANTER_LIVE=1 npm run build` builds the public version locally. Don't link to unpublished work from
+public pages.
+
 ## Workflows
 
 - **Prototype a screen:** `/prototype "<screen>"` → `src/app/prototypes/<slug>/page.tsx`, started from a template in
-  `src/app/prototypes/templates/` and listed in `src/app/prototypes/catalog.ts` (the index at `/prototypes`).
+  `src/app/prototypes/templates/` and listed in `src/app/prototypes/catalog.ts` as a `draft`.
 - **Show off a component:** `/showcase "<component> in <product moment>"` → `src/app/showcase/<slug>/page.tsx`, one
   component on an empty stage with theme and 375px controls and a clean recording mode, listed in
   `src/app/showcase/catalog.ts` (the index at `/showcase`).

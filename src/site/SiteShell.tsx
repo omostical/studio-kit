@@ -33,6 +33,7 @@ import {
   LayoutGrid,
   Moon,
   Palette,
+  Play,
   Settings2,
   Sun,
 } from "@omostical/studio-kit/icons";
@@ -46,7 +47,7 @@ export interface NavLink {
   status?: string;
 }
 
-/** A labelled set of links inside a branch (Actions, Form … in Library; Patterns, Labs in Playground). */
+/** A labelled set of links inside a branch (Actions, Form … in Library; Sales CRM in Patterns). */
 export interface NavGroup {
   name: string;
   items: NavLink[];
@@ -57,7 +58,7 @@ export interface SiteNav {
   docs: NavLink[];
   foundations: NavLink[];
   library: NavGroup[];
-  playground: NavGroup[];
+  patterns: NavGroup[];
   templates: NavGroup[];
 }
 
@@ -229,9 +230,9 @@ function LogoHeader() {
 
 /**
  * The docs site's frame: Canter's own AppShell and Sidebar, holding the whole site map in two parts. First about
- * the kit: Docs, Foundations and Changelog. Then what's in it: Library (components), Playground (components together)
- * and Templates (complete screens). Each opens its page; the chevron shows its sub-pages. Search (⌘K) covers
- * everything; Workbench sits in the footer.
+ * the kit: Docs, Foundations and Changelog. Then what's in it: Library (components), Patterns (small blocks)
+ * Templates (complete screens) and the Playground (coming soon). Each opens its page; the chevron
+ * shows its sub-pages. Search (⌘K) covers everything; Workbench sits in the footer.
  */
 export function SiteShell({ nav, children }: { nav: SiteNav; children: React.ReactNode }) {
   const pathname = usePathname();
@@ -242,8 +243,9 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
     { heading: "Docs", icon: <BookOpen />, items: [...nav.docs, { href: "/changelog", title: "Changelog" }] },
     { heading: "Foundations", icon: <Palette />, items: nav.foundations },
     { heading: "Library", icon: <Component />, items: nav.library.flatMap((g) => g.items.map((i) => ({ ...i, group: g.name }))) },
-    { heading: "Playground", icon: <Layers />, items: nav.playground.flatMap((g) => g.items.map((i) => ({ ...i, group: g.name }))) },
+    { heading: "Patterns", icon: <Layers />, items: nav.patterns.flatMap((g) => g.items.map((i) => ({ ...i, group: g.name }))) },
     { heading: "Templates", icon: <LayoutGrid />, items: nav.templates.flatMap((g) => g.items.map((i) => ({ ...i, group: g.name }))) },
+    { heading: "Playground", icon: <Play />, items: [{ href: "/playground", title: "Playground" }] },
   ];
 
   const sidebar = (
@@ -254,7 +256,7 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
           <SidebarSearch label="Search" />
         </CommandMenuTrigger>
         <CommandMenuContent
-          placeholder="Search docs, components and templates"
+          placeholder="Search docs, components and patterns"
           footer={
             <>
               <span className="flex items-center gap-gap-3">
@@ -307,12 +309,26 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
           <Branch label="Library" icon={<Component />} href="/library" also={["/components"]} count={components} noun="components" pathname={pathname}>
             <Groups groups={nav.library} pathname={pathname} />
           </Branch>
-          <Branch label="Playground" icon={<Layers />} href="/playground" count={total(nav.playground)} noun="playgrounds" pathname={pathname}>
-            <Groups groups={nav.playground} pathname={pathname} open />
-          </Branch>
-          <Branch label="Templates" icon={<LayoutGrid />} href="/templates" count={total(nav.templates)} noun="templates" pathname={pathname}>
-            <Groups groups={nav.templates} pathname={pathname} open />
-          </Branch>
+          {nav.patterns.length > 0 && (
+            <Branch label="Patterns" icon={<Layers />} href="/patterns" count={total(nav.patterns)} noun="patterns" pathname={pathname}>
+              <Groups groups={nav.patterns} pathname={pathname} open />
+            </Branch>
+          )}
+          {nav.templates.length > 0 && (
+            <Branch label="Templates" icon={<LayoutGrid />} href="/templates" count={total(nav.templates)} noun="templates" pathname={pathname}>
+              <Groups groups={nav.templates} pathname={pathname} open />
+            </Branch>
+          )}
+          <SidebarItem
+            asChild
+            label="Playground"
+            icon={<Play />}
+            active={pathname === "/playground"}
+            className={TOP}
+            badge={<span className="type-label-small text-secondary">Soon</span>}
+          >
+            <Link href="/playground" />
+          </SidebarItem>
         </div>
       </SidebarContent>
       <SidebarFooter>

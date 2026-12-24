@@ -1,5 +1,6 @@
 /**
- * The prototype catalog: every page under /prototypes, listed on the index (/prototypes).
+ * The prototype catalog: every page under /prototypes. New entries show in the private lab (/lab), which the public site
+ * doesn't have; `isPublished` below decides what the public site shows under Patterns and Templates.
  *
  * Add one entry when you add a screen (the /prototype skill does this). `path` is the route without
  * "/prototypes/". Templates are starting points: copy a template's folder to start a new screen.
@@ -13,19 +14,28 @@ export interface Prototype {
   title: string;
   /** One sentence: what the screen is for. */
   description: string;
-  /** draft = being built · review = ready for feedback · approved = agreed, use it as a reference. */
+  /** draft = being built · review = ready for feedback · approved = agreed, and published on the public site
+   * (never for labs and reviews). Only a person approves. */
   status: PrototypeStatus;
   /** Last change, ISO date (YYYY-MM-DD). */
   updated: string;
   /**
-   * `page` (default): a whole screen, listed under Pages in the docs sidebar. `pattern`: one module or section on a
-   * stage (a `ComponentFrame` prototype), listed under Patterns with the showcase scenes. `lab`: options side by
-   * side to pick a design direction, listed under Labs.
+   * `page` (default): a complete screen built from many components, published under Templates. `pattern`: a small
+   * block of two or three components on a stage (a `ComponentFrame` prototype), published under Patterns. `lab`:
+   * options side by side to pick a design direction. `review`: a component review kept as a record. Labs and reviews
+   * stay in the lab.
    */
-  kind?: "page" | "pattern" | "lab";
-  /** A themed set of patterns with its own group in the Playground. `sales-crm`: docs/CRM-BLOCKS.md. */
-  series?: "sales-crm";
+  kind?: "page" | "pattern" | "lab" | "review";
+  /** The industry it's for, which is its group under Patterns and Templates. `sales-crm`: docs/CRM-BLOCKS.md. */
+  series?: Industry;
 }
+
+/** Industries with their own patterns and templates, in the order the site lists them. */
+export const INDUSTRY = { "sales-crm": "Sales CRM" } as const;
+export type Industry = keyof typeof INDUSTRY;
+
+/** Whether the public site shows it. Everything else is blocked there (next.config.ts). */
+export const isPublished = (p: Prototype) => p.status === "approved" && p.kind !== "lab" && p.kind !== "review";
 
 export const templates: Prototype[] = [
   {
@@ -70,7 +80,7 @@ export const screens: Prototype[] = [
     path: "crm/enrichment-waterfall",
     title: "Enrichment waterfall",
     description: "Six leads looked up in four data sources, one after another, stopping at the first verified email; switch the source order to see the bill change.",
-    status: "review",
+    status: "approved",
     updated: "2026-12-22",
     kind: "pattern",
     series: "sales-crm",
@@ -97,6 +107,7 @@ export const screens: Prototype[] = [
     description: "Skeleton and Empty State: the choices the code made without a Figma design, every option rendered live side by side, with the decision for each (both promoted to stable).",
     status: "approved",
     updated: "2026-12-22",
+    kind: "review",
   },
   {
     path: "stable-batch-9",
@@ -104,6 +115,7 @@ export const screens: Prototype[] = [
     description: "Command Menu and App Shell, the code-only components already in use: the choices the code made without a Figma design, every option rendered live, with the decision for each (both promoted to stable).",
     status: "approved",
     updated: "2026-12-21",
+    kind: "review",
   },
   {
     path: "stable-batch-8",
@@ -111,6 +123,7 @@ export const screens: Prototype[] = [
     description: "Code vs Figma for Action Bar and Select Tile, every option rendered live side by side, with the decision for each difference (both promoted to stable).",
     status: "approved",
     updated: "2026-12-20",
+    kind: "review",
   },
   {
     path: "stable-batch-7",
@@ -118,6 +131,7 @@ export const screens: Prototype[] = [
     description: "Code vs Figma for Entity, File Upload, Filter Button, the date pickers, Calendar and Media Card, with the decision for each difference (all seven promoted to stable).",
     status: "approved",
     updated: "2026-12-19",
+    kind: "review",
   },
   {
     path: "weekly-usage-report",

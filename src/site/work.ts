@@ -1,13 +1,20 @@
-import { screens, templates, type PrototypeStatus } from "@/app/prototypes/catalog";
+import { INDUSTRY, isPublished, screens, templates, type Prototype, type PrototypeStatus } from "@/app/prototypes/catalog";
 import { scenes } from "@/app/showcase/catalog";
+import { LIVE } from "@/site/live";
 
 /**
- * Everything built from the kit, for the docs sidebar: the Playground (two or more components working together, and
- * labs that compare options) and Templates (complete screens). Read from the prototype and showcase catalogs, so
- * adding an entry there adds it here.
+ * Everything built from the kit's components, for the site's Patterns and Templates and the private lab.
+ *
+ * - Patterns: small blocks of two or three components. Public.
+ * - Templates: complete screens built from many components, such as a dashboard. Public.
+ * - Lab: everything not published yet, plus labs and reviews. Only at /lab, which nothing links to and the public
+ *   site doesn't have.
+ *
+ * Read from the prototype and showcase catalogs. An entry moves from the lab to Patterns or Templates when its
+ * status there becomes "approved" (labs, reviews and showcase scenes always stay in the lab).
  */
 export interface WorkItem {
-  /** Route under /playground or /templates (may contain "/", e.g. "tidewater/tabs-lab"). */
+  /** Route under its section (may contain "/", e.g. "crm/enrichment-waterfall"). */
   slug: string;
   title: string;
   description: string;
@@ -25,53 +32,66 @@ export interface WorkGroup {
   items: WorkItem[];
 }
 
-export type WorkSection = "playground" | "templates";
+export type WorkSection = "patterns" | "templates" | "lab";
 
 export const STATUS_LABEL: Record<PrototypeStatus, string> = { draft: "Draft", review: "Review", approved: "Approved" };
 
-const fromScreen = (s: (typeof screens)[number]): WorkItem => ({ ...s, slug: s.path, src: `/prototypes/${s.path}`, source: "prototype" });
-// Template paths start with "templates/"; drop it so the address reads /templates/dashboard.
-const fromTemplate = (t: (typeof templates)[number]): WorkItem => ({
-  ...t,
-  slug: t.path.replace(/^templates\//, ""),
-  src: `/prototypes/${t.path}`,
-  source: "template",
+const all = [...screens, ...templates];
+const isTemplate = (p: Prototype) => p.path.startsWith("templates/");
+const isPattern = (p: Prototype) => p.kind === "pattern";
+
+const toItem = (p: Prototype): WorkItem => ({
+  ...p,
+  slug: p.path,
+  src: `/prototypes/${p.path}`,
+  source: isTemplate(p) ? "template" : "prototype",
 });
 
-/** Playground: Sales CRM (the series in docs/CRM-BLOCKS.md), Patterns (components together in a product moment) and Labs (options side by side). */
-export function playground(): WorkGroup[] {
+/** Published work, one group per industry; what fits any industry comes last. */
+function published(items: Prototype[]): WorkGroup[] {
+  const live = items.filter(isPublished);
   return [
-    { name: "Sales CRM", items: screens.filter((s) => s.series === "sales-crm").map(fromScreen) },
+    ...Object.entries(INDUSTRY).map(([id, name]) => ({ name, items: live.filter((p) => p.series === id).map(toItem) })),
+    { name: "Any industry", items: live.filter((p) => !p.series).map(toItem) },
+  ];
+}
+
+function lab(): WorkGroup[] {
+  const open = all.filter((p) => !isPublished(p));
+  const pages = open.filter((p) => !p.kind || p.kind === "page");
+  return [
     {
       name: "Patterns",
       items: [
-        ...screens.filter((s) => s.kind === "pattern" && !s.series).map(fromScreen),
+        ...open.filter(isPattern).map(toItem),
         ...scenes.map((s) => ({
-          slug: s.path,
+          slug: `scenes/${s.path}`,
           title: s.title,
           description: s.description,
           updated: s.updated,
           src: `/showcase/${s.path}`,
           source: "showcase" as const,
         })),
-        ...templates.filter((t) => t.path === "templates/component").map(fromTemplate),
       ],
     },
-    { name: "Labs", items: screens.filter((s) => s.kind === "lab").map(fromScreen) },
+    { name: "Templates", items: pages.map(toItem) },
+    { name: "Labs", items: open.filter((p) => p.kind === "lab").map(toItem) },
+    { name: "Reviews", items: open.filter((p) => p.kind === "review").map(toItem) },
   ];
 }
 
-/** Templates: starting points to copy, and complete screens built from the kit. */
-export function templateGroups(): WorkGroup[] {
-  return [
-    { name: "Starting points", items: templates.filter((t) => t.path !== "templates/component").map(fromTemplate) },
-    { name: "Screens", items: screens.filter((s) => !s.kind || s.kind === "page").map(fromScreen) },
-  ];
-}
-
+/** A section's groups, without empty ones. The lab has none on the public site. */
 export function workGroups(section: WorkSection): WorkGroup[] {
-  return section === "playground" ? playground() : templateGroups();
+  if (section === "lab") return LIVE ? [] : lab().filter((g) => g.items.length > 0);
+  return published(all.filter((p) => isPattern(p) === (section === "patterns"))).filter((g) => g.items.length > 0);
 }
+
+/** Whether a section has anything to list; links to it are left out while it doesn't. */
+export const hasWork = (section: WorkSection) => workGroups(section).length > 0;
+
+/** For lists of links: drops the ones to a section with nothing in it. */
+export const isListed = ({ href }: { href: string }) =>
+  !(["/patterns", "/templates"].includes(href) && !hasWork(href.slice(1) as WorkSection));
 
 /** The entry at `/<section>/<slug>`, with the group it sits in. */
 export function findWork(section: WorkSection, slug: string): { item: WorkItem; group: string } | undefined {

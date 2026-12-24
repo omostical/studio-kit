@@ -43,7 +43,8 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
   Remove the template's header comment and any "Preview state" control the screen doesn't need. Add
   `"use client";` if it has state or handlers.
 - Add the screen to `screens` in `src/app/prototypes/catalog.ts` (`path`, `title`, one-sentence `description`,
-  `status: "draft"`, today's date as `updated`), so it shows on the index at `/prototypes`.
+  `status: "draft"`, today's date as `updated`), so it shows in the private lab (`/lab`). Add `kind: "pattern"` for a block of two or three components, and `series` for its industry. Never set
+  `approved` yourself: that publishes it on the public site.
 - Import only from `@omostical/studio-kit`, `@omostical/studio-kit/icons` (icons: Nucleo UI outline), and `react` (a component prototype also imports `ComponentFrame` from `src/app/prototypes/ComponentFrame.tsx`).
   An app screen sits in `AppShell` (its `contentArea` and `width` props carry the project's choices). Styling only with token classes
   (`bg-canvas`, `bg-fill-brand`, `text-primary`, `border-default`, `p-gap-*`, `rounded-container-*`, `type-*` …). Read `DESIGN.md` first and
