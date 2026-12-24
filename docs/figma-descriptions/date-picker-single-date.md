@@ -1,6 +1,18 @@
 **Status: stable** — in code as `DatePicker`.
 
-A field for one date, with a **Calendar** popover. Use **Date picker (Date range)** for start and end dates.
+Takes one date, typed or picked from a calendar.
+
+---
+
+**When to use**
+- The date is near today, and the day of the week helps: a due date, a viewing, a payment.
+
+---
+
+**Use something else**
+- For a start and an end, use **Date Range Picker**.
+- For a date years back, such as a birthday, use **Input**. Nobody wants to page through forty years.
+- When the calendar is the main thing on the page, use **Calendar**.
 
 ---
 
@@ -15,13 +27,22 @@ A field for one date, with a **Calendar** popover. Use **Date picker (Date range
 
 ---
 
-**Usage guidelines**
-- Always allow typing the date as well as picking it; show the expected format.
-- For dates far in the past (birth dates), typing or separate day/month/year fields work better than a calendar.
-- In code: `DatePicker label value onValueChange min max isDateDisabled locale` with Input's field props. Typing accepts "Aug 17 2024", "8/17/2024" (in the locale's order) or "2024-08-17"; text that isn't a date, or is outside min/max, shows an error saying how to fix it. The form value (`name`) is the ISO date. `appearance="ghost"` puts the calendar icon first and fits the field to the date, for toolbars and headers.
+**Guidelines**
+- Let people type. It's faster than a calendar for a date they already know.
+- Block the dates that can't be chosen, and say why in the helper text.
+
+---
+
+**In code**
+
+```tsx
+<DatePicker label="Due date" value={due} onValueChange={setDue} min={today} />
+```
+- The value is a `Date`, or `null` when empty. A form submits it as `2027-03-04`.
+- A date that can't be read, or is out of range, gets its own error.
 
 ---
 
 **Accessibility**
-- The field follows Input guidance; the calendar button needs a label ("Choose date").
-- The calendar follows the Calendar keyboard pattern and returns focus to the field when closed.
+- Built in: arrow keys move by day and Page Up and Down by month. Focus returns to the field when it closes.
+- You add: a `label` that says which date ("Due date").

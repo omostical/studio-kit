@@ -1,6 +1,6 @@
 **Status: stable** — in code as `Table`.
 
-A table column with its header and **Table Cell** items, for building tables of structured data.
+One fact about every record.
 
 ---
 
@@ -10,11 +10,11 @@ A table column with its header and **Table Cell** items, for building tables of 
 
 ---
 
-**Usage guidelines**
-- Left-align text and right-align numbers.
-- Let people sort columns where it's useful and show the sort direction.
+**Guidelines**
+- Align text left and numbers right.
+- Make a column sortable when people would ask for its highest, latest or first.
 
 ---
 
 **Accessibility**
-- Use real `<table>` markup with `<th scope="col">`; sortable headers are buttons with `aria-sort`.
+- Built in: a sortable header is a button that announces its direction.

@@ -527,48 +527,69 @@
     "name": "Skeleton",
     "status": "stable",
     "code": "src/components/Skeleton",
-    "via": "Not in Figma yet; bg/surface-hover shapes (DESIGN.md: skeleton blocks); stable through the batch 10 review (2026-12-22) until it is designed"
+    "via": "Not in Figma yet; bg/surface-hover shapes (DESIGN.md: skeleton blocks); stable through the batch 10 review (2026-12-22) until it is designed",
+    "file": "skeleton.md"
   },
   {
     "id": "code:EmptyState",
     "name": "Empty State",
     "status": "stable",
     "code": "src/components/EmptyState",
-    "via": "Not in Figma yet; composed from text styles and an icon tile; stable through the batch 10 review (2026-12-22) until it is designed"
+    "via": "Not in Figma yet; composed from text styles and an icon tile; stable through the batch 10 review (2026-12-22) until it is designed",
+    "file": "empty-state.md"
   },
   {
     "id": "code:Spinner",
     "name": "Spinner",
     "status": "beta",
     "code": "src/components/Spinner",
-    "via": "Not in Figma yet; Button's loading spinner as its own component"
+    "via": "Not in Figma yet; Button's loading spinner as its own component",
+    "file": "spinner.md"
   },
   {
     "id": "code:StatCard",
     "name": "Stat Card",
     "status": "beta",
     "code": "src/components/StatCard",
-    "via": "Not in Figma yet; a Default Card with status-subtle change pill"
+    "via": "Not in Figma yet; a Default Card with status-subtle change pill",
+    "file": "stat-card.md"
   },
   {
     "id": "code:AppShell",
     "name": "App Shell",
     "status": "stable",
     "code": "src/components/AppShell",
-    "via": "Not in Figma yet; the app-shell recipe (Sidebar, page panel, header, skip link, mobile drawer) made into one component; stable through the batch 9 review (2026-12-21) until it is designed"
+    "via": "Not in Figma yet; the app-shell recipe (Sidebar, page panel, header, skip link, mobile drawer) made into one component; stable through the batch 9 review (2026-12-21) until it is designed",
+    "file": "app-shell.md"
   },
   {
     "id": "code:CommandMenu",
     "name": "Command Menu",
     "status": "stable",
     "code": "src/components/CommandMenu",
-    "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows; stable through the command menu lab and the batch 9 review (2026-12-21) until it is designed"
+    "via": "Not in Figma yet; composed from the Modal surface and Dropdown Menu rows; stable through the command menu lab and the batch 9 review (2026-12-21) until it is designed",
+    "file": "command-menu.md"
   },
   {
     "id": "code:Typography",
     "name": "Typography",
     "status": "stable",
     "code": "src/components/Typography",
-    "via": "Figma text styles, not a Figma component"
+    "via": "Figma text styles, not a Figma component",
+    "file": "typography.md"
+  },
+  {
+    "id": "code:Table",
+    "name": "Table",
+    "status": "stable",
+    "code": "src/components/Table",
+    "file": "table.md"
+  },
+  {
+    "id": "code:Spreadsheet",
+    "name": "Spreadsheet",
+    "status": "beta",
+    "code": "src/components/Spreadsheet",
+    "file": "spreadsheet.md"
   }
 ]

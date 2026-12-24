@@ -1,11 +1,12 @@
 // Component nav structure (sidebar + content order)
-/** `summary` replaces the line taken from the component's description, where that line isn't written for the site. */
-export type DocItem = { slug: string; title: string; summary?: string };
-export type DocGroup = { name: string; items: DocItem[] };
+export type DocItem = { slug: string; title: string };
+/** `intro` is the line under the group's heading in the Library. */
+export type DocGroup = { name: string; intro: string; items: DocItem[] };
 
 export const componentGroups: DocGroup[] = [
   {
     name: "Actions",
+    intro: "What people press to change something or go somewhere.",
     items: [
       { slug: "button", title: "Button" },
       { slug: "icon-button", title: "Icon Button" },
@@ -18,8 +19,9 @@ export const componentGroups: DocGroup[] = [
   },
   {
     name: "Form",
+    intro: "How people give answers, correct them and choose between options.",
     items: [
-      { slug: "input", title: "Input", summary: "A single-line field for short text, such as a name, email or amount." },
+      { slug: "input", title: "Input" },
       { slug: "select", title: "Select" },
       { slug: "checkbox", title: "Checkbox" },
       { slug: "switch", title: "Switch" },
@@ -41,19 +43,21 @@ export const componentGroups: DocGroup[] = [
   },
   {
     name: "Feedback",
+    intro: "What the app says back: it worked, it's loading, something needs fixing.",
     items: [
       { slug: "alert", title: "Alert" },
       { slug: "system-alert", title: "System Alert" },
       { slug: "toast", title: "Toast" },
       { slug: "progress-bar", title: "Progress Bar" },
       { slug: "progress-tracker", title: "Progress Tracker" },
-      { slug: "spinner", title: "Spinner", summary: "Shows that something is loading when you can't predict its shape, such as a panel or \"Load more\"." },
-      { slug: "skeleton", title: "Skeleton", summary: "Grey placeholder shapes that hold the layout while content loads." },
-      { slug: "empty-state", title: "Empty State", summary: "Tells people why a list, table or page is empty, and what to do next." },
+      { slug: "spinner", title: "Spinner" },
+      { slug: "skeleton", title: "Skeleton" },
+      { slug: "empty-state", title: "Empty State" },
     ],
   },
   {
     name: "Navigation",
+    intro: "How people find their way, and find it again.",
     items: [
       { slug: "tabs", title: "Tabs"},
       { slug: "breadcrumbs", title: "Breadcrumbs"},
@@ -62,11 +66,12 @@ export const componentGroups: DocGroup[] = [
       { slug: "accordion", title: "Accordion" },
       { slug: "sidebar", title: "Sidebar" },
       { slug: "navigation-bar", title: "Navigation Bar" },
-      { slug: "command-menu", title: "Command Menu", summary: "A search box, opened with ⌘K, for jumping to pages and running actions from the keyboard." },
+      { slug: "command-menu", title: "Command Menu" },
     ],
   },
   {
     name: "Overlays",
+    intro: "What opens on top of the page, for a moment or for a task.",
     items: [
       { slug: "modal", title: "Modal" },
       { slug: "tooltip", title: "Tooltip" },
@@ -79,30 +84,32 @@ export const componentGroups: DocGroup[] = [
   },
   {
     name: "Data display",
+    intro: "How records look: in a table, on a board or in a row.",
     items: [
       { slug: "avatar", title: "Avatar" },
       { slug: "badge", title: "Badge" },
       { slug: "tag", title: "Tag" },
-      { slug: "typography", title: "Typography", summary: "Text in one of the kit's styles, chosen by the job it does, such as a page title or helper text." },
-      { slug: "table", title: "Table", summary: "Rows of data people read, sort and select, with columns that can stay in place as they scroll." },
-      { slug: "spreadsheet", title: "Spreadsheet", summary: "A grid for editing many values in place, cell by cell." },
+      { slug: "typography", title: "Typography" },
+      { slug: "table", title: "Table" },
+      { slug: "spreadsheet", title: "Spreadsheet" },
       { slug: "kanban-card", title: "Kanban Card" },
       { slug: "thumbnail", title: "Thumbnail" },
       { slug: "chip", title: "Chip" },
       { slug: "avatar-group", title: "Avatar Group" },
       { slug: "entity", title: "Entity" },
-      { slug: "stat-card", title: "Stat Card", summary: "One key number and how it has changed, for the top of a dashboard." },
+      { slug: "stat-card", title: "Stat Card" },
       { slug: "shortcut", title: "Shortcut" },
     ],
   },
   {
     name: "Layout",
+    intro: "What holds a screen together.",
     items: [
       { slug: "card", title: "Card" },
       { slug: "media-card", title: "Media Card" },
       { slug: "chart-card", title: "Chart Card" },
       { slug: "divider", title: "Divider" },
-      { slug: "app-shell", title: "App Shell", summary: "The frame of an app screen: sidebar, header and page, with a drawer on phones." },
+      { slug: "app-shell", title: "App Shell" },
     ],
   },
 ];

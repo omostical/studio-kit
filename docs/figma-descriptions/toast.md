@@ -1,6 +1,18 @@
 **Status: stable** — in code as `Toast`.
 
-A short, temporary message after an action ("Saved", "Message sent"), optionally with Undo. Use **Inline Alert** for messages people must read or act on.
+Confirms that something worked, then gets out of the way.
+
+---
+
+**When to use**
+- People saved, sent, moved or deleted something and can carry on.
+- You want to offer Undo in place of asking "Are you sure?".
+
+---
+
+**Use something else**
+- If people have to fix something, use **Alert**. A message that leaves can't be acted on.
+- If they must answer before going on, use **Status Modal**.
 
 ---
 
@@ -12,14 +24,28 @@ A short, temporary message after an action ("Saved", "Message sent"), optionally
 
 ---
 
-**Usage guidelines**
-- Keep it to one line; add one action at most (Undo, View).
-- Don't use toasts for errors that need fixing.
-- The close (×) is a small round button on the toast's top-right corner that appears when the toast is hovered or has keyboard focus, and always on touch screens. `dismissible={false}` leaves it out.
+**Guidelines**
+- Name what changed: "12 leads assigned to Priya", not "Success".
+- Offer one action at most, usually Undo or View.
+
+---
+
+**In code**
+
+```tsx
+const { show } = useToast();
+
+show({
+  status: "positive",
+  title: "12 leads assigned to Priya",
+  actionLabel: "Undo",
+  onAction: undo,
+});
+```
+- Put one `ToastProvider` near the root of the app.
 
 ---
 
 **Accessibility**
-- Announce with a polite live region (`role="status"`).
-- Keep it visible long enough to read (at least 5 seconds), pause on hover and focus, and make any action reachable by keyboard.
-- The hidden close button stays in the tab order and shows as soon as it, or anything in the toast, has focus; its hit area is 24px though the circle is 20px.
+- Built in: it's announced politely, stays at least 5 seconds, and waits while people hover over it or focus it.
+- You add: another way to do the action. Some people will miss it here.

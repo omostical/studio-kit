@@ -1,6 +1,16 @@
 **Status: stable** — in code as `Calendar`.
 
-A month grid for picking a date or date range. Usually used inside **Date picker**; place it on its own only when the calendar is the main content.
+Shows a month at a time, when choosing a day is the point of the page.
+
+---
+
+**When to use**
+- The page is about dates: booking a viewing, picking a delivery day, planning leave.
+
+---
+
+**Use something else**
+- For a date in a form, use **Date Picker**. It has this calendar inside.
 
 ---
 
@@ -12,14 +22,25 @@ A month grid for picking a date or date range. Usually used inside **Date picker
 
 ---
 
-**Usage guidelines**
-- Make today easy to find and disable dates people can't choose.
-- Days outside the current month are shown faded; they're decoration, not choices, unless the product needs them.
-- In code: `Calendar value onValueChange min max isDateDisabled weekStartsOn locale helperText container yearButtons`; Type Single Date only so far (Type Month and Year are not built). Days of other months are empty cells, as in Figma.
-- Type Date Range in code: `range={{ start, end }}` draws the band, and `onDayHover` previews it; `previousMonth` / `nextMonth` hide the arrows for two months side by side. DateRangePicker uses all three.
+**Guidelines**
+- Block the days that aren't available, so people don't find out after choosing.
+- Show the dates next to what they affect, such as the free times on that day.
+
+---
+
+**In code**
+
+```tsx
+<Calendar
+  value={day}
+  onValueChange={setDay}
+  min={today}
+  isDateDisabled={(date) => date.getDay() === 0}
+/>
+```
 
 ---
 
 **Accessibility**
-- Use the grid pattern: arrow keys move by day, Page Up/Down by month, Home/End to the start or end of the week.
-- Announce the selected date and the visible month; give disabled dates `aria-disabled`.
+- Built in: arrow keys move by day, Page Up and Down by month, and Home and End to the ends of the week.
+- You add: text beside the calendar that says what's being booked.

@@ -1,6 +1,17 @@
 **Status: stable** — in code as `Accordion`.
 
-A heading that expands and collapses a section of content, for long pages where people only need some sections (FAQs, settings groups, filters). Use **Accordion Group** to stack several, and **Tabs** when sections are peers people switch between.
+Folds long content into headings, so people open only the part they need.
+
+---
+
+**When to use**
+- People need one or two sections of many: settings, terms, common questions, filters.
+
+---
+
+**Use something else**
+- If the sections are equal parts people switch between, use **Tabs**.
+- If everyone reads all of it, leave it open on the page.
 
 ---
 
@@ -12,14 +23,25 @@ A heading that expands and collapses a section of content, for long pages where 
 
 ---
 
-**Usage guidelines**
-- Write headings that tell people what's inside so they can choose without opening everything.
-- Don't hide content everyone needs to see, such as errors or required fields.
-- Start collapsed unless one section is the obvious starting point.
-- In code: `Accordion` with `title` and the panel as children; stack several in `AccordionGroup`.
+**Guidelines**
+- Write headings that say what's inside, so nobody opens four to find one.
+- Never fold away an error or a required field.
+- Start with everything closed, unless one section is clearly where to begin.
+
+---
+
+**In code**
+
+```tsx
+<AccordionGroup>
+  <Accordion title="Payment terms">Invoices are due in 30 days.</Accordion>
+  <Accordion title="Late fees">2% a month after the due date.</Accordion>
+</AccordionGroup>
+```
+- An `Accordion` also works on its own, open from the start with `defaultExpanded`.
 
 ---
 
 **Accessibility**
-- The heading is a `<button>` inside a heading element, with `aria-expanded` and `aria-controls` pointing at the panel.
-- Enter and Space toggle the section.
+- Built in: each heading is a real button, and its open or closed state is announced.
+- You add: the right `headingLevel` for the page.

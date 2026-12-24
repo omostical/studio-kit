@@ -1,6 +1,19 @@
 **Status: stable** — in code as `Card`.
 
-A box that groups related content and actions — a form, a summary, a setting — with optional header and footer. Use **Media Card** when an image leads, **Chart Card** for a chart, and `Container=False` to group content without a box.
+Keeps one subject and its actions together on a busy page.
+
+---
+
+**When to use**
+- A page holds several subjects: contact details, open invoices, recent activity.
+- A form or setting needs an edge, so people see where it ends.
+
+---
+
+**Use something else**
+- If an image leads, use **Media Card**.
+- For a chart, use **Chart Card**. For one number, use **Stat Card**.
+- If spacing and a heading already separate it, leave the box out (`container={false}`).
 
 ---
 
@@ -10,15 +23,31 @@ A box that groups related content and actions — a form, a summary, a setting �
 
 ---
 
-**Usage guidelines**
-- Turn Header, Description and Footer on only when you need them.
-- Put the card's main action in the footer, following Button guidance (one Primary, last in reading order).
-- Use `Container=False` on grey backgrounds or inside other containers instead of nesting boxes.
-- Boxed cards use the `Shadow/default` effect, 16px padding on every side and 12px between header, content and footer. No dividers inside: spacing separates the parts. A table placed straight in the card runs edge to edge.
-- The title is Label/Strong/Small (13px, medium) with the description 2px below in text/secondary: the card is a container, the page heading is the title.
+**Guidelines**
+- Give each card one subject. If the title needs an "and", make two.
+- Separate its parts with space, not lines.
+- Don't put a card in a card. The second box adds an edge and no meaning.
+
+---
+
+**In code**
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle as="h3">Billing contact</CardTitle>
+    <CardDescription>Invoices go to this person.</CardDescription>
+  </CardHeader>
+  <CardContent>Priya Shah, priya@example.com</CardContent>
+  <CardFooter>
+    <Button size="small">Change contact</Button>
+  </CardFooter>
+</Card>
+```
+- Every part is optional.
 
 ---
 
 **Accessibility**
-- Give the card a real heading when it has a title, one level below the section it sits in. In code, `CardTitle` is an `h2` by default; set `as="h3"` for cards inside a titled section.
-- If the whole card is clickable, use one link or button inside it and stretch its hit area; don't nest several interactive elements in a clickable card.
+- Built in: the title is a real heading.
+- You add: the right level with `as`: `h3` for cards inside a titled section.

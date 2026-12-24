@@ -1,6 +1,6 @@
 **Status: beta** — in code as `Modal`.
 
-The title area of a **Modal**: title, optional description and close button. Used inside Modal, not on its own.
+The title of a **Modal**, with an optional description and a close button.
 
 ---
 
@@ -10,10 +10,15 @@ The title area of a **Modal**: title, optional description and close button. Use
 
 ---
 
-**Usage guidelines**
-- In code: `<ModalHeader title description divider onBack closeButton>` inside ModalContent.
+**Guidelines**
+- Name the task, not the object: "Invite people", not "People".
+
+---
+
+**In code**
+- `ModalHeader` takes `onBack` for a task with more than one screen.
 
 ---
 
 **Accessibility**
-- The close button needs a label ("Close").
+- Built in: the title names the dialog, and the close button is labelled.

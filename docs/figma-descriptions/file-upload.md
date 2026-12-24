@@ -1,6 +1,16 @@
 **Status: stable** — in code as `FileUpload`.
 
-A field for attaching files, combining a **Dropzone** with the list of uploaded **File** items.
+Takes files into a form and shows what happened to each one.
+
+---
+
+**When to use**
+- A task needs proof or data: receipts, identity documents, a spreadsheet to import.
+
+---
+
+**Use something else**
+- To show a file that's already attached, use **Thumbnail** with its name.
 
 ---
 
@@ -10,13 +20,29 @@ A field for attaching files, combining a **Dropzone** with the list of uploaded 
 
 ---
 
-**Usage guidelines**
-- State accepted file types and size limit before people choose a file.
-- Show progress and allow cancelling or removing each file.
-- In code: `FileUpload label helperText error type accept multiple onFilesSelected` (Type `button` or `dropzone`) with one `FileUploadItem` per file. FileUpload keeps no list: hold the files in state, check type and size, and set each item's `status` uploading · success · danger.
+**Guidelines**
+- State the file types and size limit up front. People shouldn't learn them from an error.
+- Show each file's progress, and let people cancel or remove one without losing the rest.
+- Put a failure on the file it belongs to, with the fix: "Larger than 10 MB. Compress it, then try again."
+
+---
+
+**In code**
+
+```tsx
+<FileUpload
+  label="Proof of address"
+  helperText="PDF or JPG, up to 10 MB"
+  accept=".pdf,.jpg"
+  onFilesSelected={addFiles}
+>
+  <FileUploadItem name="lease.pdf" size="1.2 MB" status="success" onRemove={removeFile} />
+</FileUpload>
+```
+- You keep the list of files. Check each one yourself, then set its `status`.
 
 ---
 
 **Accessibility**
-- Keep a real file input (or a button that opens it) so the field works without drag and drop.
-- Announce upload progress and errors in text.
+- Built in: the drop area is also a button, so it works without dragging. Each file's status is announced.
+- You add: the checks on type and size, and the message for each.

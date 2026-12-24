@@ -1,6 +1,18 @@
 **Status: stable** — in code as `Search`.
 
-A field for searching content, with a search icon and optional clear button and shortcut hint.
+Narrows a list, or finds one record, as people type.
+
+---
+
+**When to use**
+- People know roughly what they want: a customer's name, an address, an order number.
+
+---
+
+**Use something else**
+- To jump anywhere in the app or run an action, use **Command Menu**.
+- To narrow by a known field such as status, use **Filter Button**.
+- To fill in a form from a long list, use **Combo Box**.
 
 ---
 
@@ -15,13 +27,27 @@ A field for searching content, with a search icon and optional clear button and 
 
 ---
 
-**Usage guidelines**
-- Use placeholder text that says what's searchable ("Search projects").
-- Show results as people type when that's fast; otherwise on Enter.
-- In code: `Search` is Input with the search icon, a clear button (`onClear`) and an optional `shortcut` hint, inside `role="search"`; `label` names it and is visually hidden unless `hideLabel={false}`.
+**Guidelines**
+- Say what it searches in the placeholder: "Search name, email or postcode".
+- Show results as people type when they come back fast. Otherwise, wait for Enter.
+- When nothing matches, repeat what they typed and offer to clear it.
+
+---
+
+**In code**
+
+```tsx
+<Search
+  label="Search customers"
+  placeholder="Search name, email or postcode"
+  value={query}
+  onChange={(event) => setQuery(event.target.value)}
+  onClear={() => setQuery("")}
+/>
+```
 
 ---
 
 **Accessibility**
-- Use `role="search"` on the surrounding form and give the field a label (it can be visually hidden).
-- Label the clear button ("Clear search").
+- Built in: it's announced as a search area, Escape clears it, and the clear button is named.
+- You add: a `label` that says what it searches. It's hidden by default, but still read out.

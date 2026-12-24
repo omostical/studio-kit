@@ -1,6 +1,16 @@
 **Status: stable** — in code as `DateRangePicker`.
 
-A field for a start and end date, with a two-month **Calendar** popover and optional preset ranges ("Last 7 days").
+Sets a period, with the ones people use most a press away.
+
+---
+
+**When to use**
+- Everything on the screen depends on a period: a report, a statement, a booking.
+
+---
+
+**Use something else**
+- For a single date, use **Date Picker**.
 
 ---
 
@@ -9,13 +19,28 @@ A field for a start and end date, with a two-month **Calendar** popover and opti
 
 ---
 
-**Usage guidelines**
-- Offer presets for common ranges.
-- Prevent end dates before the start date and explain any limits.
-- In code: `DateRangePicker label value onValueChange presets min max` with Input's field props; value is `{ start, end }`. The first day picked is the start, the second the end (an earlier day moves the start); a preset applies at once. Default presets are Figma's Today … This year; `lastDaysPresets(7, 30, 90)` adds reporting windows; `presets={false}` hides them. Two months side by side from 640px wide, one on phones.
+**Guidelines**
+- Offer the presets your screen is read by. Finance teams think in quarters, support teams in the last 7 days.
+- Say the limits before people reach them ("Up to 12 months").
+
+---
+
+**In code**
+
+```tsx
+<DateRangePicker
+  label="Period"
+  value={period}
+  onValueChange={setPeriod}
+  presets={lastDaysPresets(7, 30, 90)}
+/>
+```
+- The value is `{ start, end }`.
+- Without `presets` you get Today to This year. Set `presets={false}` for none.
 
 ---
 
 **Accessibility**
-- Label both dates ("Start date", "End date") and announce the selected range.
-- Each half is named by the field label plus "Start date" / "End date"; typing an end before the start says "Choose an end date on or after …". After picking, a live region says "Nov 20, 2026 to Dec 9, 2026 selected." The popover returns focus to the start date.
+- Built in: both halves are named ("Period, start date"), and the chosen range is announced.
+- Built in: an end before the start is explained, not just refused.
+- You add: a `label` for the period.

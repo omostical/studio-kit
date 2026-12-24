@@ -1,6 +1,6 @@
 **Status: stable** — in code as `Table`.
 
-One cell of a table: text, number, badge, avatar, actions and other content types.
+One value for one record.
 
 ---
 
@@ -14,12 +14,17 @@ One cell of a table: text, number, badge, avatar, actions and other content type
 
 ---
 
-**Usage guidelines**
-- Keep one kind of content per column and truncate long text with a tooltip.
-- In code: text stays on one line; past 320px (or a fixed column width) it ends in … and shows whole in a tooltip on hover and keyboard focus. `truncate="middle"` keeps the ending (file names, IDs); `wrap` allows two lines for notes.
-- Only the first column (the row's name) uses text/body; detail columns use text/secondary, so the name is what the eye finds first.
+**Guidelines**
+- Keep one kind of content per column.
+- Cut the middle of file names and IDs, because people check the ending.
+- Let notes take two lines. Everything else stays on one.
+
+---
+
+**In code**
+- Set `truncate="middle"` to keep the ending of an ID, or `wrap` to allow two lines.
 
 ---
 
 **Accessibility**
-- Row actions need labels that include the row ("Edit Adam Smith").
+- Built in: shortened text shows in full on hover and on keyboard focus.

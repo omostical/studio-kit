@@ -1,6 +1,16 @@
 **Status: stable** — in code as `TextArea`.
 
-A multi-line field for longer free text (comments, descriptions), with an optional formatting bar. Use **Input** for single-line values.
+Takes an answer that needs more than a line, such as a note, a reason or a reply.
+
+---
+
+**When to use**
+- People write in sentences: a call note, an inspection comment, the reason for a refund.
+
+---
+
+**Use something else**
+- For a name, an amount or an email, use **Input**.
 
 ---
 
@@ -14,12 +24,26 @@ A multi-line field for longer free text (comments, descriptions), with an option
 
 ---
 
-**Usage guidelines**
-- Size it to the expected length and let it grow or scroll.
-- Show a character count when there's a limit.
-- In code: `TextArea` takes the same field props as Input (`label`, `helperText`, `error`, `optional`, `size`, `appearance`) plus `rows` and `resizable`. The Formatting Bar is not in code yet: code matches Figma with Formatting Bar off.
+**Guidelines**
+- Set its height to the answer you hope for. A two-line box gets a two-line answer.
+- Say what a good answer includes in the helper text, where it stays visible as people type.
+- If there's a limit, show how much is left before people reach it.
+
+---
+
+**In code**
+
+```tsx
+<TextArea
+  label="Reason for refund"
+  helperText="The customer won't see this."
+  rows={4}
+/>
+```
+- It takes the same label, help and error props as Input.
 
 ---
 
 **Accessibility**
-- Follow Input guidance for labels, helper text and errors; announce character-limit warnings.
+- Built in: the label, helper text and error are tied to the field.
+- You add: an error that says how to fix the problem.

@@ -91,6 +91,8 @@ update the beta list in `AGENTS.md`, and add a `CHANGELOG.md` line.
 - Descriptions are generated: edit `docs/figma-descriptions/components.json`, then run
   `npm run descriptions:build`. Only `button.md` and `input.md` are hand-written. `npm run descriptions:check` (in
   CI) fails when a generated file differs from its source.
+- A description's fields (`summary`, `when`, `instead`, `usage`, `sample`, `codeNotes`, `a11y`) become the sections of
+  the component's page on the site and the text assistants read. How to write each one: `.agents/rules/writing.md`.
 - When behaviour changes, update the JSDoc, the story and the description in the same change.
 
 ## List rows

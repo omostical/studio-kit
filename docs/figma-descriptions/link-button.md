@@ -1,6 +1,18 @@
 **Status: stable** — in code as `LinkButton`.
 
-A text-only action styled as a link, for navigation or low-emphasis actions inside text, cards and forms ("Forgot your password?", "View all"). Use **Button** for actions that change data.
+Takes people somewhere, or runs a minor action, without the weight of a button.
+
+---
+
+**When to use**
+- You're sending people to another page: "View invoice", "See all tickets".
+- An action matters less than everything around it: "Forgot your password?".
+
+---
+
+**Use something else**
+- If the action changes data, use **Button**.
+- If a link has to look like a button, wrap it in **Button** with `asChild`.
 
 ---
 
@@ -14,14 +26,24 @@ A text-only action styled as a link, for navigation or low-emphasis actions insi
 
 ---
 
-**Usage guidelines**
-- In code: `LinkButton` is its own component (not a Button appearance). Wrap `next/link` or `<a href>` with `asChild` for navigation; without it, it renders a `<button>` for in-page actions.
-- Use it to go somewhere; use a Button to do something.
-- Write the destination or result as the label ("View invoice"), never "Click here".
-- Don't use it as the main action of a form or dialog.
+**Guidelines**
+- Name the destination or the result ("View payout"), never "Click here". Links get scanned on their own.
+- Don't make it the main action of a form or dialog. It's too easy to miss.
+
+---
+
+**In code**
+
+```tsx
+<LinkButton asChild>
+  <a href="/invoices/1042">View invoice</a>
+</LinkButton>
+```
+- With Next.js, put `next/link` inside instead of `<a>`.
+- Without `asChild` it's a `<button>`, for minor actions on the page.
 
 ---
 
 **Accessibility**
-- Render navigation as an `<a href>`, and in-page actions as a `<button>` styled as a link.
-- Link text must make sense out of context: screen-reader users often list links on their own.
+- Built in: a visible focus ring, and a real `<button>` when it isn't a link.
+- You add: a real link for navigation (`asChild` around `next/link` or `<a>`), so people can open it in a new tab.

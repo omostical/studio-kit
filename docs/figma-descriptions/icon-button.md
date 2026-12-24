@@ -1,6 +1,18 @@
 **Status: stable** — in code as `IconButton`.
 
-A button that shows only an icon, for compact, frequently used actions in toolbars, table rows and headers (close, edit, more). Use **Button** when there is room for a label, and **Link Button** to go to another page.
+Runs a familiar action from a small space, such as edit, close or more.
+
+---
+
+**When to use**
+- Space is tight and the action repeats, as in every row of a table or the header of a panel.
+- The icon is one people already read without thinking: close, search, edit, delete, more.
+
+---
+
+**Use something else**
+- If you'd have to explain the icon, use **Button** and write the word.
+- To open three or more actions on one record, put a **Dropdown Menu** behind a single More button.
 
 ---
 
@@ -13,15 +25,24 @@ A button that shows only an icon, for compact, frequently used actions in toolba
 
 ---
 
-**Usage guidelines**
-- Only use icons people already recognise (close, search, edit, delete, more). If you have to explain the icon, use a Button with a label.
-- Pair it with a **Tooltip** that names the action.
-- Match Variant and Style to the Button guidance: Primary for the main action, Secondary + Ghost for most toolbar actions, Danger for destructive ones.
-- Next to text Buttons, use the same Size so heights line up.
+**Guidelines**
+- Pair it with a **Tooltip** that names the action. People check before they press something they can't read.
+- Match its size to the buttons beside it, so a toolbar sits on one line.
+- Keep most of them quiet (Secondary, Ghost). In a table of fifty rows, fifty strong icons hide the data.
+- On touch screens use Medium or Large: XSmall is hard to hit without space around it.
+
+---
+
+**In code**
+
+```tsx
+<Tooltip content="Edit Unit 4B">
+  <IconButton icon={<Pencil />} aria-label="Edit Unit 4B" size="small" />
+</Tooltip>
+```
 
 ---
 
 **Accessibility**
-- Give every Icon Button an accessible name with `aria-label` ("Close dialog"), not just the tooltip — without it, screen readers announce an empty button.
-- XSmall (24px) meets the WCAG 2.5.8 minimum only with spacing around it; on touch screens prefer Medium or Large.
-- Never remove the `Focus/Base` focus ring.
+- Built in: a real button with a visible focus ring.
+- You add: an `aria-label` that says what it does and to what ("Edit Unit 4B"). A tooltip alone isn't enough.

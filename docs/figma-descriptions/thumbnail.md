@@ -1,6 +1,17 @@
 **Status: stable** — in code as `Thumbnail`.
 
-A small preview of a file or media item by type (PDF, image, video, document).
+Shows what a file is, or a glimpse of it, before anyone opens it.
+
+---
+
+**When to use**
+- Files or images sit in a list: contracts, floor plans, receipts, product photos.
+
+---
+
+**Use something else**
+- For a person or company, use **Avatar**.
+- For an image that leads the card, use **Media Card**.
 
 ---
 
@@ -11,11 +22,21 @@ A small preview of a file or media item by type (PDF, image, video, document).
 
 ---
 
-**Usage guidelines**
-- In code: `<Thumbnail type="pdf" />` or `<Thumbnail src="…" />`; sizes xsmall 16 · small 20 · medium 24 · large 32 · xlarge 40. Radius: Control/sm at 16px, Control/md at 20–24px, Control/lg at 32–40px. A failed image falls back to the picture icon.
-- Use the real preview when available; the type icon otherwise.
+**Guidelines**
+- Use the real image when you have one, and the file type when you don't.
+- Keep one size per list, so the names line up.
+
+---
+
+**In code**
+
+```tsx
+<Thumbnail type="pdf" />
+<Thumbnail src="/plans/unit-4b.png" size="large" alt="Floor plan of Unit 4B" />
+```
 
 ---
 
 **Accessibility**
-- Decorative when the file name is shown next to it.
+- Built in: it falls back to a picture icon if the image fails.
+- You add: `alt` only when the file's name isn't beside it.

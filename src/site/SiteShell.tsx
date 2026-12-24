@@ -132,8 +132,11 @@ function Branch({
   noun,
   pathname,
   also = [],
+  listed = false,
   children,
 }: {
+  /** Its own page is also listed underneath (Docs: About Canter), so only that link lights up while the list shows. */
+  listed?: boolean;
   /** Other route prefixes whose pages belong to this branch (Library: /components). */
   also?: string[];
   label: string;
@@ -145,12 +148,12 @@ function Branch({
   children: React.ReactNode;
 }) {
   const { expanded } = useSidebar();
-  const active = pathname === href;
   const inside = [href, ...also].some((p) => pathname === p || pathname.startsWith(`${p}/`));
   const [open, setOpen] = React.useState(inside);
   React.useEffect(() => {
     if (inside) setOpen(true);
   }, [inside]);
+  const active = pathname === href && !(listed && expanded && open);
   const id = React.useId();
   return (
     <div className="flex flex-col gap-gap-2">
@@ -289,12 +292,10 @@ export function SiteShell({ nav, children }: { nav: SiteNav; children: React.Rea
       </CommandMenu>
       <SidebarContent aria-label="Docs">
         <div className="flex flex-col gap-gap-2">
-          <Branch label="Docs" icon={<BookOpen />} href="/docs" pathname={pathname}>
-            {nav.docs
-              .filter((d) => d.href !== "/docs")
-              .map((d) => (
-                <Leaf key={d.href} link={d} pathname={pathname} />
-              ))}
+          <Branch label="Docs" icon={<BookOpen />} href="/docs" listed pathname={pathname}>
+            {nav.docs.map((d) => (
+              <Leaf key={d.href} link={d} pathname={pathname} />
+            ))}
           </Branch>
           <Branch label="Foundations" icon={<Palette />} href="/foundations" pathname={pathname}>
             {nav.foundations.map((f) => (

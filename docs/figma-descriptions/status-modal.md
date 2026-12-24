@@ -1,6 +1,18 @@
 **Status: stable** — in code as `StatusModal`.
 
-A small dialog for a result or confirmation (success, warning, danger) with an icon, message and one or two actions.
+Asks for a decision that can't be undone, or gives a result people must see.
+
+---
+
+**When to use**
+- People are about to delete, cancel or send something for good.
+- A result changes what they do next, such as a payment that went through or was refused.
+
+---
+
+**Use something else**
+- If the action can be undone, do it and show a **Toast** with Undo.
+- If people need to fill something in, use **Modal**.
 
 ---
 
@@ -11,11 +23,28 @@ A small dialog for a result or confirmation (success, warning, danger) with an i
 
 ---
 
-**Usage guidelines**
-- For destructive confirmations, name the action in the button ("Delete project"), not "OK".
-- In code: `StatusModal` + `StatusModalTrigger asChild` and `StatusModalContent type` (danger · success · info · warning · neutral) `orientation title description actions footerStart`; built on Modal.
+**Guidelines**
+- Ask with the facts: "Delete 3 listings? Their enquiries go too."
+- Name the action on the button: "Delete listings", never "OK" or "Yes".
+- Don't confirm everything. People stop reading questions they always say yes to.
+
+---
+
+**In code**
+
+```tsx
+<StatusModal open={open} onOpenChange={setOpen}>
+  <StatusModalContent
+    type="danger"
+    title="Delete 3 listings?"
+    description="Their enquiries go too. You can't undo this."
+    actions={<Button variant="danger" onClick={deleteListings}>Delete listings</Button>}
+  />
+</StatusModal>
+```
 
 ---
 
 **Accessibility**
-- For confirmations that need an answer, use `role="alertdialog"`. Otherwise follow Modal guidance.
+- Built in: Danger is announced as an alert, focus stays inside, and each type has its own icon.
+- You add: a description of what will be lost.

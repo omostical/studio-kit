@@ -1,6 +1,6 @@
 **Status: stable** — covered by Input and Select (label, optional props).
 
-The label above a field, with optional "Optional" marker and info icon. Used inside **Form Field**.
+The name of a field.
 
 ---
 
@@ -10,10 +10,10 @@ The label above a field, with optional "Optional" marker and info icon. Used ins
 
 ---
 
-**Usage guidelines**
-- Use short noun phrases ("Email address").
+**Guidelines**
+- Use a short noun ("Email address"). Leave out "Enter your".
 
 ---
 
 **Accessibility**
-- Must be a real `<label>` connected to its field.
+- Built in: pressing it moves focus to the field.

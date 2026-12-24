@@ -1,6 +1,18 @@
 **Status: stable** — in code as `NavigationBar`.
 
-The top bar of the app: product logo, main navigation, search and account. Use **Sidebar** when there are many sections.
+Holds the few links and tools people need on every page, along the top.
+
+---
+
+**When to use**
+- The app has about five sections or fewer.
+- The app has a Sidebar, and needs a bar above the page for search, alerts and the account.
+
+---
+
+**Use something else**
+- For more sections, use **Sidebar**.
+- To show a page's place in the app, use **Breadcrumbs**. They can sit in this bar.
 
 ---
 
@@ -10,15 +22,32 @@ The top bar of the app: product logo, main navigation, search and account. Use *
 
 ---
 
-**Usage guidelines**
-- Keep top-level links to about 5. An app with more sections puts them in a **Sidebar** and keeps only the menu button, logo, search and actions in the bar.
-- Highlight the current section.
-- When the links don't fit beside the search and actions, they scroll sideways inside their strip with faded edges, and the current link stays in view. They never slide under the search field.
-- In code: `NavigationBar` with `NavigationBarStart` (menu button, logo, then `NavigationBarLinks` of `NavigationBarLink`, or a `Breadcrumbs`) and `NavigationBarEnd` (Search, SegmentedControl, IconButtons); `skipToContentId` adds the skip link.
-- The links hide below 768px: give the bar a menu button that opens the Sidebar there.
+**Guidelines**
+- Keep the links to one word where you can.
+- Put search and account on the right and leave them there.
+- The links hide on phones, so give the bar a menu button that opens them.
+
+---
+
+**In code**
+
+```tsx
+<NavigationBar skipToContentId="content">
+  <NavigationBarStart>
+    <NavigationBarLinks>
+      <NavigationBarLink href="/orders" active>Orders</NavigationBarLink>
+      <NavigationBarLink href="/customers">Customers</NavigationBarLink>
+    </NavigationBarLinks>
+  </NavigationBarStart>
+  <NavigationBarEnd>
+    <Search label="Search orders" size="small" />
+  </NavigationBarEnd>
+</NavigationBar>
+```
+- The links hide below 768px.
 
 ---
 
 **Accessibility**
-- Wrap links in `<nav>` with a label, and mark the current link with `aria-current="page"`.
-- Provide a "Skip to content" link before it.
+- Built in: the links are a named navigation area, and the current one is announced.
+- You add: `skipToContentId`, so keyboard users can go straight to the page.

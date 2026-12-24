@@ -1,6 +1,6 @@
 **Status: stable** — covered by Input and Select (label, optional, helperText, error props).
 
-A complete form field: label, optional "Optional" marker, the control (Input, Text Area, Select, Date picker…), helper text and error message. Use it for every field in a form; pick the control with Type.
+A label, a control, and the help or error that goes with it.
 
 ---
 
@@ -12,13 +12,17 @@ A complete form field: label, optional "Optional" marker, the control (Input, Te
 
 ---
 
-**Usage guidelines**
-- Use Vertical orientation by default; Horizontal only in wide settings layouts.
-- Mark optional fields, not required ones.
-- Put formatting help in helper text and replace it with the error message when Status is Error; the message should say how to fix the problem.
+**Guidelines**
+- Stack the label above the field. Labels to the side only suit wide settings pages.
+- Mark the optional fields. If most are optional, ask for fewer.
+- Say how to fix an error, not only that there is one: "Enter a date after 1 March."
+
+---
+
+**In code**
+- It's built into every field. Set `label`, `helperText`, `error` and `optional` on the field itself.
 
 ---
 
 **Accessibility**
-- Connect the label (`<label for>`), and link helper and error text with `aria-describedby`; set `aria-invalid` on error.
-- Group checkboxes, radios and date ranges in a `<fieldset>` with a `<legend>`.
+- Built in: the label, help and error are all read with the field.

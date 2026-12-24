@@ -77,9 +77,17 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "homepage-lab",
+    title: "Homepage lab",
+    description: "The top of the home page three ways, each telling the AI-ready, one-industry-at-a-time story: a quiet list, an industry switch and three industries side by side, with two headlines to choose from.",
+    status: "draft",
+    updated: "2026-12-24",
+    kind: "lab",
+  },
+  {
     path: "crm/enrichment-waterfall",
     title: "Enrichment waterfall",
-    description: "Six leads looked up in four data sources, one after another, stopping at the first verified email; switch the source order to see the bill change.",
+    description: "Finds a verified email for each lead by asking one data source after another, and stops at the first that has it. Change the order to see what it does to the bill.",
     status: "approved",
     updated: "2026-12-22",
     kind: "pattern",
