@@ -13,11 +13,11 @@ at least). Everything else is shared: components, semantic tokens, docs.
 ## 1. Figma (needs the Figma Console MCP and the Desktop Bridge plugin; see docs/PLAN.md §6)
 1. Ask the user to duplicate **StudioKIT 2.0** in Figma and rename it **<Client> Kit**, then run the Desktop
    Bridge plugin in it. Confirm the open file's name before changing anything — never edit StudioKIT 2.0 or the
-   purchased Wideset original.
+   purchased base kit it started from.
 2. Save a version-history restore point ("Before <client> rebrand").
 3. Rebrand with the logic in `figma-plugins/studio-kit-rebrand/code.js`:
    - `brandRamp`: put the client colour at step `600` (the primary fill). With only 600 given, every other
-     step keeps Wideset's lightness and takes the client hue/chroma (OKLCH) — this keeps the contrast tuning.
+     step keeps Canter's lightness and takes the client hue/chroma (OKLCH) — this keeps the contrast tuning.
      If the client has a full ramp, give all steps.
    - `fonts`: body and mono families (they must be installed in Figma; check first).
    - `radius`: re-point `Corner Radius/*` to `Radius/*` primitives (never write raw numbers).

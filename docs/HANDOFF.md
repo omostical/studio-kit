@@ -40,20 +40,20 @@ tokens generated into code → components → a prototyping playground, re-brand
   - StudioKIT_v1 (`yEvYgthP0qWo5EV4QUjZ8Z`): ~18 components, 5 with excellent descriptions.
     Its variables have drifted from code (surface naming, danger vs error, `-subtle` fills exist in Figma
     but `tokens.json` is a stale March export).
-  - Wideset Core 1.0 (purchased; working copy `4Rian5XWvky57QI46fqqRd`): ~45 components and fully
-    variable-bound (colour, radius, height, gap, type, focus). Collections: WDS Primitives (611),
-    WDS Color Tokens (268, Light/Dark), WDS Measurements (82, Desktop/Mobile), WDS Typography (51,
+  - Base kit (purchased; working copy `4Rian5XWvky57QI46fqqRd`): ~45 components and fully
+    variable-bound (colour, radius, height, gap, type, focus). Collections: Primitives (611),
+    Color Tokens (268, Light/Dark), Measurements (82, Desktop/Mobile), Typography (51,
     Desktop/Mobile). Brand ramps: `Colors/Light/Brand/*`, `Colors/Dark/Brand/*`
     (`bg/fill/brand` → Light Brand/600, Dark Brand/500).
-- **Decision:** Wideset Core is the foundation. StudioKIT contributes the brand values (blue ramp
+- **Decision:** the base kit is the foundation. StudioKIT contributes the brand values (blue ramp
   `#4763CF`, Geist / Geist Mono, radius feel) and the component-description style.
 
-## Done (2026-11-20) — Step 1: rebrand Wideset → "StudioKIT 2.0"
+## Done (2026-11-20) — Step 1: rebrand the base kit as "StudioKIT 2.0"
 
 The working copy `4Rian5XWvky57QI46fqqRd` is named **StudioKIT 2.0**. Applied via Figma Console MCP:
 
 - **Brand ramp (48 values):** light 100–1000 exact StudioKIT hex (600 = `#4763CF`); light 1100, the
-  dark ramp and the opacity tints keep Wideset's OKLCH lightness/alpha with the StudioKIT hue
+  dark ramp and the opacity tints keep the base kit's OKLCH lightness/alpha with the StudioKIT hue
   (dark 500, the dark primary fill, = `#465FB6`).
 - **Fonts, Desktop mode:** Display + Body → Inter (was Geist until 2026-12-02), Monospace → Geist Mono.
 - **Radius, Desktop mode:** `Corner Radius/Control/xl` → alias `Radius/300` (12). Button sizes are now
@@ -73,24 +73,24 @@ The working copy `4Rian5XWvky57QI46fqqRd` is named **StudioKIT 2.0**. Applied vi
   Restore point: version "Before button spacing".
 
 **Rule: StudioKIT_v1 values are checked against top systems (Radix, Primer, Material, Polaris…) before
-adopting; non-standard ones are not copied.** Kept Wideset, on purpose: side padding 16/12/10/8 (scales
+adopting; non-standard ones are not copied.** Kept from 2.0, on purpose: side padding 16/12/10/8 (scales
 with size; StudioKIT's flat 12 doesn't), icons 20/20/16/16 (StudioKIT's 24px next to 14px text is
 oversized), the focus ring (StudioKIT's 24% halo is too faint).
 
 - **Button description (2026-11-21):** written to the Button set from
   [figma-descriptions/button.md](./figma-descriptions/button.md) — StudioKIT's format, rewritten for
-  Wideset's API (Variant/Style/Size/State), corrected touch-target rule (WCAG 2.5.8 = 24×24), real known
+  the 2.0 API (Variant/Style/Size/State), corrected touch-target rule (WCAG 2.5.8 = 24×24), real known
   issues. Keep that file as the source; edit it and re-write to Figma.
 
-- **Input (2026-11-21):** compared with StudioKIT_v1 Text Input — Wideset matches or beats it on every
+- **Input (2026-11-21):** compared with StudioKIT_v1 Text Input — 2.0 matches or beats it on every
   point (placeholder/helper contrast, 16px Large text, flat hover/focus, grey disabled), so no visual
   changes were copied. Fixed two rebrand leftovers: the `Forms/Active` focus-glow effect style (142 layers)
-  was hard-coded Wideset purple `#4734F7` → now bound to `Colors/Light/Brand/Opacity/600-16%`; 8 Danger
+  was hard-coded purple `#4734F7` → now bound to `Colors/Light/Brand/Opacity/600-16%`; 8 Danger
   Input variants used a remote library variable (`Dynamic/Border/Danger/Elevated/*`) → now local
   `border/danger-strong/*`. Description written from
   [figma-descriptions/input.md](./figma-descriptions/input.md). Restore point: "Before input fixes".
 - **Library re-link (2026-11-21):** a scan of all component pages (65,339 layers) found ~4,800 bindings to
-  variables from the original Wideset library (26 variables: `space/*`, `Radius/Control/100%`,
+  variables from the original base kit library (26 variables: `space/*`, `Radius/Control/100%`,
   `Button/XSmall`, `Interactive/…/OnPrimary`, `Static/Background/*`, Turquoise/Scarlet/Gold tags,
   Visualization blues, an unresolvable 0px Calendar spacing) plus 96 Avatar circles hard-coded in old purple
   `#4A3AE0`. All re-linked to local tokens with matching values (e.g. `space/4`→`Gap/9`,
@@ -104,11 +104,11 @@ oversized), the focus ring (StudioKIT's 24% halo is too faint).
   - **Card:** Default/Media/Chart boxed variants get `Shadow/default` (= StudioKIT's code card shadow)
     and 24px side/content padding (`Gap/12`). `Container=False` replaces the code Card's invisible
     "ghost" variant (resolves open decision 3 once the code follows in Phase 2).
-  - **Sample text:** 267 layers on component + Screens/Grab & Go pages: "Wideset" → "Studio Kit",
-    `*@wideset.co`/`wideset.co` → `example.com`. Doc pages (Getting Started, Guidelines…) left as
-    attribution. Logo artwork that spells Wideset is vector, not text — not changed.
+  - **Sample text:** 267 layers on component + Screens/Grab & Go pages: the base kit's name → "Studio Kit",
+    its web and email addresses → `example.com`. Doc pages (Getting Started, Guidelines…) left as
+    attribution. Logo artwork that spells the old name is vector, not text — not changed.
   - **Compared the other 13 StudioKIT_v1 components** (Icon Button, Alert, Checkbox, Toggle, Tag, Menu,
-    Radio, Divider, Breadcrumbs, Table cell, Avatar, Tabs, Toast): Wideset matches or beats v1 on every
+    Radio, Divider, Breadcrumbs, Table cell, Avatar, Tabs, Toast): 2.0 matches or beats v1 on every
     point, so no visual changes copied. (v1 itself has stray purple `#5C37EB` on tabs/table text.)
   - **Info colour:** `text/status-info` and `bg/status/info` were Indigo (clashing with the
     blue brand and with Inline Alert's blue info fill) → `Colors/Light/Blue/700` (white text 6.1:1).
@@ -129,14 +129,14 @@ oversized), the focus ring (StudioKIT's 24% halo is too faint).
     has no property list; worth fixing the variant names by hand. The Desktop Bridge drops on long
     font-loading loops over all pages — keep Figma edits to short batches.
 
-**Button still to do:** decide the disabled style (tinted vs grey; recommend Wideset's grey); Split
-Button gap was left as Wideset's. StudioKIT "Ghost" ≈ Wideset
+**Button still to do:** decide the disabled style (tinted vs grey; recommend 2.0's grey); Split
+Button gap was left as it was. StudioKIT_v1 "Ghost" ≈ 2.0
 Secondary/Filled.
 
-**Left as Wideset (by choice, for now):** the **Mobile** mode of fonts (Inter Display / Inter /
+**Left as in the base kit (by choice, for now):** the **Mobile** mode of fonts (Inter Display / Inter /
 IBM Plex Mono) and `Control/xl` (10). The file's team is on Figma **Starter**, which only allows editing
 the **first mode** of a collection (`setValueForMode: cannot modify modes beyond limit of 1`). This also
-blocks edits to the Dark mode of WDS Color Tokens. Upgrade/move to Professional before Phase 1 work that
+blocks edits to the Dark mode of Color Tokens. Upgrade/move to Professional before Phase 1 work that
 touches modes, then re-run the Mobile values.
 
 **Not yet verified:** the "Before Studio Kit rebrand" version-history restore point (the call that saved
@@ -157,7 +157,7 @@ Moved to [PLAN.md §7](./PLAN.md), the one list for the project.
 - The site and Storybook now take every semantic colour from Figma, through `src/styles/legacy-aliases.css`
   (old v1 names → Figma tokens). Light and Dark were both checked in the browser. Changing brand 600 in the
   export and rebuilding turned the live Primary button that colour.
-- Button and IconButton Danger/Success now use `text-on-error` / `text-on-success`. Wideset's dark fills
+- Button and IconButton Danger/Success now use `text-on-error` / `text-on-success`. The Figma dark fills
   for those are light, so white text was unreadable there.
 - Known gaps: 5 Dark tokens point at deleted variables (mapped in `tokens/build.config.json`); effect styles
   and text styles aren't exported yet; the tokens page (`src/app/tokens`) still shows the old v1 values
@@ -207,8 +207,8 @@ Every component uses only Figma tokens. Each file's header comment links its Fig
 - **Checked in the browser:** sizes, colours and type against Figma. Also the Modal focus trap, Escape and
   return of focus; the Tooltip on keyboard focus (`aria-describedby`); Tabs arrow keys; Toast announced and
   auto-dismissed.
-- **Followed Figma:** Wideset's selected tab underline is neutral (`border/control-strong`), not
-  brand, and the code matches. Wideset's green Toast binds its text to `OnInverse/Negative` by mistake; code
+- **Followed Figma:** the selected tab underline is neutral (`border/control-strong`), not
+  brand, and the code matches. The green Toast in Figma binds its text to `OnInverse/Negative` by mistake; code
   uses `OnInverse/Positive`, which is also white.
 - **New guardrail:** `npm run lint:tokens` now fails on token classes that don't exist (Tailwind drops them
   silently), across `src/components`, `src/app` and `src/site`.

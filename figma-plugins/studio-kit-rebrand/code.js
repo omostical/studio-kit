@@ -1,5 +1,5 @@
 /**
- * Studio Kit Rebrand — turns a duplicate of Wideset Core 1.0 into "Studio Kit 2.0".
+ * Studio Kit Rebrand — turns a duplicate of the base kit into "Studio Kit 2.0".
  *
  * Run inside the DUPLICATED file (never the purchased original):
  *   Plugins → Development → Studio Kit Rebrand → "1. Dry run"   (report only)
@@ -18,7 +18,7 @@ const CONFIG = {
   },
   // Light steps whose number matches the ramp above get the exact StudioKIT hex.
   // Every other Brand variable (other light steps, the whole dark ramp, opacity
-  // tints) keeps Wideset's lightness + alpha and takes the StudioKIT hue/chroma.
+  // tints) keeps the base kit's lightness + alpha and takes the StudioKIT hue/chroma.
   useExactLightSteps: true,
 
   fonts: { body: "Inter", mono: "Geist Mono" },
@@ -92,7 +92,7 @@ async function rebrand(apply) {
   if (!vars.length) { log("  ✗ No Colors/Light|Dark/Brand/* variables found."); return; }
 
   const target = rgbToOklch(hexToRgb(CONFIG.brandRamp[600]));
-  // Wideset's own brand-600 sets the chroma scale, so its saturation curve is kept.
+  // The base kit's own brand-600 sets the chroma scale, so its saturation curve is kept.
   const ref = vars.find((v) => v.name === "Colors/Light/Brand/600");
   const col = await figma.variables.getVariableCollectionByIdAsync(vars[0].variableCollectionId);
   const refVal = ref && ref.valuesByMode[col.modes[0].modeId];
@@ -235,8 +235,9 @@ async function writeReport(title) {
 // ─── Main ────────────────────────────────────────────────────────────────────
 async function main() {
   const apply = figma.command === "apply";
-  if (/^Wideset Core/i.test(figma.root.name) && apply) {
-    figma.closePlugin("Stopped: this looks like the original Wideset file. Duplicate it and rename the copy first.");
+  // Only a renamed copy may be changed, so the purchased original can't be edited by mistake.
+  if (apply && !/^(Studio ?Kit|Canter)\b|\bKit$/i.test(figma.root.name.trim())) {
+    figma.closePlugin("Stopped: this may be the original file. Duplicate it and rename the copy “Studio Kit 2.0” or “<Client> Kit” first.");
     return;
   }
   for (const step of [rebrand, fonts, radius, bugfixes]) {

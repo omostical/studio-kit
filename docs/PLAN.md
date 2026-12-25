@@ -34,8 +34,8 @@ A **reusable, agent-ready design-system template** you can take to any client or
 | **Storybook 10.3** | Component manifest plus an MCP server for agents (React, in preview) | How agents will learn our components ([manifests](https://storybook.js.org/docs/ai/manifests), [MCP](https://storybook.js.org/docs/ai/mcp/overview)) |
 | **W3C design tokens 2025.10** | First stable token format; themes via the "resolver" | The format our tokens file will use ([announcement](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/)) |
 | **Style Dictionary v5** | Builds CSS / TS / Tailwind from W3C-format tokens | The token build tool ([zeroheight](https://help.zeroheight.com/hc/en-us/articles/48049028236187)) |
-| **Polaris / Primer / Atlassian** | One folder per component; code names 1:1 with Figma; lint rules ban raw colours; intent kept separate from emphasis | The rules behind Phase 0 and the Wideset choice |
-| **Radix Colors / Apple** | Separately tuned light and dark palettes | Why Wideset's two primitive palettes matter |
+| **Polaris / Primer / Atlassian** | One folder per component; code names 1:1 with Figma; lint rules ban raw colours; intent kept separate from emphasis | The rules behind Phase 0 and the foundation choice |
+| **Radix Colors / Apple** | Separately tuned light and dark palettes | Why Canter's two primitive palettes matter |
 | **Material / Apple HIG** | "Lighter = higher" elevation in dark mode | Why surface tokens are split by elevation |
 
 ---
@@ -62,7 +62,7 @@ client brief / logo / Figma ──▶  brand primitives  (palette, fonts, radius
 
 ---
 
-## 4. Foundation decision: Wideset Core 1.0 + StudioKIT brand
+## 4. Foundation decision: StudioKIT 2.0 = base kit + StudioKIT brand
 
 ### Audit findings
 
@@ -80,7 +80,7 @@ client brief / logo / Figma ──▶  brand primitives  (palette, fonts, radius
   names `canvas/raised/overlay/muted`. Figma has `bg/fill/*-subtle` and `bg/feedback/*-subtle`.
   The code's `tokens.json` is a stale March export.
 
-**Wideset Core 1.0** (purchased; copy `4Rian5XWvky57QI46fqqRd`)
+**Base kit** (purchased; the copy `4Rian5XWvky57QI46fqqRd` is now StudioKIT 2.0)
 - ~45 component pages, including the hard ones: date pickers, calendar, multi-select, combo box,
   table and spreadsheet, file upload and dropzone, modal, sidebar, nav bar, pagination, accordion,
   slider, segmented control, progress stepper and tracker, notifications, side panel, tile.
@@ -89,8 +89,8 @@ client brief / logo / Figma ──▶  brand primitives  (palette, fonts, radius
 - **Fully variable-bound** (verified on Button): colour, height (`Components/Forms/*`),
   radius (`Corner Radius/Control/*`), gaps (`Gap/*`), type (text styles built from variables),
   focus rings (effect styles).
-- **Collections:** WDS Primitives (611, mode "Values") · WDS Color Tokens (268, Light/Dark) ·
-  WDS Measurements (82, Desktop/Mobile) · WDS Typography (51, Desktop/Mobile).
+- **Collections:** Primitives (611, mode "Values") · Color Tokens (268, Light/Dark) ·
+  Measurements (82, Desktop/Mobile) · Typography (51, Desktop/Mobile).
 - **Colour token families:** Static (non-interactive) · Dynamic (interactive, with states) · Semantic ·
   Non-semantic. Separate Light and Dark primitive palettes.
 - **Brand wiring:** `bg/fill/brand` → Light `Brand/600`, Dark `Brand/500`;
@@ -102,7 +102,7 @@ client brief / logo / Figma ──▶  brand primitives  (palette, fonts, radius
   `Mutli Select`.
 
 ### Decision
-**Wideset is the foundation** (coverage plus re-skinnable architecture). **StudioKIT supplies:**
+**The base kit is the foundation** (coverage plus re-skinnable architecture). **StudioKIT supplies:**
 brand primitives (blue ramp), typeface (Geist / Geist Mono), radius feel, the description format,
 and redesigns of 3–4 signature components (Button, Input, Card).
 
@@ -128,17 +128,17 @@ and redesigns of 3–4 signature components (Button, Input, Card).
 - ⚠️ Renamed `--bg-fill-danger-subtle` → `--bg-fill-error-subtle`. Figma uses `danger` for fills;
   revisit once the danger-vs-error decision is made.
 
-### ✅ Step 1: rebrand Wideset → "StudioKIT 2.0" in Figma (done 2026-11-20, Desktop mode only)
+### ✅ Step 1: rebrand the base kit as "StudioKIT 2.0" in Figma (done 2026-11-20, Desktop mode only)
 Brand ramp, Geist fonts, Button radius (XSmall 6 · Small/Medium 8 · Large 12) and the renames are applied.
-The **Mobile** mode keeps Wideset's fonts and `Control/xl` = 10: the team is on Figma **Starter**, which only
+The **Mobile** mode keeps the base kit's fonts and `Control/xl` = 10: the team is on Figma **Starter**, which only
 lets the API edit the first mode of a collection. Details and what's unverified: [HANDOFF.md](./HANDOFF.md).
 
-> ⚠️ **Before Phase 1:** the Starter mode limit also blocks edits to the Dark mode of WDS Color Tokens.
+> ⚠️ **Before Phase 1:** the Starter mode limit also blocks edits to the Dark mode of Color Tokens.
 > Move StudioKIT 2.0 to a Professional team (or upgrade) before work that edits modes.
 
 ### ✅ Compare against StudioKIT_v1 (done 2026-11-21)
-All 16 StudioKIT_v1 components were compared with the rebranded Wideset ones. Only standard improvements were
-adopted (Button colour states and spacing); where Wideset matched or beat v1, Wideset stayed. Details:
+All 16 StudioKIT_v1 components were compared with the StudioKIT 2.0 ones. Only standard improvements were
+adopted (Button colour states and spacing); where 2.0 matched or beat v1, 2.0 stayed. Details:
 [HANDOFF.md](./HANDOFF.md) history.
 
 ### ✅ Phase 1: one-way token pipeline (Figma → code) — done 2026-11-21
@@ -154,22 +154,22 @@ Original plan:
    variables REST API on Enterprise, or an export plugin).
 2. Token build (Style Dictionary v5 or Terrazzo) → `tokens.css` (light/dark), Tailwind `@theme`, `tokens.ts`.
 3. Generated files are never hand-edited; CI fails if they drift.
-4. Rename code tokens to Wideset's names (`Static/…`, `bg/fill/brand-hover` → CSS variables).
+4. Rename code tokens to the StudioKIT 2.0 names (`Static/…`, `bg/fill/brand-hover` → CSS variables).
 - **Done when:** changing one Figma variable and re-exporting updates the site and Storybook.
 
-### ✅ Phase 2 (part 1): components on Wideset's API — done 2026-11-21
+### ✅ Phase 2 (part 1): components on the StudioKIT 2.0 API — done 2026-11-21
 All 11 code components were rebuilt on the Figma tokens and props. The v1 token layer is deleted
 (`legacy-aliases.css`, `tokens.light/dark.css`, `src/tokens/index.ts`, `tokens.json`, `Tag.css`). Text and
 effect styles are now generated too. Sizes, padding, radius, type and the focus ring were measured in the
 browser against the Figma spec. Prop map: [HANDOFF.md](./HANDOFF.md).
 
 ### ✅ Phase 2 (part 2): Modal, Tabs, Tooltip, Toast, Table — done 2026-11-21
-Built from the Wideset Figma specs on Radix (Dialog, Tabs, Tooltip). Toast has its own provider and Table uses
+Built from the StudioKIT 2.0 Figma specs on Radix (Dialog, Tabs, Tooltip). Toast has its own provider and Table uses
 real table markup. Behaviour was checked in the browser: focus trap, Escape, keyboard tooltips, arrow keys and
 live regions. 16 components in total; each links its Figma description. **Phase 2 is complete.**
 
 Original plan:
-- Migrate the 11 code components to Wideset's model (Variant × Style × Size × State).
+- Migrate the 11 code components to the StudioKIT 2.0 model (Variant × Style × Size × State).
   Mapping: Button/IconButton → Button/Icon Button · Alert → Inline/System Alert · Badge → Status Badge ·
   Card → Cards/Tile · Checkbox, Switch, Select → same · Input → Text Input + Form Field ·
   Tag → Tags/Chip · Typography → text styles.
@@ -240,7 +240,7 @@ the tool for shaping the components, while Phase 4 is for building screens from 
 
 ## 6. Runbook: Step 1, rebrand in Figma
 
-**Before you start:** Figma desktop app, and a **duplicate** of Wideset renamed **Studio Kit 2.0**
+**Before you start:** Figma desktop app, and a **duplicate** of the base kit renamed **Studio Kit 2.0**
 (File → Duplicate). Never edit the purchased original.
 
 ### Route A: Figma Console MCP (Claude does it)
@@ -250,7 +250,7 @@ the tool for shaping the components, while Phase 4 is for building screens from 
 3. In the local Claude session:
    > Run the figma console check: the open file's name, its pages, and its variable collections with modes and counts. Don't change anything.
 
-   Expected: WDS Primitives 611 · WDS Color Tokens 268 (Light/Dark) · WDS Measurements 82 (Desktop/Mobile) · WDS Typography 51 (Desktop/Mobile).
+   Expected: Primitives 611 · Color Tokens 268 (Light/Dark) · Measurements 82 (Desktop/Mobile) · Typography 51 (Desktop/Mobile).
 4. > Do the dry run of figma-plugins/studio-kit-rebrand and show me the report. Don't apply until I confirm.
 5. Review the report → choose radius values (`CONFIG.radius` in `code.js`) → say **apply**.
 
@@ -262,7 +262,7 @@ Figma desktop → Plugins → Development → **Import plugin from manifest** �
 ### What the rebrand does
 | Change | Detail |
 |---|---|
-| Brand ramp | `Colors/Light/Brand/*`, `Colors/Dark/Brand/*`: light steps 100–1000 get the exact StudioKIT hex; all other steps keep Wideset's OKLCH lightness and alpha, and take the StudioKIT hue and chroma |
+| Brand ramp | `Colors/Light/Brand/*`, `Colors/Dark/Brand/*`: light steps 100–1000 get the exact StudioKIT hex; all other steps keep the base kit's OKLCH lightness and alpha, and take the StudioKIT hue and chroma |
 | Typeface | Font-family variables → Geist / Geist Mono (text styles follow). Check weight 520 still looks right |
 | Radius | Re-points `Corner Radius/*` tokens to `Radius/*` primitives listed in `CONFIG.radius` (keeps the alias; never writes raw numbers) |
 | Bug fixes | Button `Size=Xsmall` → `XSmall` · CSS-named variable → `bg/fill/danger` · `Mutli Select` → `Multi Select` |
@@ -281,7 +281,7 @@ of answers stays in [design-system-audit.md](../design-system-audit.md) ("Team d
 **Open**
 1. **Container radius values** (cards, modals): currently sm 8 · md 12 · lg 16 · xl 20; the plan's scale
    stops at 16. Control radius is settled (matches the Button spec).
-2. **Licence:** confirm Wideset allows use across multiple clients and a derived library.
+2. **Licence:** confirm the purchased base kit's licence allows use across multiple clients and a derived library.
 3. **Figma plan:** Starter lets the API edit only the first mode, so the Dark colour values and the Mobile
    fonts/radius can't be set. Move StudioKIT 2.0 to a Professional team, then re-run them.
 4. **Dark Brand/500** (`#465FB6`): pin it closer to StudioKIT 500 (`#5B79E3`)?
@@ -300,13 +300,13 @@ of answers stays in [design-system-audit.md](../design-system-audit.md) ("Team d
 - When a beta component becomes stable → the five-point stable checklist in `.agents/rules/components.md`
   (matches Figma; light, dark and 375px; accessible; used for real; props final, signed off by the team). 2026-12-01.
 - Icons → the team's Nucleo UI icons, outline style at 18px, in `src/icons` (`@/icons`), replacing `lucide-react`;
-  not Wideset's Remix icons. The Figma asset pages (logos, flags, payment marks, cursors, illustrations) stay out of
+  not the Remix icons in the Figma file. The Figma asset pages (logos, flags, payment marks, cursors, illustrations) stay out of
   code for now. The repository is public, so the Nucleo Standard licence caps it at 100 icons (checked in CI).
 - danger or error → `danger` and `success` everywhere; Alert, Toast and Badge keep their old values until
   renamed in Figma (audit decision 2, enforced by `lint:tokens`).
 - Ghost card / Default badge invisible on canvas → Card `container={false}` replaces the ghost card.
 - Dark `error-disabled` → moot since Phase 1; values come from Figma.
-- Signature components → compared all 16 with StudioKIT_v1; Wideset kept except Button colour states and spacing.
+- Signature components → compared all 16 with StudioKIT_v1; 2.0 kept except Button colour states and spacing.
 - DESIGN.md, GAPS.md, catalog status words, branch protection, docs site under the token rules, the hook, and
   `.agents/` for Cursor and Codex → audit decisions 3–11.
 
@@ -317,11 +317,11 @@ of answers stays in [design-system-audit.md](../design-system-audit.md) ("Team d
 | Thing | Value |
 |---|---|
 | StudioKIT_v1 file | `yEvYgthP0qWo5EV4QUjZ8Z` · Button set node `73:290` |
-| Wideset Core copy | `4Rian5XWvky57QI46fqqRd` |
-| Wideset Button set | `557:14433` · Icon Button `557:13737` · Split `4402:90631` · Link `557:15154` |
-| Wideset pages | Color Variables `11020:32677` · Button `554:58` · Select `554:5581` |
-| Wideset collections | Primitives `VariableCollectionId:153:308` · Color Tokens `VariableCollectionId:157:2009` |
-| Library keys | StudioKIT `lk-2294cce4…` · Wideset `lk-7f87c859…` (full keys in the session history) |
+| StudioKIT 2.0 file | `4Rian5XWvky57QI46fqqRd` |
+| StudioKIT 2.0 Button set | `557:14433` · Icon Button `557:13737` · Split `4402:90631` · Link `557:15154` |
+| StudioKIT 2.0 pages | Color Variables `11020:32677` · Button `554:58` · Select `554:5581` |
+| StudioKIT 2.0 collections | Primitives `VariableCollectionId:153:308` · Color Tokens `VariableCollectionId:157:2009` |
+| Library keys | StudioKIT `lk-2294cce4…` · base kit `lk-7f87c859…` (full keys in the session history) |
 | Figma limit | The Starter/View seat in "Studio TED 2" hit Figma's hosted MCP call limit → use Figma Console MCP locally |
 
 ---
