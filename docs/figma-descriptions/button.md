@@ -60,5 +60,5 @@ Runs the action people came to this screen to take.
 ---
 
 **Known issues**
-- ⚠️ Mobile mode still uses Wideset's fonts (Inter) and a 10px Large radius (Figma Starter plan limit).
-- ⚠️ Dark mode Danger and Success fills are still Wideset's original values and haven't been reviewed.
+- ⚠️ Mobile mode still uses the base kit's fonts (Inter) and a 10px Large radius (Figma Starter plan limit).
+- ⚠️ Dark mode Danger and Success fills are still the base kit's original values and haven't been reviewed.

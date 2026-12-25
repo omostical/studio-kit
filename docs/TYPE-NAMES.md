@@ -95,7 +95,7 @@ Rules that keep roles from becoming today's problem again:
    colour. `Typography` starts on that colour, and `tone` changes it.
 
 **Helper text** is written once, in `tokens/usage.json`, for the 12 roles and the 20 primitives. It goes to the
-description of each Figma text style in step 3 (only `Subtitle/Large` has one today, a Wideset leftover), to `DESIGN.md` and to the docs site.
+description of each Figma text style in step 3 (only `Subtitle/Large` has one today, a leftover from the base kit), to `DESIGN.md` and to the docs site.
 
 **In Figma** a text style can't point to another text style. Roles are 12 more styles in a `Role/` folder, bound to the
 same size, line height and weight variables as their primitive, and a check fails if a pair stops matching.
