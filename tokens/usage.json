@@ -123,9 +123,9 @@
     {"match": "^(sm|md|md-strong|lg|xl|2xl)$", "usage": "Deprecated (Studio foundation): Tailwind-style shadow step $1. Use `shadow-default` for cards or `shadow-elevation-*` for floating layers.", "source": "team"}
   ],
   "motion": [
-    {"match": "^duration-fast$", "usage": "Hover, colour, border and shadow changes, button press, tooltips, and every exit from a menu or popover. The default for a bare `transition-*`.", "source": "code"},
-    {"match": "^duration-base$", "usage": "Menus, selects and popovers opening, the tab indicator, chevrons turning, and panels closing.", "source": "code"},
-    {"match": "^duration-slow$", "usage": "Modals, side panels and toasts opening, and progress fills.", "source": "code"},
+    {"match": "^duration-fast$", "usage": "Hover, colour, border and shadow changes, button press, tooltips, and everything that closes. The default for a bare `transition-*`.", "source": "code"},
+    {"match": "^duration-base$", "usage": "The longest any animation may take. Everything that opens (menus, modals, side panels, toasts), the tab indicator, chevrons turning and progress fills.", "source": "code"},
+    {"match": "^duration-slow$", "usage": "Don't use: no animation may take longer than 150ms, and `npm run lint:tokens` fails on it. Use `duration-base`.", "source": "code"},
     {"match": "^ease-standard$", "usage": "Hover and colour changes. The default for a bare `transition-*`.", "source": "code"},
     {"match": "^ease-enter$", "usage": "Things that appear or leave: menus, popovers, modals, side panels, toasts, the toast close button.", "source": "code"},
     {"match": "^ease-move$", "usage": "Things that move while on screen: the tab indicator, switch thumb, progress fill.", "source": "code"}

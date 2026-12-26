@@ -77,7 +77,7 @@ const ActionBar = React.forwardRef<HTMLDivElement, ActionBarProps>(
             role="toolbar"
             aria-label={label}
             className={cn(
-              "motion-rise motion-rise-fast flex w-fit max-w-full items-center gap-gap-9 overflow-x-auto rounded-container-lg bg-surface-overlay p-gap-9 md:gap-gap-12 md:px-gap-11 text-primary shadow-elevation-medium",
+              "motion-rise flex w-fit max-w-full items-center gap-gap-9 overflow-x-auto rounded-container-lg bg-surface-overlay p-gap-9 md:gap-gap-12 md:px-gap-11 text-primary shadow-elevation-medium",
               // Auto width between the insets, capped at the content: centred, and never wider than the screen.
               floating && "fixed inset-x-gap-9 bottom-gap-12 z-40 mx-auto w-auto max-w-fit",
               className

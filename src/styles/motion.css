@@ -11,21 +11,18 @@
  *   motion-drawer   SidePanel (right); add motion-drawer-left for the phone sidebar
  *   motion-menu     menus, selects, popovers: out of their trigger
  *   motion-tooltip  hover hints: opens after the delay, closes at once
- *   motion-rise     Toast (slow in); add motion-rise-fast for the ActionBar
+ *   motion-rise     Toast, ActionBar
  *   motion-reveal   content that opens in place (Accordion, Sidebar folder): fades in, never animates height
  *   motion-mark     the check or dot of a Checkbox or RadioButton
  *
  * CommandMenu has none on purpose: it opens and closes instantly (motion.md, rule 6). */
 @layer components {
+  /* One pair for everything: 150ms is the longest any animation may take (motion.md, rule 3). */
   .motion-scrim,
   .motion-dialog,
   .motion-drawer,
-  .motion-rise {
-    --motion-in: var(--duration-slow);
-    --motion-out: var(--duration-base);
-  }
   .motion-menu,
-  .motion-rise-fast {
+  .motion-rise {
     --motion-in: var(--duration-base);
     --motion-out: var(--duration-fast);
   }

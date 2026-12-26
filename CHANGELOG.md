@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- refine(Modal, StatusModal, SidePanel, Toast, AppShell, ProgressBar): no animation takes longer than 150ms — these open or fill in 150ms (were 240ms) and close in 110ms (were 150ms); `npm run lint:tokens` fails on anything slower. Loading loops keep running until the work ends
 - extend(Table): `TableLink` for a name that opens something (text height, in line with its description, tooltip when cut off), and `align` on TableHead and TableCell so counts can sit on the left — a ghost Button pushed names out of line
 - refine(Table): two-line rows are 56px (were 48) and large rows 64px (documented as 64, drawn at 56); 24px between columns (was 32); the sort arrow follows the label and shows on the sorted column, or on hover, focus and touch; a missing value shows a dash; selected rows keep their tint on hover; no line under the last row — Table review decisions
 - refine(Entity): a link or button used as the title shows its focus ring (it was cut off)
