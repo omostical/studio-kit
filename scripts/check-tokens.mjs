@@ -198,6 +198,34 @@ for (const file of markerFiles) {
   }
 }
 
+// ─── Motion limit ────────────────────────────────────────────────────────────
+// No transition or one-shot animation takes longer than 150ms (.agents/rules/motion.md, rule 3). There is no
+// exception marker. Loops (Spinner, Skeleton) aren't timed by it: they run until the work ends.
+const MAX_MS = 150;
+const toMs = (n, unit) => Number(n) * (unit === "s" ? 1000 : 1);
+const tokensCss = readFileSync(join(ROOT, "src/styles/generated/tokens.css"), "utf8");
+// Tokens over the limit can't be used, whatever they are called.
+const slowTokens = [...tokensCss.matchAll(/--(duration-[\w-]+):\s*([\d.]+)(ms|s)\b/g)]
+  .filter(([, , n, unit]) => toMs(n, unit) > MAX_MS)
+  .map((m) => m[1]);
+const SLOW_TOKEN = slowTokens.length ? new RegExp(`(?<![\\w])(?:--)?(?:${slowTokens.join("|")})(?![\\w-])`, "g") : null;
+const NUMERIC_DURATION = /(?<![\w-])duration-(\d+)(?![\w-])/g;
+const TIMED = /(?<![\w-])(?:duration-\[|animate-\[|transition(?:-duration)?:|animation(?:-duration)?:|(?:transition|animation)(?:Duration)?:|--motion-(?:in|out):)[^;\]}]*/g;
+const LOOP = /\binfinite\b|animate-(?:spin|pulse|ping|bounce)\b/;
+for (const scope of ["src/components", "src/app", "src/site", "src/workbench", "src/styles"]) {
+  for (const file of tryWalk(scope)) {
+    if (file.includes("/styles/generated/")) continue;
+    readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+      const slow = (text) => report(file, i, `"${text}" is longer than ${MAX_MS}ms  →  use duration-base (150ms) to open or move, duration-fast (110ms) for the rest (.agents/rules/motion.md, rule 3)`);
+      if (SLOW_TOKEN) for (const m of line.matchAll(SLOW_TOKEN)) slow(m[0]);
+      for (const m of line.matchAll(NUMERIC_DURATION)) if (Number(m[1]) > MAX_MS) slow(m[0]);
+      if (LOOP.test(line)) return;
+      for (const m of line.matchAll(TIMED))
+        for (const t of m[0].matchAll(/(?<![a-zA-Z0-9.-])([\d.]+)(ms|s)(?![a-zA-Z0-9])/g)) if (toMs(t[1], t[2]) > MAX_MS) slow(t[0]);
+    });
+  }
+}
+
 // ─── Intent words ────────────────────────────────────────────────────────────
 // The canonical intent words are `danger` and `success` (AGENTS.md "Intent words"). Only these components still
 // define the older values, until the Figma rename. No other component may introduce them as a prop value.
@@ -239,9 +267,9 @@ for (const scope of ["src/app", "src/components"]) {
 }
 
 if (problems) {
-  console.log(`\n✗ ${problems} token problem(s): hard-coded values, unknown token classes, exceptions without a reason, or old intent words.`);
+  console.log(`\n✗ ${problems} token problem(s): hard-coded values, unknown token classes, exceptions without a reason, old intent words, or animations over ${MAX_MS}ms.`);
   process.exit(1);
 }
 console.log(
-  `✓ No hard-coded colours in ${SCOPES.join(", ")}; no unexcused arbitrary values in ${STRICT_SCOPES.join(", ")} (stories excepted); every exception has a reason; every token class exists; old intent words only in Alert, Toast, Badge; every stand-in is listed in GAPS.md.`
+  `✓ No hard-coded colours in ${SCOPES.join(", ")}; no unexcused arbitrary values in ${STRICT_SCOPES.join(", ")} (stories excepted); every exception has a reason; every token class exists; old intent words only in Alert, Toast, Badge; every stand-in is listed in GAPS.md; no animation over ${MAX_MS}ms.`
 );

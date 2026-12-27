@@ -1,5 +1,5 @@
 ---
-description: Motion rules for Canter — when to animate, which values to use, and which animations.dev skills to load.
+description: Motion rules for Canter — when to animate, the 150ms limit, which values to use, and how to use the transitions-ds skill.
 paths:
   - "src/components/**"
   - "src/app/**"
@@ -11,65 +11,71 @@ alwaysApply: false
 # Motion
 
 Applies whenever you add, change or review a transition or animation: in a component, a prototype, a showcase or
-the docs site. The craft rules come from the animations.dev skills; this file says how they fit the kit.
+the docs site.
 
-## Skills to load
+## The skill: transitions-ds
 
-The animations.dev skills are installed per person (`npx @animationsdev/install --token=<token> -g`, into
-`~/.claude/skills`, `~/.cursor/skills`, `~/.codex/skills`). They are licensed, so they are never copied into this
-public repository. If they aren't installed, the rules below still apply.
+What each component does in each state comes from the `transitions-ds` skill (transitions.dev): its state matrix, its
+motion rules and its Radix notes. It is installed per person:
 
-| When | Load |
+```bash
+npx skills add Jakubantalik/transitions.dev -s transitions-ds -g
+```
+
+Its licence limits republishing, so never copy its files or recipes into this public repository. If it isn't
+installed, the rules below still apply.
+
+| When | Use |
 |---|---|
-| Building or changing any motion | `animate` (decision layer), then `css-animations` for the recipe |
-| Motion that CSS can't do (springs, layout or shared-element morphs, exits after unmount) | `motion-react`, but read "Tools" below first |
-| `prefers-reduced-motion` handling | `animation-accessibility` |
-| Janky motion, dropped frames, choosing what property to animate | `animation-performance` |
-| Motion that feels off and you can't say why | `debug-animation` |
-| Before finishing a change that adds or changes motion | `review-animations` on the diff |
-| Auditing the kit's motion or finding where motion would help | `improve-animations`, `find-animation-opportunities` (both read-only) |
-| Naming an effect for a designer | `animation-vocabulary` |
+| Adding motion to a component, or to a state it doesn't cover | the component's row in `_state-matrix.md`, then its recipe |
+| Motion no recipe covers | `_motion-rules.md` |
+| Closing animations, or parts Radix unmounts | `_adapters.md` |
+| Checking the kit's motion | `transitions ds audit` (read-only) |
 
-**Rename `prototype` to `variants` when you install.** animations.dev also ships a skill called `prototype` (several
-versions of one UI piece behind a picker). It clashes with this repo's `/prototype`, the screen builder in
-`src/app/prototypes/`, so `/prototype` must stay the repo's. After every install or update, rename that skill's
-folder to `variants` in `~/.claude/skills`, `~/.cursor/skills` and `~/.codex/skills`, and set `name: variants` in its
-`SKILL.md` (Codex: also `display_name` in `agents/openai.yaml`; Windsurf: the `name: prototype` line in
-`~/.codeium/windsurf/memories/global_rules.md`). Installing with `-y` brings the old name back. Then call it as
-`/variants`. Its picker goes in a scratch route, not in `src/app/prototypes/` or the prototypes catalog.
+**Take what moves from the skill, and how fast from Canter.** Where they differ, Canter wins:
 
-## Kit rules (these win over a skill)
+| The skill says | In Canter |
+|---|---|
+| Install `_tokens.css` | Never. It reuses our token names with other values (its `--duration-fast` is 250ms, ours is 110ms) |
+| 200 to 500ms durations | 150ms at most (rule 3) |
+| Bounce and overshoot | None. Use the three easing tokens |
+| Blur on swaps and entrances | None. Fade |
+| Accordion and row height | Fade the content; height changes at once (rules 4 and 11) |
+| Press scale 97% and 95% | 96% on Button and IconButton (rule 7) |
+
+## Kit rules (these win over the skill)
 
 1. **Motion lives in components.** Screens, prototypes and showcases get motion from the components they use. Don't
    add transitions or keyframes to a component from the outside. If a component needs motion it doesn't have,
    change the component (`.agents/rules/components.md`) or log a gap in `GAPS.md`. A showcase may animate its
    stage (the camera, the order things appear in) but not the component's insides.
 2. **Tools: CSS first, no new libraries.** Use Tailwind transition utilities and Radix `data-[state=…]` attributes.
-   `pick-ui-library` will suggest Sonner, Vaul, Base UI or Motion. The kit already has Toast, SidePanel, Modal and
-   DropdownMenu, so use those. Adding `motion` or any other animation dependency is a team decision: log it in
-   `GAPS.md` first and don't install it in the same change.
-3. **Use the motion tokens** (Figma "Motion" collection, Carbon productive, chosen 2026-12-18 in
-   `/prototypes/motion-lab`; values and usage in `DESIGN.md` → Motion). A bare `transition-*` already uses
-   `duration-fast` and `ease-standard`.
+   Adding `motion` or any other animation dependency is a team decision: log it in `GAPS.md` first and don't install
+   it in the same change.
+3. **Nothing takes longer than 150ms.** This covers every transition and every animation that plays once, everywhere
+   in the repo, and `npm run lint:tokens` fails on anything slower, with no exceptions. Use the motion tokens
+   (values in `DESIGN.md` → Motion). A bare `transition-*` already uses `duration-fast` and `ease-standard`.
 
    | Use | Duration | Easing |
    |---|---|---|
-   | Hover, colour, border, press, check marks, tooltips; every exit from a menu or popover | `duration-fast` (110ms) | `ease-standard` (default) |
-   | Menus, selects, popovers opening; tab indicator; chevrons; panels closing | `duration-base` (150ms) | `ease-enter` to appear, `ease-move` to move |
-   | Modals, side panels, toasts opening; progress fills | `duration-slow` (240ms) | `ease-enter`, or `ease-move` for a fill |
+   | Hover, colour, border, press, check marks, tooltips; everything that closes | `duration-fast` (110ms) | `ease-standard`, or `ease-enter` to leave |
+   | Everything that opens (menus, modals, side panels, toasts); tab indicator; chevrons; progress fills | `duration-base` (150ms) | `ease-enter` to appear, `ease-move` to move |
 
-   Never use Tailwind's numeric durations (`duration-150`) or built-in curves (`ease-out`, `ease-in-out`) in
-   components. A value the tokens don't cover is a gap: log it in `GAPS.md`, don't write a `cubic-bezier()`.
+   `duration-slow` is over the limit, so don't use it. Never use Tailwind's numeric durations (`duration-150`) or
+   built-in curves (`ease-out`, `ease-in-out`) in components. A value the tokens don't cover is a gap: log it in
+   `GAPS.md`, don't write a `cubic-bezier()`. Don't chain or stagger animations to get around the limit.
+   Loops that show work is still going on (Spinner, Skeleton, an assistant's orb) aren't timed by it: they run until
+   the work ends. Waiting isn't animation either: a tooltip's hover delay and the time a Toast stays up are separate.
 4. **Name the properties.** `transition-colors`, `transition-transform`, `transition-opacity`, `transition-shadow`,
    never `transition-all`. Animate `transform` and `opacity`; never width, height, top or margin.
 5. **Reduced motion is part of done.** Every movement (transform, slide, spin, pulse, scroll) has
    `motion-reduce:transition-none` or runs only under `motion-safe:`. Colour and opacity fades may stay.
 6. **No motion on frequent keyboard actions.** CommandMenu open and close, arrow-key movement through lists and
    menus, and the keyboard highlight in a list are instant.
-7. **Craft basics from the skills, enforced in review:** no `ease-in` on UI; no entrance from `scale(0)` (start at
-   0.95 or more with opacity 0); press feedback is the kit's 96% (`motion-safe:active:scale-96` on Button and IconButton, chosen in the Motion lab); popovers scale from their trigger
-   (Radix's `--radix-<part>-content-transform-origin` variable), modals from the centre; exits are shorter than
-   entrances; never lift the hovered element itself.
+7. **Craft basics, enforced in review:** no `ease-in` on UI; no entrance from `scale(0)` (start at 0.95 or more with
+   opacity 0); press feedback is the kit's 96% (`motion-safe:active:scale-96` on Button and IconButton, chosen in the
+   Motion lab); popovers scale from their trigger (Radix's `--radix-<part>-content-transform-origin` variable), modals
+   from the centre; exits are shorter than entrances; never lift the hovered element itself.
 8. **Check it.** Look at the motion in the browser in light and dark, at 375px, and with reduced motion turned on
    (DevTools → Rendering → `prefers-reduced-motion: reduce`).
 9. **Overlays use the classes in `src/styles/motion.css`:** `motion-dialog`, `motion-drawer`, `motion-menu`,
@@ -84,3 +90,13 @@ folder to `variants` in `~/.claude/skills`, `~/.cursor/skills` and `~/.codex/ski
    uses `motion-mark`. None of them plays on page load.
 12. **Rows keep a fade.** Table, Sidebar and Notification rows fade their hover over `duration-fast`; the team tried
    instant and kept the fade (Motion lab, 2026-12-18). Don't flag it again.
+13. **Loading doesn't flash.** Wait 300ms before showing a Spinner or Skeleton, so fast work shows none; once shown, keep
+   it at least 500ms. Keep the size of what is loading, so nothing jumps. The components don't time this yet: the
+   screen does.
+14. **Rows that come and go.** A row the user adds fades in (`duration-base`); one they remove fades out
+   (`duration-fast`), then the gap closes at once. Nothing plays on first load, or while sorting, filtering, searching
+   or changing page.
+15. **Numbers and text change at once.** No counting up and no rolling digits; use `numeric` so the width holds.
+16. **The last action wins.** Clicking again mid-animation goes straight to the new state; nothing queues or blocks
+   input. Use a transition for anything that can reverse (hover, checked, expanded) and keyframes only where Radix
+   needs them (rule 9).

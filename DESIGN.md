@@ -494,9 +494,9 @@ A bare `transition-*` already uses `duration-fast` and `ease-standard`. Movement
 
 | Token | Class | Value | Usage |
 | --- | --- | --- | --- |
-| `base` | `duration-base` | `150ms` | Menus, selects and popovers opening, the tab indicator, chevrons turning, and panels closing. |
-| `fast` | `duration-fast` | `110ms` | Hover, colour, border and shadow changes, button press, tooltips, and every exit from a menu or popover. The default for a bare `transition-*`. |
-| `slow` | `duration-slow` | `240ms` | Modals, side panels and toasts opening, and progress fills. |
+| `base` | `duration-base` | `150ms` | The longest any animation may take. Everything that opens (menus, modals, side panels, toasts), the tab indicator, chevrons turning and progress fills. |
+| `fast` | `duration-fast` | `110ms` | Hover, colour, border and shadow changes, button press, tooltips, and everything that closes. The default for a bare `transition-*`. |
+| `slow` | `duration-slow` | `240ms` | Don't use: no animation may take longer than 150ms, and `npm run lint:tokens` fails on it. Use `duration-base`. |
 
 | Token | Class | Value | Usage |
 | --- | --- | --- | --- |
