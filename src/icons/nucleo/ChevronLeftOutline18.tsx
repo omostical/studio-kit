@@ -9,6 +9,6 @@ export function ChevronLeftOutline18({
   ...props
 }: ChevronLeftOutline18Props) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 18 18" {...props}><polyline points="11.5 15.25 5.25 9 11.5 2.75" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={strokeWidth}></polyline></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 18 18" data-icon-motion="left" {...props}><polyline points="11.5 15.25 5.25 9 11.5 2.75" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={strokeWidth}></polyline></svg>
   );
 }

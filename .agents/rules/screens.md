@@ -157,6 +157,12 @@ keep a screen quiet.
   500, and each person gets their own soft category colour from their name. Don't override it with one brand
   colour for everyone, and don't pick initials text bigger than the size's default.
 
+## Icon motion
+
+Plan it with the screen or block: a `Motion:` line for every icon and interaction ("Icon motion is part of every plan" in
+`.agents/rules/motion.md`). Use the motion the components already have; if one is missing, change the component or log a
+gap, and don't animate it from the screen.
+
 ## Headings
 
 One `h1` (the page title), then `h2` per section — `CardTitle` is `h2` by default, `Alert` titles take `titleAs`,

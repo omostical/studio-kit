@@ -12,7 +12,7 @@ you to everything else; you shouldn't have to read the component source to use t
 | Writing any UI code | `DESIGN.md` — every token with its light/dark value and when to use it |
 | Building a screen in `src/app/prototypes/` | `.agents/rules/screens.md` — page shell, headings, modals, tables at 375px |
 | Changing `src/components/` or `docs/figma-descriptions/` | `.agents/rules/components.md` — structure, Figma prop names, intent words, catalog status |
-| Adding or changing a transition or animation | `.agents/rules/motion.md` — when to animate, the 150ms limit, easing, reduced motion, how to use the `transitions-ds` skill |
+| Planning anything with an icon or an interaction, or changing a transition or animation | `.agents/rules/motion.md` — icon motion in every plan, when to animate, the 150ms limit, easing, reduced motion, how to use the `transitions-ds` skill |
 | Writing text for the site: docs, component pages, patterns, changelog | `.agents/rules/writing.md` — voice, page structure, examples for any industry |
 
 ## Rules (must)
@@ -49,6 +49,9 @@ you to everything else; you shouldn't have to read the component source to use t
    wrap: long text is cut off with "…" and the whole value shows in a `Tooltip` on hover and keyboard focus. Where
    the end is what people check (card last 4, file names, IDs), cut the middle and keep the end. Text wraps only where
    a design or prop says so (a description, a note column with `wrap`), and then to two lines at most in a grid.
+8. **Explore icon motion in every plan.** Any component, block, pattern, showcase or screen with an icon or an
+   interaction gets a `Motion:` line per icon or interaction in its plan: what moves and when, or why it stays still.
+   The moments to explore and what never moves: "Icon motion is part of every plan" in `.agents/rules/motion.md`.
 
 ## Where to look up a component
 
@@ -78,8 +81,8 @@ Status: `beta` = Spinner, StatCard, ChartCard, KanbanCard, ProgressTracker, Spre
 
 | Component | Use it for | Key props |
 |---|---|---|
-| `Button` | Actions | `variant` primary·secondary·danger·success·inverse · `appearance` filled·border·ghost · `size` · `prefixIcon` `suffixIcon` `loading` `asChild` |
-| `IconButton` | Compact well-known actions (close, edit, more) | same as Button + `icon`, required `aria-label`; defaults secondary + ghost |
+| `Button` | Actions | `variant` primary·secondary·danger·success·inverse · `appearance` filled·border·ghost · `size` · `prefixIcon` `suffixIcon` `loading` `asChild` · `iconMotion` press (default)·hover (one standalone action only) |
+| `IconButton` | Compact well-known actions (close, edit, more) | same as Button + `icon`, required `aria-label`; defaults secondary + ghost · pass another icon to cross-fade (copy, then check) · `aria-busy` keeps a refresh icon turning |
 | `DropdownMenu` + `DropdownMenuTrigger/Content/Item/CheckboxItem/RadioGroup/RadioItem/Label/Separator/Sub*/Search/Progress` | Several actions behind one button (row "More", user menu); a filterable multi-select list | `DropdownMenuTrigger asChild` around an `IconButton`/`Button` · `DropdownMenuItem icon description shortcut variant` default·danger (danger last) · radio/checkbox items for options · `DropdownMenuSearch` first for long lists (`value`/`onChange`, filter the items yourself) · Select all = a `DropdownMenuCheckboxItem` with `checked="indeterminate"` · Create = a last `DropdownMenuItem icon={<Plus />}` · `DropdownMenuProgress label value valueText description` for usage |
 | `Input` | Single-line text field | `label` `helperText` `error` `optional` `prefix` `suffix` (icons or text) · `size` small·medium·large · `appearance` border·ghost · `wrapperClassName` (sizes the whole field; `className` styles the input) |
 | `Search` | Search or filter field (with search icon and clear button) | Input props + `label` (hidden by default) `hideLabel` `onClear` `shortcut` · `size` · `appearance` border·ghost |

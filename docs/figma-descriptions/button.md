@@ -47,6 +47,7 @@ Runs the action people came to this screen to take.
 ```
 
 - In Figma, `appearance` is called Style. The defaults are Primary, Filled and Medium.
+- Icons move by themselves: they play once on press, and cross-fade when you pass a different one. `iconMotion="hover"` also plays them on hover; keep it for one standalone action, never a toolbar or table.
 - For a link that has to look like a button, use `asChild` around `<a>` or `next/link`.
 
 ---

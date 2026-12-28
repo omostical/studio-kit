@@ -11,6 +11,7 @@
 @import "../styles/generated/theme.css";
 /* Open and close motion for overlays (hand-written). */
 @import "../styles/motion.css";
+@import "../styles/icon-motion.css";
 
 /* ─── Fonts ───────────────────────────────────────────────────────────────
  * The tokens name the families as Figma does ("Inter", "Geist Mono"), so the font files are registered under

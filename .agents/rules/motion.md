@@ -10,8 +10,8 @@ alwaysApply: false
 
 # Motion
 
-Applies whenever you add, change or review a transition or animation: in a component, a prototype, a showcase or
-the docs site.
+Applies whenever you add, change or review a transition or animation, and whenever you plan a component, block, pattern,
+showcase or screen that has an icon or an interaction ("Icon motion is part of every plan" below).
 
 ## The skill: transitions-ds
 
@@ -39,9 +39,47 @@ installed, the rules below still apply.
 | Install `_tokens.css` | Never. It reuses our token names with other values (its `--duration-fast` is 250ms, ours is 110ms) |
 | 200 to 500ms durations | 150ms at most (rule 3) |
 | Bounce and overshoot | None. Use the three easing tokens |
-| Blur on swaps and entrances | None. Fade |
+| Blur on swaps and entrances | None. Fade. One exception: two icons swapping in a button (2px, chosen in the icon motion lab) |
 | Accordion and row height | Fade the content; height changes at once (rules 4 and 11) |
 | Press scale 97% and 95% | 96% on Button and IconButton (rule 7) |
+
+## Icon motion is part of every plan
+
+Team decision, 2026-12-28. Every new or changed component, block, pattern, showcase or screen that has an icon or an
+interaction explores motion **while it is being planned**, not as polish at the end.
+
+1. **List** each icon and each interaction in it.
+2. **Explore** what could move at each moment:
+
+   | Moment | What to explore |
+   |---|---|
+   | Press | The icon's own motion, once: turn (refresh, settings), slide (arrows, download), draw (check), swing (bell, bin lid), pop (copy, bookmark) |
+   | Result | One icon swaps for another in the same place (copy → check, sun → moon, play → pause) |
+   | Working | A loop that runs only while something is happening (refresh turning) and stops when it's done |
+   | Appear | A status icon plays once when its message arrives, never on page load |
+   | Hover | Colour only, by default. Motion only where it passes the hover test below |
+
+3. **Write the outcome in the plan**, one line per icon or interaction: `Motion: Copy: pops on press, then swaps to a check`.
+   "Stays still" is a valid outcome when it comes with its reason. Leaving the line out is not.
+4. **Build it where rule 1 below says.** Motion belongs to the component or the icon. If a block or screen needs motion
+   its components don't have, change the component or log a gap in `GAPS.md`; don't animate it from the outside.
+5. **Report it:** what moves, what stays still and why.
+
+**Decided in the icon motion lab (2026-12-28):** icons move on press; a swap is soft (60% scale, 2px blur, 150ms); a check
+keeps the button's colour; motion settles with no overshoot. `Button` and `IconButton` do all of this themselves: pass
+the other icon to swap, and `aria-busy` on an `IconButton` keeps a refresh icon turning.
+
+**The hover test.** Press is the default. Use `iconMotion="hover"` on a Button or IconButton only when all three are true:
+
+- it stands alone (an empty state, a hero, the end of a card), not in a toolbar, table, list or menu;
+- the icon shows what will happen (an arrow leading on, a download dropping);
+- people meet it now and then, not many times a day.
+
+Say in the plan's `Motion:` line why it passes. Press still plays, and touch screens get press only.
+
+These stay still: icons in menu items, table cells, list rows and Sidebar items, which people pass many times a day, and
+anything opened or repeated from the keyboard (rule 6). Every icon motion follows the kit rules below, reduced
+motion included. Every icon, live: `/prototypes/icon-motion-lab`.
 
 ## Kit rules (these win over the skill)
 
@@ -68,12 +106,13 @@ installed, the rules below still apply.
    the work ends. Waiting isn't animation either: a tooltip's hover delay and the time a Toast stays up are separate.
 4. **Name the properties.** `transition-colors`, `transition-transform`, `transition-opacity`, `transition-shadow`,
    never `transition-all`. Animate `transform` and `opacity`; never width, height, top or margin.
+   Icons may also animate `stroke-dashoffset` (a line drawing itself) and `filter` (the 2px blur of a swap).
 5. **Reduced motion is part of done.** Every movement (transform, slide, spin, pulse, scroll) has
    `motion-reduce:transition-none` or runs only under `motion-safe:`. Colour and opacity fades may stay.
 6. **No motion on frequent keyboard actions.** CommandMenu open and close, arrow-key movement through lists and
    menus, and the keyboard highlight in a list are instant.
 7. **Craft basics, enforced in review:** no `ease-in` on UI; no entrance from `scale(0)` (start at 0.95 or more with
-   opacity 0); press feedback is the kit's 96% (`motion-safe:active:scale-96` on Button and IconButton, chosen in the
+   opacity 0; an icon swap may start at 0.6); press feedback is the kit's 96% (`motion-safe:active:scale-96` on Button and IconButton, chosen in the
    Motion lab); popovers scale from their trigger (Radix's `--radix-<part>-content-transform-origin` variable), modals
    from the centre; exits are shorter than entrances; never lift the hovered element itself.
 8. **Check it.** Look at the motion in the browser in light and dark, at 375px, and with reduced motion turned on

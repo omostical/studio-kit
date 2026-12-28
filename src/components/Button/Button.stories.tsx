@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Plus, ArrowRight } from "@/icons";
+import { ArrowRight, Download, Plus } from "@/icons";
 import { Button } from "./Button";
 
 const variants = ["primary", "secondary", "danger", "success", "inverse"] as const;
@@ -63,5 +63,14 @@ export const States: Story = {
       <Button {...args} loading>Saving</Button>
       <Button {...args} disabled>Disabled</Button>
     </div>
+  ),
+};
+
+/** On hover, for one standalone action. The default, `press`, only moves the icon when the button is pressed. */
+export const IconMotionOnHover: Story = {
+  render: (args) => (
+    <Button {...args} iconMotion="hover" prefixIcon={<Download />}>
+      Download report
+    </Button>
   ),
 };

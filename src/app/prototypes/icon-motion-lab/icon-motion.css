@@ -1,0 +1,103 @@
+/* Icon motion, lab version. The approved version moves to src/styles/icon-motion.css (plan 011).
+ *
+ * Press needs no JavaScript: while the control is :active the icon sits, at once, at the start of its motion; on release
+ * a transition carries it home. A quick click still plays in full, and a second click interrupts it cleanly.
+ * Hover (one of the lab's options) plays the same path once, from the same start.
+ *
+ * Each motion only says where it starts (--from-*) and what moves. A Stage sets the options:
+ *   --icon-ease, --icon-slow (1, or 5 for "slow"), --swap-scale, --swap-blur */
+
+.icon-lab {
+  --icon-time: calc(var(--duration-base) * var(--icon-slow));
+}
+.icon-lab svg {
+  overflow: visible;
+}
+/* The kit's icons now carry their own motion on a <g>. Off here, so each option shows only its own values. */
+.icon-lab button svg[data-icon-motion="lid"],
+.icon-lab svg g[data-icon-motion] {
+  transform: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* What moves: the whole icon, or its secondary part. Rotation centres are in the icon's 18 × 18 box. */
+  .icon-lab svg[data-icon-motion="refresh"] { --part-from: rotate(-180deg); }
+  .icon-lab svg[data-icon-motion="gear"] { --part-from: rotate(-45deg); }
+  .icon-lab svg[data-icon-motion="bell"] { --part-from: rotate(14deg); transform-origin: 50% 10%; }
+  .icon-lab svg[data-icon-motion="pop"] { --part-from: scale(0.86); }
+  .icon-lab svg[data-icon-motion="slide-down"] [data-color="color-2"] { --part-from: translateY(-2.5px); }
+  .icon-lab svg[data-icon-motion="lid"] [data-color="color-2"] {
+    --part-from: rotate(-16deg);
+    transform-box: view-box;
+    transform-origin: 2.75px 4.75px;
+  }
+
+  .icon-lab svg:is([data-icon-motion="refresh"], [data-icon-motion="gear"], [data-icon-motion="bell"], [data-icon-motion="pop"]),
+  .icon-lab svg:is([data-icon-motion="slide-down"], [data-icon-motion="lid"]) [data-color="color-2"] {
+    transition: transform var(--icon-time) var(--icon-ease);
+  }
+  .icon-lab button:active svg:is([data-icon-motion="refresh"], [data-icon-motion="gear"], [data-icon-motion="bell"], [data-icon-motion="pop"]),
+  .icon-lab button:active svg:is([data-icon-motion="slide-down"], [data-icon-motion="lid"]) [data-color="color-2"] {
+    transform: var(--part-from);
+    transition: none;
+  }
+
+  /* Draw: the check's line has pathLength 1. It never overshoots, so it keeps the token curve. */
+  .icon-lab svg[data-icon-motion="draw"] polyline {
+    stroke-dasharray: 1 1.2;
+    transition: stroke-dashoffset var(--icon-time) var(--easing-move);
+  }
+  .icon-lab button:active svg[data-icon-motion="draw"] polyline {
+    stroke-dashoffset: 0.7;
+    transition: none;
+  }
+
+  @media (hover: hover) {
+    .icon-lab[data-when="hover"] button:hover:not(:active) svg:is([data-icon-motion="refresh"], [data-icon-motion="gear"], [data-icon-motion="bell"], [data-icon-motion="pop"]),
+    .icon-lab[data-when="hover"] button:hover:not(:active) svg:is([data-icon-motion="slide-down"], [data-icon-motion="lid"]) [data-color="color-2"] {
+      animation: icon-lab-home var(--icon-time) var(--icon-ease);
+    }
+    .icon-lab[data-when="hover"] button:hover:not(:active) svg[data-icon-motion="draw"] polyline {
+      animation: icon-lab-draw var(--icon-time) var(--easing-move);
+    }
+  }
+}
+
+/* Swap: both icons share one cell. Under reduced motion they still cross-fade, but nothing scales or blurs. */
+.icon-lab-slot {
+  display: inline-grid;
+  flex-shrink: 0;
+}
+.icon-lab-slot > span {
+  display: grid;
+  grid-area: 1 / 1;
+  transition: opacity var(--icon-time) var(--easing-move);
+}
+.icon-lab-slot > [data-state="out"] {
+  opacity: 0;
+}
+@starting-style {
+  .icon-lab-slot > [data-entering] { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icon-lab-slot > span {
+    transition:
+      opacity var(--icon-time) var(--easing-move),
+      scale var(--icon-time) var(--icon-ease),
+      filter var(--icon-time) var(--easing-move);
+  }
+  .icon-lab-slot > [data-state="out"] {
+    scale: var(--swap-scale);
+    filter: blur(var(--swap-blur));
+  }
+  @starting-style {
+    .icon-lab-slot > [data-entering] {
+      scale: var(--swap-scale);
+      filter: blur(var(--swap-blur));
+    }
+  }
+}
+
+@keyframes icon-lab-home { from { transform: var(--part-from); } }
+@keyframes icon-lab-draw { from { stroke-dashoffset: 0.7; } }

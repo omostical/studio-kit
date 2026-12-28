@@ -7,7 +7,9 @@
  *
  * Adding an icon: find it with the Nucleo MCP (nucleo-icons skill), family `ui`, fill `outline`, size `18px`; copy its
  * component from ~/.nucleo/skills/ui/components/<Name>Outline18.tsx into ./nucleo, and add one export line here with a
- * plain name for what it shows. Keep the list sorted.
+ * plain name for what it shows. Keep the list sorted. Give it a motion, so it moves inside Button
+ * and IconButton: `data-icon-motion` on the <svg> (before `{...props}`) or on a <g> around the part that moves. The names
+ * are at the top of src/styles/icon-motion.css; `npm run lint:tokens` fails on an icon without one.
  *
  * Licence: these are the team's licensed Nucleo icons. This repository is public, and the Nucleo Standard licence
  * allows up to 100 icons in public source files and no sharing as an icon pack, so add only icons a component or
