@@ -40,6 +40,9 @@ Runs a familiar action from a small space, such as edit, close or more.
   <IconButton icon={<Pencil />} aria-label="Edit Unit 4B" size="small" />
 </Tooltip>
 ```
+- Icons move by themselves: they play once on press, and cross-fade when you pass a different one, as in `icon={copied ? <Check /> : <Copy />}`.
+- Set `aria-busy` while a refresh runs and its icon keeps turning until the work is done.
+- `iconMotion="hover"` also plays the icon on hover. Keep it for one standalone action, never a toolbar or table.
 
 ---
 

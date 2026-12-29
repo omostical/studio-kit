@@ -14,6 +14,8 @@ Input ($ARGUMENTS), e.g. "Tabs on a person's profile" or "DropdownMenu on a payr
 - The product moment: one realistic situation with real-sounding names, amounts and dates. No "Label", no
   "Option 1", no "Lorem ipsum".
 - Which variants, sizes and states the scene shows. Two or three uses of the component in one scene is plenty.
+- Explore icon motion: for every icon and interaction in the scene, add a `Motion:` line saying what moves and when, or
+  why it stays still ("Icon motion is part of every plan" in `.agents/rules/motion.md`).
 - The component must exist in code (`stable` or `beta` in `docs/figma-descriptions/index.json`). If it is
   `planned` or missing, don't build a lookalike: log it in `GAPS.md` ("When the answer doesn't exist" in
   `AGENTS.md`) and say so. The same goes for a prop or feature the component lacks (e.g. counts on Tabs).
@@ -41,5 +43,5 @@ Storybook MCP `docs-show` (start `npm run storybook` if port 6006 is free), or t
   frame with the Stage controls; tab through the scene and open every menu or overlay. Overlays follow the theme.
 
 ## 5. Report
-The URL (and the pull request's Vercel preview link, if there is one), what the scene shows, how to record it
+The URL (and the pull request's Vercel preview link, if there is one), what the scene shows, what moves and what stays still, how to record it
 (switch theme and frame, press H, record, press H again), and every gap logged in `GAPS.md`.

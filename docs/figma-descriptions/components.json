@@ -24,6 +24,11 @@
       "  <IconButton icon={<Pencil />} aria-label=\"Edit Unit 4B\" size=\"small\" />",
       "</Tooltip>"
     ],
+    "codeNotes": [
+      "Icons move by themselves: they play once on press, and cross-fade when you pass a different one, as in `icon={copied ? <Check /> : <Copy />}`.",
+      "Set `aria-busy` while a refresh runs and its icon keeps turning until the work is done.",
+      "`iconMotion=\"hover\"` also plays the icon on hover. Keep it for one standalone action, never a toolbar or table."
+    ],
     "a11y": [
       "Built in: a real button with a visible focus ring.",
       "You add: an `aria-label` that says what it does and to what (\"Edit Unit 4B\"). A tooltip alone isn't enough."

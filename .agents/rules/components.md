@@ -27,6 +27,12 @@ with the components is covered by `.agents/rules/screens.md`.
 - A prop value that has no Figma counterpart is added in Figma first (design changes start in Figma; see
   `AGENTS.md` rule 3).
 
+## Icon motion
+
+Before building or changing a component that has an icon or an interaction, explore how the icon could move and write a
+`Motion:` line for each in the plan ("Icon motion is part of every plan" in `.agents/rules/motion.md`). The motion is
+built into the component, so screens get it without setting anything up.
+
 ## Text inside a shape
 
 - Text or a glyph centred in a small shape (avatar initials, a counter, a badge dot) takes about 40% of the

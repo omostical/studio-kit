@@ -3,6 +3,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { controlColors, controlFocus, type ControlAppearance, type ControlVariant } from "../_shared/controlColors";
+import { IconSlot } from "../_shared/IconSlot";
 import { Spinner } from "@/components/Spinner/Spinner";
 
 /**
@@ -14,10 +15,11 @@ import { Spinner } from "@/components/Spinner/Spinner";
  *   small  32 · Control/lg · Gap/6 · Gap/3 · Label/Strong/Small    · 16
  *   medium 40 · Control/lg · Gap/7 · Gap/4 · Label/Strong/Small    · 20
  *   large  48 · Control/xl · Gap/9 · Gap/4 · Label/Strong/Medium   · 20
+ * Icons play their own motion on press and cross-fade when they change (src/styles/icon-motion.css); code only, not in Figma.
  * Heights use Components/Forms/*, so they grow on mobile (touch targets) like the Figma Mobile mode.
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,scale] duration-fast motion-safe:active:scale-96 focus-visible:outline-none disabled:pointer-events-none",
+  "icon-motion inline-flex items-center justify-center whitespace-nowrap transition-[background-color,border-color,color,scale] duration-fast motion-safe:active:scale-96 focus-visible:outline-none disabled:pointer-events-none",
   {
     variants: {
       size: {
@@ -43,12 +45,17 @@ export interface ButtonProps
   appearance?: ButtonAppearance;
   /** Render as the child element (e.g. a Next.js Link) with button styles. */
   asChild?: boolean;
-  /** Icon before the label (Figma Prefix). */
+  /** Icon before the label (Figma Prefix). Pass another icon and the two cross-fade. */
   prefixIcon?: React.ReactNode;
   /** Icon after the label (Figma Suffix). */
   suffixIcon?: React.ReactNode;
   /** Show a spinner and block interaction. */
   loading?: boolean;
+  /**
+   * When the icon's own motion plays. `press` (default): when the button is pressed. `hover`: also once when the pointer
+   * arrives; keep it for a single standalone action whose icon shows what happens, never in toolbars, tables or lists.
+   */
+  iconMotion?: "press" | "hover";
 }
 
 /** Triggers an action (Figma Button). One Primary per section; Danger for destructive actions; Ghost for low-emphasis toolbar actions. */
@@ -63,6 +70,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       prefixIcon,
       suffixIcon,
       loading = false,
+      iconMotion = "press",
       disabled,
       children,
       ...props
@@ -71,7 +79,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const Comp = asChild ? Slot : "button";
     const isDisabled = disabled || loading;
-    const classes = cn(buttonVariants({ size }), controlColors[variant][appearance], controlFocus[variant], className);
+    const classes = cn(buttonVariants({ size }), iconMotion === "hover" && "icon-motion-hover", controlColors[variant][appearance], controlFocus[variant], className);
 
     if (asChild) {
       return (
@@ -92,10 +100,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           // The kit Spinner, in the button's text colour and icon size; decorative because aria-busy says it's busy.
           <Spinner decorative size={size === "large" ? "medium" : "small"} className="text-current" />
         ) : (
-          prefixIcon
+          <IconSlot>{prefixIcon}</IconSlot>
         )}
         {children != null && <span>{children}</span>}
-        {!loading && suffixIcon}
+        {!loading && <IconSlot>{suffixIcon}</IconSlot>}
       </Comp>
     );
   }

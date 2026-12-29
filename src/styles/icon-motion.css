@@ -1,0 +1,117 @@
+/* How icons move inside Button and IconButton. Hand-written; durations and curves are the motion tokens (DESIGN.md →
+ * Motion, .agents/rules/motion.md). Chosen in /prototypes/icon-motion-lab, 2026-12-28. Shipped next to motion.css.
+ *
+ * `data-icon-motion` in src/icons/nucleo names a motion on whatever moves: the <svg> for the whole icon, or a <g> around
+ * one part of it. Outside a control nothing moves. scripts/check-icons.mjs reads the names from this file.
+ *
+ *   up down left right up-right   travels 2.5 units and arrives, the way it points
+ *   turn-180 turn-90 turn-45      turns and lands looking the same; a turn-180 icon (refresh) keeps turning while an
+ *   turn-back-180                 IconButton is aria-busy, turn-back-180 the other way
+ *   swing                         swings from its top (bell, the mark in a warning)
+ *   tilt                          tilts on its bottom left corner (pencil, key)
+ *   lid                           opens from its left end and closes (bin)
+ *   hands                         turns around the middle of the icon (clock)
+ *   pop                           grows back from slightly smaller; a part starts smaller than a whole icon
+ *   widen rise                    the same, sideways only, or upwards from the base
+ *   draw                          the lines draw themselves; each line needs pathLength={1}
+ *
+ * Press needs no JavaScript: while the control is :active the icon sits, at once, at the start of its motion; on release
+ * a transition carries it home. A quick click still plays in full, and a second click interrupts it cleanly. */
+@layer components {
+  .icon-motion svg { overflow: visible; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Origins are relative to what moves, not to the whole icon. */
+    .icon-motion [data-icon-motion] { transform-box: fill-box; transform-origin: center; }
+
+    /* Where each motion starts. */
+    .icon-motion [data-icon-motion="up"] { --icon-from: translateY(2.5px); }
+    .icon-motion [data-icon-motion="down"] { --icon-from: translateY(-2.5px); }
+    .icon-motion [data-icon-motion="left"] { --icon-from: translateX(2.5px); }
+    .icon-motion [data-icon-motion="right"] { --icon-from: translateX(-2.5px); }
+    .icon-motion [data-icon-motion="up-right"] { --icon-from: translate(-2px, 2px); }
+    .icon-motion [data-icon-motion="turn-180"] { --icon-from: rotate(-180deg); }
+    .icon-motion [data-icon-motion="turn-back-180"] { --icon-from: rotate(180deg); }
+    .icon-motion [data-icon-motion="turn-90"] { --icon-from: rotate(-90deg); }
+    .icon-motion [data-icon-motion="turn-45"] { --icon-from: rotate(-45deg); }
+    .icon-motion [data-icon-motion="swing"] { --icon-from: rotate(14deg); transform-origin: 50% 10%; }
+    .icon-motion [data-icon-motion="tilt"] { --icon-from: rotate(-12deg); transform-origin: 0% 100%; }
+    .icon-motion [data-icon-motion="lid"] { --icon-from: rotate(-16deg); transform-origin: 0% 100%; }
+    .icon-motion [data-icon-motion="hands"] { --icon-from: rotate(-90deg); transform-box: view-box; }
+    .icon-motion [data-icon-motion="pop"] { --icon-from: scale(0.7); }
+    .icon-motion [data-icon-motion="widen"] { --icon-from: scaleX(0.5); }
+    .icon-motion [data-icon-motion="rise"] { --icon-from: scaleY(0.6); transform-origin: 50% 100%; }
+    .icon-motion svg[data-icon-motion="pop"] { --icon-from: scale(0.86); }
+    .icon-motion svg[data-icon-motion="widen"] { --icon-from: scaleX(0.8); }
+    .icon-motion svg[data-icon-motion="rise"] { --icon-from: scaleY(0.8); }
+
+    .icon-motion [data-icon-motion]:not([data-icon-motion="draw"]) {
+      transition: transform var(--duration-base) var(--easing-move);
+    }
+    .icon-motion:active [data-icon-motion]:not([data-icon-motion="draw"]) {
+      transform: var(--icon-from);
+      transition: none;
+    }
+
+    /* Draw: a short start of each line stays visible while the button is held. */
+    .icon-motion [data-icon-motion="draw"] > * {
+      stroke-dasharray: 1 1.2;
+      transition: stroke-dashoffset var(--duration-base) var(--easing-move);
+    }
+    .icon-motion:active [data-icon-motion="draw"] > * {
+      stroke-dashoffset: 0.7;
+      transition: none;
+    }
+
+    /* Hover, only where a screen asks for it (`iconMotion="hover"`): the same motion, once, when the pointer arrives. */
+    @media (hover: hover) {
+      .icon-motion-hover:hover:not(:active) [data-icon-motion]:not([data-icon-motion="draw"]) {
+        animation: icon-motion-home var(--duration-base) var(--easing-move);
+      }
+      .icon-motion-hover:hover:not(:active) [data-icon-motion="draw"] > * {
+        animation: icon-motion-draw var(--duration-base) var(--easing-move);
+      }
+    }
+
+    /* Working: named with the hover rule's weight and after it, so a busy button keeps turning under the pointer. */
+    .icon-motion .icon-slot[data-working] svg[data-icon-motion]:is([data-icon-motion="turn-180"], [data-icon-motion="turn-back-180"]) {
+      animation: icon-motion-turn 1s linear infinite;
+    }
+    .icon-motion .icon-slot[data-working] svg[data-icon-motion][data-icon-motion="turn-back-180"] { animation-direction: reverse; }
+  }
+
+  /* Swap (IconSlot): both icons share one cell. Under reduced motion they still cross-fade, but nothing scales or blurs. */
+  .icon-slot {
+    display: inline-grid;
+    flex-shrink: 0;
+  }
+  .icon-slot > span {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    transition: opacity var(--duration-base) var(--easing-move);
+  }
+  .icon-slot > [data-state="out"] { opacity: 0; }
+  @starting-style {
+    .icon-slot > [data-entering] { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .icon-slot > span {
+      transition-property: opacity, scale, filter;
+    }
+    .icon-slot > [data-state="out"] {
+      scale: 0.6;
+      filter: blur(2px);
+    }
+    @starting-style {
+      .icon-slot > [data-entering] {
+        scale: 0.6;
+        filter: blur(2px);
+      }
+    }
+  }
+}
+
+@keyframes icon-motion-home { from { transform: var(--icon-from); } }
+@keyframes icon-motion-draw { from { stroke-dashoffset: 0.7; } }
+@keyframes icon-motion-turn { to { transform: rotate(360deg); } }

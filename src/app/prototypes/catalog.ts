@@ -77,6 +77,14 @@ export const templates: Prototype[] = [
 
 export const screens: Prototype[] = [
   {
+    path: "icon-motion-lab",
+    title: "Icon motion lab",
+    description: "When icons move inside real buttons, how one swaps for another and how the motion ends, plus all 100 icons with their motion.",
+    status: "draft",
+    updated: "2026-12-28",
+    kind: "lab",
+  },
+  {
     path: "homepage-lab",
     title: "Homepage lab",
     description: "The top of the home page three ways, each telling the AI-ready, one-industry-at-a-time story: a quiet list, an industry switch and three industries side by side, with two headlines to choose from.",

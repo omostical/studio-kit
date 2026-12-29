@@ -20,6 +20,8 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 - List the sections and, for each, which components it uses (see the table in `AGENTS.md`). If a need isn't
   covered by a component, follow "When the answer doesn't exist" in `AGENTS.md`: log it in `GAPS.md`, then leave
   it out or build a minimal stand-in marked `// stand-in: <Name>`. Never a lookalike of an existing component.
+- Explore icon motion: for every icon and interaction, add a `Motion:` line saying what moves and when, or why it stays
+  still ("Icon motion is part of every plan" in `.agents/rules/motion.md`).
 - Decide realistic content: real-sounding names, amounts, dates; no "Lorem ipsum", no "Label".
 - Ask only if the screen's purpose is genuinely unclear; otherwise choose sensible defaults and state them.
   One exception: a new project with an app shell (Sidebar and a page beside it). Ask the designer which content area
@@ -79,6 +81,6 @@ Input: a description of the screen ($ARGUMENTS), e.g. "billing settings with pla
 ## 5. Report
 - The URL (`/prototypes/<slug>`) and, if the work is on a pull request, its shareable preview link: Vercel builds
   every pull request and posts the link as a comment (`gh pr view <n> --comments`; it looks like
-  `studio-kit-git-<branch>-….vercel.app/prototypes/<slug>`). The template you started from, the components used, the check results, every gap you added to `GAPS.md` and
+  `studio-kit-git-<branch>-….vercel.app/prototypes/<slug>`). The template you started from, the components used, what moves and what stays still, the check results, every gap you added to `GAPS.md` and
   every stand-in you built (file:line), anything you assumed, and anything in `AGENTS.md`, `DESIGN.md`, `.agents/rules/screens.md` or this skill that was
   missing or wrong.

@@ -11,6 +11,8 @@ Blocks are put together later from components that already exist, and screens fr
 3. **Small:** about the size of a table cell, a row or one small card.
 4. **Real logic underneath:** made-up people and companies, but numbers and states that add up.
 5. The kit's components and tokens, light and dark, 375px, keyboard and reduced motion.
+6. **Icon motion explored in the plan:** what each icon does on press, on a result and while working, or why it stays still
+   (`.agents/rules/motion.md`).
 
 Each one starts as a scene (`/showcase`), composed from existing kit components. It joins `src/components` only when a
 block needs it, following `.agents/rules/components.md`. Missing parts go in `GAPS.md`. The icon set is full (100 of

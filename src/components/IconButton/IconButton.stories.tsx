@@ -1,5 +1,6 @@
+import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { X, Pencil, Trash2, MoreHorizontal } from "@/icons";
+import { Bell, Check, Copy, Download, Moon, MoreHorizontal, Pencil, RefreshCw, Settings, Sun, Trash2, X } from "@/icons";
 import { IconButton } from "./IconButton";
 
 const variants = ["primary", "secondary", "danger", "success", "inverse"] as const;
@@ -49,4 +50,34 @@ export const Toolbar: Story = {
       <IconButton icon={<X />} aria-label="Close" />
     </div>
   ),
+};
+
+/** Press an icon to see its own motion. Copy and theme cross-fade to another icon; Refresh turns while it works. */
+export const IconMotion: Story = {
+  render: function Render() {
+    const [copied, setCopied] = React.useState(false);
+    const [night, setNight] = React.useState(false);
+    const [busy, setBusy] = React.useState(false);
+    React.useEffect(() => {
+      if (!copied) return;
+      const t = setTimeout(() => setCopied(false), 2000);
+      return () => clearTimeout(t);
+    }, [copied]);
+    React.useEffect(() => {
+      if (!busy) return;
+      const t = setTimeout(() => setBusy(false), 1500);
+      return () => clearTimeout(t);
+    }, [busy]);
+    return (
+      <div className="flex gap-gap-3">
+        <IconButton icon={copied ? <Check /> : <Copy />} aria-label={copied ? "Copied" : "Copy"} onClick={() => setCopied(true)} />
+        <IconButton icon={<RefreshCw />} aria-label={busy ? "Refreshing" : "Refresh"} aria-busy={busy} onClick={() => setBusy(true)} />
+        <IconButton icon={night ? <Sun /> : <Moon />} aria-label={night ? "Use light theme" : "Use dark theme"} onClick={() => setNight(!night)} />
+        <IconButton icon={<Trash2 />} aria-label="Delete" />
+        <IconButton icon={<Bell />} aria-label="Notifications" />
+        <IconButton icon={<Download />} aria-label="Download" />
+        <IconButton icon={<Settings />} aria-label="Settings" />
+      </div>
+    );
+  },
 };
