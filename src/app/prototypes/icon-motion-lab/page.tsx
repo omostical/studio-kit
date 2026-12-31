@@ -16,6 +16,7 @@ import * as React from "react";
 import * as icons from "@omostical/studio-kit/icons";
 import { Bell, Check, Copy, Download, Moon, RefreshCw, Settings, Sun, Trash2 } from "@omostical/studio-kit/icons";
 import {
+  ActionTile,
   Button,
   Card,
   CardContent,
@@ -23,6 +24,7 @@ import {
   CardHeader,
   CardTitle,
   IconButton,
+  LinkButton,
   SegmentedControl,
   SegmentedControlItem,
   Switch,
@@ -197,6 +199,35 @@ function LabelledButtons() {
   );
 }
 
+/* ---------- The kit's links and tiles ---------- */
+
+function LinksAndTiles({ slow }: { slow: boolean }) {
+  const [copied, setCopied] = React.useState(false);
+  return (
+    <section className="flex flex-col gap-gap-9" style={slow ? ({ "--duration-base": "750ms" } as React.CSSProperties) : undefined}>
+      <div className="flex flex-col gap-gap-2">
+        <Typography variant="section-title">Links and tiles</Typography>
+        <Typography variant="description">Built into the kit. Press each one. In a tile the icon moves, and the arrow only when there is no icon.</Typography>
+      </div>
+      <Card>
+        <CardContent className="flex flex-col gap-gap-9">
+          <div className="flex flex-wrap items-center gap-gap-9">
+            <LinkButton prefixIcon={<Download />}>Download receipt</LinkButton>
+            <LinkButton prefixIcon={copied ? <Check /> : <Copy />} onClick={() => setCopied((c) => !c)}>{copied ? "Copied" : "Copy link"}</LinkButton>
+            <LinkButton suffixIcon={<icons.ArrowRight />}>View all</LinkButton>
+            <LinkButton suffixIcon={<icons.ArrowRight />} iconMotion="hover">Read the guide (moves on hover too)</LinkButton>
+          </div>
+          <div className="grid gap-gap-7 md:grid-cols-3">
+            <ActionTile title="Create project" description="From a blank board." entity={<icons.Plus />} />
+            <ActionTile title="Import data" description="CSV or Excel." entity={<Download />} appearance="filled" />
+            <ActionTile title="Open settings" description="No icon, so the arrow moves." />
+          </div>
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
+
 /* ---------- Every icon, with the motion the kit gives it ---------- */
 
 const EVERY = Object.entries(icons)
@@ -352,6 +383,8 @@ export default function IconMotionLab() {
           <SettingsButton size="large" />
           <CopyButton size="large" />
         </Question>
+
+        <LinksAndTiles slow={choice.slow} />
 
         <EveryIcon slow={choice.slow} />
       </div>

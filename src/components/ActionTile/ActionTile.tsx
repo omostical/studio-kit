@@ -15,6 +15,8 @@ import { cn } from "@/lib/utils";
  * Title Label/Strong/Small, description Body/Small text/secondary. Focus: Focus/Base ring.
  * The whole tile is one button (or one link with `href`, or your own element with `asChild`), so nothing else
  * interactive goes inside it. The trailing arrow is decorative.
+ * The entity's icon plays its own motion on press (src/styles/icon-motion.css). The arrow nudges on hover, and plays on
+ * press only when there is no entity, so one thing moves at a time. Code only, not in Figma.
  */
 export type ActionTileAppearance = "border" | "filled";
 
@@ -44,7 +46,7 @@ const tones: Record<ActionTileAppearance, string> = {
 const ActionTile = React.forwardRef<HTMLButtonElement, ActionTileProps>(
   ({ className, title, description, entity, appearance = "border", indicator = true, href, asChild, disabled, children, ...props }, ref) => {
     const classes = cn(
-      "group flex w-full items-center gap-gap-7 rounded-container-lg p-gap-9 text-left text-primary transition-[background-color] duration-fast",
+      "icon-motion group flex w-full items-center gap-gap-7 rounded-container-lg p-gap-9 text-left text-primary transition-[background-color] duration-fast",
       "cursor-pointer focus-visible:shadow-focus-base focus-visible:outline-none",
       disabled ? "pointer-events-none border border-default bg-surface opacity-50" : tones[appearance],
       className
@@ -61,7 +63,7 @@ const ActionTile = React.forwardRef<HTMLButtonElement, ActionTileProps>(
             aria-hidden="true"
             className="inline-flex size-forms-xsmall shrink-0 items-center justify-center rounded-control-md text-secondary transition-transform duration-fast motion-reduce:transition-none motion-safe:group-hover:translate-x-gap-2 [&_svg]:size-size-9"
           >
-            <ArrowRight />
+            <ArrowRight data-icon-motion={entity != null ? undefined : "right"} />
           </span>
         )}
       </>

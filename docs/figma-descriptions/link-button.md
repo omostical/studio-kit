@@ -41,6 +41,7 @@ Takes people somewhere, or runs a minor action, without the weight of a button.
 ```
 - With Next.js, put `next/link` inside instead of `<a>`.
 - Without `asChild` it's a `<button>`, for minor actions on the page.
+- Icons move by themselves: they play once on press, and cross-fade when you pass a different one. `iconMotion="hover"` also plays them on hover; keep it for one standalone link, never a table or list.
 
 ---
 

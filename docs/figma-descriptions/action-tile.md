@@ -40,6 +40,7 @@ Starts something big, or opens a place, from a tile that has room to explain its
 />
 ```
 - Use `href` to go somewhere or `onClick` to start something.
+- The icon in `entity` moves by itself on press. The arrow nudges on hover; with no `entity`, it is what moves on press.
 
 ---
 
