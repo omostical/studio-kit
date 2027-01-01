@@ -188,7 +188,7 @@ export interface SidebarHeaderProps extends Omit<React.HTMLAttributes<HTMLDivEle
 }
 
 /**
- * The top row (Figma "Wideset" frame): logo, name and the collapse button. Collapsed, only the logo stays, and it
+ * The top row of the Sidebar in Figma: logo, name and the collapse button. Collapsed, only the logo stays, and it
  * becomes the expand button (without a logo, the expand button shows on its own).
  */
 const SidebarHeader = React.forwardRef<HTMLDivElement, SidebarHeaderProps>(

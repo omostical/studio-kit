@@ -1,9 +1,9 @@
 # Studio Kit Rebrand (Figma plugin)
 
-Turns a **duplicate** of Wideset Core 1.0 into **Studio Kit 2.0**:
+Turns a **duplicate** of the purchased base kit into **Studio Kit 2.0**:
 
 1. **Brand ramp:** recolours `Colors/Light/Brand/*` and `Colors/Dark/Brand/*` to the StudioKIT blue.
-   Light steps 100–1000 get the exact StudioKIT hex. Every other step keeps Wideset's
+   Light steps 100–1000 get the exact StudioKIT hex. Every other step keeps the base kit's
    lightness (its contrast tuning) and takes the StudioKIT hue and saturation.
 2. **Typeface:** font-family variables become Inter (Body, Display) / Geist Mono. Text styles follow.
 3. **Radius:** re-points the `Corner Radius/*` tokens listed in `CONFIG.radius` to a `Radius/*`
@@ -16,8 +16,9 @@ Turns a **duplicate** of Wideset Core 1.0 into **Studio Kit 2.0**:
 
 ## Run it (Figma desktop app)
 
-1. In Figma, open Wideset Core 1.0 → **File → Duplicate**. Rename the copy **Studio Kit 2.0**.
-   *Never run this on the original.* The plugin refuses to apply if the file is still named "Wideset Core…".
+1. In Figma, open the base kit → **File → Duplicate**. Rename the copy **Studio Kit 2.0**.
+   *Never run this on the original.* The plugin only applies to a file whose name starts
+   with "Studio Kit" or "Canter", or ends with "Kit" (a client copy, "Acme Kit").
 2. Open the copy. **Plugins → Development → Import plugin from manifest…** → pick
    `figma-plugins/studio-kit-rebrand/manifest.json` from this repo.
 3. **Plugins → Development → Studio Kit Rebrand → 1. Dry run.** Nothing changes; a

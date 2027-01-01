@@ -49,7 +49,7 @@ Figma variables ──(1) export──▶ tokens/figma/*.tokens.json ──(2) n
 - **Deleted variables:** five Dark-mode text tokens in Figma (`text/inverse-control|Hover`,
   `text/on-danger/*`) point at variables that were deleted. `libraryFallbacks` maps them to
   `Neutral/1100` / `Neutral/1000` until the links are fixed in Figma. The Starter plan blocks editing Dark mode.
-- **Ignored Mobile values:** Mobile font families and `Corner Radius/Control/xl` are still Wideset's (same
+- **Ignored Mobile values:** Mobile font families and `Corner Radius/Control/xl` are still the base kit's (same
   plan limit), so `ignoreMobile` keeps the Desktop values.
 - **Text and effect styles** aren't variables, so `figma_export_tokens` skips them. They live in
   `tokens/figma/styles.json`, which the build turns into `type-*` utilities (one per text style) and `shadow-*`

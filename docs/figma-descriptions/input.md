@@ -52,4 +52,4 @@ Takes one short answer that people type, such as a name, an amount or a postcode
 ---
 
 **Known issues**
-- ⚠️ Mobile mode still uses Wideset's fonts (Inter) (Figma Starter plan limit).
+- ⚠️ Mobile mode still uses the base kit's fonts (Inter) (Figma Starter plan limit).
