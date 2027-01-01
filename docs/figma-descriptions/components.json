@@ -89,7 +89,8 @@
     ],
     "codeNotes": [
       "With Next.js, put `next/link` inside instead of `<a>`.",
-      "Without `asChild` it's a `<button>`, for minor actions on the page."
+      "Without `asChild` it's a `<button>`, for minor actions on the page.",
+      "Icons move by themselves: they play once on press, and cross-fade when you pass a different one. `iconMotion=\"hover\"` also plays them on hover; keep it for one standalone link, never a table or list."
     ],
     "a11y": [
       "Built in: a visible focus ring, and a real `<button>` when it isn't a link.",
@@ -1823,7 +1824,8 @@
       "/>"
     ],
     "codeNotes": [
-      "Use `href` to go somewhere or `onClick` to start something."
+      "Use `href` to go somewhere or `onClick` to start something.",
+      "The icon in `entity` moves by itself on press. The arrow nudges on hover; with no `entity`, it is what moves on press."
     ],
     "a11y": [
       "Built in: the whole tile is one button or link, so it is a single stop for the keyboard.",

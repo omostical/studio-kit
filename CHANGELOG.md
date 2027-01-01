@@ -10,6 +10,7 @@ CI warns on a pull request that changes `src/components/` without a line here.
 
 ## Unreleased
 
+- extend(LinkButton, ActionTile): icons move on press, as in Button — LinkButton icons also cross-fade when one replaces the other, and take `iconMotion="hover"`; ActionTile plays its entity's icon, or its arrow when it has none
 - extend(Button, IconButton): icons move — each plays its own motion on press, two icons cross-fade when one replaces the other, and a refresh icon turns while `aria-busy`; `iconMotion="hover"` also plays it on hover for a standalone action. All 100 icons have a motion; nothing moves under reduced motion — icon motion lab decisions
 - refine(Modal, StatusModal, SidePanel, Toast, AppShell, ProgressBar): no animation takes longer than 150ms — these open or fill in 150ms (were 240ms) and close in 110ms (were 150ms); `npm run lint:tokens` fails on anything slower. Loading loops keep running until the work ends
 - extend(Table): `TableLink` for a name that opens something (text height, in line with its description, tooltip when cut off), and `align` on TableHead and TableCell so counts can sit on the left — a ghost Button pushed names out of line

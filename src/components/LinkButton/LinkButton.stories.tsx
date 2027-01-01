@@ -1,5 +1,6 @@
+import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ArrowRight, Plus } from "@/icons";
+import { ArrowRight, Check, Copy, Download, Plus } from "@/icons";
 import { LinkButton } from "./LinkButton";
 
 const variants = ["primary", "secondary", "danger", "success", "inverse"] as const;
@@ -38,4 +39,26 @@ export const AsLink: Story = {
 };
 
 export const WithIcon: Story = { args: { prefixIcon: <Plus />, children: "Add another address" } };
+
+function CopyLink() {
+  const [copied, setCopied] = React.useState(false);
+  return (
+    <LinkButton prefixIcon={copied ? <Check /> : <Copy />} onClick={() => setCopied((c) => !c)}>
+      {copied ? "Copied" : "Copy link"}
+    </LinkButton>
+  );
+}
+
+/** The icon plays its own motion on press, and cross-fades when it changes. `hover` is for one standalone link. */
+export const IconMotion: Story = {
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-gap-9">
+      <LinkButton {...args} prefixIcon={<Download />}>Download receipt</LinkButton>
+      <CopyLink />
+      <LinkButton {...args} asChild suffixIcon={<ArrowRight />} iconMotion="hover">
+        <a href="#guide">Read the guide</a>
+      </LinkButton>
+    </div>
+  ),
+};
 export const Disabled: Story = { args: { disabled: true } };

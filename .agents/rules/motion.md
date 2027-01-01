@@ -66,10 +66,11 @@ interaction explores motion **while it is being planned**, not as polish at the 
 5. **Report it:** what moves, what stays still and why.
 
 **Decided in the icon motion lab (2026-12-28):** icons move on press; a swap is soft (60% scale, 2px blur, 150ms); a check
-keeps the button's colour; motion settles with no overshoot. `Button` and `IconButton` do all of this themselves: pass
-the other icon to swap, and `aria-busy` on an `IconButton` keeps a refresh icon turning.
+keeps the button's colour; motion settles with no overshoot. `Button`, `IconButton` and `LinkButton` do all of this
+themselves: pass the other icon to swap, and `aria-busy` on an `IconButton` keeps a refresh icon turning. An
+`ActionTile` plays its entity's icon on press, or its arrow when it has none; never both.
 
-**The hover test.** Press is the default. Use `iconMotion="hover"` on a Button or IconButton only when all three are true:
+**The hover test.** Press is the default. Use `iconMotion="hover"` on a Button, IconButton or LinkButton only when all three are true:
 
 - it stands alone (an empty state, a hero, the end of a card), not in a toolbar, table, list or menu;
 - the icon shows what will happen (an arrow leading on, a download dropping);
