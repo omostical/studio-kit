@@ -1,5 +1,19 @@
 # @omostical/studio-kit
 
+## 0.6.0
+
+### Minor Changes
+
+- f80a534: LinkButton and ActionTile: icons move when pressed. LinkButton icons also cross-fade when one replaces another, and take `iconMotion="hover"` for a standalone link.
+- b732cb7: Button and IconButton: icons move when pressed and cross-fade when one replaces another (copy, then check). New `iconMotion="hover"` for a standalone action.
+- bb181d7: Table: add `TableLink` for names that open something, and `align` on `TableHead` and `TableCell` (use `numeric align="start"` for counts). Two-line rows are now 56px and large rows 64px, columns are 24px apart, sort arrows show on the sorted column only, a missing value shows a dash, and selected rows keep their tint on hover. The last row has no line under it, and a Card that ends with a Table has no empty strip. Badges inside a Table are small unless you set `size`.
+  
+  Entity: a link or button used as the title now shows its focus ring.
+
+### Patch Changes
+
+- 5a0199f: Faster motion: no animation takes longer than 150ms. Modal, StatusModal, SidePanel, Toast and the phone sidebar open in 150ms (were 240ms) and close in 110ms; ProgressBar fills in 150ms.
+
 ## 0.5.1
 
 ### Patch Changes
